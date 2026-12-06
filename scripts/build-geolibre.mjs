@@ -166,13 +166,13 @@ const regionsFc = {
 }
 writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
 
-// The same figures under plain column names, for the printed table (GeoLibre prints raw field names)
+// The hospital-access figures under plain column names, for the printed table (GeoLibre prints raw
+// field names); kept narrow so the table clears the islands
 const TABLE = [
   ['Region', 'code'],
-  ['People', 'pop_2023'],
-  ['Over 10 km to a hospital, %', 'hosp_gap_pct'],
+  ['People', 'pop_2023', (v) => v.toLocaleString('en-US')],
+  ['Beyond 10 km, %', 'hosp_gap_pct'],
   ['Hospitals per 100k', 'hospitals_100k'],
-  ['Over 3 km to a school, %', 'school_gap_pct'],
 ]
 const centre = (g) => {
   let [a, b, c, d] = [180, 90, -180, -90]
@@ -186,7 +186,7 @@ writeFileSync(
     type: 'FeatureCollection',
     features: regionsFc.features.map((f) => ({
       type: 'Feature',
-      properties: Object.fromEntries(TABLE.map(([k, v]) => [k, f.properties[v]])),
+      properties: Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(f.properties[v]) : f.properties[v]])),
       geometry: { type: 'Point', coordinates: centre(f.geometry) },
     })),
   }),
@@ -440,7 +440,7 @@ const tableLayer = {
   opacity: 1,
   groupId: 'g-regions',
   style: { ...base, fillColor: '#111827', fillOpacity: 1, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 3, labels: labels('') },
-  ...meta('Regional figures for the printed table', 'The main regional figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0); Department of Energy; ${HAZ.sources.river}; ${HAZ.sources.landslide}`),
+  ...meta('Regional figures for the printed table', 'Hospital-access figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers. To print another figure, choose its layer in the table block.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 }
 
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
@@ -479,7 +479,7 @@ const project = {
   version: '0.2.0',
   name: 'RIDI: regional infrastructure, access and hazards, Philippines',
   // West of centre, so the islands clear the layer panel and the printed table
-  mapView: { center: [119.4, 12.4], zoom: 5.3, bearing: 0, pitch: 0 },
+  mapView: { center: [119, 12.4], zoom: 5.3, bearing: 0, pitch: 0 },
   basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
   basemapVisible: true,
   basemapOpacity: 1,
@@ -498,7 +498,7 @@ const project = {
   bookmarks,
   widgets,
   dashboardColumns: 2,
-  legend: { title: 'Legend', groupByLayer: true },
+  legend: { title: 'Legend', groupByLayer: true, overrides: { 'map-hosp-gap': { label: 'People beyond 10 km of a hospital' } } },
   printLayout: {
     title: 'Access to hospitals by region, Philippines',
     subtitle: `People more than 10 km in a straight line from a mapped hospital; population 2023, OpenStreetMap ${INFRA.extract}`,
@@ -515,7 +515,7 @@ const project = {
     tableLayerId: 'report-table',
     tableTitle: 'By region, worst hospital access first',
     tableColumns: TABLE.map(([k]) => k),
-    tableSortField: 'Over 10 km to a hospital, %',
+    tableSortField: 'Beyond 10 km, %',
     tableSortDesc: true,
     tableMaxRows: 18,
     tableFitRows: true,

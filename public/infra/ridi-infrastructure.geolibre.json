@@ -3,7 +3,7 @@
  "name": "RIDI: regional infrastructure, access and hazards, Philippines",
  "mapView": {
   "center": [
-   119.4,
+   119,
    12.4
   ],
   "zoom": 5.3,
@@ -102,9 +102,9 @@
    },
    "descriptiveMetadata": {
     "title": "Regional figures for the printed table",
-    "abstract": "The main regional figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers.",
+    "abstract": "Hospital-access figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers. To print another figure, choose its layer in the table block.",
     "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); Department of Energy; Aqueduct Floods v2 (WRI), riverine, historical climate, 100-year return period, CC BY 4.0; NASA Global Landslide Susceptibility Map (Stanley and Kirschbaum 2017), public domain"
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
   },
   {
@@ -4371,7 +4371,12 @@
  "dashboardColumns": 2,
  "legend": {
   "title": "Legend",
-  "groupByLayer": true
+  "groupByLayer": true,
+  "overrides": {
+   "map-hosp-gap": {
+    "label": "People beyond 10 km of a hospital"
+   }
+  }
  },
  "printLayout": {
   "title": "Access to hospitals by region, Philippines",
@@ -4391,11 +4396,10 @@
   "tableColumns": [
    "Region",
    "People",
-   "Over 10 km to a hospital, %",
-   "Hospitals per 100k",
-   "Over 3 km to a school, %"
+   "Beyond 10 km, %",
+   "Hospitals per 100k"
   ],
-  "tableSortField": "Over 10 km to a hospital, %",
+  "tableSortField": "Beyond 10 km, %",
   "tableSortDesc": true,
   "tableMaxRows": 18,
   "tableFitRows": true,
