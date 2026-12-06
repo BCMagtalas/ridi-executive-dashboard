@@ -9389,12 +9389,12 @@
    "color": "#ce1126"
   },
   {
-   "id": "w-exp-kind",
+   "id": "w-exp-hazard",
    "layerId": "pl-exposed-pick",
    "type": "pie",
-   "category": "kind",
+   "category": "hazards",
    "aggregation": "count",
-   "title": "Exposed facilities by type",
+   "title": "Exposed facilities by hazard",
    "color": "#ce1126"
   },
   {

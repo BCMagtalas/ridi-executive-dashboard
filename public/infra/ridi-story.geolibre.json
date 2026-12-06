@@ -3379,7 +3379,7 @@
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/travel.geojson"
    },
    "visible": true,
-   "opacity": 1,
+   "opacity": 0,
    "groupId": "g-access",
    "filterExpression": [
     ">",
@@ -3966,8 +3966,8 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/bridges-critical.geojson"
    },
-   "visible": false,
-   "opacity": 1,
+   "visible": true,
+   "opacity": 0,
    "groupId": "g-access",
    "style": {
     "minZoom": 0,
@@ -8150,8 +8150,8 @@
   },
   {
    "type": "geojson",
-   "visible": false,
-   "opacity": 0.6,
+   "visible": true,
+   "opacity": 0,
    "groupId": "g-planning",
    "id": "pl-reach",
    "name": "Radius around the new hospitals (controls)",
@@ -8232,7 +8232,7 @@
   {
    "type": "geojson",
    "visible": true,
-   "opacity": 1,
+   "opacity": 0,
    "groupId": "g-planning",
    "id": "pl-sites-top",
    "name": "New hospitals to build (controls)",
@@ -8377,8 +8377,8 @@
   },
   {
    "type": "geojson",
-   "visible": false,
-   "opacity": 1,
+   "visible": true,
+   "opacity": 0,
    "groupId": "g-planning",
    "id": "pl-exposed-pick",
    "name": "Facilities exposed (controls)",
@@ -8499,8 +8499,8 @@
   },
   {
    "type": "geojson",
-   "visible": false,
-   "opacity": 0.85,
+   "visible": true,
+   "opacity": 0,
    "groupId": "g-planning",
    "id": "pl-catch",
    "name": "Hospital catchments: people served",
@@ -8643,8 +8643,8 @@
   },
   {
    "type": "geojson",
-   "visible": false,
-   "opacity": 1,
+   "visible": true,
+   "opacity": 0,
    "groupId": "g-planning",
    "id": "pl-load",
    "name": "Hospital load: people per hospital",
@@ -8798,8 +8798,8 @@
   },
   {
    "type": "geojson",
-   "visible": false,
-   "opacity": 1,
+   "visible": true,
+   "opacity": 0,
    "groupId": "g-planning",
    "id": "pl-double",
    "name": "Far from a hospital and in a hazard zone",
@@ -9389,12 +9389,12 @@
    "color": "#ce1126"
   },
   {
-   "id": "w-exp-kind",
+   "id": "w-exp-hazard",
    "layerId": "pl-exposed-pick",
    "type": "pie",
-   "category": "kind",
+   "category": "hazards",
    "aggregation": "count",
-   "title": "Exposed facilities by type",
+   "title": "Exposed facilities by hazard",
    "color": "#ce1126"
   },
   {

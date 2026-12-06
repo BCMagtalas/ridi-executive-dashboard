@@ -46,6 +46,8 @@ export const infraUrl = (id: string) => `${import.meta.env.BASE_URL}infra/${id}.
 
 /** The analyses as a GeoLibre project (scripts/build-geolibre.mjs); the project file only resolves on the deployed site */
 export const GEOLIBRE_URL = `https://web.geolibre.app/?url=${encodeURIComponent('https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json')}`
+/** The same project with a story map, which GeoLibre opens as a presentation */
+export const GEOLIBRE_STORY_URL = `https://web.geolibre.app/?url=${encodeURIComponent('https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-story.geolibre.json')}`
 
 const nf = new Intl.NumberFormat('en-US')
 export const infraFmt = (layer: InfraLayer, v: number) => (layer.unit === 'km' ? `${nf.format(Math.round(v))} km` : nf.format(v))

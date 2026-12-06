@@ -21,7 +21,7 @@ import { Figure } from '../components/Figure'
 import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
 import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
-import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
+import { GEOLIBRE_STORY_URL, GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
 import { ACCESS_CLASSES, NO_ROUTE_COLOR, accessGeoJSON, accessPaint, accessTarget, defaultThreshold, fmtDist, targetNoun, cellsGeoJSON, computeAccess, suggestSites, type Measure, type Site, fmtPeople as people, type Access } from '../lib/access'
 import { loadLayer, loadPopulation } from '../lib/infraData'
 import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
@@ -433,15 +433,26 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         title={showBridges ? `Road bridges by the detour if closed, sized by the people whose fastest route to a ${bridgeTarget === 'hospitals' ? 'hospital' : 'town centre'} crosses them` : tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
         subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : showBridges ? `${sel.name} outlined. Hover a bridge for its people and detour; click one, or a row in the list, for its card.` : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
-          <a
-            href={GEOLIBRE_URL}
-            target="_blank"
-            rel="noreferrer"
-            title="Open the regional analysis, access gaps, hazards and infrastructure in GeoLibre, a free browser GIS, to query, chart and print a report"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] text-ink-2 shadow-card transition-colors duration-150 hover:bg-raised hover:text-ink"
-          >
-            Open in GeoLibre <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
-          </a>
+          <div className="flex items-center gap-1.5">
+            <a
+              href={GEOLIBRE_STORY_URL}
+              target="_blank"
+              rel="noreferrer"
+              title="A guided story in GeoLibre: who is far from a hospital, the bridges and hazards in the way, and where new hospitals would reach the most people"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink"
+            >
+              Story <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
+            </a>
+            <a
+              href={GEOLIBRE_URL}
+              target="_blank"
+              rel="noreferrer"
+              title="Open the regional analysis, access, planning, hazards and infrastructure in GeoLibre, a free browser GIS, with controls to set travel times, new hospitals and hazards, charts, and a printable report"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] text-ink-2 shadow-card transition-colors duration-150 hover:bg-raised hover:text-ink"
+            >
+              Open in GeoLibre <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
+            </a>
+          </div>
         }
         notes={`Shows what volunteers have mapped, not an official inventory; coverage differs by region, so a gap can mean unmapped as well as absent. ${measure === 'min' ? 'Travel times are modelled over the mapped roads and ferry routes at set speeds by road class, with no traffic or road condition.' : 'Distances are straight-line.'} Regions outside the comparison set are greyed.`}
         source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; solar and wind resource: Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP) and Global Wind Atlas 3.0 (DTU, World Bank/ESMAP), CC BY 4.0; hazards: Aqueduct Floods (WRI, CC BY 4.0), NASA Global Landslide Susceptibility, STORM typhoon wind (Bloemendaal et al., CC0), GEM Global Active Faults (CC BY-SA 4.0); basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}

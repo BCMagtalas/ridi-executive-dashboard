@@ -881,7 +881,7 @@ const planWidgets = [
   { id: 'w-sites-curve', layerId: 'pl-sites', type: 'line', field: 'cumulative_pct', title: `Coverage curve: share of people beyond ${PLAN.limit} min reached as hospitals are added, %`, color: '#15171b' },
   { id: 'w-sites-region', layerId: 'pl-sites-top', type: 'bar', category: 'region', aggregation: 'sum', valueField: 'new_people', title: 'People reached by the chosen new hospitals, by region', color: '#15171b' },
   { id: 'w-exp-count', layerId: 'pl-exposed-pick', type: 'indicator', field: 'count', indicatorAggregation: 'count', suffix: ' facilities', title: 'Facilities exposed (App Controls)', color: '#ce1126' },
-  { id: 'w-exp-kind', layerId: 'pl-exposed-pick', type: 'pie', category: 'kind', aggregation: 'count', title: 'Exposed facilities by type', color: '#ce1126' },
+  { id: 'w-exp-hazard', layerId: 'pl-exposed-pick', type: 'pie', category: 'hazards', aggregation: 'count', title: 'Exposed facilities by hazard', color: '#ce1126' },
   { id: 'w-exp-region', layerId: 'pl-exposed-pick', type: 'bar', category: 'region', aggregation: 'count', title: 'Exposed facilities by region', color: '#ce1126' },
   { id: 'w-double', layerId: 'pl-double', type: 'indicator', field: 'people', indicatorAggregation: 'sum', suffix: ' people', title: `Far from a hospital (over ${PLAN.limit} min) and in a flood or landslide zone`, color: '#ce1126' },
   { id: 'w-catch-box', layerId: 'pl-catch', type: 'box', field: 'people', title: 'People per hospital catchment', color: '#1d5bc6' },
@@ -1075,7 +1075,11 @@ const project = {
 }
 writeFileSync('public/infra/ridi-infrastructure.geolibre.json', JSON.stringify(project, null, 1))
 // The same project with the story map, which GeoLibre opens as a presentation
-writeFileSync('public/infra/ridi-story.geolibre.json', JSON.stringify({ ...project, name: 'RIDI story: far from care, in harm’s way', storymap }, null, 1))
+// Chapters fade layers by opacity, which does nothing to a hidden layer: the story's layers start
+// switched on and transparent, except those the first chapter shows
+const firstShown = new Set(storymap.chapters[0].onChapterEnter.filter((a) => a.opacity > 0).map((a) => a.layerId))
+const storyLayers = layers.map((l) => (STORY_LAYERS.includes(l.id) ? { ...l, visible: true, opacity: firstShown.has(l.id) ? 1 : 0 } : l))
+writeFileSync('public/infra/ridi-story.geolibre.json', JSON.stringify({ ...project, name: 'RIDI story: far from care, in harm’s way', layers: storyLayers, storymap }, null, 1))
 const size = (p) => `${(readFileSync(p).length / 1e6).toFixed(1)} MB`
 console.log(`${travelFeatures.length} travel cells (${size('public/geolibre/travel.geojson')}); ${bridgeFeatures.length} bridges (${size('public/geolibre/bridges-critical.geojson')})`)
 console.log(`${layers.length} layers; ${gapFeatures.length} gap cells (${size('public/geolibre/access-gaps.geojson')}); regions ${size('public/geolibre/regions.geojson')}`)
