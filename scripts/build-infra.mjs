@@ -106,7 +106,21 @@ const LAYERS = [
     sql: pt(`emergency IN ('assembly_point','evacuation_centre','shelter') OR LOWER(COALESCE(name,'')) LIKE '%evacuation%'`, 'name'),
   },
   // Local government, markets, waste and industry
-  { id: 'town_halls', group: 'services', geom: 'point', sql: pt(`amenity = 'townhall'`, 'name') },
+  {
+    id: 'town_halls',
+    group: 'services',
+    geom: 'point',
+    // Kind from the name: most halls in OpenStreetMap are barangay halls
+    sql: pt(
+      `amenity = 'townhall'`,
+      `name, CASE
+        WHEN LOWER(COALESCE(name,'')) LIKE '%barangay%' OR LOWER(COALESCE(name,'')) LIKE '%brgy%' OR LOWER(COALESCE(name,'')) LIKE '%bgy%' THEN 'Barangay hall'
+        WHEN LOWER(COALESCE(name,'')) LIKE '%capitol%' OR LOWER(COALESCE(name,'')) LIKE '%provincial%' THEN 'Provincial capitol'
+        WHEN LOWER(COALESCE(name,'')) LIKE '%city hall%' THEN 'City hall'
+        WHEN LOWER(COALESCE(name,'')) LIKE '%municipal%' OR LOWER(COALESCE(name,'')) LIKE '%town hall%' THEN 'Municipal hall'
+        ELSE 'Other hall' END AS kind`,
+    ),
+  },
   { id: 'markets', group: 'services', geom: 'point', sql: pt(`amenity = 'marketplace'`, 'name') },
   {
     id: 'waste',

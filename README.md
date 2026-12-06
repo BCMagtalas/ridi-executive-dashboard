@@ -54,7 +54,13 @@ The side table gives each layer's count (or length in km) for the selected regio
 - **Filter** (the funnel beside a layer) narrows it by class: road class, rail type, port or ferry terminal, power plant source (solar, hydro, wind, geothermal, coal, oil and diesel, gas, biomass), minimum transmission voltage (69 to 500 kV), university or college, and water or wastewater treatment. The map, counts, rates and ranks all follow the filter.
 - **Download** (beside the heatmap) saves the layers switched on, as filtered, for the selected region as one GeoJSON file.
 
-The **Access** tab measures the straight-line distance from every populated grid cell to the nearest hospital, clinic, school, university, port, airport, substation, water treatment plant or telecom tower, and shades the map by that distance against a threshold you choose (defaults: hospital 10 km, hospital or clinic 5 km, school 3 km). It reports:
+The **Access** tab measures the straight-line distance from every populated grid cell to the nearest hospital, clinic, school, university, port, airport, town or city hall, fire station, all-season road, substation, water treatment plant or telecom tower, and shades the map by that distance against a threshold you choose (defaults: hospital 10 km, hospital or clinic 5 km, school 3 km).
+
+For hospitals, clinics, schools, universities, ports, airports, town or city halls and fire stations, **Travel time** measures instead the minutes by road and ferry (defaults: hospital 30 min, hospital or clinic 20, school 15, fire station 15, town or city hall 30, university and port 60, airport 120). The times come from a model of the mapped network: every drivable road at a set speed by class (80 km/h on expressways, 60 trunk, 50 primary, 40 secondary, 30 tertiary, 25 unclassified, 20 residential, 12 tracks), two-way, with no traffic, road condition or turns; ferry routes at 20 km/h plus an hour of waiting and boarding per crossing; and a walk at 5 km/h in a straight line between a cell's centre or a facility and the nearest road. People on islands with no mapped ferry route and no facility of their own are counted as having no mapped route, shown dark on the map. Town or city halls are the municipal, city and provincial halls among the mapped halls, picked by name. Site suggestions stay on straight-line distance.
+
+**All-season road** is the distance to the nearest mapped road other than a track, and adds the **Rural Access Index** (SDG 9.1.1): the share of rural people, in grid cells under 300 people per km², within 2 km of an all-season road. OpenStreetMap does not record surface or condition, so the index is an upper bound.
+
+It reports:
 
 - people beyond the threshold in the selected region, against the national share, and every region in the comparison set ranked by that share;
 - how evenly distance falls within the region, as a Lorenz curve with its Gini coefficient and the average distance of the nearest and farthest fifths of residents;
@@ -179,6 +185,7 @@ public/geolibre/       the regional analysis, access gaps and hazard zones as Ge
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
 scripts/build-search.mjs  rebuilds the search index from the layers
+scripts/build-travel.mjs  travel times by road and ferry, and distance to an all-season road
 scripts/build-population.mjs  rebuilds the population grid
 scripts/build-hazards.mjs  rebuilds the hazard maps and exposure counts
 scripts/build-geolibre.mjs  rebuilds the GeoLibre project and its analysis layers
@@ -207,6 +214,16 @@ OSM_DATE=2026-12-05 node scripts/build-infra.mjs path/to/philippines-latest.osm.
 To rebuild only some layers and keep the rest of the summary, list them in `ONLY`, for example `ONLY=bridges,ferry_routes`. Bridges are one point per bridge at its middle, with its length in metres (`m`); the two carriageways of a divided road's bridge count once.
 
 Each line feature carries its main region (`r`), total length in km measured before simplification (`km`), its length in each region when it crosses a boundary (`rk`), and for transmission lines the highest voltage in kV (`kv`); the app totals filtered lines from these. Then rebuild the search index with `node scripts/build-search.mjs`. Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
+
+### Travel time
+
+`scripts/build-travel.mjs` builds `public/infra/travel.json` from the drivable roads and ferry routes of the same extract (see the comment at the top of the script for the `ogr2ogr` export), the population grid and the facility layers. It makes a graph of about 13 million road nodes, links ferry landings within 3 km of a road, runs a multi-source Dijkstra from every facility of each kind, and stores minutes per grid cell (cut off at 12 hours) plus the distance from each cell to an all-season road. A cell or facility beside a stray road fragment also snaps to the nearest node of a large network and of the main network, so breaks in the mapping do not strand it. It needs about 8 GB of memory and three minutes:
+
+```bash
+node --max-old-space-size=12000 scripts/build-travel.mjs path/to/roads.geojsonl
+```
+
+Run it after `build-infra.mjs` and `build-population.mjs`.
 
 ### Power plants and projects (DOE)
 

@@ -1,10 +1,14 @@
 import type { FeatureCollection } from 'geojson'
-import { loadLineIndex, loadPoints, loadPopulation, type Population } from './infraData'
+import { PointIndex, loadLineIndex, loadPoints, loadPopulation, type Population } from './infraData'
 
 /*
- * Access analysis: straight-line distance from every populated grid cell to the
- * nearest facility of a kind, and who lives beyond a planning threshold.
+ * Access analysis: straight-line distance, or travel time by road and ferry, from every
+ * populated grid cell to the nearest facility of a kind, and who lives beyond a threshold.
+ * Travel times are computed ahead by scripts/build-travel.mjs.
  */
+
+/** How access is measured: straight-line km, or minutes by road and ferry */
+export type Measure = 'km' | 'min'
 
 export interface AccessTarget {
   id: string
@@ -14,17 +18,26 @@ export interface AccessTarget {
   layers: string[]
   /** default threshold in km */
   km: number
+  /** default threshold in minutes, for targets with travel times */
+  min?: number
   /** measured to the nearest point on these lines instead of to point facilities */
   line?: { layer: string; minKv: number }
+  /** only features of these kinds count */
+  kinds?: string[]
+  /** distance to the nearest all-season road, from the travel build */
+  road?: boolean
 }
 
 export const ACCESS_TARGETS: AccessTarget[] = [
-  { id: 'hospitals', label: 'Hospital', short: 'a hospital', layers: ['hospitals'], km: 10 },
-  { id: 'health', label: 'Hospital or clinic', short: 'a hospital or clinic', layers: ['hospitals', 'health_centres'], km: 5 },
-  { id: 'schools', label: 'School', short: 'a school', layers: ['schools'], km: 3 },
-  { id: 'universities', label: 'University or college', short: 'a university or college', layers: ['universities'], km: 20 },
-  { id: 'ports', label: 'Port or ferry terminal', short: 'a port', layers: ['ports'], km: 20 },
-  { id: 'airports', label: 'Airport', short: 'an airport', layers: ['airports'], km: 50 },
+  { id: 'hospitals', label: 'Hospital', short: 'a hospital', layers: ['hospitals'], km: 10, min: 30 },
+  { id: 'health', label: 'Hospital or clinic', short: 'a hospital or clinic', layers: ['hospitals', 'health_centres'], km: 5, min: 20 },
+  { id: 'schools', label: 'School', short: 'a school', layers: ['schools'], km: 3, min: 15 },
+  { id: 'universities', label: 'University or college', short: 'a university or college', layers: ['universities'], km: 20, min: 60 },
+  { id: 'ports', label: 'Port or ferry terminal', short: 'a port', layers: ['ports'], km: 20, min: 60 },
+  { id: 'airports', label: 'Airport', short: 'an airport', layers: ['airports'], km: 50, min: 120 },
+  { id: 'town_centres', label: 'Town or city hall', short: 'a town or city hall', layers: ['town_halls'], km: 10, min: 30, kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
+  { id: 'fire_stations', label: 'Fire station', short: 'a fire station', layers: ['fire_stations'], km: 10, min: 15 },
+  { id: 'road', label: 'All-season road', short: 'an all-season road', layers: ['roads', 'secondary_roads', 'local_roads'], km: 2, road: true },
   { id: 'substations', label: 'Substation', short: 'a substation', layers: ['substations'], km: 20 },
   { id: 'grid', label: 'Power line, 69 kV+', short: 'a transmission line', layers: ['power_lines'], km: 10, line: { layer: 'power_lines', minKv: 69 } },
   { id: 'grid230', label: 'Power line, 230 kV+', short: 'a 230 kV or higher line', layers: ['power_lines'], km: 20, line: { layer: 'power_lines', minKv: 230 } },
@@ -34,6 +47,22 @@ export const ACCESS_TARGETS: AccessTarget[] = [
 ]
 
 export const THRESHOLDS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100]
+export const MINUTES = [10, 15, 20, 30, 45, 60, 90, 120, 180, 240]
+export const thresholdsFor = (m: Measure) => (m === 'min' ? MINUTES : THRESHOLDS)
+export const defaultThreshold = (t: AccessTarget, m: Measure) => (m === 'min' ? (t.min ?? 30) : t.km)
+export const targetsFor = (m: Measure) => ACCESS_TARGETS.filter((t) => m === 'km' || t.min)
+/** Farther than any travel time counted: no mapped road or ferry route reaches */
+export const NO_ROUTE = 9999
+
+export function fmtMin(m: number) {
+  if (!Number.isFinite(m) || m >= NO_ROUTE) return 'no route'
+  if (m < 60) return `${Math.round(m)} min`
+  const h = Math.floor(m / 60)
+  const r = Math.round(m - h * 60)
+  return r ? `${h} h ${r} min` : `${h} h`
+}
+/** A distance or time in its unit */
+export const fmtDist = (v: number, m: Measure) => (m === 'min' ? fmtMin(v) : fmtKm(v))
 
 /** The target's label for running text: lower case, keeping kV */
 export const targetNoun = (t: AccessTarget) => t.label.toLowerCase().replace(/kv/g, 'kV')
@@ -42,14 +71,17 @@ export const accessTarget = (id: string) => ACCESS_TARGETS.find((t) => t.id === 
 
 /** Distance classes as multiples of the threshold, light (close) to dark (far) */
 export const ACCESS_CLASSES = [
-  { max: 0.5, color: '#f1eef4', label: (t: number) => `Under ${fmtKm(t / 2)}` },
-  { max: 1, color: '#d9cfe2', label: (t: number) => range(t / 2, t) },
-  { max: 2, color: '#b58fb8', label: (t: number) => range(t, t * 2) },
-  { max: 4, color: '#8c4f8a', label: (t: number) => range(t * 2, t * 4) },
-  { max: Infinity, color: '#5a2257', label: (t: number) => `Over ${fmtKm(t * 4)}` },
+  { max: 0.5, color: '#f1eef4', label: (t: number, m: Measure = 'km') => `Under ${fmtDist(t / 2, m)}` },
+  { max: 1, color: '#d9cfe2', label: (t: number, m: Measure = 'km') => range(t / 2, t, m) },
+  { max: 2, color: '#b58fb8', label: (t: number, m: Measure = 'km') => range(t, t * 2, m) },
+  { max: 4, color: '#8c4f8a', label: (t: number, m: Measure = 'km') => range(t * 2, t * 4, m) },
+  { max: Infinity, color: '#5a2257', label: (t: number, m: Measure = 'km') => `Over ${fmtDist(t * 4, m)}` },
 ]
+/** Cells no mapped road or ferry route reaches, in travel-time mode */
+export const NO_ROUTE_COLOR = '#2b2b33'
 
-const range = (a: number, b: number) => `${fmtKm(a).replace(' km', '')}–${fmtKm(b)}`
+const range = (a: number, b: number, m: Measure) =>
+  m === 'min' && a < 60 && b <= 60 ? `${Math.round(a)}–${Math.round(b)} min` : `${fmtDist(a, m).replace(/ km$/, '')}–${fmtDist(b, m)}`
 
 const nf = new Intl.NumberFormat('en-US')
 /** People, rounded to the hundred above 10,000 and to two decimals of a million above that */
@@ -63,20 +95,67 @@ export function fmtKm(d: number) {
 
 export interface Access {
   target: AccessTarget
+  measure: Measure
   pop: Population
-  /** km from each grid cell to the nearest facility */
+  /** km, or minutes, from each grid cell to the nearest facility; NO_ROUTE when none is reached */
   dist: Float32Array
+  /** values above this are left out of averages (and count as beyond every threshold) */
+  cap: number
   h3: typeof import('h3-js')
+}
+
+interface Travel {
+  cap: number
+  walk: number
+  ferry: number
+  ferryWait: number
+  speeds: Record<string, number>
+  counts: Record<string, number>
+  targets: Record<string, string>
+  road: string
+}
+let travelPromise: Promise<Travel> | null = null
+/** The travel times from scripts/build-travel.mjs, fetched once */
+export function loadTravel(): Promise<Travel> {
+  travelPromise ??= fetch(`${import.meta.env.BASE_URL}infra/travel.json`).then((r) => {
+    if (!r.ok) throw new Error(`travel: ${r.status}`)
+    return r.json()
+  })
+  return travelPromise
+}
+const decode = (b64: string) => {
+  const bin = atob(b64)
+  const bytes = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+  return new Uint16Array(bytes.buffer)
 }
 
 const distCache = new Map<string, Promise<Access>>()
 
-/** Distances for one target, computed once and cached */
-export function computeAccess(targetId: string): Promise<Access> {
-  let p = distCache.get(targetId)
+/** Distances (or travel times) for one target, computed once and cached */
+export function computeAccess(targetId: string, measure: Measure = 'km'): Promise<Access> {
+  const target = accessTarget(targetId)
+  if (measure === 'min' && !target.min) measure = 'km'
+  const key = `${targetId}|${measure}`
+  let p = distCache.get(key)
+  if (!p && (measure === 'min' || target.road)) {
+    p = Promise.all([loadPopulation(), loadTravel(), import('h3-js')]).then(([pop, travel, h3]) => {
+      const raw = decode(measure === 'min' ? travel.targets[target.id] : travel.road)
+      const dist = new Float32Array(raw.length)
+      // Minutes as stored; road distance in tenths of a km; 65535 for none reached
+      for (let i = 0; i < raw.length; i++) dist[i] = raw[i] === 65535 ? NO_ROUTE : measure === 'min' ? raw[i] : raw[i] / 10
+      return { target, measure, pop, dist, cap: measure === 'min' ? travel.cap : 600, h3 }
+    })
+    distCache.set(key, p)
+  }
   if (!p) {
-    const target = accessTarget(targetId)
-    p = Promise.all([loadPopulation(), target.line ? loadLineIndex(target.line.layer, target.line.minKv).then((index) => [{ index }]) : Promise.all(target.layers.map(loadPoints)), import('h3-js')]).then(([pop, layers, h3]) => {
+    const points = (id: string) =>
+      loadPoints(id).then((L) => {
+        if (!target.kinds) return L
+        const keep = L.features.map((f, i) => (target.kinds!.includes(String(f.properties?.kind)) ? i : -1)).filter((i) => i >= 0)
+        return { ...L, index: new PointIndex(keep.map((i) => L.index.lon[i]), keep.map((i) => L.index.lat[i])) }
+      })
+    p = Promise.all([loadPopulation(), target.line ? loadLineIndex(target.line.layer, target.line.minKv).then((index) => [{ index }]) : Promise.all(target.layers.map(points)), import('h3-js')]).then(([pop, layers, h3]) => {
       const n = pop.pop.length
       const dist = new Float32Array(n)
       const { lon, lat } = pop.index
@@ -89,9 +168,9 @@ export function computeAccess(targetId: string): Promise<Access> {
         }
         dist[i] = d
       }
-      return { target, pop, dist, h3 }
+      return { target, measure: 'km' as Measure, pop, dist, cap: 600, h3 }
     })
-    distCache.set(targetId, p)
+    distCache.set(key, p)
   }
   return p
 }
@@ -101,35 +180,46 @@ export interface RegionAccess {
   people: number
   beyond: number
   share: number
-  /** population-weighted mean distance */
+  /** population-weighted mean distance, over people a route reaches */
   mean: number
+  /** people no mapped road or ferry route reaches (travel time only) */
+  noRoute: number
 }
 
 /** People beyond the threshold, per region and nationally */
 export function summarise(a: Access, threshold: number) {
   const { pop, dist } = a
   const k = pop.regions.length
+  // Means leave out cells no route reaches; they count as beyond the threshold
+  const reached = new Float64Array(k)
+  const none = new Float64Array(k)
   const people = new Float64Array(k)
   const beyond = new Float64Array(k)
   const pd = new Float64Array(k)
   for (let i = 0; i < dist.length; i++) {
     const r = pop.region[i]
     const p = pop.pop[i]
-    const d = Math.min(dist[i], 600)
+    const d = dist[i]
     people[r] += p
-    pd[r] += p * d
+    if (d <= a.cap) {
+      pd[r] += p * d
+      reached[r] += p
+    }
     if (d > threshold) beyond[r] += p
+    if (d >= NO_ROUTE) none[r] += p
   }
   const regions: RegionAccess[] = pop.regions.map((code, r) => ({
     code,
     people: people[r],
     beyond: beyond[r],
     share: people[r] ? beyond[r] / people[r] : 0,
-    mean: people[r] ? pd[r] / people[r] : 0,
+    mean: reached[r] ? pd[r] / reached[r] : 0,
+    noRoute: none[r],
   }))
   const P = people.reduce((s, v) => s + v, 0)
   const B = beyond.reduce((s, v) => s + v, 0)
-  const national = { people: P, beyond: B, share: P ? B / P : 0, mean: P ? pd.reduce((s, v) => s + v, 0) / P : 0 }
+  const RP = reached.reduce((s, v) => s + v, 0)
+  const national = { people: P, beyond: B, share: P ? B / P : 0, mean: RP ? pd.reduce((s, v) => s + v, 0) / RP : 0, noRoute: none.reduce((s, v) => s + v, 0) }
   return { regions, national }
 }
 
@@ -148,7 +238,7 @@ export function equity(a: Access, code: string | null) {
   let D = 0
   for (const i of idx) {
     P += pop.pop[i]
-    D += pop.pop[i] * Math.min(dist[i], 600)
+    D += pop.pop[i] * Math.min(dist[i], a.cap)
   }
   if (!P || !D) return { gini: 0, curve: [[0, 0], [1, 1]] as [number, number][], nearFifth: 0, farFifth: 0 }
   const curve: [number, number][] = [[0, 0]]
@@ -162,7 +252,7 @@ export function equity(a: Access, code: string | null) {
   let nextMark = 0.01
   for (const i of idx) {
     const p = pop.pop[i]
-    const d = Math.min(dist[i], 600)
+    const d = Math.min(dist[i], a.cap)
     const x0 = cp / P
     const y0 = cd / D
     cp += p
@@ -212,7 +302,7 @@ export function gaps(a: Access, threshold: number, code: string | null, limit = 
     g.people += p
     g.lon += p * pop.index.lon[i]
     g.lat += p * pop.index.lat[i]
-    g.pd += p * Math.min(dist[i], 600)
+    g.pd += p * Math.min(dist[i], a.cap)
     g.far = Math.max(g.far, dist[i])
   }
   return [...groups.entries()]
@@ -259,7 +349,7 @@ export async function accessGeoJSON(a: Access): Promise<FeatureCollection> {
     type: 'FeatureCollection',
     features: rings.map((ring, i) => ({
       type: 'Feature',
-      properties: { km: Math.round(Math.min(a.dist[i], 600) * 10) / 10, p: Math.round(a.pop.pop[i]), r: a.pop.regions[a.pop.region[i]] },
+      properties: { km: a.dist[i] >= NO_ROUTE ? NO_ROUTE : Math.round(Math.min(a.dist[i], a.cap) * 10) / 10, p: Math.round(a.pop.pop[i]), r: a.pop.regions[a.pop.region[i]] },
       geometry: { type: 'Polygon', coordinates: [ring] },
     })),
   }
@@ -270,7 +360,7 @@ export function accessPaint(threshold: number) {
   const stops: unknown[] = []
   ACCESS_CLASSES.slice(0, -1).forEach((c, i) => stops.push(c.max * threshold, ACCESS_CLASSES[i + 1].color))
   return {
-    'fill-color': ['step', ['get', 'km'], ACCESS_CLASSES[0].color, ...stops],
+    'fill-color': ['case', ['>=', ['get', 'km'], NO_ROUTE], NO_ROUTE_COLOR, ['step', ['get', 'km'], ACCESS_CLASSES[0].color, ...stops]],
     'fill-opacity': 0.82,
   }
 }
@@ -344,4 +434,28 @@ export function suggestSites(a: Access, threshold: number, code: string, k: numb
     sites.push({ lon: pop.index.lon[best.c], lat: pop.index.lat[best.c], people: best.g, region: code })
   }
   return { sites, beyond }
+}
+
+/** Kontur grid cells are about 5.16 km² (H3 resolution 7 is 5.16 km² on average) */
+const CELL_KM2 = 5.16
+/** Rural for the Rural Access Index: fewer than 300 people per km², the urban-cluster floor of the Degree of Urbanisation */
+export const RURAL_DENSITY = 300
+
+/**
+ * Rural Access Index (SDG 9.1.1): share of rural people within 2 km of an all-season road,
+ * for a region (or all when code is null). Needs the all-season road access.
+ */
+export function ruralAccess(a: Access, code: string | null, km = 2) {
+  const { pop, dist } = a
+  const r = code ? pop.regions.indexOf(code) : -1
+  let rural = 0
+  let near = 0
+  for (let i = 0; i < dist.length; i++) {
+    if (r >= 0 && pop.region[i] !== r) continue
+    const p = pop.pop[i]
+    if (p / CELL_KM2 >= RURAL_DENSITY) continue
+    rural += p
+    if (dist[i] <= km) near += p
+  }
+  return { rural, near, index: rural ? near / rural : 0 }
 }

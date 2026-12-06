@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { INDEXES, PANEL, REGIONS, YEARS, mean, regionByCode, seriesFor, type IndexKey } from './data'
-import { ACCESS_TARGETS, accessTarget, computeAccess, equity, gaps, suggestSites, summarise } from './access'
+import { ACCESS_TARGETS, accessTarget, computeAccess, defaultThreshold, equity, gaps, ruralAccess, suggestSites, summarise, type Measure } from './access'
 import { INFRA_LAYERS, NATIONAL_POP, infraArea, infraRegion, infraTotal, perCapita, regionGrowth, regionPop } from './infra'
 import { facilitiesNeeded, popAt, trend } from './outlook'
 import { lengthKm, projectKind, type Impact, type Project } from './projects'
@@ -58,7 +58,7 @@ What the data is, and its limits, which you state when they bear on an answer:
 - Infrastructure is what OpenStreetMap volunteers have mapped (extract of 5 December 2026), not an official inventory; coverage varies by region, so a low count can mean unmapped as well as absent. Facility counts are not capacities (no beds or classrooms); for power, use the DOE capacity from the power tool.
 - Population is the Kontur 2023 grid (H3 cells of about 5 km²); growth is each region's 2022–2025 rate.
 - Hazards (the hazards tool) come from open global models on a 1 km grid: Aqueduct river and coastal floods (100-year), NASA landslide susceptibility, STORM typhoon wind (100-year, 10-minute sustained) and GEM active faults. They show likely exposure, not what will happen at a site; for a site decision, point to HazardHunterPH, the government's tool with the PHIVOLCS, MGB and PAGASA maps.
-- Distances are straight-line, which understates travel across water and mountains.
+- Distances are straight-line, which understates travel across water and mountains; the access tool can also give travel time by road and ferry (measure min), modelled at set speeds by road class with no traffic or road condition.
 - The RIDI, EIDI and SIDI index scores in this prototype are an illustrative panel, not official statistics; treat trends in them as illustrative.
 - Projections carry a stated assumption (growth rate held, ratio held, straight-line trend); say which.
 
@@ -87,10 +87,16 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'access',
     description:
-      'Straight-line access to a kind of facility: for each region the share and number of people beyond the threshold and the average distance, the national share, and for one region the Gini of distance and the largest underserved clusters (with coordinates). Threshold defaults to the planning default for the facility.',
+      'Access to a kind of facility, by straight-line distance (km) or by travel time over the mapped roads and ferries (minutes; hospitals, clinics, schools, universities, ports, airports, town halls and fire stations): for each region the share and number of people beyond the threshold and the average, the national share, people with no mapped route (travel time only), and for one region the Gini and the largest underserved clusters (with coordinates). The road facility is distance to an all-season road, and adds the Rural Access Index (SDG 9.1.1). Threshold defaults to the planning default for the facility and measure.',
     input_schema: {
       type: 'object',
-      properties: { facility: targetProp, threshold_km: { type: 'number', description: 'Distance threshold in km' }, region: regionProp },
+      properties: {
+        facility: targetProp,
+        measure: { type: 'string', enum: ['km', 'min'], description: 'km for straight-line distance (default), min for travel time by road and ferry' },
+        threshold: { type: 'number', description: 'Threshold in km or minutes, by measure' },
+        threshold_km: { type: 'number', description: 'Older name for threshold in km' },
+        region: regionProp,
+      },
       required: ['facility'],
     },
   },
@@ -160,7 +166,7 @@ const asTarget = (v: unknown) => {
 const asKm = (v: unknown, fallback: number) => {
   if (v === undefined || v === null) return fallback
   const n = Number(v)
-  if (!Number.isFinite(n) || n <= 0 || n > 500) throw new InputError('threshold_km must be a number between 0 and 500.')
+  if (!Number.isFinite(n) || n <= 0 || n > 720) throw new InputError('The threshold must be a number above 0: up to 500 km, or 720 minutes of travel.')
   return n
 }
 const rankAmong = (code: string, value: (c: string) => number) => 1 + REGIONS.filter((r) => value(r.code) > value(code)).length
@@ -206,27 +212,33 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
       }
       case 'access': {
         const t = asTarget(input.facility)
-        const T = asKm(input.threshold_km, accessTarget(t).km)
-        const a = await computeAccess(t)
+        const m: Measure = input.measure === 'min' && accessTarget(t).min ? 'min' : 'km'
+        const u = m === 'min' ? 'min' : 'km'
+        const T = asKm(input.threshold ?? input.threshold_km, defaultThreshold(accessTarget(t), m))
+        const a = await computeAccess(t, m)
         const s = summarise(a, T)
         const out: Record<string, unknown> = {
           facility: accessTarget(t).label,
-          threshold_km: T,
-          national: { share_beyond: r2(s.national.share, 4), people_beyond: Math.round(s.national.beyond), mean_km: r2(s.national.mean, 1) },
-          regions: s.regions.sort((x, y) => y.share - x.share).map((r) => ({ region: r.code, share_beyond: r2(r.share, 4), people_beyond: Math.round(r.beyond), mean_km: r2(r.mean, 1) })),
+          measure: m === 'min' ? 'travel time by road and ferry, minutes' : 'straight-line distance, km',
+          threshold: T,
+          national: { share_beyond: r2(s.national.share, 4), people_beyond: Math.round(s.national.beyond), [`mean_${u}`]: r2(s.national.mean, 1), ...(m === 'min' ? { people_no_route: Math.round(s.national.noRoute) } : {}) },
+          regions: s.regions
+            .sort((x, y) => y.share - x.share)
+            .map((r) => ({ region: r.code, share_beyond: r2(r.share, 4), people_beyond: Math.round(r.beyond), [`mean_${u}`]: r2(r.mean, 1), ...(m === 'min' ? { people_no_route: Math.round(r.noRoute) } : {}) })),
         }
+        if (accessTarget(t).road) out.rural_access_index = { national: r2(ruralAccess(a, null).index, 4), ...(input.region ? { [asRegion(input.region)]: r2(ruralAccess(a, asRegion(input.region)).index, 4) } : {}) }
         if (input.region) {
           const code = asRegion(input.region)
           const e = equity(a, code)
           out.region_detail = {
             region: code,
-            gini_of_distance: r2(e.gini, 3),
-            nearest_fifth_mean_km: r2(e.nearFifth, 1),
-            farthest_fifth_mean_km: r2(e.farFifth, 1),
-            largest_gaps: gaps(a, T, code, 5).map((g) => ({ people: Math.round(g.people), mean_km: r2(g.mean, 1), lon: r2(g.lon, 3), lat: r2(g.lat, 3) })),
+            gini: r2(e.gini, 3),
+            [`nearest_fifth_mean_${u}`]: r2(e.nearFifth, 1),
+            [`farthest_fifth_mean_${u}`]: r2(e.farFifth, 1),
+            largest_gaps: gaps(a, T, code, 5).map((g) => ({ people: Math.round(g.people), [`mean_${u}`]: r2(g.mean, 1), lon: r2(g.lon, 3), lat: r2(g.lat, 3) })),
           }
         }
-        return { note: `Measured access to ${accessTarget(t).short} within ${T} km`, content: JSON.stringify(out) }
+        return { note: `Measured access to ${accessTarget(t).short} within ${T} ${u}`, content: JSON.stringify(out) }
       }
       case 'suggest_sites': {
         const t = asTarget(input.facility)

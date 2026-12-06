@@ -195,7 +195,7 @@
    "group": "services",
    "geom": "point",
    "features": 10390,
-   "bytes": 1465798
+   "bytes": 1703707
   },
   {
    "id": "markets",
@@ -281,11 +281,11 @@
    "fire_stations": 66,
    "police": 194,
    "evacuation": 31,
-   "town_halls": 723,
    "markets": 132,
    "waste": 19,
    "economic_zones": 1,
-   "data_centres": 0
+   "data_centres": 0,
+   "town_halls": 723
   },
   "R02": {
    "areaKm2": 26437,
@@ -316,10 +316,10 @@
    "fire_stations": 24,
    "police": 87,
    "evacuation": 6,
-   "town_halls": 268,
    "markets": 77,
    "waste": 12,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 268
   },
   "R03": {
    "areaKm2": 21348,
@@ -350,10 +350,10 @@
    "fire_stations": 123,
    "police": 273,
    "evacuation": 94,
-   "town_halls": 1210,
    "markets": 286,
    "waste": 60,
-   "economic_zones": 25
+   "economic_zones": 25,
+   "town_halls": 1210
   },
   "R04A": {
    "areaKm2": 15839,
@@ -384,10 +384,10 @@
    "fire_stations": 131,
    "police": 319,
    "evacuation": 134,
-   "town_halls": 1309,
    "markets": 305,
    "waste": 97,
-   "economic_zones": 26
+   "economic_zones": 26,
+   "town_halls": 1309
   },
   "R05": {
    "areaKm2": 17332,
@@ -418,10 +418,10 @@
    "fire_stations": 58,
    "police": 136,
    "evacuation": 30,
-   "town_halls": 366,
    "markets": 97,
    "waste": 8,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 366
   },
   "R06": {
    "areaKm2": 12395,
@@ -451,11 +451,11 @@
    "fire_stations": 82,
    "police": 117,
    "evacuation": 12,
-   "town_halls": 549,
    "markets": 170,
    "waste": 22,
    "data_centres": 0,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 549
   },
   "R07": {
    "areaKm2": 8852,
@@ -486,10 +486,10 @@
    "fire_stations": 105,
    "police": 137,
    "evacuation": 15,
-   "town_halls": 1149,
    "markets": 183,
    "waste": 40,
-   "economic_zones": 4
+   "economic_zones": 4,
+   "town_halls": 1149
   },
   "R08": {
    "areaKm2": 20864,
@@ -520,10 +520,10 @@
    "fire_stations": 89,
    "police": 182,
    "evacuation": 31,
-   "town_halls": 706,
    "markets": 163,
    "waste": 45,
-   "economic_zones": 1
+   "economic_zones": 1,
+   "town_halls": 706
   },
   "R09": {
    "areaKm2": 16125,
@@ -553,11 +553,11 @@
    "fire_stations": 38,
    "police": 83,
    "evacuation": 1,
-   "town_halls": 279,
    "markets": 79,
    "waste": 6,
    "economic_zones": 1,
-   "data_centres": 0
+   "data_centres": 0,
+   "town_halls": 279
   },
   "R10": {
    "areaKm2": 17551,
@@ -588,10 +588,10 @@
    "fire_stations": 45,
    "police": 90,
    "evacuation": 15,
-   "town_halls": 344,
    "markets": 115,
    "waste": 26,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 344
   },
   "R11": {
    "areaKm2": 18861,
@@ -621,11 +621,11 @@
    "fire_stations": 58,
    "police": 127,
    "evacuation": 9,
-   "town_halls": 516,
    "markets": 88,
    "waste": 32,
    "economic_zones": 3,
-   "data_centres": 0
+   "data_centres": 0,
+   "town_halls": 516
   },
   "R12": {
    "areaKm2": 17278,
@@ -655,11 +655,11 @@
    "fire_stations": 35,
    "police": 54,
    "evacuation": 4,
-   "town_halls": 290,
    "markets": 71,
    "waste": 7,
    "data_centres": 0,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 290
   },
   "NCR": {
    "areaKm2": 582,
@@ -690,10 +690,10 @@
    "fire_stations": 232,
    "police": 353,
    "evacuation": 34,
-   "town_halls": 701,
    "markets": 304,
    "waste": 407,
-   "economic_zones": 6
+   "economic_zones": 6,
+   "town_halls": 701
   },
   "CAR": {
    "areaKm2": 16311,
@@ -722,12 +722,12 @@
    "fire_stations": 25,
    "police": 88,
    "evacuation": 13,
-   "town_halls": 306,
    "markets": 53,
    "waste": 20,
    "lighthouses": 0,
    "data_centres": 0,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 306
   },
   "R13": {
    "areaKm2": 18639,
@@ -758,10 +758,10 @@
    "fire_stations": 24,
    "police": 58,
    "evacuation": 7,
-   "town_halls": 491,
    "markets": 60,
    "waste": 10,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 491
   },
   "MIM": {
    "areaKm2": 26691,
@@ -791,11 +791,11 @@
    "fire_stations": 25,
    "police": 113,
    "evacuation": 11,
-   "town_halls": 427,
    "markets": 103,
    "waste": 13,
    "data_centres": 0,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 427
   },
   "NIR": {
    "areaKm2": 13154,
@@ -825,11 +825,11 @@
    "fire_stations": 63,
    "police": 84,
    "evacuation": 12,
-   "town_halls": 631,
    "markets": 131,
    "waste": 20,
    "data_centres": 0,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 631
   },
   "BARMM": {
    "areaKm2": 11864,
@@ -859,11 +859,11 @@
    "fire_stations": 14,
    "police": 54,
    "evacuation": 1,
-   "town_halls": 125,
    "markets": 39,
    "data_centres": 0,
    "waste": 0,
-   "economic_zones": 0
+   "economic_zones": 0,
+   "town_halls": 125
   }
  }
 }

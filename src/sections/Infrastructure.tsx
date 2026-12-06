@@ -20,7 +20,7 @@ import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
 import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
 import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
-import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, targetNoun, cellsGeoJSON, computeAccess, suggestSites, type Site, fmtKm, fmtPeople as people, type Access } from '../lib/access'
+import { ACCESS_CLASSES, NO_ROUTE_COLOR, accessGeoJSON, accessPaint, accessTarget, defaultThreshold, fmtDist, targetNoun, cellsGeoJSON, computeAccess, suggestSites, type Measure, type Site, fmtPeople as people, type Access } from '../lib/access'
 import { loadLayer, loadPopulation } from '../lib/infraData'
 import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
 import type { FeatureCollection } from 'geojson'
@@ -43,14 +43,20 @@ const EMPTY_IMPACTS = new Map<string, Impact | null>()
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
 const impactKey = (p: Project, t: number) => `${p.kind}|${t}|${p.coords.map((c) => c.join(',')).join(';')}`
 
-function AccessLegend({ threshold }: { threshold: number }) {
+function AccessLegend({ threshold, measure }: { threshold: number; measure: Measure }) {
   return (
     <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
-      <p className="mb-1 font-[550] text-ink">Distance to nearest</p>
+      <p className="mb-1 font-[550] text-ink">{measure === 'min' ? 'Travel time to nearest' : 'Distance to nearest'}</p>
+      {measure === 'min' && (
+        <p className="flex items-center gap-1.5 leading-4">
+          <span className="inline-block h-2.5 w-3.5 rounded-[2px]" style={{ background: NO_ROUTE_COLOR }} />
+          No mapped route
+        </p>
+      )}
       {[...ACCESS_CLASSES].reverse().map((c) => (
         <p key={c.max} className="flex items-center gap-1.5 leading-4">
           <span className="inline-block h-2.5 w-3.5 rounded-[2px]" style={{ background: c.color }} />
-          {c.label(threshold)}
+          {c.label(threshold, measure)}
         </p>
       ))}
     </div>
@@ -117,30 +123,43 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterKey])
   // Access analysis: distances are computed once per facility kind; the threshold only restyles
+  // Straight-line km, or minutes by road and ferry; the Outlook tab always works in km
   const [targetId, setTargetIdRaw] = useState('hospitals')
-  const [threshold, setThreshold] = useState(accessTarget('hospitals').km)
+  const [measureRaw, setMeasureRaw] = useState<Measure>('km')
+  const [thresholdRaw, setThresholdRaw] = useState(accessTarget('hospitals').km)
+  const measure: Measure = tab === 'access' && accessTarget(targetId).min ? measureRaw : 'km'
+  const threshold = measure === measureRaw ? thresholdRaw : defaultThreshold(accessTarget(targetId), measure)
+  const setThreshold = setThresholdRaw
   const setTargetId = (id: string) => {
+    const t = accessTarget(id)
+    const m = t.min ? measureRaw : 'km'
     setTargetIdRaw(id)
-    setThreshold(accessTarget(id).km)
+    setMeasureRaw(m)
+    setThresholdRaw(defaultThreshold(t, m))
+  }
+  const setMeasure = (m: Measure) => {
+    setMeasureRaw(m)
+    setThresholdRaw(defaultThreshold(accessTarget(targetId), m))
   }
   const [access, setAccess] = useState<{ a: Access; geo: FeatureCollection } | null>(null)
   useEffect(() => {
     if (tab !== 'access' && tab !== 'outlook') return
     let live = true
-    computeAccess(targetId)
+    computeAccess(targetId, measure)
       .then(async (a) => ({ a, geo: await accessGeoJSON(a) }))
       .then((r) => live && setAccess(r))
     return () => {
       live = false
     }
-  }, [tab, targetId])
+  }, [tab, targetId, measure])
+  const accessReady = access && access.a.target.id === targetId && access.a.measure === measure ? access : null
 
   // Projects: a pipeline kept in this browser, and the one being drawn or edited
   const [pipeline, setPipeline] = useState<Project[]>(loadPipeline)
   const [draft, setDraft] = useState<Project | null>(null)
   const [placing, setPlacing] = useState(false)
   useEffect(() => savePipeline(pipeline), [pipeline])
-  const thresholdFor = useCallback((t: string) => (t === targetId ? threshold : accessTarget(t).km), [targetId, threshold])
+  const thresholdFor = useCallback((t: string) => (t === targetId && measure === 'km' ? threshold : accessTarget(t).km), [targetId, threshold, measure])
   const tOf = (p: Project) => thresholdFor(projectKind(p.kind).target ?? '')
 
   const [draftImpact, setDraftImpact] = useState<{ key: string; impact: Impact | null; cells: FeatureCollection } | null>(null)
@@ -177,11 +196,11 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
 
   // Site suggestions, valid only for the facility kind, threshold and region they were made for
   const [suggestion, setSuggestion] = useState<{ key: string; sites: Site[]; beyond: number; k: number } | null>(null)
-  const suggestKey = `${targetId}|${threshold}|${d.selected.code}`
+  const suggestKey = `${targetId}|${measure}|${threshold}|${d.selected.code}`
   const liveSuggestion = suggestion && suggestion.key === suggestKey ? suggestion : null
   const onSuggest = (k: number) => {
-    if (!access || access.a.target.id !== targetId) return
-    setSuggestion({ key: suggestKey, k, ...suggestSites(access.a, threshold, d.selected.code, k) })
+    if (!accessReady || measure !== 'km') return
+    setSuggestion({ key: suggestKey, k, ...suggestSites(accessReady.a, threshold, d.selected.code, k) })
   }
   const onAdopt = () => {
     if (!liveSuggestion) return
@@ -218,12 +237,12 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
       <ChartTooltipBox
         title={`${people(Number(p.p))} people`}
         rows={[
-          { label: `To nearest ${targetNoun(accessTarget(targetId))}`, value: fmtKm(Number(p.km)) },
+          { label: `To nearest ${targetNoun(accessTarget(targetId))}`, value: fmtDist(Number(p.km), measure) },
           { label: 'Region', value: String(p.r) },
         ]}
       />
     ),
-    [targetId],
+    [targetId, measure],
   )
   const projectTip = useCallback(
     (p: Record<string, unknown>) => <ChartTooltipBox title={String(p.name)} rows={[{ label: String(p.kind), value: String(p.status) }]} />,
@@ -231,7 +250,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   )
   const overlays = useMemo<Overlay[]>(() => {
     const out: Overlay[] = []
-    if (tab === 'access' && access && access.a.target.id === targetId) out.push({ id: 'access', data: access.geo, type: 'fill', paint: accessPaint(threshold), place: 'under', tip: accessTip })
+    if (tab === 'access' && accessReady) out.push({ id: 'access', data: accessReady.geo, type: 'fill', paint: accessPaint(threshold), place: 'under', tip: accessTip })
     if (tab === 'access' && liveSuggestion?.sites.length) {
       const data: FeatureCollection = {
         type: 'FeatureCollection',
@@ -308,7 +327,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     return out
     // tOf reads thresholdFor
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, access, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults])
+  }, [tab, accessReady, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults])
   // In access mode the map shows only the facilities being measured, over major roads for context
   const mapVisible = useMemo(
     () => (tab === 'access' ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, accessTarget(targetId).layers.includes(l.id) || (l.id === 'roads' && !!visible.roads)])) : visible),
@@ -352,8 +371,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_380px]">
       <Figure
         label="Map 1"
-        title={tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `Distance to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        title={tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
+        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <a
             href={GEOLIBRE_URL}
@@ -365,7 +384,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             Open in GeoLibre <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
           </a>
         }
-        notes="Shows what volunteers have mapped, not an official inventory; coverage differs by region, so a gap can mean unmapped as well as absent. Distances are straight-line. Regions outside the comparison set are greyed."
+        notes={`Shows what volunteers have mapped, not an official inventory; coverage differs by region, so a gap can mean unmapped as well as absent. ${measure === 'min' ? 'Travel times are modelled over the mapped roads and ferry routes at set speeds by road class, with no traffic or road condition.' : 'Distances are straight-line.'} Regions outside the comparison set are greyed.`}
         source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; solar and wind resource: Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP) and Global Wind Atlas 3.0 (DTU, World Bank/ESMAP), CC BY 4.0; hazards: Aqueduct Floods (WRI, CC BY 4.0), NASA Global Landslide Susceptibility, STORM typhoon wind (Bloemendaal et al., CC0), GEM Global Active Faults (CC BY-SA 4.0); basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
         bodyClassName="h-[460px] lg:h-auto"
         vector={false}
@@ -389,7 +408,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         >
           <MapSearch onFacility={onSearch} onRegion={setRegion} />
           {picked && <FeatureCard key={`${picked.layer.id}${picked.lon}${picked.lat}`} pick={picked} onClose={() => setPicked(null)} onZoom={() => fly(picked.lon, picked.lat, 15)} />}
-          {tab === 'access' && <AccessLegend threshold={threshold} />}
+          {tab === 'access' && <AccessLegend threshold={threshold} measure={measure} />}
           {tab === 'risk' && <HazardLegend id={hazardId} />}
           {population && tab === 'layers' && (
             <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
@@ -451,7 +470,9 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             setTargetId={setTargetId}
             threshold={threshold}
             setThreshold={setThreshold}
-            access={access?.a ?? null}
+            measure={measure}
+            setMeasure={setMeasure}
+            access={accessReady?.a ?? null}
             onZoom={(lon, lat) => fly(lon, lat, 10)}
             suggestion={liveSuggestion}
             onSuggest={onSuggest}
@@ -476,7 +497,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         {tab === 'outlook' && (
           <OutlookTab
             d={d}
-            access={access && access.a.target.id === targetId ? access.a : null}
+            access={accessReady && measure === 'km' ? accessReady.a : null}
             threshold={threshold}
             pipeline={pipeline}
             impacts={pipeImpacts?.key === pipeKey ? pipeImpacts.impacts : EMPTY_IMPACTS}
