@@ -4,9 +4,15 @@ Executive dashboard for the **Regional Infrastructure Development Index** (RIDI)
 
 It tracks the composite index, its two sub-indices — EIDI (economic infrastructure) and SIDI (social infrastructure) — and seven sector scores, each built from five dimensions and two indicators per dimension.
 
+**Live:** https://bcmagtalas.github.io/ridi-executive-dashboard/
+
+![Regional map view: choropleth of RIDI by region with the ranked list of all 18 regions](docs/map.png)
+
 > **Data note.** Every figure comes from a synthetic regional panel generated for this prototype. None of it describes actual regional conditions.
 
 ## Views
+
+![Executive summary view: headline figures, position of the selected region among all regions, and its sector profile](docs/overview.png)
 
 | View | What it answers |
 | --- | --- |
