@@ -1,0 +1,81 @@
+{
+ "limit": 30,
+ "peopleFar": 16177520,
+ "noRoute": 441102,
+ "hospitals": 2117,
+ "sites": {
+  "candidates": 681,
+  "picked": 40,
+  "people": 1875894,
+  "pct": 11.6
+ },
+ "facilities": {
+  "Hospital": {
+   "total": 2117,
+   "river": 178,
+   "coast": 22,
+   "landslide": 94,
+   "wind": 1071,
+   "fault": 126,
+   "any": 390
+  },
+  "Health centre": {
+   "total": 4767,
+   "river": 422,
+   "coast": 55,
+   "landslide": 174,
+   "wind": 2795,
+   "fault": 421,
+   "any": 1019
+  },
+  "School": {
+   "total": 50991,
+   "river": 3123,
+   "coast": 781,
+   "landslide": 6666,
+   "wind": 20216,
+   "fault": 4084,
+   "any": 13279
+  },
+  "Evacuation centre": {
+   "total": 460,
+   "river": 44,
+   "coast": 10,
+   "landslide": 33,
+   "wind": 309,
+   "fault": 23,
+   "any": 98
+  },
+  "Fire station": {
+   "total": 1237,
+   "river": 121,
+   "coast": 25,
+   "landslide": 42,
+   "wind": 629,
+   "fault": 101,
+   "any": 269
+  },
+  "Police station": {
+   "total": 2549,
+   "river": 221,
+   "coast": 39,
+   "landslide": 168,
+   "wind": 1298,
+   "fault": 200,
+   "any": 578
+  },
+  "Town or city hall": {
+   "total": 1992,
+   "river": 171,
+   "coast": 39,
+   "landslide": 141,
+   "wind": 776,
+   "fault": 122,
+   "any": 422
+  }
+ },
+ "doubleBurden": {
+  "cells": 14744,
+  "people": 5324313
+ }
+}

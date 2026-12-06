@@ -17,7 +17,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { cellToBoundary, cellToLatLng } from 'h3-js'
-import { PANEL, REGIONS } from '../src/lib/data.ts'
+import { PANEL, REGIONS, SECTORS } from '../src/lib/data.ts'
 
 // Public address of the deployed files; GeoLibre fetches the layers from here
 const SITE = process.env.SITE_URL ?? 'https://bcmagtalas.github.io/ridi-executive-dashboard/'
@@ -650,8 +650,173 @@ const tableLayer = {
 // Hospitals on, so each region page shows them against the travel-time cells
 for (const L of infraLayers) if (L.id === 'hospitals') L.visible = true
 
+// ---------------------------------------------------------------------------------------------
+// Planning analyses (scripts/build-planning.mjs) and the controls that drive them.
+// Derived layers are DuckDB queries or vector tools that GeoLibre reruns whenever a control
+// in the Layers panel's App Controls changes. A query names a layer by the slug of its name
+// ("Travel cells" is travel_cells), so the base layers keep short, stable names.
+const PLAN = json('src/data/planning-summary.json')
+const ATTR_POP = `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`
+const PLAN_ABSTRACT = `Travel by road and ferry over OpenStreetMap at typical speeds, from scripts/build-planning.mjs; no traffic or schedules, so real trips take longer.`
+const plan = (o) => ({ type: 'geojson', visible: false, opacity: 1, groupId: 'g-planning', ...o })
+const derived = (o) => ({ ...plan(o), source: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } })
+const sql = (text, upstream, params) => ({ kind: 'sql-query', engine: 'duckdb', sql: text.replace(/\s+/g, ' ').trim(), upstreamLayerIds: upstream, parameterIds: params, autoUpdate: true })
+const point = (color, r = 4) => ({ ...base, fillColor: color, fillOpacity: 0.95, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: r, labels: labels('') })
+const cellStyle = (color) => ({ ...base, fillColor: color, fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels('') })
+const stops = (field, ramp, cuts, unit = '', from = 0) => ({
+  vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: cuts.length, vectorStyleColorRamp: 'custom', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+  vectorStyleStops: cuts.map((v, i) => ({ value: v, color: RAMPS[ramp][i + from], label: i < cuts.length - 1 ? `${fmtN(v)} to ${fmtN(cuts[i + 1])}${unit}` : `${fmtN(v)}${unit} or more` })),
+})
+const FLAGS = ['river', 'coast', 'landslide', 'fault'].map((k) => ({ field: k, label: { river: 'River flood zone, 100-year (1 = yes)', coast: 'Coastal flood zone, 100-year (1 = yes)', landslide: 'High landslide susceptibility (1 = yes)', fault: `Within ${HDEFS.faultKm} km of an active fault (1 = yes)` }[k] }))
+
+// The controls. Values are the defaults the project opens with.
+const FACILITY = [
+  { value: 'hosp', label: 'Hospital' },
+  { value: 'health', label: 'Hospital or clinic' },
+  { value: 'school', label: 'School' },
+  { value: 'town', label: 'Town or city hall' },
+  { value: 'port', label: 'Port' },
+  { value: 'airport', label: 'Airport' },
+]
+const REGION_OPTS = [{ value: 'All', label: 'All regions' }, ...REGIONS.map((r) => ({ value: r.code, label: `${r.code} · ${r.name}` }))]
+const appParameters = [
+  { id: 'facility', type: 'select', label: 'Travel time to', options: FACILITY, defaultValue: 'hosp', value: 'hosp' },
+  { id: 'minutes', type: 'number', label: 'More than', min: 15, max: 240, step: 15, unit: 'min', defaultValue: 60, value: 60 },
+  { id: 'region', type: 'select', label: 'Region', options: REGION_OPTS, defaultValue: 'All', value: 'All' },
+  { id: 'sites', type: 'number', label: 'New hospitals to build', min: 1, max: PLAN.sites.picked, step: 1, unit: 'sites', defaultValue: 10, value: 10 },
+  { id: 'radius', type: 'number', label: 'Straight-line radius around each new hospital', min: 5, max: 40, step: 5, unit: 'km', defaultValue: 15, value: 15 },
+  {
+    id: 'hazard', type: 'select', label: 'Facilities exposed to',
+    options: [{ value: 'any', label: 'Any of these hazards' }, { value: 'river', label: 'River flood (100-year)' }, { value: 'coast', label: 'Coastal flood (100-year)' }, { value: 'landslide', label: 'Landslide (high)' }, { value: 'fault', label: `Active fault (${HDEFS.faultKm} km)` }],
+    defaultValue: 'any', value: 'any',
+  },
+  { id: 'kind', type: 'select', label: 'Facility type', options: [{ value: 'All', label: 'All types' }, ...Object.keys(PLAN.facilities).map((k) => ({ value: k, label: k }))], defaultValue: 'Hospital', value: 'Hospital' },
+  { id: 'year', type: 'number', label: 'RIDI year', min: Math.min(...PANEL.map((r) => r.year)), max: Math.max(...PANEL.map((r) => r.year)), step: 1, unit: '', defaultValue: 2025, value: 2025 },
+]
+
+// RIDI by year: the panel as one polygon per region and year, so a control can pick the year
+const regionGeom = Object.fromEntries(regionsFc.features.map((f) => [f.properties.code, f.geometry]))
+const byYear = {
+  type: 'FeatureCollection',
+  features: PANEL.map((r) => ({
+    type: 'Feature',
+    properties: { code: r.code, name: r.name, island: r.island, year: r.year, ridi: r.RIDI, eidi: r.EIDI, sidi: r.SIDI, rank: r.nationalRank, ...Object.fromEntries(SECTORS.map((s) => [s.key.toLowerCase(), Math.round(r[s.key] * 1000) / 1000])) },
+    geometry: regionGeom[r.code],
+  })),
+}
+for (const f of byYear.features) for (const k of ['ridi', 'eidi', 'sidi']) f.properties[k] = Math.round(f.properties[k] * 1000) / 1000
+writeFileSync('public/geolibre/ridi-by-year.geojson', JSON.stringify(byYear))
+
+const SITES_ABSTRACT = `Where ${PLAN.sites.picked} new hospitals would bring the most people within ${PLAN.limit} minutes, picked one at a time (greedy maximal coverage) from ${PLAN.sites.candidates} municipal and city halls more than ${PLAN.limit} minutes from a hospital. Each pick counts only people not already covered by an existing hospital or an earlier pick. ${PLAN_ABSTRACT} A shortlist for site study, not a siting decision: land, staff, referral networks and hazards decide.`
+const RIDI_POPUP = [num('ridi', 'RIDI', { decimals: 3, thousands: false }), num('eidi', 'EIDI', { decimals: 3, thousands: false }), num('sidi', 'SIDI', { decimals: 3, thousands: false }), num('rank', 'Rank of 18', { thousands: false }), ...SECTORS.map((s) => num(s.key.toLowerCase(), s.name, { decimals: 3, thousands: false }))]
+
+const planningLayers = [
+  // Base layers the queries read. Hidden: the derived layers above them are what the map shows.
+  plan({
+    id: 'pl-travel', name: 'Travel cells', source: travelSource,
+    style: { ...cellStyle('#1d5bc6'), ...stops('hosp_min', 'FlagBlue', [0, 30, 60, 120, 240], ' min') },
+    popup: minPopup('hosp_min', 'To a hospital, min'),
+    ...meta('Travel cells', `Every populated H3 cell (about 5 km²) with its quickest trip to each kind of facility. ${TRAVEL_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+  plan({
+    id: 'pl-sites', name: 'New hospital sites', source: { type: 'geojson', data: `${SITE}geolibre/new-hospital-sites.geojson` },
+    style: { ...point('#b8860b', 5), labels: { ...labels('rank'), size: 11 } },
+    popup: { click: true, hover: true, titleField: 'site', fields: [num('rank', 'Pick', { thousands: false }), num('new_people', `People newly within ${PLAN.limit} min`), num('cumulative_people', 'Running total'), num('cumulative_pct', `Share of the ${fmtN(PLAN.peopleFar)} people now beyond ${PLAN.limit} min`, { decimals: 1, suffix: '%' }), { field: 'kind', label: 'Site' }, { field: 'region', label: 'Region' }, ...FLAGS].map((f, i) => ({ ...f, hover: i < 2 })) },
+    ...meta('New hospital sites', SITES_ABSTRACT, 'ODbL-1.0', ATTR_POP),
+  }),
+  plan({
+    id: 'pl-exposed', name: 'Facilities in hazard zones', source: { type: 'geojson', data: `${SITE}geolibre/facilities-exposed.geojson` },
+    style: { ...point('#ce1126', 3), vectorStyleMode: 'categorized', vectorStyleProperty: 'count', vectorStyleClassCount: 3, vectorStyleColorRamp: 'custom', vectorStyleClassificationScheme: 'first', vectorStyleExpression: '', vectorStyleStops: [{ value: 1, color: '#e5677a', label: 'One hazard' }, { value: 2, color: '#ce1126', label: 'Two hazards' }, { value: 3, color: '#850a18', label: 'Three or more' }] },
+    popup: { click: true, hover: true, titleField: 'name', fields: [{ field: 'hazards', label: 'Exposed to' }, { field: 'kind', label: 'Type' }, { field: 'region', label: 'Region' }, num('count', 'Hazards', { thousands: false }), ...FLAGS].map((f, i) => ({ ...f, hover: i < 2 })) },
+    ...meta('Facilities in hazard zones', `Hospitals, clinics, schools, evacuation centres, fire and police stations and town halls mapped in OpenStreetMap that sit in a 100-year river or coastal flood zone, on high landslide susceptibility, or within ${HDEFS.faultKm} km of an active fault. Typhoon wind is left out: most of the country is exposed. ${HAZ.sources.river}; ${HAZ.sources.coast}; ${HAZ.sources.landslide}; ${HAZ.sources.fault}. Global models at about 1 km: check any site in HazardHunterPH.`, 'ODbL-1.0', ATTR_OSM),
+  }),
+  plan({
+    id: 'pl-years', name: 'RIDI by year', source: { type: 'geojson', data: `${SITE}geolibre/ridi-by-year.geojson` },
+    style: { ...base, fillColor: '#1d5bc6', fillOpacity: 0.85, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 3, labels: labels('code'), ...stops('ridi', 'FlagBlue', [0, 0.45, 0.55, 0.65, 0.75]) },
+    popup: { click: true, hover: true, titleField: 'name', fields: [num('year', 'Year', { thousands: false }), ...RIDI_POPUP].map((f, i) => ({ ...f, hover: i < 2 })) },
+    ...meta('RIDI by year', 'The dashboard panel, one polygon per region and year. Illustrative values of the prototype, not official statistics.', 'CC-BY-4.0', 'RIDI dashboard prototype'),
+  }),
+
+  // What the controls drive
+  derived({
+    id: 'pl-years-pick', name: 'RIDI in the chosen year', visible: false,
+    style: { ...base, fillColor: '#1d5bc6', fillOpacity: 0.85, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 3, labels: labels('code'), ...stops('ridi', 'FlagBlue', [0, 0.45, 0.55, 0.65, 0.75]) },
+    popup: { click: true, hover: true, titleField: 'name', fields: RIDI_POPUP.map((f, i) => ({ ...f, hover: i < 2 })) },
+    derivation: sql('SELECT * FROM ridi_by_year WHERE year = {{year}}', ['pl-years'], ['year']),
+    ...meta('RIDI in the chosen year', 'RIDI by region in the year set by the RIDI year control. Illustrative panel, not official statistics.', 'CC-BY-4.0', 'RIDI dashboard prototype'),
+  }),
+  derived({
+    id: 'pl-far', name: 'People beyond the travel time (controls)',
+    style: {
+      ...cellStyle('#1d5bc6'), ...stops('minutes', 'FlagBlue', [15], ' min'), vectorStyleClassCount: 5,
+      vectorStyleStops: [
+        { value: 15, color: RAMPS.FlagBlue[1], label: '15 min to 1 h' },
+        { value: 60, color: RAMPS.FlagBlue[2], label: '1 to 2 h' },
+        { value: 120, color: RAMPS.FlagBlue[3], label: '2 to 4 h' },
+        { value: 240, color: RAMPS.FlagBlue[4], label: '4 h or more' },
+        { value: NO_ROUTE, color: '#2b2b33', label: 'No road or ferry route' },
+      ],
+    },
+    popup: minPopup('minutes', 'Minutes to the chosen facility'),
+    derivation: sql(
+      `SELECT * FROM (
+         SELECT *, CASE '{{facility}}' WHEN 'hosp' THEN hosp_min WHEN 'health' THEN health_min WHEN 'school' THEN school_min
+                   WHEN 'town' THEN town_min WHEN 'port' THEN port_min ELSE airport_min END AS minutes
+         FROM travel_cells)
+       WHERE minutes > {{minutes}} AND ('{{region}}' = 'All' OR region = '{{region}}')`,
+      ['pl-travel'], ['facility', 'minutes', 'region'],
+    ),
+    ...meta('People beyond the travel time', `Populated cells farther than the chosen time from the chosen kind of facility, in the chosen region; set them under App Controls in the Layers panel. ${TRAVEL_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+  derived({
+    id: 'pl-reach', name: 'Radius around the new hospitals (controls)', opacity: 0.6,
+    style: { ...base, fillColor: '#b8860b', fillOpacity: 0.18, strokeColor: '#8a6200', strokeWidth: 1.2, strokeDash: [2, 1.5], circleRadius: 3, labels: labels('') },
+    derivation: { kind: 'vector-tool', toolId: 'buffer', parameters: { layer: 'pl-sites-top', distance: 15, units: 'kilometers', side: 'outside', dissolve: true }, parameterBindings: { distance: 'radius' }, autoUpdate: true },
+    ...meta('Radius around the new hospitals', 'A straight-line circle around each chosen new hospital, set by the radius control. For a sense of scale only: the planning uses travel time, which roads, ferries and terrain bend.', 'ODbL-1.0', ATTR_OSM),
+  }),
+  derived({
+    id: 'pl-sites-top', name: 'New hospitals to build (controls)', visible: true,
+    style: { ...point('#b8860b', 6), strokeColor: '#15171b', strokeWidth: 1.25, labels: { ...labels('rank'), size: 11, offsetY: -1.4, anchor: 'bottom' } },
+    popup: { click: true, hover: true, titleField: 'site', fields: [num('rank', 'Pick', { thousands: false }), num('new_people', `People newly within ${PLAN.limit} min`), num('cumulative_people', 'Running total'), num('cumulative_pct', `Share of people now beyond ${PLAN.limit} min`, { decimals: 1, suffix: '%' }), { field: 'region', label: 'Region' }, ...FLAGS].map((f, i) => ({ ...f, hover: i < 2 })) },
+    derivation: sql("SELECT * FROM new_hospital_sites WHERE rank <= {{sites}} AND ('{{region}}' = 'All' OR region = '{{region}}')", ['pl-sites'], ['sites', 'region']),
+    ...meta('New hospitals to build', `The first picks, as many as the New hospitals control says. ${SITES_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+  derived({
+    id: 'pl-exposed-pick', name: 'Facilities exposed (controls)',
+    style: { ...point('#ce1126', 4), vectorStyleMode: 'categorized', vectorStyleProperty: 'count', vectorStyleClassCount: 3, vectorStyleColorRamp: 'custom', vectorStyleClassificationScheme: 'first', vectorStyleExpression: '', vectorStyleStops: [{ value: 1, color: '#e5677a', label: 'One hazard' }, { value: 2, color: '#ce1126', label: 'Two hazards' }, { value: 3, color: '#850a18', label: 'Three or more' }] },
+    popup: { click: true, hover: true, titleField: 'name', fields: [{ field: 'hazards', label: 'Exposed to' }, { field: 'kind', label: 'Type' }, { field: 'region', label: 'Region' }].map((f, i) => ({ ...f, hover: i < 2 })) },
+    derivation: sql(
+      `SELECT * FROM facilities_in_hazard_zones
+       WHERE (CASE '{{hazard}}' WHEN 'river' THEN river = 1 WHEN 'coast' THEN coast = 1 WHEN 'landslide' THEN landslide = 1 WHEN 'fault' THEN fault = 1 ELSE count >= 1 END)
+         AND ('{{kind}}' = 'All' OR kind = '{{kind}}') AND ('{{region}}' = 'All' OR region = '{{region}}')`,
+      ['pl-exposed'], ['hazard', 'kind', 'region'],
+    ),
+    ...meta('Facilities exposed', 'The facilities in hazard zones, filtered by the hazard, facility type and region controls.', 'ODbL-1.0', ATTR_OSM),
+  }),
+
+  // Fixed analyses
+  plan({
+    id: 'pl-catch', name: 'Hospital catchments: people served', opacity: 0.85, source: { type: 'geojson', data: `${SITE}geolibre/catchments.geojson` },
+    style: { ...base, fillColor: '#1d5bc6', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0.4, circleRadius: 3, labels: labels(''), ...stops('people', 'FlagBlue', [0, 25000, 75000, 150000, 300000]) },
+    popup: { click: true, hover: true, titleField: 'hospital', fields: [num('people', 'People for whom it is the nearest hospital'), num('people_over_30', `Of them, more than ${PLAN.limit} min away`), num('mean_min', 'Average trip, min', { thousands: false }), num('cells', 'Cells'), { field: 'region', label: 'Region' }].map((f, i) => ({ ...f, hover: i < 2 })) },
+    ...meta('Hospital catchments', `Each populated cell assigned to the hospital it reaches fastest, then merged per hospital: the people each hospital would serve if everyone went to the nearest one. ${fmtN(PLAN.hospitals)} hospitals; ones that are nobody's nearest have no catchment. ${PLAN_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+  plan({
+    id: 'pl-load', name: 'Hospital load: people per hospital', source: { type: 'geojson', data: `${SITE}geolibre/hospital-load.geojson` },
+    style: { ...point('#b8860b', 4), ...stops('people', 'Gold', [0, 25000, 75000, 150000, 300000]) },
+    popup: { click: true, hover: true, titleField: 'hospital', fields: [num('people', 'People in its catchment'), num('people_over_30', `More than ${PLAN.limit} min away`), num('mean_min', 'Average trip, min', { thousands: false }), { field: 'region', label: 'Region' }, ...FLAGS].map((f, i) => ({ ...f, hover: i < 2 })) },
+    ...meta('Hospital load', `Mapped hospitals by the number of people for whom each is the nearest by road and ferry, with the hazards at its site. ${PLAN_ABSTRACT} Beds and staff are not mapped, so this is demand, not capacity.`, 'ODbL-1.0', ATTR_POP),
+  }),
+  plan({
+    id: 'pl-double', name: `Far from a hospital and in a hazard zone`, source: { type: 'geojson', data: `${SITE}geolibre/double-burden.geojson` },
+    style: { ...cellStyle('#ce1126'), ...stops('people', 'FlagRed', [0, 250, 1000, 2500, 5000], '', 0) },
+    popup: { click: true, hover: true, titleField: 'region', fields: [num('people', 'People in the cell'), { field: 'hazards', label: 'Exposed to' }, num('hosp_min', 'To a hospital, min (9999: no route)', { thousands: false }), ...FLAGS].map((f, i) => ({ ...f, hover: i < 2 })) },
+    ...meta('Double burden', `${fmtN(PLAN.doubleBurden.people)} people in ${fmtN(PLAN.doubleBurden.cells)} cells live more than ${PLAN.limit} minutes from a hospital and in a river or coastal flood zone or on high landslide susceptibility: the places where a disaster cuts people off from care. ${PLAN_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+]
+
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
-const layers = [tableLayer, ...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers]
+const layers = [tableLayer, ...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers, ...planningLayers]
 
 const ISLANDS = { Luzon: [121.3, 15.6, 6.2], Visayas: [123.4, 10.8, 7], Mindanao: [125, 7.6, 6.8] }
 const bbox = (geom) => {
@@ -674,7 +839,25 @@ const bookmarks = [
 ]
 
 // Bar colours follow the dashboard's flag palette: blue for access, gold for power, red for hazard exposure
+const planWidgets = [
+  { id: 'w-far-people', layerId: 'pl-far', type: 'indicator', field: 'people', indicatorAggregation: 'sum', suffix: ' people', title: 'People beyond the chosen travel time (App Controls)', color: '#1d5bc6' },
+  { id: 'w-far-region', layerId: 'pl-far', type: 'bar', category: 'region', aggregation: 'sum', valueField: 'people', title: 'People beyond the chosen travel time, by region', color: '#1d5bc6' },
+  { id: 'w-far-hist', layerId: 'pl-far', type: 'histogram', field: 'minutes', bins: 20, title: 'Cells beyond the chosen travel time, by minutes', color: '#1d5bc6' },
+  { id: 'w-sites-people', layerId: 'pl-sites-top', type: 'indicator', field: 'new_people', indicatorAggregation: 'sum', suffix: ' people', title: `People the chosen new hospitals bring within ${PLAN.limit} min`, color: '#b8860b' },
+  { id: 'w-sites-list', layerId: 'pl-sites-top', type: 'list', listFields: ['rank', 'site', 'region', 'new_people'], sortBy: 'rank', sortDir: 'asc', limit: PLAN.sites.picked, title: 'New hospitals, in the order picked', color: '#b8860b' },
+  { id: 'w-sites-curve', layerId: 'pl-sites', type: 'line', field: 'cumulative_pct', title: `Coverage curve: share of people beyond ${PLAN.limit} min reached as hospitals are added, %`, color: '#b8860b' },
+  { id: 'w-sites-region', layerId: 'pl-sites-top', type: 'bar', category: 'region', aggregation: 'sum', valueField: 'new_people', title: 'People reached by the chosen new hospitals, by region', color: '#b8860b' },
+  { id: 'w-exp-count', layerId: 'pl-exposed-pick', type: 'indicator', field: 'count', indicatorAggregation: 'count', suffix: ' facilities', title: 'Facilities exposed (App Controls)', color: '#ce1126' },
+  { id: 'w-exp-kind', layerId: 'pl-exposed-pick', type: 'pie', category: 'kind', aggregation: 'count', title: 'Exposed facilities by type', color: '#ce1126' },
+  { id: 'w-exp-region', layerId: 'pl-exposed-pick', type: 'bar', category: 'region', aggregation: 'count', title: 'Exposed facilities by region', color: '#ce1126' },
+  { id: 'w-double', layerId: 'pl-double', type: 'indicator', field: 'people', indicatorAggregation: 'sum', suffix: ' people', title: `Far from a hospital (over ${PLAN.limit} min) and in a flood or landslide zone`, color: '#ce1126' },
+  { id: 'w-catch-box', layerId: 'pl-catch', type: 'box', field: 'people', title: 'People per hospital catchment', color: '#1d5bc6' },
+  { id: 'w-year', layerId: 'pl-years-pick', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'ridi', title: 'RIDI in the chosen year (illustrative)', color: '#1d5bc6' },
+  { id: 'w-scatter', layerId: 'map-hosp-30', type: 'scatter', xField: 'hosp_30min_pct', yField: 'ridi_2025', title: 'RIDI 2025 (y) against people more than 30 min from a hospital, % (x)', color: '#1d5bc6' },
+  { id: 'w-island', layerId: 'map-hosp-30', type: 'selector', category: 'island', multiple: true, title: 'Island group', color: '#1d5bc6' },
+]
 const widgets = [
+  ...planWidgets,
   { id: 'w-hosp', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#1d5bc6' },
   { id: 'w-school', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#1d5bc6' },
   { id: 'w-hosp30', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_30min_pct', title: 'People more than 30 min from a hospital by road, %', color: '#1d5bc6' },
@@ -686,6 +869,96 @@ const widgets = [
   { id: 'w-wind', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#ce1126' },
 ]
 
+// A guided tour: each chapter flies the map and fades its layers in
+const STORY_LAYERS = ['map-hosp-30', 'tt-hosp', 'bridges-critical', 'pl-double', 'pl-catch', 'pl-load', 'pl-sites-top', 'pl-reach', 'pl-exposed-pick', 'hospitals']
+const show = (...ids) => STORY_LAYERS.map((layerId) => ({ layerId, opacity: ids.includes(layerId) ? 1 : 0, duration: 800 }))
+const worst = regionsFc.features.find((f) => f.properties.code === hospOrder[0])
+const worstBm = bookmarks.find((b) => b.id === `bm-${worst.properties.code}`)
+const topBridge = [...bridgeFeatures].sort((a, b) => b.properties.person_hours - a.properties.person_hours)[0]
+const sitesFc = json('public/geolibre/new-hospital-sites.geojson')
+const site1 = sitesFc.features[0]
+const at = (center, zoom, extra = {}) => ({ center, zoom, pitch: 0, bearing: 0, ...extra })
+const P = (...t) => t.map((x) => `<p>${x}</p>`).join('')
+const NATIONAL = at([122, 11.8], 5.1)
+const storymap = {
+  settings: { title: 'Far from care, in harm’s way', subtitle: 'Hospital access, hazards and where to build next, Philippines', byline: 'RIDI dashboard companion', footer: 'Road and ferry travel at typical speeds over OpenStreetMap; population Kontur 2023; hazards from open global models. Not official statistics.', theme: 'light', showMarkers: false, markerColor: '#0038a8', inset: true, insetPosition: 'bottom-right' },
+  chapters: [
+    {
+      id: 'ch-national', title: `${fmtN(PLAN.peopleFar)} people live more than ${PLAN.limit} minutes from a hospital`, alignment: 'left',
+      description: P(`That is the trip by road and ferry, at typical speeds, to the nearest of ${fmtN(PLAN.hospitals)} hospitals mapped in OpenStreetMap. Darker regions have a larger share of their people that far out.`, `${fmtN(PLAN.noRoute)} people have no mapped road or ferry route to a hospital at all.`),
+      location: NATIONAL, mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('map-hosp-30', 'hospitals'),
+    },
+    {
+      id: 'ch-worst', title: `${worst.properties.name}: ${worst.properties.hosp_30min_pct}% beyond ${PLAN.limit} minutes`, alignment: 'left',
+      description: P(`The region with the largest share. Each cell is about 5 km² of homes; the darker it is, the longer the trip. Black cells have no road or ferry route on the map.`),
+      location: at([worstBm.lng, worstBm.lat], worstBm.zoom), mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('tt-hosp', 'hospitals'),
+    },
+    {
+      id: 'ch-bridges', title: 'One bridge can cut a hospital trip', alignment: 'right',
+      description: P(`Bridges on someone’s fastest route to a hospital, by the detour if each were closed. The one with the most at stake, ${topBridge.properties.name || 'unnamed'} (${topBridge.properties.region}), carries the hospital trips of ${fmtN(topBridge.properties.hosp_people)} people.`),
+      location: at(topBridge.geometry.coordinates, 10), mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('bridges-critical', 'hospitals'),
+    },
+    {
+      id: 'ch-double', title: `${fmtN(PLAN.doubleBurden.people)} people are far from care and in a hazard zone`, alignment: 'left',
+      description: P(`They live more than ${PLAN.limit} minutes from a hospital and in a 100-year flood zone or on high landslide susceptibility. When a typhoon or earthquake strikes, the road out is the first thing at risk.`),
+      location: NATIONAL, mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('pl-double'),
+    },
+    {
+      id: 'ch-catch', title: 'Who each hospital serves', alignment: 'right',
+      description: P(`Each cell goes to the hospital it reaches fastest. Big catchments mark hospitals carrying whole provinces; the points show the same load, darker for more people.`),
+      location: at([123.6, 10.6], 7), mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('pl-catch', 'pl-load'),
+    },
+    {
+      id: 'ch-sites', title: `${PLAN.sites.picked} new hospitals would reach ${fmtN(PLAN.sites.people)} more people`, alignment: 'left',
+      description: P(`Picked one at a time from ${PLAN.sites.candidates} town and city halls beyond ${PLAN.limit} minutes, each where it adds the most people. The first, ${site1.properties.site}, would bring ${fmtN(site1.properties.new_people)} people within ${PLAN.limit} minutes.`, 'Change how many to build, and the radius drawn around them, under App Controls in the Layers panel.'),
+      location: at(site1.geometry.coordinates, 7.5), mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('pl-sites-top', 'pl-reach', 'hospitals'),
+    },
+    {
+      id: 'ch-exposed', title: 'Facilities built in harm’s way', alignment: 'right',
+      description: P(`${PLAN.facilities.Hospital.any} of ${fmtN(PLAN.facilities.Hospital.total)} mapped hospitals sit in a flood zone, on high landslide susceptibility or within ${HDEFS.faultKm} km of an active fault, and ${fmtN(PLAN.facilities.School.any)} schools. Pick a hazard and facility type under App Controls.`),
+      location: at([121.03, 14.6], 9.5), mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('pl-exposed-pick'),
+    },
+    {
+      id: 'ch-end', title: 'Explore it yourself', alignment: 'center',
+      description: P('Close the story to use the map: the App Controls in the Layers panel drive the planning layers, and the charts are under Processing > Dashboard in the Analyst workspace.', 'Dashboard: <a href="https://bcmagtalas.github.io/ridi-executive-dashboard/">bcmagtalas.github.io/ridi-executive-dashboard</a>'),
+      location: NATIONAL, mapAnimation: 'flyTo', durationSeconds: 3, onChapterEnter: show('map-hosp-30', 'tt-hosp', 'pl-sites-top', 'hospitals'),
+    },
+  ].map((c) => ({ image: '', hidden: false, rotateAnimation: false, onChapterExit: [], ...c })),
+}
+
+// Map tools as plugins; the swipe compares RIDI with hospital access and starts switched off
+const plugins = {
+  manifestUrls: [],
+  activePluginIds: ['maplibre-layer-control', 'maplibre-gl-basemap-control', 'maplibre-gl-swipe', 'geolibre-elevation-profile', 'maplibre-gl-esri-wayback', 'maplibre-gl-overture-maps', 'maplibre-h3-grid', 'maplibre-gl-graticule', 'maplibre-gl-annotations'],
+  mapControlPositions: { 'maplibre-layer-control': 'top-right', 'maplibre-gl-basemap-control': 'top-right', 'maplibre-gl-swipe': 'top-left', 'geolibre-elevation-profile': 'top-left', 'maplibre-gl-esri-wayback': 'top-left' },
+  settings: { 'maplibre-gl-swipe': { orientation: 'vertical', position: 50, collapsed: true, active: false, leftLayers: ['map-ridi'], rightLayers: ['map-hosp-30'] } },
+}
+
+// Saved Model Builder pipelines, ready to run under Processing > Model builder
+const models = [
+  {
+    id: 'm-hosp-flood', name: 'Hospitals in a river flood zone, with a 2 km working area',
+    steps: [
+      { id: 's1', toolId: 'select-by-location', parameters: { layer: 'hospitals', overlay: 'hz-river', predicate: 'intersects' } },
+      { id: 's2', toolId: 'buffer', parameters: { distance: 2, units: 'kilometers', side: 'outside', dissolve: false }, inputParam: 'layer' },
+    ],
+  },
+  {
+    id: 'm-schools-near-sites', name: 'Schools within 10 km of the chosen new hospitals',
+    steps: [
+      { id: 's1', toolId: 'buffer', parameters: { layer: 'pl-sites-top', distance: 10, units: 'kilometers', side: 'outside', dissolve: true } },
+      { id: 's2', toolId: 'select-by-location', parameters: { layer: 'schools', predicate: 'within' }, inputParam: 'overlay' },
+    ],
+  },
+  {
+    id: 'm-exposed-by-region', name: 'Count exposed facilities in each region',
+    steps: [{ id: 's1', toolId: 'summarize-within', parameters: { layer: 'map-hosp-30', overlay: 'pl-exposed', field: 'count', min_overlap_pct: 0 } }],
+  },
+]
+
+// The ten best new sites as bookmarks
+bookmarks.push(...sitesFc.features.slice(0, 10).map((f) => ({ id: `bm-site-${f.properties.rank}`, name: `${f.properties.rank}. ${f.properties.site} (${f.properties.region})`, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], zoom: 9.5, pitch: 0, bearing: 0, createdAt: 0, groupId: 'bg-sites' })))
+
 const project = {
   version: '0.2.0',
   name: 'RIDI: regional infrastructure, access and hazards, Philippines',
@@ -695,6 +968,7 @@ const project = {
   basemapVisible: true,
   basemapOpacity: 1,
   layerGroups: [
+    { id: 'g-planning', name: 'Planning: App Controls drive these', collapsed: false, visible: true, opacity: 1 },
     { id: 'g-infra', name: 'Infrastructure (OpenStreetMap)', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-access', name: 'Access, travel time and bridges', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-hazards', name: 'Natural hazards', collapsed: true, visible: true, opacity: 1 },
@@ -705,10 +979,15 @@ const project = {
   bookmarkGroups: [
     { id: 'bg-islands', name: 'Island groups', collapsed: false },
     { id: 'bg-regions', name: 'Regions', collapsed: true },
+    { id: 'bg-sites', name: 'Top new hospital sites', collapsed: true },
   ],
   bookmarks,
   widgets,
   dashboardColumns: 2,
+  appParameters,
+  storymap,
+  plugins,
+  models,
   // Opens as one large map with its legend: regions by hospital travel time, the cells and hospitals.
   // The bar charts (widgets) are under Processing > Dashboard, in GeoLibre's Analyst workspace; a project cannot open that panel.
   mapLayout: { rows: 1, cols: 1, syncView: true },
@@ -747,10 +1026,10 @@ const project = {
     atlasSortDescending: true,
     atlasFilenamePattern: 'RIDI-{atlas.pagenumber}-{atlas.name}',
   },
-  interaction: { identify: 'all', controls: { search: true, scale: true, measure: { visible: true, collapsed: true } } },
+  interaction: { identify: 'all', controls: { search: false, scale: true, measure: { visible: true, collapsed: true }, minimap: { visible: true, collapsed: true } } },
   metadata: {
     description:
-      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time with its legend; switch layers to see the others. Bar charts by region: switch the workspace (top bar) to Analyst, then Processing > Dashboard. Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.',
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time, with the new hospitals worth building numbered in gold. App Controls, at the top of the Layers panel, drive the Planning layers: travel time to any kind of facility beyond a chosen number of minutes, in one region or all; how many new hospitals to build and a radius around them; which facilities sit in which hazard zone; and the RIDI year. Story map (View menu) walks through the findings chapter by chapter. Charts that follow the controls: Analyst workspace, Processing > Dashboard. Saved models: Processing > Model builder. Regional analysis: one polygon per region with population, access, power and hazard figures, one layer each. Access, travel time and bridges: cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network, and the bridges whose closure costs hospital trips the most. Planning: hospital catchments and load, new hospital sites (greedy maximal coverage from town halls), facilities in hazard zones, and people both far from a hospital and in a hazard zone. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region; turn Atlas off for a national page.',
     sources: [
       'OpenStreetMap contributors (ODbL)',
       'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',

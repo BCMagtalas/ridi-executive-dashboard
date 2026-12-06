@@ -15,6 +15,13 @@
  "basemapOpacity": 1,
  "layerGroups": [
   {
+   "id": "g-planning",
+   "name": "Planning: App Controls drive these",
+   "collapsed": false,
+   "visible": true,
+   "opacity": 1
+  },
+  {
    "id": "g-infra",
    "name": "Infrastructure (OpenStreetMap)",
    "collapsed": true,
@@ -7034,6 +7041,1921 @@
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-travel",
+   "name": "Travel cells",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/travel.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "hosp_min",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "0 to 30 min"
+     },
+     {
+      "value": 30,
+      "color": "#b3c7ee",
+      "label": "30 to 60 min"
+     },
+     {
+      "value": 60,
+      "color": "#6f94dc",
+      "label": "60 to 120 min"
+     },
+     {
+      "value": 120,
+      "color": "#1d5bc6",
+      "label": "120 to 240 min"
+     },
+     {
+      "value": 240,
+      "color": "#002b82",
+      "label": "240 min or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "suffix": " min"
+      },
+      "hover": true
+     },
+     {
+      "field": "people",
+      "label": "People in the cell",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "health_min",
+      "label": "To a hospital or clinic, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "school_min",
+      "label": "To a school, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "town_min",
+      "label": "To a town or city hall, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "port_min",
+      "label": "To a port, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "airport_min",
+      "label": "To an airport, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "road_km",
+      "label": "To an all-season road, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Travel cells",
+    "abstract": "Every populated H3 cell (about 5 km²) with its quickest trip to each kind of facility. Populated H3 cells (about 5 km²) and the quickest trip by road and ferry from each to the nearest mapped facility, from scripts/build-travel.mjs. Road classes have typical speeds; people walk to the road at 5 km/h; ferries 20 km/h plus 60 minutes waiting. 999 means no mapped road or ferry route within 12 hours. No traffic or schedules, so real trips take longer.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-sites",
+   "name": "New hospital sites",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/new-hospital-sites.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#b8860b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 5,
+    "labels": {
+     "enabled": true,
+     "field": "rank",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 11,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "site",
+    "fields": [
+     {
+      "field": "rank",
+      "label": "Pick",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": true
+     },
+     {
+      "field": "new_people",
+      "label": "People newly within 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "cumulative_people",
+      "label": "Running total",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "cumulative_pct",
+      "label": "Share of the 16,177,520 people now beyond 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": false
+     },
+     {
+      "field": "kind",
+      "label": "Site",
+      "hover": false
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     },
+     {
+      "field": "river",
+      "label": "River flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "coast",
+      "label": "Coastal flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "landslide",
+      "label": "High landslide susceptibility (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "fault",
+      "label": "Within 2 km of an active fault (1 = yes)",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "New hospital sites",
+    "abstract": "Where 40 new hospitals would bring the most people within 30 minutes, picked one at a time (greedy maximal coverage) from 681 municipal and city halls more than 30 minutes from a hospital. Each pick counts only people not already covered by an existing hospital or an earlier pick. Travel by road and ferry over OpenStreetMap at typical speeds, from scripts/build-planning.mjs; no traffic or schedules, so real trips take longer. A shortlist for site study, not a siting decision: land, staff, referral networks and hazards decide.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-exposed",
+   "name": "Facilities in hazard zones",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/facilities-exposed.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#ce1126",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "categorized",
+    "vectorStyleProperty": "count",
+    "vectorStyleClassCount": 3,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "first",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 1,
+      "color": "#e5677a",
+      "label": "One hazard"
+     },
+     {
+      "value": 2,
+      "color": "#ce1126",
+      "label": "Two hazards"
+     },
+     {
+      "value": 3,
+      "color": "#850a18",
+      "label": "Three or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "hazards",
+      "label": "Exposed to",
+      "hover": true
+     },
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     },
+     {
+      "field": "count",
+      "label": "Hazards",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "river",
+      "label": "River flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "coast",
+      "label": "Coastal flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "landslide",
+      "label": "High landslide susceptibility (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "fault",
+      "label": "Within 2 km of an active fault (1 = yes)",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Facilities in hazard zones",
+    "abstract": "Hospitals, clinics, schools, evacuation centres, fire and police stations and town halls mapped in OpenStreetMap that sit in a 100-year river or coastal flood zone, on high landslide susceptibility, or within 2 km of an active fault. Typhoon wind is left out: most of the country is exposed. Aqueduct Floods v2 (WRI), riverine, historical climate, 100-year return period, CC BY 4.0; Aqueduct Floods v2 (WRI), coastal, historical, no subsidence, 100-year return period, CC BY 4.0; NASA Global Landslide Susceptibility Map (Stanley and Kirschbaum 2017), public domain; GEM Global Active Faults Database (Styron and Pagani 2020), CC BY-SA 4.0. Global models at about 1 km: check any site in HazardHunterPH.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-years",
+   "name": "RIDI by year",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/ridi-by-year.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "ridi",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "0 to 0.45"
+     },
+     {
+      "value": 0.45,
+      "color": "#b3c7ee",
+      "label": "0.45 to 0.55"
+     },
+     {
+      "value": 0.55,
+      "color": "#6f94dc",
+      "label": "0.55 to 0.65"
+     },
+     {
+      "value": 0.65,
+      "color": "#1d5bc6",
+      "label": "0.65 to 0.75"
+     },
+     {
+      "value": 0.75,
+      "color": "#002b82",
+      "label": "0.75 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "year",
+      "label": "Year",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": true
+     },
+     {
+      "field": "ridi",
+      "label": "RIDI",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": true
+     },
+     {
+      "field": "eidi",
+      "label": "EIDI",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "sidi",
+      "label": "SIDI",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "rank",
+      "label": "Rank of 18",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "enr",
+      "label": "Energy",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "wtr",
+      "label": "Water",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "ict",
+      "label": "ICT",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "trn",
+      "label": "Transport",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "edu",
+      "label": "Education",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt",
+      "label": "Health",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "swm",
+      "label": "Solid waste",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "RIDI by year",
+    "abstract": "The dashboard panel, one polygon per region and year. Illustrative values of the prototype, not official statistics.",
+    "license": "CC-BY-4.0",
+    "attribution": "RIDI dashboard prototype"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-years-pick",
+   "name": "RIDI in the chosen year",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "ridi",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "0 to 0.45"
+     },
+     {
+      "value": 0.45,
+      "color": "#b3c7ee",
+      "label": "0.45 to 0.55"
+     },
+     {
+      "value": 0.55,
+      "color": "#6f94dc",
+      "label": "0.55 to 0.65"
+     },
+     {
+      "value": 0.65,
+      "color": "#1d5bc6",
+      "label": "0.65 to 0.75"
+     },
+     {
+      "value": 0.75,
+      "color": "#002b82",
+      "label": "0.75 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "ridi",
+      "label": "RIDI",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": true
+     },
+     {
+      "field": "eidi",
+      "label": "EIDI",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": true
+     },
+     {
+      "field": "sidi",
+      "label": "SIDI",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "rank",
+      "label": "Rank of 18",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "enr",
+      "label": "Energy",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "wtr",
+      "label": "Water",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "ict",
+      "label": "ICT",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "trn",
+      "label": "Transport",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "edu",
+      "label": "Education",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt",
+      "label": "Health",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     },
+     {
+      "field": "swm",
+      "label": "Solid waste",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 3
+      },
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM ridi_by_year WHERE year = {{year}}",
+    "upstreamLayerIds": [
+     "pl-years"
+    ],
+    "parameterIds": [
+     "year"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "RIDI in the chosen year",
+    "abstract": "RIDI by region in the year set by the RIDI year control. Illustrative panel, not official statistics.",
+    "license": "CC-BY-4.0",
+    "attribution": "RIDI dashboard prototype"
+   },
+   "source": {
+    "type": "geojson",
+    "data": {
+     "type": "FeatureCollection",
+     "features": []
+    }
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-far",
+   "name": "People beyond the travel time (controls)",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "minutes",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 15,
+      "color": "#b3c7ee",
+      "label": "15 min to 1 h"
+     },
+     {
+      "value": 60,
+      "color": "#6f94dc",
+      "label": "1 to 2 h"
+     },
+     {
+      "value": 120,
+      "color": "#1d5bc6",
+      "label": "2 to 4 h"
+     },
+     {
+      "value": 240,
+      "color": "#002b82",
+      "label": "4 h or more"
+     },
+     {
+      "value": 999,
+      "color": "#2b2b33",
+      "label": "No road or ferry route"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "minutes",
+      "label": "Minutes to the chosen facility",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "suffix": " min"
+      },
+      "hover": true
+     },
+     {
+      "field": "people",
+      "label": "People in the cell",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "health_min",
+      "label": "To a hospital or clinic, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "school_min",
+      "label": "To a school, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "town_min",
+      "label": "To a town or city hall, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "port_min",
+      "label": "To a port, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "airport_min",
+      "label": "To an airport, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "road_km",
+      "label": "To an all-season road, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM ( SELECT *, CASE '{{facility}}' WHEN 'hosp' THEN hosp_min WHEN 'health' THEN health_min WHEN 'school' THEN school_min WHEN 'town' THEN town_min WHEN 'port' THEN port_min ELSE airport_min END AS minutes FROM travel_cells) WHERE minutes > {{minutes}} AND ('{{region}}' = 'All' OR region = '{{region}}')",
+    "upstreamLayerIds": [
+     "pl-travel"
+    ],
+    "parameterIds": [
+     "facility",
+     "minutes",
+     "region"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "People beyond the travel time",
+    "abstract": "Populated cells farther than the chosen time from the chosen kind of facility, in the chosen region; set them under App Controls in the Layers panel. Populated H3 cells (about 5 km²) and the quickest trip by road and ferry from each to the nearest mapped facility, from scripts/build-travel.mjs. Road classes have typical speeds; people walk to the road at 5 km/h; ferries 20 km/h plus 60 minutes waiting. 999 means no mapped road or ferry route within 12 hours. No traffic or schedules, so real trips take longer.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   },
+   "source": {
+    "type": "geojson",
+    "data": {
+     "type": "FeatureCollection",
+     "features": []
+    }
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 0.6,
+   "groupId": "g-planning",
+   "id": "pl-reach",
+   "name": "Radius around the new hospitals (controls)",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [
+     2,
+     1.5
+    ],
+    "strokeBlur": 0,
+    "fillColor": "#b8860b",
+    "fillOpacity": 0.18,
+    "strokeColor": "#8a6200",
+    "strokeWidth": 1.2,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "derivation": {
+    "kind": "vector-tool",
+    "toolId": "buffer",
+    "parameters": {
+     "layer": "pl-sites-top",
+     "distance": 15,
+     "units": "kilometers",
+     "side": "outside",
+     "dissolve": true
+    },
+    "parameterBindings": {
+     "distance": "radius"
+    },
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "Radius around the new hospitals",
+    "abstract": "A straight-line circle around each chosen new hospital, set by the radius control. For a sense of scale only: the planning uses travel time, which roads, ferries and terrain bend.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   },
+   "source": {
+    "type": "geojson",
+    "data": {
+     "type": "FeatureCollection",
+     "features": []
+    }
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": true,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-sites-top",
+   "name": "New hospitals to build (controls)",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#b8860b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#15171b",
+    "strokeWidth": 1.25,
+    "circleRadius": 6,
+    "labels": {
+     "enabled": true,
+     "field": "rank",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 11,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "bottom",
+     "offsetX": 0,
+     "offsetY": -1.4,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "site",
+    "fields": [
+     {
+      "field": "rank",
+      "label": "Pick",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": true
+     },
+     {
+      "field": "new_people",
+      "label": "People newly within 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "cumulative_people",
+      "label": "Running total",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "cumulative_pct",
+      "label": "Share of people now beyond 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": false
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     },
+     {
+      "field": "river",
+      "label": "River flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "coast",
+      "label": "Coastal flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "landslide",
+      "label": "High landslide susceptibility (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "fault",
+      "label": "Within 2 km of an active fault (1 = yes)",
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM new_hospital_sites WHERE rank <= {{sites}} AND ('{{region}}' = 'All' OR region = '{{region}}')",
+    "upstreamLayerIds": [
+     "pl-sites"
+    ],
+    "parameterIds": [
+     "sites",
+     "region"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "New hospitals to build",
+    "abstract": "The first picks, as many as the New hospitals control says. Where 40 new hospitals would bring the most people within 30 minutes, picked one at a time (greedy maximal coverage) from 681 municipal and city halls more than 30 minutes from a hospital. Each pick counts only people not already covered by an existing hospital or an earlier pick. Travel by road and ferry over OpenStreetMap at typical speeds, from scripts/build-planning.mjs; no traffic or schedules, so real trips take longer. A shortlist for site study, not a siting decision: land, staff, referral networks and hazards decide.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   },
+   "source": {
+    "type": "geojson",
+    "data": {
+     "type": "FeatureCollection",
+     "features": []
+    }
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-exposed-pick",
+   "name": "Facilities exposed (controls)",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#ce1126",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "categorized",
+    "vectorStyleProperty": "count",
+    "vectorStyleClassCount": 3,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "first",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 1,
+      "color": "#e5677a",
+      "label": "One hazard"
+     },
+     {
+      "value": 2,
+      "color": "#ce1126",
+      "label": "Two hazards"
+     },
+     {
+      "value": 3,
+      "color": "#850a18",
+      "label": "Three or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "hazards",
+      "label": "Exposed to",
+      "hover": true
+     },
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM facilities_in_hazard_zones WHERE (CASE '{{hazard}}' WHEN 'river' THEN river = 1 WHEN 'coast' THEN coast = 1 WHEN 'landslide' THEN landslide = 1 WHEN 'fault' THEN fault = 1 ELSE count >= 1 END) AND ('{{kind}}' = 'All' OR kind = '{{kind}}') AND ('{{region}}' = 'All' OR region = '{{region}}')",
+    "upstreamLayerIds": [
+     "pl-exposed"
+    ],
+    "parameterIds": [
+     "hazard",
+     "kind",
+     "region"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "Facilities exposed",
+    "abstract": "The facilities in hazard zones, filtered by the hazard, facility type and region controls.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   },
+   "source": {
+    "type": "geojson",
+    "data": {
+     "type": "FeatureCollection",
+     "features": []
+    }
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 0.85,
+   "groupId": "g-planning",
+   "id": "pl-catch",
+   "name": "Hospital catchments: people served",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/catchments.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.4,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "people",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "0 to 25,000"
+     },
+     {
+      "value": 25000,
+      "color": "#b3c7ee",
+      "label": "25,000 to 75,000"
+     },
+     {
+      "value": 75000,
+      "color": "#6f94dc",
+      "label": "75,000 to 150,000"
+     },
+     {
+      "value": 150000,
+      "color": "#1d5bc6",
+      "label": "150,000 to 300,000"
+     },
+     {
+      "value": 300000,
+      "color": "#002b82",
+      "label": "300,000 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "hospital",
+    "fields": [
+     {
+      "field": "people",
+      "label": "People for whom it is the nearest hospital",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "people_over_30",
+      "label": "Of them, more than 30 min away",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "mean_min",
+      "label": "Average trip, min",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "cells",
+      "label": "Cells",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Hospital catchments",
+    "abstract": "Each populated cell assigned to the hospital it reaches fastest, then merged per hospital: the people each hospital would serve if everyone went to the nearest one. 2,117 hospitals; ones that are nobody's nearest have no catchment. Travel by road and ferry over OpenStreetMap at typical speeds, from scripts/build-planning.mjs; no traffic or schedules, so real trips take longer.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-load",
+   "name": "Hospital load: people per hospital",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/hospital-load.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#b8860b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "people",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#fbf3dc",
+      "label": "0 to 25,000"
+     },
+     {
+      "value": 25000,
+      "color": "#efd38a",
+      "label": "25,000 to 75,000"
+     },
+     {
+      "value": 75000,
+      "color": "#d6a42c",
+      "label": "75,000 to 150,000"
+     },
+     {
+      "value": 150000,
+      "color": "#a87a06",
+      "label": "150,000 to 300,000"
+     },
+     {
+      "value": 300000,
+      "color": "#6e4f00",
+      "label": "300,000 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "hospital",
+    "fields": [
+     {
+      "field": "people",
+      "label": "People in its catchment",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "people_over_30",
+      "label": "More than 30 min away",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "mean_min",
+      "label": "Average trip, min",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     },
+     {
+      "field": "river",
+      "label": "River flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "coast",
+      "label": "Coastal flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "landslide",
+      "label": "High landslide susceptibility (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "fault",
+      "label": "Within 2 km of an active fault (1 = yes)",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Hospital load",
+    "abstract": "Mapped hospitals by the number of people for whom each is the nearest by road and ferry, with the hazards at its site. Travel by road and ferry over OpenStreetMap at typical speeds, from scripts/build-planning.mjs; no traffic or schedules, so real trips take longer. Beds and staff are not mapped, so this is demand, not capacity.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-double",
+   "name": "Far from a hospital and in a hazard zone",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/double-burden.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#ce1126",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "people",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#fdecee",
+      "label": "0 to 250"
+     },
+     {
+      "value": 250,
+      "color": "#f5b0b8",
+      "label": "250 to 1,000"
+     },
+     {
+      "value": 1000,
+      "color": "#e5677a",
+      "label": "1,000 to 2,500"
+     },
+     {
+      "value": 2500,
+      "color": "#ce1126",
+      "label": "2,500 to 5,000"
+     },
+     {
+      "value": 5000,
+      "color": "#850a18",
+      "label": "5,000 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "people",
+      "label": "People in the cell",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "hazards",
+      "label": "Exposed to",
+      "hover": true
+     },
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min (9999: no route)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "river",
+      "label": "River flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "coast",
+      "label": "Coastal flood zone, 100-year (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "landslide",
+      "label": "High landslide susceptibility (1 = yes)",
+      "hover": false
+     },
+     {
+      "field": "fault",
+      "label": "Within 2 km of an active fault (1 = yes)",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Double burden",
+    "abstract": "5,324,313 people in 14,744 cells live more than 30 minutes from a hospital and in a river or coastal flood zone or on high landslide susceptibility: the places where a disaster cuts people off from care. Travel by road and ferry over OpenStreetMap at typical speeds, from scripts/build-planning.mjs; no traffic or schedules, so real trips take longer.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
   }
  ],
  "selectedLayerId": "map-hosp-30",
@@ -7046,6 +8968,11 @@
   {
    "id": "bg-regions",
    "name": "Regions",
+   "collapsed": true
+  },
+  {
+   "id": "bg-sites",
+   "name": "Top new hospital sites",
    "collapsed": true
   }
  ],
@@ -7280,9 +9207,266 @@
    "bearing": 0,
    "createdAt": 0,
    "groupId": "bg-regions"
+  },
+  {
+   "id": "bm-site-1",
+   "name": "1. Aroroy Municipal Hall (R05)",
+   "lng": 123.399,
+   "lat": 12.5125,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-2",
+   "name": "2. Maragusan Municipal Hall (R11)",
+   "lng": 126.1239,
+   "lat": 7.3171,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-3",
+   "name": "3. Lumbatan Municipal Hall (BARMM)",
+   "lng": 124.2234,
+   "lat": 7.7768,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-4",
+   "name": "4. Pambujan Municipal Hall (R08)",
+   "lng": 124.9269,
+   "lat": 12.5634,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-5",
+   "name": "5. San Miguel Municipal Hall (R09)",
+   "lng": 123.2675,
+   "lat": 7.6484,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-6",
+   "name": "6. Del Gallego Municipal Building (R05)",
+   "lng": 122.5887,
+   "lat": 13.9273,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-7",
+   "name": "7. Pasacao Municipal Hall (R05)",
+   "lng": 123.0424,
+   "lat": 13.5102,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-8",
+   "name": "8. Talipao Municipal Hall (R09)",
+   "lng": 121.1143,
+   "lat": 5.9747,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-9",
+   "name": "9. Buenavista Municipal Hall (R04A)",
+   "lng": 122.4674,
+   "lat": 13.7374,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
+  },
+  {
+   "id": "bm-site-10",
+   "name": "10. Balatan Municipal Hall (R05)",
+   "lng": 123.2402,
+   "lat": 13.3166,
+   "zoom": 9.5,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-sites"
   }
  ],
  "widgets": [
+  {
+   "id": "w-far-people",
+   "layerId": "pl-far",
+   "type": "indicator",
+   "field": "people",
+   "indicatorAggregation": "sum",
+   "suffix": " people",
+   "title": "People beyond the chosen travel time (App Controls)",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-far-region",
+   "layerId": "pl-far",
+   "type": "bar",
+   "category": "region",
+   "aggregation": "sum",
+   "valueField": "people",
+   "title": "People beyond the chosen travel time, by region",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-far-hist",
+   "layerId": "pl-far",
+   "type": "histogram",
+   "field": "minutes",
+   "bins": 20,
+   "title": "Cells beyond the chosen travel time, by minutes",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-sites-people",
+   "layerId": "pl-sites-top",
+   "type": "indicator",
+   "field": "new_people",
+   "indicatorAggregation": "sum",
+   "suffix": " people",
+   "title": "People the chosen new hospitals bring within 30 min",
+   "color": "#b8860b"
+  },
+  {
+   "id": "w-sites-list",
+   "layerId": "pl-sites-top",
+   "type": "list",
+   "listFields": [
+    "rank",
+    "site",
+    "region",
+    "new_people"
+   ],
+   "sortBy": "rank",
+   "sortDir": "asc",
+   "limit": 40,
+   "title": "New hospitals, in the order picked",
+   "color": "#b8860b"
+  },
+  {
+   "id": "w-sites-curve",
+   "layerId": "pl-sites",
+   "type": "line",
+   "field": "cumulative_pct",
+   "title": "Coverage curve: share of people beyond 30 min reached as hospitals are added, %",
+   "color": "#b8860b"
+  },
+  {
+   "id": "w-sites-region",
+   "layerId": "pl-sites-top",
+   "type": "bar",
+   "category": "region",
+   "aggregation": "sum",
+   "valueField": "new_people",
+   "title": "People reached by the chosen new hospitals, by region",
+   "color": "#b8860b"
+  },
+  {
+   "id": "w-exp-count",
+   "layerId": "pl-exposed-pick",
+   "type": "indicator",
+   "field": "count",
+   "indicatorAggregation": "count",
+   "suffix": " facilities",
+   "title": "Facilities exposed (App Controls)",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-exp-kind",
+   "layerId": "pl-exposed-pick",
+   "type": "pie",
+   "category": "kind",
+   "aggregation": "count",
+   "title": "Exposed facilities by type",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-exp-region",
+   "layerId": "pl-exposed-pick",
+   "type": "bar",
+   "category": "region",
+   "aggregation": "count",
+   "title": "Exposed facilities by region",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-double",
+   "layerId": "pl-double",
+   "type": "indicator",
+   "field": "people",
+   "indicatorAggregation": "sum",
+   "suffix": " people",
+   "title": "Far from a hospital (over 30 min) and in a flood or landslide zone",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-catch-box",
+   "layerId": "pl-catch",
+   "type": "box",
+   "field": "people",
+   "title": "People per hospital catchment",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-year",
+   "layerId": "pl-years-pick",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "ridi",
+   "title": "RIDI in the chosen year (illustrative)",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-scatter",
+   "layerId": "map-hosp-30",
+   "type": "scatter",
+   "xField": "hosp_30min_pct",
+   "yField": "ridi_2025",
+   "title": "RIDI 2025 (y) against people more than 30 min from a hospital, % (x)",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-island",
+   "layerId": "map-hosp-30",
+   "type": "selector",
+   "category": "island",
+   "multiple": true,
+   "title": "Island group",
+   "color": "#1d5bc6"
+  },
   {
    "id": "w-hosp",
    "layerId": "map-hosp-30",
@@ -7375,6 +9559,944 @@
   }
  ],
  "dashboardColumns": 2,
+ "appParameters": [
+  {
+   "id": "facility",
+   "type": "select",
+   "label": "Travel time to",
+   "options": [
+    {
+     "value": "hosp",
+     "label": "Hospital"
+    },
+    {
+     "value": "health",
+     "label": "Hospital or clinic"
+    },
+    {
+     "value": "school",
+     "label": "School"
+    },
+    {
+     "value": "town",
+     "label": "Town or city hall"
+    },
+    {
+     "value": "port",
+     "label": "Port"
+    },
+    {
+     "value": "airport",
+     "label": "Airport"
+    }
+   ],
+   "defaultValue": "hosp",
+   "value": "hosp"
+  },
+  {
+   "id": "minutes",
+   "type": "number",
+   "label": "More than",
+   "min": 15,
+   "max": 240,
+   "step": 15,
+   "unit": "min",
+   "defaultValue": 60,
+   "value": 60
+  },
+  {
+   "id": "region",
+   "type": "select",
+   "label": "Region",
+   "options": [
+    {
+     "value": "All",
+     "label": "All regions"
+    },
+    {
+     "value": "NCR",
+     "label": "NCR · National Capital Region"
+    },
+    {
+     "value": "R04A",
+     "label": "R04A · CALABARZON"
+    },
+    {
+     "value": "R03",
+     "label": "R03 · Central Luzon"
+    },
+    {
+     "value": "R07",
+     "label": "R07 · Central Visayas"
+    },
+    {
+     "value": "R11",
+     "label": "R11 · Davao Region"
+    },
+    {
+     "value": "R01",
+     "label": "R01 · Ilocos Region"
+    },
+    {
+     "value": "R06",
+     "label": "R06 · Western Visayas"
+    },
+    {
+     "value": "CAR",
+     "label": "CAR · Cordillera Administrative Region"
+    },
+    {
+     "value": "R10",
+     "label": "R10 · Northern Mindanao"
+    },
+    {
+     "value": "NIR",
+     "label": "NIR · Negros Island Region"
+    },
+    {
+     "value": "R02",
+     "label": "R02 · Cagayan Valley"
+    },
+    {
+     "value": "R12",
+     "label": "R12 · SOCCSKSARGEN"
+    },
+    {
+     "value": "R05",
+     "label": "R05 · Bicol Region"
+    },
+    {
+     "value": "R08",
+     "label": "R08 · Eastern Visayas"
+    },
+    {
+     "value": "MIM",
+     "label": "MIM · MIMAROPA Region"
+    },
+    {
+     "value": "R13",
+     "label": "R13 · Caraga"
+    },
+    {
+     "value": "R09",
+     "label": "R09 · Zamboanga Peninsula"
+    },
+    {
+     "value": "BARMM",
+     "label": "BARMM · Bangsamoro Autonomous Region in Muslim Mindanao"
+    }
+   ],
+   "defaultValue": "All",
+   "value": "All"
+  },
+  {
+   "id": "sites",
+   "type": "number",
+   "label": "New hospitals to build",
+   "min": 1,
+   "max": 40,
+   "step": 1,
+   "unit": "sites",
+   "defaultValue": 10,
+   "value": 10
+  },
+  {
+   "id": "radius",
+   "type": "number",
+   "label": "Straight-line radius around each new hospital",
+   "min": 5,
+   "max": 40,
+   "step": 5,
+   "unit": "km",
+   "defaultValue": 15,
+   "value": 15
+  },
+  {
+   "id": "hazard",
+   "type": "select",
+   "label": "Facilities exposed to",
+   "options": [
+    {
+     "value": "any",
+     "label": "Any of these hazards"
+    },
+    {
+     "value": "river",
+     "label": "River flood (100-year)"
+    },
+    {
+     "value": "coast",
+     "label": "Coastal flood (100-year)"
+    },
+    {
+     "value": "landslide",
+     "label": "Landslide (high)"
+    },
+    {
+     "value": "fault",
+     "label": "Active fault (2 km)"
+    }
+   ],
+   "defaultValue": "any",
+   "value": "any"
+  },
+  {
+   "id": "kind",
+   "type": "select",
+   "label": "Facility type",
+   "options": [
+    {
+     "value": "All",
+     "label": "All types"
+    },
+    {
+     "value": "Hospital",
+     "label": "Hospital"
+    },
+    {
+     "value": "Health centre",
+     "label": "Health centre"
+    },
+    {
+     "value": "School",
+     "label": "School"
+    },
+    {
+     "value": "Evacuation centre",
+     "label": "Evacuation centre"
+    },
+    {
+     "value": "Fire station",
+     "label": "Fire station"
+    },
+    {
+     "value": "Police station",
+     "label": "Police station"
+    },
+    {
+     "value": "Town or city hall",
+     "label": "Town or city hall"
+    }
+   ],
+   "defaultValue": "Hospital",
+   "value": "Hospital"
+  },
+  {
+   "id": "year",
+   "type": "number",
+   "label": "RIDI year",
+   "min": 2020,
+   "max": 2025,
+   "step": 1,
+   "unit": "",
+   "defaultValue": 2025,
+   "value": 2025
+  }
+ ],
+ "storymap": {
+  "settings": {
+   "title": "Far from care, in harm’s way",
+   "subtitle": "Hospital access, hazards and where to build next, Philippines",
+   "byline": "RIDI dashboard companion",
+   "footer": "Road and ferry travel at typical speeds over OpenStreetMap; population Kontur 2023; hazards from open global models. Not official statistics.",
+   "theme": "light",
+   "showMarkers": false,
+   "markerColor": "#0038a8",
+   "inset": true,
+   "insetPosition": "bottom-right"
+  },
+  "chapters": [
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-national",
+    "title": "16,177,520 people live more than 30 minutes from a hospital",
+    "alignment": "left",
+    "description": "<p>That is the trip by road and ferry, at typical speeds, to the nearest of 2,117 hospitals mapped in OpenStreetMap. Darker regions have a larger share of their people that far out.</p><p>441,102 people have no mapped road or ferry route to a hospital at all.</p>",
+    "location": {
+     "center": [
+      122,
+      11.8
+     ],
+     "zoom": 5.1,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 1,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-worst",
+    "title": "MIMAROPA Region: 36.8% beyond 30 minutes",
+    "alignment": "left",
+    "description": "<p>The region with the largest share. Each cell is about 5 km² of homes; the darker it is, the longer the trip. Black cells have no road or ferry route on the map.</p>",
+    "location": {
+     "center": [
+      119.81,
+      10.85
+     ],
+     "zoom": 5.8,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 1,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-bridges",
+    "title": "One bridge can cut a hospital trip",
+    "alignment": "right",
+    "description": "<p>Bridges on someone’s fastest route to a hospital, by the detour if each were closed. The one with the most at stake, Mabolo Road (R05), carries the hospital trips of 261,472 people.</p>",
+    "location": {
+     "center": [
+      123.18317,
+      13.61509
+     ],
+     "zoom": 10,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 1,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-double",
+    "title": "5,324,313 people are far from care and in a hazard zone",
+    "alignment": "left",
+    "description": "<p>They live more than 30 minutes from a hospital and in a 100-year flood zone or on high landslide susceptibility. When a typhoon or earthquake strikes, the road out is the first thing at risk.</p>",
+    "location": {
+     "center": [
+      122,
+      11.8
+     ],
+     "zoom": 5.1,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 0,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-catch",
+    "title": "Who each hospital serves",
+    "alignment": "right",
+    "description": "<p>Each cell goes to the hospital it reaches fastest. Big catchments mark hospitals carrying whole provinces; the points show the same load, darker for more people.</p>",
+    "location": {
+     "center": [
+      123.6,
+      10.6
+     ],
+     "zoom": 7,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 0,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-sites",
+    "title": "40 new hospitals would reach 1,875,894 more people",
+    "alignment": "left",
+    "description": "<p>Picked one at a time from 681 town and city halls beyond 30 minutes, each where it adds the most people. The first, Aroroy Municipal Hall, would bring 105,419 people within 30 minutes.</p><p>Change how many to build, and the radius drawn around them, under App Controls in the Layers panel.</p>",
+    "location": {
+     "center": [
+      123.399,
+      12.5125
+     ],
+     "zoom": 7.5,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 1,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-exposed",
+    "title": "Facilities built in harm’s way",
+    "alignment": "right",
+    "description": "<p>390 of 2,117 mapped hospitals sit in a flood zone, on high landslide susceptibility or within 2 km of an active fault, and 13,279 schools. Pick a hazard and facility type under App Controls.</p>",
+    "location": {
+     "center": [
+      121.03,
+      14.6
+     ],
+     "zoom": 9.5,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 0,
+      "duration": 800
+     }
+    ]
+   },
+   {
+    "image": "",
+    "hidden": false,
+    "rotateAnimation": false,
+    "onChapterExit": [],
+    "id": "ch-end",
+    "title": "Explore it yourself",
+    "alignment": "center",
+    "description": "<p>Close the story to use the map: the App Controls in the Layers panel drive the planning layers, and the charts are under Processing > Dashboard in the Analyst workspace.</p><p>Dashboard: <a href=\"https://bcmagtalas.github.io/ridi-executive-dashboard/\">bcmagtalas.github.io/ridi-executive-dashboard</a></p>",
+    "location": {
+     "center": [
+      122,
+      11.8
+     ],
+     "zoom": 5.1,
+     "pitch": 0,
+     "bearing": 0
+    },
+    "mapAnimation": "flyTo",
+    "durationSeconds": 3,
+    "onChapterEnter": [
+     {
+      "layerId": "map-hosp-30",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "tt-hosp",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "bridges-critical",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-double",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-catch",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-load",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-sites-top",
+      "opacity": 1,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-reach",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "pl-exposed-pick",
+      "opacity": 0,
+      "duration": 800
+     },
+     {
+      "layerId": "hospitals",
+      "opacity": 1,
+      "duration": 800
+     }
+    ]
+   }
+  ]
+ },
+ "plugins": {
+  "manifestUrls": [],
+  "activePluginIds": [
+   "maplibre-layer-control",
+   "maplibre-gl-basemap-control",
+   "maplibre-gl-swipe",
+   "geolibre-elevation-profile",
+   "maplibre-gl-esri-wayback",
+   "maplibre-gl-overture-maps",
+   "maplibre-h3-grid",
+   "maplibre-gl-graticule",
+   "maplibre-gl-annotations"
+  ],
+  "mapControlPositions": {
+   "maplibre-layer-control": "top-right",
+   "maplibre-gl-basemap-control": "top-right",
+   "maplibre-gl-swipe": "top-left",
+   "geolibre-elevation-profile": "top-left",
+   "maplibre-gl-esri-wayback": "top-left"
+  },
+  "settings": {
+   "maplibre-gl-swipe": {
+    "orientation": "vertical",
+    "position": 50,
+    "collapsed": true,
+    "active": false,
+    "leftLayers": [
+     "map-ridi"
+    ],
+    "rightLayers": [
+     "map-hosp-30"
+    ]
+   }
+  }
+ },
+ "models": [
+  {
+   "id": "m-hosp-flood",
+   "name": "Hospitals in a river flood zone, with a 2 km working area",
+   "steps": [
+    {
+     "id": "s1",
+     "toolId": "select-by-location",
+     "parameters": {
+      "layer": "hospitals",
+      "overlay": "hz-river",
+      "predicate": "intersects"
+     }
+    },
+    {
+     "id": "s2",
+     "toolId": "buffer",
+     "parameters": {
+      "distance": 2,
+      "units": "kilometers",
+      "side": "outside",
+      "dissolve": false
+     },
+     "inputParam": "layer"
+    }
+   ]
+  },
+  {
+   "id": "m-schools-near-sites",
+   "name": "Schools within 10 km of the chosen new hospitals",
+   "steps": [
+    {
+     "id": "s1",
+     "toolId": "buffer",
+     "parameters": {
+      "layer": "pl-sites-top",
+      "distance": 10,
+      "units": "kilometers",
+      "side": "outside",
+      "dissolve": true
+     }
+    },
+    {
+     "id": "s2",
+     "toolId": "select-by-location",
+     "parameters": {
+      "layer": "schools",
+      "predicate": "within"
+     },
+     "inputParam": "overlay"
+    }
+   ]
+  },
+  {
+   "id": "m-exposed-by-region",
+   "name": "Count exposed facilities in each region",
+   "steps": [
+    {
+     "id": "s1",
+     "toolId": "summarize-within",
+     "parameters": {
+      "layer": "map-hosp-30",
+      "overlay": "pl-exposed",
+      "field": "count",
+      "min_overlap_pct": 0
+     }
+    }
+   ]
+  }
+ ],
  "mapLayout": {
   "rows": 1,
   "cols": 1,
@@ -7435,16 +10557,20 @@
  "interaction": {
   "identify": "all",
   "controls": {
-   "search": true,
+   "search": false,
    "scale": true,
    "measure": {
+    "visible": true,
+    "collapsed": true
+   },
+   "minimap": {
     "visible": true,
     "collapsed": true
    }
   }
  },
  "metadata": {
-  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time with its legend; switch layers to see the others. Bar charts by region: switch the workspace (top bar) to Analyst, then Processing > Dashboard. Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.",
+  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time, with the new hospitals worth building numbered in gold. App Controls, at the top of the Layers panel, drive the Planning layers: travel time to any kind of facility beyond a chosen number of minutes, in one region or all; how many new hospitals to build and a radius around them; which facilities sit in which hazard zone; and the RIDI year. Story map (View menu) walks through the findings chapter by chapter. Charts that follow the controls: Analyst workspace, Processing > Dashboard. Saved models: Processing > Model builder. Regional analysis: one polygon per region with population, access, power and hazard figures, one layer each. Access, travel time and bridges: cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network, and the bridges whose closure costs hospital trips the most. Planning: hospital catchments and load, new hospital sites (greedy maximal coverage from town halls), facilities in hazard zones, and people both far from a hospital and in a hazard zone. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region; turn Atlas off for a national page.",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)",
