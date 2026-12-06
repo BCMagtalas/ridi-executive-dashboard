@@ -1,7 +1,7 @@
-import { mean } from '../lib/data'
+import { mean, pearson } from '../lib/data'
 import type { Dashboard } from '../lib/state'
 import { fmt, signed } from '../lib/format'
-import { Panel, Reading, Stat, StatStrip } from '../components/ui'
+import { MiniTable, Panel, Reading, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { ScatterPlot } from '../charts/ScatterPlot'
 
@@ -25,9 +25,18 @@ export function Positioning({ d, setRegion }: { d: Dashboard; setRegion: (c: str
     },
     { both: 0, econ: 0, social: 0, neither: 0 } as Record<keyof typeof QUADRANTS, number>,
   )
+  const r = pearson(
+    d.rows.map((x) => x.EIDI),
+    d.rows.map((x) => x.SIDI),
+  )
+  const strength = Math.abs(r) >= 0.8 ? 'strongly' : Math.abs(r) >= 0.5 ? 'moderately' : 'weakly'
+  const gap = sel.EIDI - sel.SIDI
+  const widest = [...d.rows].sort((a, b) => Math.abs(b.EIDI - b.SIDI) - Math.abs(a.EIDI - a.SIDI)).slice(0, 3)
+  // Quadrant cells laid out as on the plot: social-led top left, above on both top right
+  const grid: (keyof typeof QUADRANTS)[] = ['social', 'both', 'neither', 'econ']
 
   return (
-    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_300px]">
       <Figure
         label="Figure 7"
         title={`Economic against social infrastructure, ${d.year}`}
@@ -39,34 +48,35 @@ export function Positioning({ d, setRegion }: { d: Dashboard; setRegion: (c: str
       </Figure>
 
       <Panel title="Position" description={`${sel.code} within ${d.setLabel}`} className="lg:min-h-0 lg:overflow-y-auto">
-        <div className="flex flex-col gap-5">
-          <Stat size="lg" label={`${sel.code} position`} value={QUADRANTS[quadrant]} />
+        <div className="flex flex-col gap-4">
           <StatStrip cols={2}>
             <Stat label="EIDI" value={fmt(sel.EIDI)} note={`${signed(sel.EIDI - avgE)} vs ${fmt(avgE)}`} />
             <Stat label="SIDI" value={fmt(sel.SIDI)} note={`${signed(sel.SIDI - avgS)} vs ${fmt(avgS)}`} />
           </StatStrip>
           <Reading>
-            {sel.code} is{' '}
-            {quadrant === 'both'
-              ? 'above both averages'
-              : quadrant === 'econ'
-                ? 'above the economic average but below the social one'
-                : quadrant === 'social'
-                  ? 'above the social average but below the economic one'
-                  : 'below both averages'}{' '}
-            within {d.setLabel}.
+            <b>{QUADRANTS[quadrant]}.</b> {sel.code}&rsquo;s EIDI is <span className="num">{fmt(Math.abs(gap))}</span>{' '}
+            {gap >= 0 ? 'above' : 'below'} its SIDI. Across {d.setLabel} the two indices move {strength} together (r = <span className="num">{r.toFixed(2)}</span>).
           </Reading>
           <div>
-            <p className="mb-2 text-[13px] text-ink-2">Regions per quadrant</p>
-            <dl className="divide-y divide-line text-[13px]">
-              {(Object.keys(QUADRANTS) as (keyof typeof QUADRANTS)[]).map((q) => (
-                <div key={q} className="flex justify-between py-1.5">
-                  <dt className={q === quadrant ? 'text-ink' : 'text-ink-2'}>{QUADRANTS[q]}</dt>
-                  <dd className="num text-ink">{counts[q]}</dd>
+            <p className="mb-1.5 text-[13px] text-ink-2">Regions per quadrant</p>
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line ring-1 ring-line">
+              {grid.map((q) => (
+                <div key={q} className={q === quadrant ? 'bg-accent-soft px-3 py-2' : 'bg-card px-3 py-2'}>
+                  <p className="text-[11.5px] text-muted">{QUADRANTS[q]}</p>
+                  <p className={`num text-[15px] font-[550] ${q === quadrant ? 'text-ink' : 'text-ink-2'}`}>{counts[q]}</p>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
+          <MiniTable
+            caption="Largest gaps between EIDI and SIDI"
+            head={['Region', 'EIDI', 'SIDI', 'Gap']}
+            rows={widest.map((x) => ({
+              key: x.code,
+              strong: x.code === sel.code,
+              cells: [x.code, fmt(x.EIDI), fmt(x.SIDI), signed(x.EIDI - x.SIDI)],
+            }))}
+          />
         </div>
       </Panel>
     </div>

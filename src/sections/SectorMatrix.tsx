@@ -20,7 +20,7 @@ export function SectorMatrix({ d, setRegion }: { d: Dashboard; setRegion: (c: st
         label="Figure 8"
         title={`Sector scores by region, ${d.year}`}
         subtitle={`${d.set === 'National' ? 'All 18 regions' : `${d.set} regions`}, sector scores 0–1; select a column heading to sort, a row to change region`}
-        notes="# is the rank by RIDI within the comparison set. Classes: high 0.75 and above, moderate-high 0.60–0.74, moderate-low 0.45–0.59, low under 0.45."
+        notes="# is the rank by RIDI within the comparison set; the last row is the unweighted mean of the regions shown. Classes: high 0.75 and above, moderate-high 0.60–0.74, moderate-low 0.45–0.59, low under 0.45."
         className="lg:h-full"
         bodyClassName="h-[640px] lg:h-auto"
       >

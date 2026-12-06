@@ -116,7 +116,7 @@ export function Figure({
           <ExportMenu target={ref} meta={meta} vector={vector} />
         </div>
       </header>
-      <div className={cx('relative mx-5 mt-3 min-h-0', fixed ? 'flex-none' : 'flex-none lg:min-h-[240px] lg:flex-1', bodyClassName ?? 'h-[340px] lg:h-auto')}>{children}</div>
+      <div className={cx('relative mx-5 mt-3 min-h-0', fixed ? 'flex-none' : 'flex-none lg:min-h-[220px] lg:flex-1', bodyClassName ?? 'h-[340px] lg:h-auto')}>{children}</div>
       <figcaption className="px-5 pt-2.5 pb-4 text-[11px] leading-4 text-muted">
         {notes && (
           <p>

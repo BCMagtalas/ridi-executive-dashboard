@@ -283,3 +283,42 @@ export function LegendItem({ color, label, dashed, dot }: { color: string; label
     </span>
   )
 }
+
+/** Compact table for side panels: first column left, the rest right-aligned figures */
+export function MiniTable({
+  caption,
+  head,
+  rows,
+}: {
+  caption?: ReactNode
+  head: ReactNode[]
+  rows: { key: string; cells: ReactNode[]; strong?: boolean }[]
+}) {
+  return (
+    <div>
+      {caption && <p className="mb-1 text-[13px] text-ink-2">{caption}</p>}
+      <table className="w-full border-collapse text-[12.5px]">
+        <thead>
+          <tr className="border-b border-line text-[11.5px] text-muted">
+            {head.map((h, i) => (
+              <th key={i} scope="col" className={cx('pb-1 font-normal', i === 0 ? 'text-left' : 'pl-2 text-right')}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.key} className={cx('border-b border-line last:border-0', r.strong ? 'bg-accent-soft font-[550] text-ink' : 'text-ink-2')}>
+              {r.cells.map((c, i) => (
+                <td key={i} className={cx('py-1', i === 0 ? 'text-left' : 'num pl-2 text-right whitespace-nowrap')}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

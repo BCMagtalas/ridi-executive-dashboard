@@ -1,8 +1,8 @@
-import { PANEL, metricLabel, metricValue, mean, seriesFor, type MetricChoice } from '../lib/data'
+import { PANEL, metricLabel, metricValue, mean, rankOf, seriesFor, type MetricChoice } from '../lib/data'
 import type { Dashboard } from '../lib/state'
 import { fmt, signed } from '../lib/format'
 import { MetricPicker } from '../components/MetricPicker'
-import { Delta, Panel, Reading, Stat, StatStrip } from '../components/ui'
+import { Delta, MiniTable, Panel, Reading, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { LinePlot } from '../charts/LinePlot'
 import { C } from '../charts/theme'
@@ -36,9 +36,16 @@ export function Trajectory({ d, metric, setMetric }: { d: Dashboard; metric: Met
         ? 'Rising, with dips'
         : 'Lower than in 2020'
 
+  // Rank within the comparison set in each year, and how the gap to the national average moved
+  const inSet = (year: number) => PANEL.filter((r) => r.year === year && (d.set === 'National' || r.island === d.set))
+  const ranks = upTo.map((p) => rankOf(inSet(p.year), sel.code, (r) => metricValue(r, metric)))
+  const setSize = inSet(d.year).length
+  const gapThen = first.selected - first.national
+  const gapMove = Math.abs(vsNational) - Math.abs(gapThen)
+  const gapTrend = upTo.length < 2 ? '' : Math.abs(gapMove) < 0.005 ? 'held steady' : (vsNational >= 0) === (gapThen >= 0) ? (gapMove > 0 ? 'widened' : 'narrowed') : 'changed sides'
 
   return (
-    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_300px]">
       <Figure
         label="Figure 4"
         title={`${label}, ${sel.name}, 2020–2025`}
@@ -59,17 +66,31 @@ export function Trajectory({ d, metric, setMetric }: { d: Dashboard; metric: Met
         />
       </Figure>
 
-      <Panel title="Key figures" description={`${sel.code}, ${label}`} className="lg:min-h-0 lg:overflow-y-auto">
-        <div className="flex flex-col gap-5">
-          <Stat size="lg" label={`${d.year} score`} value={fmt(now.selected)} note={label} />
+      <Panel title="Key figures" description={`${sel.code}, ${label}, against ${d.setLabel}`} className="lg:min-h-0 lg:overflow-y-auto">
+        <div className="flex flex-col gap-4">
           <StatStrip cols={2}>
+            <Stat label={`${d.year} score`} value={fmt(now.selected)} note={trend} />
+            <Stat label="Rank" value={`#${ranks[ranks.length - 1]} of ${setSize}`} note={upTo.length > 1 ? `#${ranks[0]} in ${first.year}` : 'Base year'} />
             <Stat label={prev ? `Since ${prev.year}` : 'Change'} value={prev ? <Delta value={yoy} /> : '—'} />
-            <Stat label={`Since ${first.year}`} value={upTo.length > 1 ? <Delta value={total} /> : '—'} />
+            <Stat label={`Since ${first.year}`} value={upTo.length > 1 ? <Delta value={total} /> : '—'} note={upTo.length > 2 ? `${signed(total / (upTo.length - 1))} a year` : undefined} />
           </StatStrip>
-          <Stat label="Trend" value={trend} note="Year-to-year movement up to the selected year" />
+          <MiniTable
+            caption="Year by year"
+            head={['Year', 'Score', 'Change', 'Rank']}
+            rows={upTo.map((p, i) => ({
+              key: String(p.year),
+              strong: p.year === d.year,
+              cells: [p.year, fmt(p.selected), i ? signed(p.selected - upTo[i - 1].selected) : '—', `#${ranks[i]}`],
+            }))}
+          />
           <Reading>
-            {sel.code} {label} {prev ? <>moved {signed(yoy)} from {prev.year} to {d.year}</> : <>stood at {fmt(now.selected)} in {d.year}</>}{' '}
-            and is {vsNational >= 0 ? 'above' : 'below'} the national average by <span className="num">{fmt(Math.abs(vsNational))}</span>.
+            {sel.code} is {vsNational >= 0 ? 'above' : 'below'} the national average by <b className="num">{fmt(Math.abs(vsNational))}</b>
+            {gapTrend && (
+              <>
+                ; the gap has {gapTrend} since {first.year}, when it was <span className="num">{signed(gapThen)}</span>
+              </>
+            )}
+            .
           </Reading>
         </div>
       </Panel>

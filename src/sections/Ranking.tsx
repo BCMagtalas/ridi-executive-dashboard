@@ -1,8 +1,8 @@
-import { metricLabel, metricValue, mean, type MetricChoice } from '../lib/data'
+import { median, metricLabel, metricValue, mean, type MetricChoice } from '../lib/data'
 import type { Dashboard } from '../lib/state'
-import { fmt } from '../lib/format'
+import { fmt, signed } from '../lib/format'
 import { MetricPicker } from '../components/MetricPicker'
-import { ChartTooltipBox, Delta, Panel, Reading, Stat, StatStrip } from '../components/ui'
+import { ChartTooltipBox, Delta, MiniTable, Panel, Reading, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { BarList } from '../charts/BarList'
 import { C } from '../charts/theme'
@@ -24,9 +24,14 @@ export function Ranking({
   const pos = ranked.findIndex((x) => x.r.code === d.selected.code)
   const self = ranked[pos]
   const leader = ranked[0]
+  const med = median(ranked.map((x) => x.v))
+  const aboveAvg = ranked.filter((x) => x.v >= avg).length
+  // The regions just above and below: the nearest competition
+  const lo = Math.max(0, Math.min(pos - 2, ranked.length - 5))
+  const near = ranked.slice(lo, lo + 5)
 
   return (
-    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_300px]">
       <Figure
         label="Figure 6"
         title={`Regions ranked by ${label}, ${d.year}`}
@@ -63,20 +68,30 @@ export function Ranking({
       </Figure>
 
       <Panel title="Key figures" description={`${d.selected.code} on ${label}`} className="lg:min-h-0 lg:overflow-y-auto">
-        <div className="flex flex-col gap-5">
-          <Stat size="lg" label="Rank" value={`#${pos + 1}`} note={`of ${ranked.length} regions`} />
+        <div className="flex flex-col gap-4">
           <StatStrip cols={2}>
-            <Stat label="Behind leader" value={pos === 0 ? '—' : fmt(leader.v - self.v)} note={pos === 0 ? `${self.r.code} leads` : `Leader ${leader.r.code}`} />
-            <Stat label="Against average" value={<Delta quiet value={self.v - avg} />} />
+            <Stat label="Rank" value={`#${pos + 1} of ${ranked.length}`} note={pos === 0 ? `${self.r.code} leads` : `${fmt(leader.v - self.v)} behind ${leader.r.code}`} />
+            <Stat label="Against average" value={<Delta quiet value={self.v - avg} />} note={`Average ${fmt(avg)}`} />
+            <Stat label="Median" value={fmt(med)} note={`${aboveAvg} of ${ranked.length} above average`} />
+            <Stat label="Range" value={fmt(leader.v - ranked[ranked.length - 1].v)} note={`${leader.r.code} minus ${ranked[ranked.length - 1].r.code}`} />
           </StatStrip>
-          <Stat
-            label="Spread of top ten"
-            value={fmt(leader.v - ranked[Math.min(9, ranked.length - 1)].v)}
-            note={`#1 minus #${Math.min(10, ranked.length)}`}
+          <MiniTable
+            caption="Nearest in the ranking"
+            head={['Region', 'Rank', 'Score', `vs ${d.selected.code}`]}
+            rows={near.map((x, i) => ({
+              key: x.r.code,
+              strong: x.r.code === d.selected.code,
+              cells: [x.r.code, `#${lo + i + 1}`, fmt(x.v), x.r.code === d.selected.code ? '—' : signed(x.v - self.v)],
+            }))}
           />
           <Reading>
             {d.selected.code} ranks #{pos + 1} of {ranked.length} on {label} and is {self.v >= avg ? 'above' : 'below'} the comparison average by{' '}
-            <span className="num">{fmt(Math.abs(self.v - avg))}</span>.
+            <span className="num">{fmt(Math.abs(self.v - avg))}</span>.{' '}
+            {pos > 0 && (
+              <>
+                Closing <span className="num">{fmt(ranked[pos - 1].v - self.v)}</span> would pass {ranked[pos - 1].r.code}.
+              </>
+            )}
           </Reading>
         </div>
       </Panel>

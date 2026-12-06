@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { DIMENSIONS, INDEXES, SECTORS, dimensionScore, mean, type IndexKey, type RegionYear, type SectorKey } from '../lib/data'
+import { DIMENSIONS, INDEXES, SECTORS, dimensionScore, mean, rankOf, type IndexKey, type RegionYear, type SectorKey } from '../lib/data'
 import type { Dashboard } from '../lib/state'
 import { fmt, lc } from '../lib/format'
-import { Panel, Reading, Segmented, Select, Stat, StatStrip } from '../components/ui'
+import { MiniTable, Panel, Reading, Segmented, Select, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { DotPlot, type DotSeries } from '../charts/DotPlot'
 import { C } from '../charts/theme'
@@ -53,6 +53,9 @@ export function Radar({ d }: { d: Dashboard }) {
     return { label: a.label, selected: s0, avg, peerVals, gapAvg: s0 - avg, gapPeers: peerAvg == null ? null : s0 - peerAvg }
   })
 
+  const rowRanks = axes.map((a) => rankOf(d.rows, sel.code, a.score))
+  const leaders = axes.map((a) => d.rows.reduce((best, r) => (a.score(r) > a.score(best) ? r : best)))
+  const aboveCount = tableRows.filter((r) => r.gapAvg >= 0).length
   const scores = tableRows.map((r) => r.selected)
   const best = tableRows[scores.indexOf(Math.max(...scores))]
   const worst = tableRows[scores.indexOf(Math.min(...scores))]
@@ -74,7 +77,7 @@ export function Radar({ d }: { d: Dashboard }) {
   const scopeName = scope === 'All' ? `all ${index} sectors` : SECTORS.find((s) => s.key === scope)!.name.toLowerCase()
 
   return (
-    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_320px]">
       <Figure
         label="Figure 5"
         title={`${view === 'sector' ? 'Sector' : 'Dimension'} profile, ${sel.name}, ${d.year}`}
@@ -116,7 +119,7 @@ export function Radar({ d }: { d: Dashboard }) {
       </Figure>
 
       <Panel title="Reading" description={peers.length ? `Against ${peers.map((p) => p.code).join(' and ')}` : `Against ${d.setLabel}`} className="lg:min-h-0 lg:overflow-y-auto">
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           <Reading>
             {peers.length ? (
               <>
@@ -131,17 +134,24 @@ export function Radar({ d }: { d: Dashboard }) {
             )}
           </Reading>
           <StatStrip cols={2}>
-            <Stat label="Strongest" value={best.label} note={fmt(best.selected)} />
-            <Stat label="Weakest" value={worst.label} note={fmt(worst.selected)} />
             <Stat label="Profile" value={balance} note={`Spread ${fmt(spread)}`} />
-            <Stat label="Mean of rows" value={fmt(mean(scores))} note={`Average ${fmt(mean(tableRows.map((r) => r.avg)))}`} />
+            <Stat label="Above average" value={`${aboveCount} of ${tableRows.length}`} note={`Mean ${fmt(mean(scores))}`} />
           </StatStrip>
+          <MiniTable
+            caption={`Rank of ${d.rows.length} in each ${view === 'sector' ? 'sector' : 'dimension'}`}
+            head={[view === 'sector' ? 'Sector' : 'Dimension', 'Rank', 'Leader', 'Behind']}
+            rows={tableRows.map((r, i) => ({
+              key: r.label,
+              strong: r.label === worst.label,
+              cells: [r.label, `#${rowRanks[i]}`, leaders[i].code, rowRanks[i] === 1 ? '—' : fmt(axes[i].score(leaders[i]) - r.selected)],
+            }))}
+          />
           {compare === 'similar' && (
             <p className="text-[12px] leading-4 text-muted">
               Peers are the two regions in the comparison set with the RIDI closest to {sel.code} in {d.year}.
             </p>
           )}
-          <p className="text-[12px] leading-4 text-muted">Gaps are signals for review, not verdicts.</p>
+          <p className="text-[12px] leading-4 text-muted">Behind is the distance to the leading region in each row; the highlighted row is the one to inspect.</p>
         </div>
       </Panel>
     </div>

@@ -1,4 +1,4 @@
-import { SECTORS, scoreBand, type RegionYear, type SectorKey } from '../lib/data'
+import { SECTORS, mean, scoreBand, type RegionYear, type SectorKey } from '../lib/data'
 import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { PlotHost, SwatchMark, TipLayer } from './kit'
@@ -40,7 +40,7 @@ export function Heatmap({
         const legendY = 8
         const headY = 40
         const top = 52
-        const rh = Math.max(16, (h - top) / rows.length)
+        const rh = Math.max(16, (h - top) / (rows.length + 1))
         const rankW = 26
         const codeW = Math.max(...rows.map((r) => textWidth(r.code, 11.5, 600))) + 10
         const cellMin = 44
@@ -80,7 +80,7 @@ export function Heatmap({
         let lx = 0
         return (
           <>
-            <svg data-plot width={w} height={top + rh * rows.length} role="img" aria-label="Sector scores by region">
+            <svg data-plot width={w} height={top + rh * (rows.length + 1)} role="img" aria-label="Sector scores by region">
               <text x={0} y={legendY} dominantBaseline="central" {...txt(11.5, INK_2)}>
                 Sector score
               </text>
@@ -161,6 +161,28 @@ export function Heatmap({
                   </g>
                 )
               })}
+
+              {/* Column means of the regions shown */}
+              {(() => {
+                const y0 = top + rh * rows.length
+                const yc = y0 + rh / 2
+                return (
+                  <g>
+                    <line x1={0} x2={w} y1={y0} y2={y0} stroke={AXIS} />
+                    <text x={rankW} y={yc} dominantBaseline="central" {...txt(12, INK, 550)}>
+                      Average
+                    </text>
+                    <text x={ridiX + ridiW} y={yc} textAnchor="end" dominantBaseline="central" {...txt(12, INK, 550)}>
+                      {fmt(mean(rows.map((r) => r.RIDI)))}
+                    </text>
+                    {SECTORS.map((s, k) => (
+                      <text key={s.key} x={gx + cw * (k + 0.5)} y={yc} textAnchor="middle" dominantBaseline="central" {...txt(11.5, INK, 550)}>
+                        {mean(rows.map((r) => r[s.key])).toFixed(2)}
+                      </text>
+                    ))}
+                  </g>
+                )
+              })()}
             </svg>
             <TipLayer tip={tip} width={w} height={h} />
           </>

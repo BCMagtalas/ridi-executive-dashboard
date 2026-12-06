@@ -222,3 +222,28 @@ export const mean = (values: number[]) => (values.length ? values.reduce((a, b) 
 
 export const scoreBand = (v: number) =>
   v >= 0.75 ? 'High' : v >= 0.6 ? 'Moderate-high' : v >= 0.45 ? 'Moderate-low' : 'Low'
+
+export const median = (values: number[]) => {
+  const s = [...values].sort((a, b) => a - b)
+  const m = Math.floor(s.length / 2)
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+}
+
+/** Pearson correlation of two equal-length series */
+export function pearson(xs: number[], ys: number[]) {
+  const mx = mean(xs)
+  const my = mean(ys)
+  let sxy = 0
+  let sxx = 0
+  let syy = 0
+  xs.forEach((x, i) => {
+    sxy += (x - mx) * (ys[i] - my)
+    sxx += (x - mx) ** 2
+    syy += (ys[i] - my) ** 2
+  })
+  return sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0
+}
+
+/** Rank (1 = highest) of one region among rows, by any score */
+export const rankOf = (rows: RegionYear[], code: string, score: (r: RegionYear) => number) =>
+  [...rows].sort((a, b) => score(b) - score(a)).findIndex((r) => r.code === code) + 1
