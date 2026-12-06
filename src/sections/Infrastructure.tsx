@@ -9,6 +9,8 @@ import { AccessTab } from '../components/infra/AccessTab'
 import { ProjectsTab } from '../components/infra/ProjectsTab'
 import { OutlookTab } from '../components/infra/OutlookTab'
 import { CompareTab } from '../components/infra/CompareTab'
+import { RiskTab } from '../components/infra/RiskTab'
+import { HAZARD_CORNERS, hazard, hazardUrl, loadFaults, type HazardId } from '../lib/hazards'
 import { EMPTY_CHAT, type Chat } from '../lib/chat'
 // The assistant brings the Anthropic SDK; load it only when its tab opens
 const AssistantTab = lazy(() => import('../components/infra/AssistantTab').then((m) => ({ default: m.AssistantTab })))
@@ -24,10 +26,11 @@ import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../l
 import type { FeatureCollection } from 'geojson'
 
 const nf = new Intl.NumberFormat('en-US')
-type Tab = 'layers' | 'access' | 'projects' | 'outlook' | 'compare' | 'ask'
+type Tab = 'layers' | 'access' | 'risk' | 'projects' | 'outlook' | 'compare' | 'ask'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'layers', label: 'Layers' },
   { id: 'access', label: 'Access' },
+  { id: 'risk', label: 'Risk' },
   { id: 'projects', label: 'Projects' },
   { id: 'outlook', label: 'Outlook' },
   { id: 'compare', label: 'Compare' },
@@ -54,9 +57,33 @@ function AccessLegend({ threshold }: { threshold: number }) {
   )
 }
 
+function HazardLegend({ id }: { id: HazardId }) {
+  const h = hazard(id)
+  return (
+    <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
+      <p className="mb-1 font-[550] text-ink">{h.what.replace(/ \(.*\)$/, '')}</p>
+      {h.classes.map((c, i) => ({ c, color: h.colors[i] }))
+        .reverse()
+        .map(({ c, color }) => (
+          <p key={c} className="flex items-center gap-1.5 leading-4">
+            {id === 'fault' ? <span className="inline-block w-3.5 border-t-2" style={{ borderColor: color }} /> : <span className="inline-block h-2.5 w-3.5 rounded-[2px]" style={{ background: color }} />}
+            {c}
+          </p>
+        ))}
+    </div>
+  )
+}
+
 export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: string) => void }) {
   const [tab, setTab] = useState<Tab>('layers')
   const [chat, setChat] = useState<Chat>(EMPTY_CHAT)
+  const [hazardId, setHazardId] = useState<HazardId>('river')
+  const [faults, setFaults] = useState<FeatureCollection | null>(null)
+  useEffect(() => {
+    if (tab !== 'risk' || hazardId !== 'fault' || faults) return
+    loadFaults().then((f) => setFaults(f.fc))
+  }, [tab, hazardId, faults])
+  const raster = useMemo(() => (tab === 'risk' && hazardId !== 'fault' ? { url: hazardUrl(hazardId), corners: HAZARD_CORNERS, opacity: 0.72 } : null), [tab, hazardId])
   const [visible, setVisible] = useState<Record<string, boolean>>(() => Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, l.on])))
   const [population, setPopulation] = useState(false)
   const [heat, setHeat] = useState<string | null>(null)
@@ -225,6 +252,14 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         paint: { 'text-color': '#fff' },
       })
     }
+    if (tab === 'risk' && hazardId === 'fault' && faults)
+      out.push({
+        id: 'faults',
+        data: faults,
+        type: 'line',
+        paint: { 'line-color': hazard('fault').colors[0], 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.2, 10, 2.5] },
+        tip: (p) => <ChartTooltipBox title={String(p.name || 'Active fault')} rows={p.slip ? [{ label: 'Slip', value: String(p.slip) }] : []} />,
+      })
     const saved = pipeline.filter((p) => p.id !== draft?.id && p.coords.length)
     const fc = (ps: Project[], geom: 'point' | 'line'): FeatureCollection => ({
       type: 'FeatureCollection',
@@ -273,7 +308,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     return out
     // tOf reads thresholdFor
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, access, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion])
+  }, [tab, access, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults])
   // In access mode the map shows only the facilities being measured, over major roads for context
   const mapVisible = useMemo(
     () => (tab === 'access' ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, accessTarget(targetId).layers.includes(l.id) || (l.id === 'roads' && !!visible.roads)])) : visible),
@@ -317,8 +352,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_380px]">
       <Figure
         label="Map 1"
-        title={tab === 'access' ? `Distance to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        title={tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `Distance to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
+        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <a
             href={GEOLIBRE_URL}
@@ -331,7 +366,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           </a>
         }
         notes="Shows what volunteers have mapped, not an official inventory; coverage differs by region, so a gap can mean unmapped as well as absent. Distances are straight-line. Regions outside the comparison set are greyed."
-        source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; solar and wind resource: Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP) and Global Wind Atlas 3.0 (DTU, World Bank/ESMAP), CC BY 4.0; basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
+        source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; solar and wind resource: Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP) and Global Wind Atlas 3.0 (DTU, World Bank/ESMAP), CC BY 4.0; hazards: Aqueduct Floods (WRI, CC BY 4.0), NASA Global Landslide Susceptibility, STORM typhoon wind (Bloemendaal et al., CC0), GEM Global Active Faults (CC BY-SA 4.0); basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
         bodyClassName="h-[460px] lg:h-auto"
         vector={false}
       >
@@ -344,6 +379,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           also={tab === 'compare' ? others : NO_CODES}
           clickMode={tab === 'projects' && placing}
           onMapClick={onMapClick}
+          raster={raster}
           selected={sel.code}
           inSet={codes}
           onSelect={setRegion}
@@ -354,6 +390,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           <MapSearch onFacility={onSearch} onRegion={setRegion} />
           {picked && <FeatureCard key={`${picked.layer.id}${picked.lon}${picked.lat}`} pick={picked} onClose={() => setPicked(null)} onZoom={() => fly(picked.lon, picked.lat, 15)} />}
           {tab === 'access' && <AccessLegend threshold={threshold} />}
+          {tab === 'risk' && <HazardLegend id={hazardId} />}
           {population && tab === 'layers' && (
             <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
               <p className="mb-1 font-[550] text-ink">People per km², {POP_YEAR}</p>
@@ -386,7 +423,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         className="flex min-h-0 flex-col"
         bodyClassName="flex min-h-0 flex-1 flex-col gap-2.5 pt-2"
       >
-        <div role="tablist" aria-label="Planning tools" className="-mx-1 flex gap-4 border-b border-line px-1">
+        <div role="tablist" aria-label="Planning tools" className="-mx-1 flex gap-3.5 border-b border-line px-1">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -421,6 +458,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             onAdopt={onAdopt}
           />
         )}
+        {tab === 'risk' && <RiskTab d={d} hazardId={hazardId} setHazardId={setHazardId} setRegion={setRegion} />}
         {tab === 'compare' && <CompareTab d={d} others={others} setOthers={setOthers} />}
         {tab === 'ask' && (
           <Suspense fallback={<p className="text-[12px] text-muted">Loading…</p>}>

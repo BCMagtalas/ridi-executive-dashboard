@@ -79,6 +79,7 @@ export function InfraMap({
   also = [],
   clickMode,
   onMapClick,
+  raster = null,
   children,
 }: {
   visible: Record<string, boolean>
@@ -99,6 +100,8 @@ export function InfraMap({
   /** When set, clicks go to onMapClick instead of picking features */
   clickMode?: boolean
   onMapClick?: (lon: number, lat: number) => void
+  /** An image over the land, such as a hazard map: its URL and corners (north-west first) */
+  raster?: { url: string; corners: [number, number][]; opacity?: number } | null
   children?: ReactNode
 }) {
   const box = useRef<HTMLDivElement>(null)
@@ -332,6 +335,20 @@ export function InfraMap({
       )
     }
   }, [population, ready, track])
+
+  // A raster image under the overlays, drawn cell by cell so its classes stay crisp
+  const rasterKey = raster ? `${raster.url}|${raster.opacity ?? 0.75}` : ''
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (map.getLayer('raster')) map.removeLayer('raster')
+    if (map.getSource('raster')) map.removeSource('raster')
+    if (!raster) return
+    map.addSource('raster', { type: 'image', url: raster.url, coordinates: raster.corners as never })
+    map.addLayer({ id: 'raster', type: 'raster', source: 'raster', paint: { 'raster-opacity': raster.opacity ?? 0.75, 'raster-resampling': 'nearest', 'raster-fade-duration': 0 } }, 'anchor-lines')
+    // the key holds everything about the raster that changes the map
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rasterKey, ready])
 
   // Overlays from the planning tools
   const shown = useRef(new Set<string>())

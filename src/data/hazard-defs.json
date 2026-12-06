@@ -1,0 +1,62 @@
+{
+ "grid": { "x0": 13013000, "y0": 501000, "x1": 14104000, "y1": 2416000, "res": 1000 },
+ "faultKm": 2,
+ "layers": ["hospitals", "health_centres", "schools", "universities", "power_plants", "substations", "power_lines", "roads", "rail", "airports", "ports", "water_works", "telecom"],
+ "hazards": [
+  {
+   "id": "river",
+   "label": "River flood",
+   "short": "river flooding",
+   "what": "Flood depth in a 100-year river flood",
+   "exposed": "where a 100-year river flood reaches 0.5 m or more",
+   "breaks": [0.1, 0.5, 1.5],
+   "classes": ["0.1 to 0.5 m", "0.5 to 1.5 m", "1.5 m or more"],
+   "colors": ["#b9d3ee", "#5b93cf", "#1f4e8c"],
+   "from": 2
+  },
+  {
+   "id": "coast",
+   "label": "Coastal flood",
+   "short": "coastal flooding",
+   "what": "Flood depth in a 100-year coastal flood (storm surge and high tide)",
+   "exposed": "where a 100-year coastal flood reaches 0.5 m or more",
+   "breaks": [0.1, 0.5, 1.5],
+   "classes": ["0.1 to 0.5 m", "0.5 to 1.5 m", "1.5 m or more"],
+   "colors": ["#b3e0da", "#3fa69a", "#0f5f57"],
+   "from": 2
+  },
+  {
+   "id": "landslide",
+   "label": "Landslide",
+   "short": "landslides",
+   "what": "Landslide susceptibility",
+   "exposed": "on land of high or very high landslide susceptibility",
+   "breaks": [3, 4, 5],
+   "classes": ["Moderate", "High", "Very high"],
+   "colors": ["#f3cf9f", "#d98a3a", "#8f4a12"],
+   "from": 2
+  },
+  {
+   "id": "wind",
+   "label": "Typhoon wind",
+   "short": "typhoon wind",
+   "what": "Strongest typhoon wind expected once in 100 years (10-minute sustained)",
+   "exposed": "where the 100-year typhoon wind reaches 160 km/h or more",
+   "breaks": [33.3, 38.9, 44.4],
+   "classes": ["120 to 140 km/h", "140 to 160 km/h", "160 km/h or more"],
+   "colors": ["#d9cff0", "#9a83cf", "#5b3e9c"],
+   "from": 3
+  },
+  {
+   "id": "fault",
+   "label": "Active fault",
+   "short": "active faults",
+   "what": "Mapped active faults",
+   "exposed": "within 2 km of a mapped active fault",
+   "breaks": [],
+   "classes": ["Active fault"],
+   "colors": ["#a3271f"],
+   "from": 1
+  }
+ ]
+}

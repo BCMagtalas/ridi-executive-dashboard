@@ -4,6 +4,7 @@ import { cx } from '../../lib/cx'
 import type { Dashboard } from '../../lib/state'
 import { INDEXES, PANEL, REGIONS, mean } from '../../lib/data'
 import { accessTarget, computeAccess, fmtPeople, summarise } from '../../lib/access'
+import { HAZARDS, exposedShare, regionHazards } from '../../lib/hazards'
 import { POWER, RESOURCE, installed, mwPer100k, nationalInstalled, pipelineBy, regionPower, renewableShare } from '../../lib/power'
 import { INFRA_LAYERS, NATIONAL_GROWTH, NATIONAL_POP, densityFmt, infraArea, infraTotal, perCapita, regionGrowth, regionPop } from '../../lib/infra'
 
@@ -81,6 +82,25 @@ export function CompareTab({ d, others, setOthers }: { d: Dashboard; others: str
           value: (c: string | null) =>
             c ? pipelineBy(regionPower(c).committed, 2030) / (regionPop(c) / 1e5) : Object.keys(POWER.regions).reduce((a, r) => a + pipelineBy(regionPower(r).committed, 2030), 0) / (NATIONAL_POP / 1e5),
           fmt: (v: number) => Math.round(v).toLocaleString('en-US'),
+        },
+      ],
+    },
+    {
+      title: 'Hazards, people exposed',
+      rows: [
+        ...HAZARDS.filter((h) => h.id !== 'wind').map((h) => ({
+          label: h.label,
+          title: `Share of people living ${h.exposed}`,
+          better: 'low' as const,
+          value: (c: string | null) => exposedShare(c ?? 'PH', h.id),
+          fmt: pct,
+        })),
+        {
+          label: 'Typhoon wind, 100-year',
+          title: 'Strongest typhoon wind expected once in 100 years, averaged over where people live (STORM, 10-minute sustained)',
+          better: 'low' as const,
+          value: (c: string | null) => regionHazards(c ?? 'PH').windMean * 3.6,
+          fmt: (v: number) => `${Math.round(v)} km/h`,
         },
       ],
     },

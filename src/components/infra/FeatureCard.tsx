@@ -4,6 +4,7 @@ import type { Pick } from '../InfraMap'
 import { INFRA_LAYERS } from '../../lib/infra'
 import { km, loadPoints, loadPopulation, peopleWithin } from '../../lib/infraData'
 import { regionByCode } from '../../lib/data'
+import { HazardCheck } from './HazardCheck'
 
 const nf = new Intl.NumberFormat('en-US')
 const CONTEXT = ['hospitals', 'health_centres', 'schools', 'ports', 'airports']
@@ -59,7 +60,7 @@ export function FeatureCard({ pick, onClose, onZoom }: { pick: Pick; onClose: ()
   rows.push(['Location', `${pick.lat.toFixed(4)}°N, ${pick.lon.toFixed(4)}°E`])
 
   return (
-    <div data-export-ignore className="absolute top-12 left-2.5 z-10 w-[min(300px,calc(100%-70px))] rounded-lg bg-card p-3 text-[12px] shadow-pop">
+    <div data-export-ignore className="absolute top-12 left-2.5 z-20 max-h-[calc(100%-3.75rem)] w-[min(300px,calc(100%-70px))] overflow-y-auto overscroll-contain rounded-lg bg-card p-3 text-[12px] shadow-pop">
       <div className="flex items-start gap-2">
         <span aria-hidden className="mt-1 size-2.5 shrink-0 rounded-full" style={{ background: pick.layer.color }} />
         <div className="min-w-0 flex-1">
@@ -98,6 +99,10 @@ export function FeatureCard({ pick, onClose, onZoom }: { pick: Pick; onClose: ()
           ))}
         </dl>
       )}
+      <p className="mt-2.5 border-t border-line pt-2 text-[11.5px] text-muted">Hazards here, open global maps</p>
+      <div className="mt-1">
+        <HazardCheck coords={[[pick.lon, pick.lat]]} />
+      </div>
     </div>
   )
 }

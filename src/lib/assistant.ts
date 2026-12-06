@@ -4,6 +4,7 @@ import { ACCESS_TARGETS, accessTarget, computeAccess, equity, gaps, suggestSites
 import { INFRA_LAYERS, NATIONAL_POP, infraArea, infraRegion, infraTotal, perCapita, regionGrowth, regionPop } from './infra'
 import { facilitiesNeeded, popAt, trend } from './outlook'
 import { lengthKm, projectKind, type Impact, type Project } from './projects'
+import { HAZARDS, HAZARDHUNTER_URL, HAZARD_LAYERS, describeHazards, exposedShare, hazardsAt, isExposed, regionHazards } from './hazards'
 import { FUEL_LABEL, POWER, RESOURCE, installed, mwPer100k, regionPower, renewableShare } from './power'
 
 /*
@@ -56,6 +57,7 @@ What the data is, and its limits, which you state when they bear on an answer:
 - Generating capacity (the power tool) comes from the Department of Energy's official lists of plants and projects; plant points on the map are from OpenStreetMap, and 133 of 265 carry DOE capacity by name match.
 - Infrastructure is what OpenStreetMap volunteers have mapped (extract of 5 December 2026), not an official inventory; coverage varies by region, so a low count can mean unmapped as well as absent. Facility counts are not capacities (no beds or classrooms); for power, use the DOE capacity from the power tool.
 - Population is the Kontur 2023 grid (H3 cells of about 5 km²); growth is each region's 2022–2025 rate.
+- Hazards (the hazards tool) come from open global models on a 1 km grid: Aqueduct river and coastal floods (100-year), NASA landslide susceptibility, STORM typhoon wind (100-year, 10-minute sustained) and GEM active faults. They show likely exposure, not what will happen at a site; for a site decision, point to HazardHunterPH, the government's tool with the PHIVOLCS, MGB and PAGASA maps.
 - Distances are straight-line, which understates travel across water and mountains.
 - The RIDI, EIDI and SIDI index scores in this prototype are an illustrative panel, not official statistics; treat trends in them as illustrative.
 - Projections carry a stated assumption (growth rate held, ratio held, straight-line trend); say which.
@@ -113,6 +115,12 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
     description:
       "A region's generating capacity from the Department of Energy's lists: installed MW by fuel (grid-connected and off-grid), dependable MW, MW per 100,000 people against the national figure, renewable share, the private sector's committed and indicative projects by fuel and target year, and the solar and wind resource over its land. Installed capacity, not output; indicative projects are early proposals.",
     input_schema: { type: 'object', properties: { region: regionProp }, required: ['region'] },
+  },
+  {
+    name: 'hazards',
+    description:
+      "Natural hazard exposure. With a region: for river flood, coastal flood, landslide, typhoon wind and active faults, the share and number of people exposed and the share of each kind of infrastructure, against the national shares, plus the average 100-year typhoon wind where people live. With lon and lat instead: the hazards at that point (flood depth class, landslide class, wind class, distance to the nearest active fault).",
+    input_schema: { type: 'object', properties: { region: regionProp, lon: { type: 'number' }, lat: { type: 'number' } } },
   },
   {
     name: 'pipeline',
@@ -236,7 +244,15 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
             threshold_km: T,
             people_beyond_now: Math.round(res.beyond),
             people_added_by_all_sites: Math.round(added),
-            sites: res.sites.map((g, i) => ({ n: i + 1, lon: r2(g.lon, 4), lat: r2(g.lat, 4), people_added: Math.round(g.people) })),
+            sites: await Promise.all(
+              res.sites.map(async (g, i) => ({
+                n: i + 1,
+                lon: r2(g.lon, 4),
+                lat: r2(g.lat, 4),
+                people_added: Math.round(g.people),
+                hazards: describeHazards(await hazardsAt(g.lon, g.lat)).filter((h) => h.exposed).map((h) => h.text),
+              })),
+            ),
           }),
         }
       }
@@ -283,6 +299,39 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
               wind_m_per_s_at_100m: { mean: RESOURCE.wind.regions[code]?.mean, best_tenth: RESOURCE.wind.regions[code]?.p90, share_of_land_at_7_plus: RESOURCE.wind.regions[code]?.good, national_mean: RESOURCE.wind.national.mean },
               note: 'Global Solar Atlas and Global Wind Atlas long-term averages; offshore wind not included; ridge-top wind speeds raise mountainous regions',
             },
+          }),
+        }
+      }
+      case 'hazards': {
+        if (input.lon !== undefined || input.lat !== undefined) {
+          const lon = Number(input.lon)
+          const lat = Number(input.lat)
+          if (!(lon > 114 && lon < 128 && lat > 4 && lat < 22)) throw new InputError('Coordinates must be inside the Philippines (lon 114–128, lat 4–22).')
+          const h = await hazardsAt(lon, lat)
+          return {
+            note: `Checked hazards at ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`,
+            content: JSON.stringify({
+              point: { lon, lat },
+              hazards: describeHazards(h),
+              exposed_to: HAZARDS.filter((d) => isExposed(h, d.id)).map((d) => d.label),
+              official_check: `HazardHunterPH (${HAZARDHUNTER_URL}): enter the coordinates in its Long-Lat tool`,
+            }),
+          }
+        }
+        const code = asRegion(input.region)
+        return {
+          note: `Read ${code}'s hazard exposure`,
+          content: JSON.stringify({
+            region: code,
+            hazards: HAZARDS.map((d) => ({
+              hazard: d.label,
+              exposed_means: d.exposed,
+              people_exposed: regionHazards(code)[d.id].pop,
+              share_of_people: r2(exposedShare(code, d.id), 3),
+              national_share_of_people: r2(exposedShare('PH', d.id), 3),
+              infrastructure_share_exposed: Object.fromEntries(HAZARD_LAYERS.map((l) => [l.id, r2(exposedShare(code, d.id, l.id), 3)])),
+            })),
+            typhoon_wind_100yr_kmh_where_people_live: { region: Math.round(regionHazards(code).windMean * 3.6), national: Math.round(regionHazards('PH').windMean * 3.6) },
           }),
         }
       }

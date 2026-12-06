@@ -3,6 +3,7 @@ import { Crosshair } from 'lucide-react'
 import { Button, Reading, Segmented, Select } from '../ui'
 import { cx } from '../../lib/cx'
 import type { Dashboard } from '../../lib/state'
+import { HazardTags } from './HazardCheck'
 import { ACCESS_TARGETS, THRESHOLDS, equity, fmtKm, fmtPeople as people, gaps, summarise, type Access, type Site } from '../../lib/access'
 
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
@@ -217,6 +218,7 @@ export function AccessTab({
                             {' '}
                             · {g.lat.toFixed(3)}°N, {g.lon.toFixed(3)}°E
                           </span>
+                          <HazardTags lon={g.lon} lat={g.lat} />
                         </span>
                         <button type="button" onClick={() => onZoom(g.lon, g.lat)} title="Zoom to this site" aria-label={`Zoom to site ${i + 1}`} className="text-muted hover:text-ink">
                           <Crosshair size={13} strokeWidth={1.75} />
@@ -231,7 +233,7 @@ export function AccessTab({
               )}
               {suggestion && suggestion.sites.length === 0 && <p className="mt-2 text-[12px] text-muted">No site reaches anyone left out.</p>}
               <p className="mt-1.5 text-[11.5px] leading-4 text-muted">
-                Each site is chosen for the most people it adds after the ones before it. Check land, access roads and ownership before treating a point as a site.
+                Each site is chosen for the most people it adds after the ones before it. Check land, access roads, ownership and the official hazard maps (HazardHunterPH) before treating a point as a site.
               </p>
             </div>
             )}

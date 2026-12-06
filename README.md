@@ -46,7 +46,7 @@ The side table gives each layer's count (or length in km) for the selected regio
 
 - **Population density** shades the map with the [Kontur Population](https://data.humdata.org/dataset/kontur-population-philippines) grid (2023, H3 hexagons of about 5 km²).
 - **Search** finds any named facility or road among about 64,000 features, or a region by name.
-- **Click a feature** for its attributes and surroundings: people within 2, 5 and 10 km, and the straight-line distance to the nearest hospital, clinic, school, port and airport.
+- **Click a feature** for its attributes and surroundings: people within 2, 5 and 10 km, the straight-line distance to the nearest hospital, clinic, school, port and airport, the mapped hazards at the site (below), and its coordinates to check in [HazardHunterPH](https://hazardhunter.georisk.gov.ph/map).
 - **Heatmap** redraws one point layer as a density surface.
 - **Filter** (the funnel beside a layer) narrows it by class: road class, rail type, port or ferry terminal, power plant source (solar, hydro, wind, geothermal, coal, oil and diesel, gas, biomass), minimum transmission voltage (69 to 500 kV), university or college, and water or wastewater treatment. The map, counts, rates and ranks all follow the filter.
 - **Download** (beside the heatmap) saves the layers switched on, as filtered, for the selected region as one GeoJSON file.
@@ -60,14 +60,31 @@ The **Access** tab measures the straight-line distance from every populated grid
 
 Access to power is measured to the transmission grid, as the distance from each grid cell to the nearest mapped power line of 69 kV and up (with lines of untagged voltage), 230 kV and up, or 500 kV (defaults 10, 20 and 50 km). It shows how far places are from the grid backbone, not whether households have electricity: that depends on the local distribution network, which OpenStreetMap barely maps. Household electrification rates (PSA census, NEA) would be the measure for that. Power plants are not an access target, since people are served through the grid, not by the nearest plant. Site suggestions apply to point facilities only.
 
+Each suggested site is tagged with the hazards it is exposed to (see Risk).
+
 Straight-line distance understates travel, most of all across water and mountains, so read the figures as a lower bound on what people actually face.
+
+The **Risk** tab shows five natural hazards from open global datasets and counts what lies in their reach, for the selected region against the country:
+
+| Hazard | Exposed means | Source |
+| --- | --- | --- |
+| River flood | 100-year flood depth of 0.5 m or more | Aqueduct Floods v2, riverine, historical climate |
+| Coastal flood | 100-year coastal flood (storm surge and high tide) of 0.5 m or more | Aqueduct Floods v2, coastal, historical, no subsidence |
+| Landslide | High or very high susceptibility | NASA Global Landslide Susceptibility Map |
+| Typhoon wind | 100-year wind of 160 km/h or more (10-minute sustained) | STORM tropical cyclone wind speed return periods, West Pacific |
+| Active fault | Within 2 km of a mapped active fault | GEM Global Active Faults Database |
+
+It reports the share and number of people exposed, the count or length of each kind of infrastructure exposed (hospitals, clinics, schools, universities, power plants, substations, transmission lines, roads, rail, airports, ports, water treatment, telecom towers), and every region ranked by the share of people exposed; for typhoon wind, also the average 100-year wind where people live. The map shades the hazard's classes, or draws the faults. Compare carries the same shares, and the assistant can read them, or the hazards at any point.
+
+These are global models on a grid of about 1 km, and fault traces are mapped at regional scale: they show where hazard is likely, not what will happen at a given site. The official hazard maps of PHIVOLCS, MGB and PAGASA are in [HazardHunterPH](https://hazardhunter.georisk.gov.ph/map); its data is served through token-protected services, so the dashboard links to it rather than reading from it. Feature cards and project sites give the longitude and latitude to enter in its Long-Lat tool.
 
 The **Projects** tab tests a proposal before it is built. Choose a type, click the map to place a facility or trace a road, railway or transmission line, and it reports:
 
 - for a facility, the people brought inside the planning threshold for the first time (the reach circle and the newly served grid cells are drawn on the map), and the people within 2, 5 and 10 km;
 - for a power plant, the distance to the nearest mapped transmission line and substation;
 - for a line, its length, the people within its corridor (2 km for roads, 5 km for rail and transmission), how many of them are now beyond that distance from the existing network, and the hospitals, schools and ports it passes;
-- with a cost entered, the cost per person newly served.
+- with a cost entered, the cost per person newly served;
+- the mapped hazards at the site, or the length of a line inside each hazard zone, with the coordinates for HazardHunterPH.
 
 Projects saved to the pipeline (with status, opening year and cost in ₱ million) stay in the browser's local storage and are drawn on the map in black. The pipeline total counts each newly served person once per kind of facility. **Export GeoJSON** writes the pipeline for GIS or for another browser; **Import** reads it back, or any GeoJSON of points and lines.
 
@@ -81,9 +98,9 @@ The **Outlook** tab carries the region forward:
 
 Facility counts are not capacities: the data has no beds or classrooms. Power is the exception, with DOE capacity in megawatts (below).
 
-The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; installed and committed generating capacity per 100,000 people, the renewable share (DOE), solar PV output and the share of land with strong wind; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
+The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; installed and committed generating capacity per 100,000 people, the renewable share (DOE), solar PV output and the share of land with strong wind; the share of people exposed to each hazard and the 100-year typhoon wind; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
 
-The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites, the outlook to 2035, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
+The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites (with their hazards), the outlook to 2035, power supply, hazard exposure for a region or a point, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
 
 - The key is kept in the browser's local storage and sent only to Anthropic's API, which the page calls directly; the site has no server. **Forget key** removes it. Questions, and the figures looked up to answer them, go to Anthropic and are billed to the key's account.
 - The default model is Claude Opus 5.5, with Sonnet 5.5 and Haiku 5.5 to choose from. On Opus and Sonnet, server-side fallback is on: if the model declines a question, the API can answer it with a fallback model.
@@ -198,6 +215,19 @@ node scripts/build-resources.mjs path/to/PVOUT.asc path/to/PHL_wind-speed_100m.t
 - Wind: mean wind speed at 100 m, from the [Global Wind Atlas](https://globalwindatlas.info/) country GIS files. Data obtained from the "Global Wind Atlas 3.0, a free, web-based application developed, owned and operated by the Technical University of Denmark (DTU). The Global Wind Atlas 3.0 is released in partnership with the World Bank Group, utilizing data provided by Vortex, using funding provided by the Energy Sector Management Assistance Program (ESMAP). For additional information: https://globalwindatlas.info". CC BY 4.0.
 
 "Good" land is PV output of 1,400 kWh/kWp a year or more, and mean wind of 7 m/s or more at 100 m. Offshore wind, a large part of the DOE's indicative pipeline, is not counted, and ridge-top speeds raise the wind figures of mountainous regions.
+
+### Natural hazards
+
+```bash
+node scripts/build-hazards.mjs river.tif coast.tif landslide.tif wind.tif faults.geojson
+```
+
+Each raster is resampled with GDAL to one Web Mercator grid of 1 km cells covering the islands, sorted into the classes in `src/data/hazard-defs.json`, and written to `public/hazards/` as a palette PNG that the map draws and the app reads to check any point. The script counts people (the Kontur grid, each 5 km² cell split over its seven 0.7 km² children) and infrastructure (points, and lines in pieces of 250 m) in each hazard zone per region, into `src/data/hazard-summary.json`. Run it after `build-infra.mjs` and `build-population.mjs`.
+
+- River and coastal floods: [Aqueduct Floods Hazard Maps v2](https://aqueduct.wridata.org/AqueductFloods20/index.html), `inunriver_historical_000000000WATCH_1980_rp00100.tif` and `inuncoast_historical_nosub_hist_rp0100_0.tif`. World Resources Institute, CC BY 4.0. Depths are averaged over each 1 km cell.
+- Landslide susceptibility: [NASA Global Landslide Susceptibility Map](https://gpm.nasa.gov/landslides/projects.html) (Stanley and Kirschbaum 2017), `global-landslide-susceptibility-map-2-27-23.tif`. NASA, public domain.
+- Typhoon wind: [STORM tropical cyclone wind speed return periods](https://doi.org/10.4121/12705164) (Bloemendaal et al. 2020), `STORM_FIXED_RETURN_PERIODS_WP_100_YR_RP.tif`, 10 km resolution, CC0.
+- Active faults: [GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults) (Styron and Pagani 2020), `gem_active_faults_harmonized.geojson`. CC BY-SA 4.0: `public/hazards/faults.geojson`, the subset near the Philippines, is shared under the same licence.
 
 ### Population
 

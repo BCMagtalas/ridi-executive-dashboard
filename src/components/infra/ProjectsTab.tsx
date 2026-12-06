@@ -4,6 +4,7 @@ import { Button, Reading, Select } from '../ui'
 import { cx } from '../../lib/cx'
 import { fmtKm, fmtPeople } from '../../lib/access'
 import { INFRA_LAYERS } from '../../lib/infra'
+import { HazardCheck } from './HazardCheck'
 import { PROJECT_KINDS, STATUSES, lengthKm, newId, peso, pipelineGeoJSON, projectKind, projectsFromGeoJSON, type Impact, type Project } from '../../lib/projects'
 
 const nf = new Intl.NumberFormat('en-US')
@@ -207,6 +208,12 @@ export function ProjectsTab({
         </div>
 
         <ImpactReading draft={draft} impact={impact} pending={impactPending} />
+        {placed && (
+          <div className="text-[12px]">
+            <p className="mb-1 text-[11.5px] text-muted">Hazards {kind.geom === 'point' ? 'at the site' : 'along the route'}, open global maps</p>
+            <HazardCheck coords={draft.coords} />
+          </div>
+        )}
 
         <div className="mt-auto flex gap-2 pt-1">
           <Button variant="primary" onClick={save} disabled={!placed}>
