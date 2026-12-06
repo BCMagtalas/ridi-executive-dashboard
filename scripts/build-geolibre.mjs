@@ -479,7 +479,7 @@ const project = {
   version: '0.2.0',
   name: 'RIDI: regional infrastructure, access and hazards, Philippines',
   // West of centre, so the islands clear the layer panel and the printed table
-  mapView: { center: [119.4, 12.3], zoom: 5.05, bearing: 0, pitch: 0 },
+  mapView: { center: [119.6, 11.9], zoom: 4.75, bearing: 0, pitch: 0 },
   basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
   basemapVisible: true,
   basemapOpacity: 1,

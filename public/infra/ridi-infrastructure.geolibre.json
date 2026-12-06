@@ -3,10 +3,10 @@
  "name": "RIDI: regional infrastructure, access and hazards, Philippines",
  "mapView": {
   "center": [
-   119.4,
-   12.3
+   119.6,
+   11.9
   ],
-  "zoom": 5.05,
+  "zoom": 4.75,
   "bearing": 0,
   "pitch": 0
  },
