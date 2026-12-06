@@ -98,6 +98,8 @@ export interface Dashboard {
   set: ComparisonSet
   setLabel: string
   rows: RegionYear[]
+  /** All 18 regions for the year, by RIDI, whatever the comparison set */
+  all: RegionYear[]
   selected: RegionYear
   setRank: number
   average: number
@@ -127,6 +129,7 @@ export function useDashboard({ year, region, set }: GlobalState): Dashboard {
       set,
       setLabel: set === 'National' ? 'all regions' : `${set} regions`,
       rows,
+      all: set === 'National' ? rows : rowsFor(year, 'National'),
       selected,
       setRank: rows.indexOf(selected) + 1,
       average: mean(rows.map((r) => r.RIDI)),

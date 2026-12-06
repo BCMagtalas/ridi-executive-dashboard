@@ -13,6 +13,8 @@ export interface BarRow {
   /** Per-row benchmark, drawn as a tick across the bar */
   ref?: number
   highlight?: boolean
+  /** Drawn faintly: outside the comparison set */
+  muted?: boolean
   tip?: ReactNode
 }
 
@@ -113,6 +115,7 @@ export function BarList({
                     onClick={onSelect ? () => onSelect(r.key) : undefined}
                     onPointerMove={r.tip ? (e) => show(e, r.tip) : undefined}
                     onPointerLeave={hide}
+                    opacity={r.muted ? 0.4 : 1}
                   >
                     <rect x={0} y={yc - rh / 2} width={w} height={rh} fill={r.highlight ? '#eef3f9' : SURFACE} rx={4} />
                     {hasCode && (

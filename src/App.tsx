@@ -13,7 +13,7 @@ import {
   Waypoints,
   type LucideProps,
 } from 'lucide-react'
-import { COMPARISON_SETS, DEFAULT_METRIC, SECTORS, YEARS, type MetricChoice } from './lib/data'
+import { COMPARISON_SETS, DEFAULT_METRIC, SECTORS, YEARS, regionByCode, type MetricChoice } from './lib/data'
 import { VIEWS, regionsInSet, useDashboard, useGlobalState, type View } from './lib/state'
 import { downloadCsv } from './lib/csv'
 import { Button, Segmented, Select } from './components/ui'
@@ -75,7 +75,9 @@ export default function App() {
     window.scrollTo({ top: 0 })
     document.getElementById('main')?.scrollTo({ top: 0 })
   }
-  const setRegion = (region: string) => update({ region })
+  // A region outside the island group widens the comparison to the whole country
+  const setRegion = (region: string) =>
+    update(state.set !== 'National' && regionByCode[region]?.island !== state.set ? { region, set: 'National' } : { region })
   const current = VIEWS.find((v) => v.id === state.view)!
 
   const exportCsv = async () => {
@@ -89,6 +91,24 @@ export default function App() {
           island_group: r.island,
           land_area_km2: infraRegion(r.code).areaKm2,
           ...Object.fromEntries(INFRA_LAYERS.flatMap((l) => [[`${l.id}${l.unit === 'km' ? '_km' : ''}`, infraRegion(r.code)[l.id] ?? 0], [`${l.id}_per_1000km2`, +infraDensity(r.code, l.id).toFixed(3)]])),
+        })),
+      )
+    }
+    // Ranking and the sector matrix show every region, so their export does too
+    if (state.view === 'ranking' || state.view === 'sectors') {
+      return downloadCsv(
+        `ridi-${state.year}-all-regions.csv`,
+        d.all.map((r) => ({
+          year: r.year,
+          national_rank: r.nationalRank,
+          region_code: r.code,
+          region_name: r.name,
+          island_group: r.island,
+          ...(state.set !== 'National' ? { [`in_${state.set.toLowerCase()}`]: r.island === state.set ? 'yes' : 'no' } : {}),
+          RIDI: r.RIDI,
+          EIDI: r.EIDI,
+          SIDI: r.SIDI,
+          ...Object.fromEntries(SECTORS.map((s) => [s.key, r[s.key]])),
         })),
       )
     }

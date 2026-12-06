@@ -24,6 +24,8 @@ export function Heatmap({
   onSort,
   onSelect,
   rankOf,
+  muted,
+  averageLabel = 'Average',
 }: {
   rows: RegionYear[]
   selected: string
@@ -31,6 +33,9 @@ export function Heatmap({
   onSort: (k: SortKey) => void
   onSelect: (code: string) => void
   rankOf: (r: RegionYear) => number
+  /** Rows drawn faintly: outside the comparison set */
+  muted?: (r: RegionYear) => boolean
+  averageLabel?: string
 }) {
   const { tip, show, hide } = useTip()
   return (
@@ -113,7 +118,7 @@ export function Heatmap({
                 const isSel = r.code === selected
                 const ink = isSel ? INK : INK_2
                 return (
-                  <g key={r.code} style={{ cursor: 'pointer' }} onClick={() => onSelect(r.code)}>
+                  <g key={r.code} style={{ cursor: 'pointer' }} onClick={() => onSelect(r.code)} opacity={muted?.(r) ? 0.4 : 1}>
                     <rect x={0} y={y0} width={w} height={rh} fill={isSel ? '#eef3f9' : SURFACE} />
                     {i > 0 && <line x1={0} x2={gx - 6} y1={y0} y2={y0} stroke={GRID} />}
                     <text x={0} y={yc} dominantBaseline="central" {...txt(11, MUTED)}>
@@ -170,7 +175,7 @@ export function Heatmap({
                   <g>
                     <line x1={0} x2={w} y1={y0} y2={y0} stroke={AXIS} />
                     <text x={rankW} y={yc} dominantBaseline="central" {...txt(12, INK, 550)}>
-                      Average
+                      {averageLabel}
                     </text>
                     <text x={ridiX + ridiW} y={yc} textAnchor="end" dominantBaseline="central" {...txt(12, INK, 550)}>
                       {fmt(mean(rows.map((r) => r.RIDI)))}

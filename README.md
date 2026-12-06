@@ -21,13 +21,13 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 | Infrastructure planning | Roads, rail, airports, ports, power, health, education, water and telecom from OpenStreetMap over a population grid, with search, facility details and per-person or per-area rank for the selected region (Map 1) |
 | Trajectory | 2020–2025 trend against the island-group and national averages (Figure 4) |
 | Sector diagnostic | Dot plot of each sector or dimension against the average, with optional peer regions (Figure 5) |
-| Ranking | All regions ordered by any metric, against the average (Figure 6) |
+| Ranking | All 18 regions ordered by any metric, against the national average (Figure 6) |
 | Economic–social position | EIDI against SIDI, by quadrant (Figure 7) |
-| Sector matrix | Every region and sector as a sortable heat map (Figure 8) |
+| Sector matrix | All 18 regions and every sector as a sortable heat map (Figure 8) |
 | Island groups | Luzon, Visayas and Mindanao means, with each region shown (Figure 9) |
 | Index framework | Tree diagram of how the index is built, down to indicator level (Figure 10) |
 
-Filters (year, region, comparison set) and the open view live in the URL, so any view can be shared as a link, for example `?view=map&region=R07&set=visayas`. **Export CSV** downloads the rows behind the current year and comparison set.
+Filters (year, region, comparison set) and the open view live in the URL, so any view can be shared as a link, for example `?view=map&region=R07&set=visayas`. **Export CSV** downloads the rows behind the current year and comparison set. Ranking and the sector matrix always show all 18 regions, ranked nationally: with an island group chosen, its regions stay in full colour and the rest are drawn faintly, and selecting one of those switches the comparison back to National. Their CSV export also covers all 18 regions, with a column marking the island group's.
 
 ### Infrastructure planning
 
