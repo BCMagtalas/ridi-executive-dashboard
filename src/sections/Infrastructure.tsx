@@ -7,25 +7,28 @@ import { FeatureCard } from '../components/infra/FeatureCard'
 import { LayersTab, type Basis } from '../components/infra/LayersTab'
 import { AccessTab } from '../components/infra/AccessTab'
 import { ProjectsTab } from '../components/infra/ProjectsTab'
-import { circle, loadPipeline, pipelineServed, projectFeature, projectImpact, projectKind, savePipeline, type Impact, type Project } from '../lib/projects'
+import { OutlookTab } from '../components/infra/OutlookTab'
+import { PROJECT_KINDS, circle, loadPipeline, newId, pipelineServed, projectFeature, projectImpact, projectKind, savePipeline, type Impact, type Project } from '../lib/projects'
 import { Figure } from '../components/Figure'
 import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
 import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
 import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
-import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, cellsGeoJSON, computeAccess, fmtKm, fmtPeople as people, type Access } from '../lib/access'
+import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, cellsGeoJSON, computeAccess, suggestSites, type Site, fmtKm, fmtPeople as people, type Access } from '../lib/access'
 import { loadPopulation } from '../lib/infraData'
 import type { FeatureCollection } from 'geojson'
 
 const nf = new Intl.NumberFormat('en-US')
-type Tab = 'layers' | 'access' | 'projects'
+type Tab = 'layers' | 'access' | 'projects' | 'outlook'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'layers', label: 'Layers' },
   { id: 'access', label: 'Access' },
   { id: 'projects', label: 'Projects' },
+  { id: 'outlook', label: 'Outlook' },
 ]
 const INK = '#121214'
 const ACCENT = '#1c4f8f'
+const EMPTY_IMPACTS = new Map<string, Impact | null>()
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
 const impactKey = (p: Project, t: number) => `${p.kind}|${t}|${p.coords.map((c) => c.join(',')).join(';')}`
 
@@ -62,7 +65,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   }
   const [access, setAccess] = useState<{ a: Access; geo: FeatureCollection } | null>(null)
   useEffect(() => {
-    if (tab !== 'access') return
+    if (tab !== 'access' && tab !== 'outlook') return
     let live = true
     computeAccess(targetId)
       .then(async (a) => ({ a, geo: await accessGeoJSON(a) }))
@@ -112,6 +115,32 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pipeKey])
 
+  // Site suggestions, valid only for the facility kind, threshold and region they were made for
+  const [suggestion, setSuggestion] = useState<{ key: string; sites: Site[]; beyond: number; k: number } | null>(null)
+  const suggestKey = `${targetId}|${threshold}|${d.selected.code}`
+  const liveSuggestion = suggestion && suggestion.key === suggestKey ? suggestion : null
+  const onSuggest = (k: number) => {
+    if (!access || access.a.target.id !== targetId) return
+    setSuggestion({ key: suggestKey, k, ...suggestSites(access.a, threshold, d.selected.code, k) })
+  }
+  const onAdopt = () => {
+    if (!liveSuggestion) return
+    const kind = PROJECT_KINDS.find((k) => k.target === targetId)
+    if (!kind) return
+    const added: Project[] = liveSuggestion.sites.map((g, i) => ({
+      id: newId(),
+      name: `Suggested ${kind.label.toLowerCase()} ${i + 1}, ${d.selected.code}`,
+      kind: kind.id,
+      status: 'Proposed',
+      cost: null,
+      year: null,
+      coords: [[Math.round(g.lon * 1e5) / 1e5, Math.round(g.lat * 1e5) / 1e5]],
+    }))
+    setPipeline((ps) => [...ps, ...added])
+    setSuggestion(null)
+    setTab('projects')
+  }
+
   const onMapClick = useCallback(
     (lon: number, lat: number) => {
       if (!draft) return
@@ -143,6 +172,26 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   const overlays = useMemo<Overlay[]>(() => {
     const out: Overlay[] = []
     if (tab === 'access' && access && access.a.target.id === targetId) out.push({ id: 'access', data: access.geo, type: 'fill', paint: accessPaint(threshold), place: 'under', tip: accessTip })
+    if (tab === 'access' && liveSuggestion?.sites.length) {
+      const data: FeatureCollection = {
+        type: 'FeatureCollection',
+        features: liveSuggestion.sites.map((g, i) => ({ type: 'Feature', properties: { n: String(i + 1) }, geometry: { type: 'Point', coordinates: [g.lon, g.lat] } })),
+      }
+      out.push({
+        id: 'sites-reach',
+        data: { type: 'FeatureCollection', features: liveSuggestion.sites.map((g) => circle(g.lon, g.lat, threshold)) },
+        type: 'line',
+        paint: { 'line-color': INK, 'line-width': 1.25, 'line-dasharray': [3, 2] },
+      })
+      out.push({ id: 'sites', data, type: 'circle', paint: { 'circle-radius': 9, 'circle-color': INK, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } })
+      out.push({
+        id: 'sites-n',
+        data,
+        type: 'symbol',
+        layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-allow-overlap': true, 'text-ignore-placement': true },
+        paint: { 'text-color': '#fff' },
+      })
+    }
     const saved = pipeline.filter((p) => p.id !== draft?.id && p.coords.length)
     const fc = (ps: Project[], geom: 'point' | 'line'): FeatureCollection => ({
       type: 'FeatureCollection',
@@ -191,7 +240,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     return out
     // tOf reads thresholdFor
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, access, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor])
+  }, [tab, access, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion])
   // In access mode the map shows only the facilities being measured, over major roads for context
   const mapVisible = useMemo(
     () => (tab === 'access' ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, accessTarget(targetId).layers.includes(l.id) || (l.id === 'roads' && !!visible.roads)])) : visible),
@@ -312,6 +361,18 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             setThreshold={setThreshold}
             access={access?.a ?? null}
             onZoom={(lon, lat) => fly(lon, lat, 10)}
+            suggestion={liveSuggestion}
+            onSuggest={onSuggest}
+            onAdopt={onAdopt}
+          />
+        )}
+        {tab === 'outlook' && (
+          <OutlookTab
+            d={d}
+            access={access && access.a.target.id === targetId ? access.a : null}
+            threshold={threshold}
+            pipeline={pipeline}
+            impacts={pipeImpacts?.key === pipeKey ? pipeImpacts.impacts : EMPTY_IMPACTS}
           />
         )}
         {tab === 'projects' && (

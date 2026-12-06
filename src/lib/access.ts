@@ -266,3 +266,74 @@ export function accessPaint(threshold: number) {
     'fill-opacity': 0.82,
   }
 }
+
+export interface Site {
+  lon: number
+  lat: number
+  /** people this site brings inside the threshold, after the sites before it */
+  people: number
+  region: string
+}
+
+/**
+ * Where k new facilities would bring the most people inside the threshold:
+ * greedy maximal coverage, the standard location-allocation heuristic (within
+ * 1 − 1/e of the best possible set). Candidate sites are the populated cells now
+ * beyond the threshold in the region, thinned to the most populous cell per H3
+ * area when there are many. A site counts everyone it reaches, in any region.
+ */
+export function suggestSites(a: Access, threshold: number, code: string, k: number): { sites: Site[]; beyond: number } {
+  const { pop, dist, h3 } = a
+  const r = pop.regions.indexOf(code)
+  let beyond = 0
+  let cand: number[] = []
+  for (let i = 0; i < dist.length; i++)
+    if (pop.region[i] === r && dist[i] > threshold) {
+      cand.push(i)
+      beyond += pop.pop[i]
+    }
+  const thin = (res: number) => {
+    const best = new Map<string, number>()
+    for (const i of cand) {
+      const key = h3.cellToParent(pop.h3[i], res)
+      const j = best.get(key)
+      if (j === undefined || pop.pop[i] > pop.pop[j]) best.set(key, i)
+    }
+    cand = [...best.values()]
+  }
+  if (cand.length > 2500) thin(6)
+  if (cand.length > 2500) thin(5)
+
+  const covered = new Uint8Array(dist.length)
+  const reach = new Map<number, number[]>()
+  const cover = (c: number) => {
+    let list = reach.get(c)
+    if (!list) {
+      list = pop.index.within(pop.index.lon[c], pop.index.lat[c], threshold).filter((i) => dist[i] > threshold)
+      reach.set(c, list)
+    }
+    return list
+  }
+  const gain = (c: number) => {
+    let g = 0
+    for (const i of cover(c)) if (!covered[i]) g += pop.pop[i]
+    return g
+  }
+  // Lazy greedy: a site's gain only falls as others are chosen, so stale gains are upper bounds
+  const heap = cand.map((c) => ({ c, g: gain(c), round: 0 })).sort((x, y) => y.g - x.g)
+  const sites: Site[] = []
+  for (let round = 1; round <= k && heap.length; round++) {
+    for (;;) {
+      const top = heap[0]
+      if (top.round === round) break
+      top.g = gain(top.c)
+      top.round = round
+      heap.sort((x, y) => y.g - x.g)
+    }
+    const best = heap.shift()!
+    if (best.g <= 0) break
+    for (const i of cover(best.c)) covered[i] = 1
+    sites.push({ lon: pop.index.lon[best.c], lat: pop.index.lat[best.c], people: best.g, region: code })
+  }
+  return { sites, beyond }
+}

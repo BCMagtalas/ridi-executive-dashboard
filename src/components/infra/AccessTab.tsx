@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Crosshair } from 'lucide-react'
-import { Reading, Select } from '../ui'
+import { Button, Reading, Segmented, Select } from '../ui'
 import { cx } from '../../lib/cx'
 import type { Dashboard } from '../../lib/state'
-import { ACCESS_TARGETS, THRESHOLDS, equity, fmtKm, fmtPeople as people, gaps, summarise, type Access } from '../../lib/access'
+import { ACCESS_TARGETS, THRESHOLDS, equity, fmtKm, fmtPeople as people, gaps, summarise, type Access, type Site } from '../../lib/access'
 
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 const count = (n: number) => WORDS[n] ?? String(n)
@@ -52,6 +52,9 @@ export function AccessTab({
   setThreshold,
   access,
   onZoom,
+  suggestion,
+  onSuggest,
+  onAdopt,
 }: {
   d: Dashboard
   setRegion: (c: string) => void
@@ -61,7 +64,13 @@ export function AccessTab({
   setThreshold: (km: number) => void
   access: Access | null
   onZoom: (lon: number, lat: number) => void
+  /** current site suggestion, null when none or stale */
+  suggestion: { sites: Site[]; beyond: number; k: number } | null
+  onSuggest: (k: number) => void
+  onAdopt: () => void
 }) {
+  const [k, setK] = useState<'1' | '3' | '5' | '10'>('3')
+  const [finding, setFinding] = useState(false)
   const sel = d.selected.code
   const codes = d.rows.map((r) => r.code)
   const [scope, setScope] = useState<'region' | 'set'>('region')
@@ -158,6 +167,66 @@ export function AccessTab({
                 </ol>
               )}
               <p className="mt-1 text-[11.5px] leading-4 text-muted">Underserved people grouped into areas of about 250 km².</p>
+            </div>
+
+            <div>
+              <SubHead hint="greedy maximal coverage">Where to build next in {sel}</SubHead>
+              <div className="mt-2 flex items-center gap-2">
+                <Segmented<'1' | '3' | '5' | '10'>
+                  label="Number of new sites"
+                  value={k}
+                  onChange={setK}
+                  options={(['1', '3', '5', '10'] as const).map((v) => ({ value: v, label: v === '1' ? '1 site' : v }))}
+                />
+                <Button
+                  variant="secondary"
+                  className="h-8 px-2.5 text-[12.5px]"
+                  disabled={finding || mine.beyond === 0}
+                  onClick={() => {
+                    setFinding(true)
+                    // Let the button repaint before the search runs
+                    setTimeout(() => {
+                      onSuggest(Number(k))
+                      setFinding(false)
+                    }, 30)
+                  }}
+                >
+                  {finding ? 'Finding…' : 'Suggest sites'}
+                </Button>
+              </div>
+              {suggestion && suggestion.sites.length > 0 && (
+                <>
+                  <Reading className="mt-2 text-[12.5px] leading-[19px]">
+                    {suggestion.sites.length === 1 ? 'One new site' : `${count(suggestion.sites.length).replace(/^./, (c) => c.toUpperCase())} new sites`} at the numbered points would bring{' '}
+                    <b>{people(suggestion.sites.reduce((s2, x) => s2 + x.people, 0))}</b> people inside {threshold} km, {pct(suggestion.sites.reduce((s2, x) => s2 + x.people, 0) / Math.max(1, suggestion.beyond))} of
+                    those now left out in {sel}.
+                  </Reading>
+                  <ol className="mt-1">
+                    {suggestion.sites.map((g, i) => (
+                      <li key={`${g.lon},${g.lat}`} className="flex items-center gap-2 border-b border-line py-1 text-[12px] last:border-0">
+                        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-ink text-[10px] font-[600] text-white">{i + 1}</span>
+                        <span className="min-w-0 flex-1 text-ink-2">
+                          <b className="font-[550] text-ink">+{people(g.people)}</b> people
+                          <span className="text-muted">
+                            {' '}
+                            · {g.lat.toFixed(3)}°N, {g.lon.toFixed(3)}°E
+                          </span>
+                        </span>
+                        <button type="button" onClick={() => onZoom(g.lon, g.lat)} title="Zoom to this site" aria-label={`Zoom to site ${i + 1}`} className="text-muted hover:text-ink">
+                          <Crosshair size={13} strokeWidth={1.75} />
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                  <Button variant="secondary" className="mt-2 h-7 px-2 text-[12px]" onClick={onAdopt}>
+                    Add {suggestion.sites.length === 1 ? 'it' : 'them'} to the pipeline as proposals
+                  </Button>
+                </>
+              )}
+              {suggestion && suggestion.sites.length === 0 && <p className="mt-2 text-[12px] text-muted">No site reaches anyone left out.</p>}
+              <p className="mt-1.5 text-[11.5px] leading-4 text-muted">
+                Each site is chosen for the most people it adds after the ones before it. Check land, access roads and ownership before treating a point as a site.
+              </p>
             </div>
           </>
         )}

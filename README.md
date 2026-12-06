@@ -54,6 +54,7 @@ The **Access** tab measures the straight-line distance from every populated grid
 - people beyond the threshold in the selected region, against the national share, and every region in the comparison set ranked by that share;
 - how evenly distance falls within the region, as a Lorenz curve with its Gini coefficient and the average distance of the nearest and farthest fifths of residents;
 - the largest gaps: underserved people grouped into H3 areas of about 250 km², each with a button that zooms the map to it.
+- where to build next: 1 to 10 suggested sites for the selected region, chosen by greedy maximal coverage (each site adds the most people not yet within the threshold, after the sites before it), drawn as numbered points with their reach. **Add them to the pipeline** turns them into proposals on the Projects tab.
 
 Straight-line distance understates travel, most of all across water and mountains, so read the figures as a lower bound on what people actually face.
 
@@ -65,6 +66,15 @@ The **Projects** tab tests a proposal before it is built. Choose a type, click t
 - with a cost entered, the cost per person newly served.
 
 Projects saved to the pipeline (with status, opening year and cost in ₱ million) stay in the browser's local storage and are drawn on the map in black. The pipeline total counts each newly served person once per kind of facility. **Export GeoJSON** writes the pipeline for GIS or for another browser; **Import** reads it back, or any GeoJSON of points and lines.
+
+The **Outlook** tab carries the region forward:
+
+- population to 2030 and 2035 at its 2022–2025 growth rate (OCHA ADM1 figures), compounded from the 2023 grid;
+- the extra hospitals, clinics, schools and universities that growth implies, either to keep today's people per facility or to reach the national ratio, next to the pipeline projects of each kind in the region;
+- the share of people beyond the Access threshold today and after each opening year of matching pipeline projects;
+- an ordinary least-squares trend of RIDI, EIDI or SIDI to 2030 with a 90% prediction band, against the national mean. Six annual points make this a direction, not a forecast.
+
+Facility counts are not capacities: the data has no beds, classrooms or megawatts.
 
 **Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
 
@@ -121,6 +131,7 @@ src/
   lib/infraData.ts     layer loading, spatial index, population grid
   lib/access.ts        distance to the nearest facility, shares beyond a threshold, equity, gaps
   lib/projects.ts      proposed projects, their impact, and the pipeline
+  lib/outlook.ts       population, facility needs, index trend and access by opening year
 public/infra/          one GeoJSON file per infrastructure layer, the population grid, the search index and the GeoLibre project (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
