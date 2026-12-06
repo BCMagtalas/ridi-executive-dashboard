@@ -103,7 +103,7 @@ export function StripPlot({
                 {selText}
               </text>
             </svg>
-            <TipLayer tip={tip} width={w} />
+            <TipLayer tip={tip} width={w} height={h} />
           </>
         )
       }}

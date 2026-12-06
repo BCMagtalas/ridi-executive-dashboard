@@ -29,10 +29,12 @@ export function ScatterPlot({
         const all = rows.flatMap((r) => [r.EIDI, r.SIDI])
         const lo = Math.max(0, Math.floor((Math.min(...all) - 0.03) * 10) / 10)
         const hi = Math.min(1, Math.ceil((Math.max(...all) + 0.03) * 10) / 10)
-        const left = 44
-        const top = 44
-        const right = w - 16
+        // One scale on both axes, so the plot is square and the EIDI = SIDI line runs at 45 degrees
+        const side = Math.max(120, Math.min(w - 60, h - 84))
+        const left = 44 + Math.max(0, (w - 60 - side) / 2)
         const bottom = h - 40
+        const right = left + side
+        const top = bottom - side
         const x = linear(lo, hi, left, right)
         const y = linear(lo, hi, bottom, top)
         const tk = niceTicks(lo, hi, Math.max(3, Math.min(8, Math.floor((right - left) / 70))))
@@ -78,8 +80,8 @@ export function ScatterPlot({
           <>
             <svg data-plot width={w} height={h} role="img" aria-label="EIDI against SIDI by region">
               <Legend
-                x={0}
-                y={8}
+                x={left - 44}
+                y={top - 36}
                 items={[
                   { label: 'Region', color: C.other, kind: 'dot' },
                   { label: selected, color: C.selected, kind: 'dot' },
@@ -108,7 +110,7 @@ export function ScatterPlot({
               <text x={right} y={bottom + 32} textAnchor="end" {...txt(11, INK_2)}>
                 EIDI, economic infrastructure (0–1)
               </text>
-              <text x={0} y={top - 14} {...txt(11, INK_2)}>
+              <text x={left - 44} y={top - 14} {...txt(11, INK_2)}>
                 SIDI, social infrastructure (0–1)
               </text>
 
@@ -166,7 +168,7 @@ export function ScatterPlot({
                 </text>
               ))}
             </svg>
-            <TipLayer tip={tip} width={w} />
+            <TipLayer tip={tip} width={w} height={h} />
           </>
         )
       }}

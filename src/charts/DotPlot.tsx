@@ -108,7 +108,7 @@ export function DotPlot({ rows, series, axisTitle }: { rows: DotRow[]; series: D
                 )
               })}
             </svg>
-            <TipLayer tip={tip} width={w} />
+            <TipLayer tip={tip} width={w} height={h} />
           </>
         )
       }}

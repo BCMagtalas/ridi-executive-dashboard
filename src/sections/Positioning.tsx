@@ -62,7 +62,7 @@ export function Positioning({ d, setRegion }: { d: Dashboard; setRegion: (c: str
               {(Object.keys(QUADRANTS) as (keyof typeof QUADRANTS)[]).map((q) => (
                 <div key={q} className="flex justify-between py-1.5">
                   <dt className={q === quadrant ? 'text-ink' : 'text-ink-2'}>{QUADRANTS[q]}</dt>
-                  <dd className="num font-mono text-ink">{counts[q]}</dd>
+                  <dd className="num text-ink">{counts[q]}</dd>
                 </div>
               ))}
             </dl>

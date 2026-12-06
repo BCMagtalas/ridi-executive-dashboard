@@ -106,10 +106,10 @@ export function Figure({
     <figure ref={ref} className={cx('flex min-w-0 flex-col rounded-xl bg-card shadow-card', !fixed && 'min-h-0', className)}>
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-5 pt-4">
         <div className="min-w-0 flex-1 basis-64">
-          <h2 className="text-[14px] leading-5 font-[550] tracking-[-0.005em] text-ink">
+          <h2 className="text-[14px] leading-5 font-[550] text-pretty tracking-[-0.005em] text-ink">
             <span className="text-ink-2">{label}.</span> {title}
           </h2>
-          {subtitle && <p className="mt-0.5 text-[12px] leading-[18px] text-ink-2">{subtitle}</p>}
+          {subtitle && <p className="mt-0.5 text-[12px] leading-[18px] text-pretty text-ink-2">{subtitle}</p>}
         </div>
         <div data-export-ignore className="-mr-1.5 flex flex-wrap items-center justify-end gap-2">
           {controls}

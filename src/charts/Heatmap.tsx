@@ -1,5 +1,5 @@
 import { SECTORS, scoreBand, type RegionYear, type SectorKey } from '../lib/data'
-import { fmt, pct } from '../lib/format'
+import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { PlotHost, SwatchMark, TipLayer } from './kit'
 import { useTip } from './hooks'
@@ -10,10 +10,10 @@ export type Sort = { key: SortKey; dir: 'asc' | 'desc' }
 
 /** Four ordered classes of one hue; text on each class is white or near-black by luminance */
 const BANDS = [
-  { min: 0.75, label: '75–100', fill: '#24548f', text: '#ffffff' },
-  { min: 0.6, label: '60–74', fill: '#7d9fcb', text: '#0d1f38' },
-  { min: 0.45, label: '45–59', fill: '#c8d6ea', text: '#1b2433' },
-  { min: -1, label: 'Under 45', fill: '#f0f1f4', text: '#3d3d44' },
+  { min: 0.75, label: '0.75–1.00', fill: '#24548f', text: '#ffffff' },
+  { min: 0.6, label: '0.60–0.74', fill: '#7d9fcb', text: '#0d1f38' },
+  { min: 0.45, label: '0.45–0.59', fill: '#c8d6ea', text: '#1b2433' },
+  { min: -1, label: 'Under 0.45', fill: '#f0f1f4', text: '#3d3d44' },
 ]
 const band = (v: number) => BANDS.find((b) => v >= b.min)!
 
@@ -82,10 +82,10 @@ export function Heatmap({
           <>
             <svg data-plot width={w} height={top + rh * rows.length} role="img" aria-label="Sector scores by region">
               <text x={0} y={legendY} dominantBaseline="central" {...txt(11.5, INK_2)}>
-                Score out of 100
+                Sector score
               </text>
               {BANDS.map((b) => {
-                lx = lx || textWidth('Score out of 100', 11.5) + 14
+                lx = lx || textWidth('Sector score', 11.5) + 14
                 const at = lx
                 lx += 22 + textWidth(b.label, 11.5) + 16
                 return (
@@ -152,7 +152,7 @@ export function Heatmap({
                           <rect x={cx - cellW / 2} y={yc - cellH / 2} width={cellW} height={cellH} rx={3} fill={b.fill} />
                           {showText && (
                             <text x={cx} y={yc} textAnchor="middle" dominantBaseline="central" {...txt(11, b.text, 500)}>
-                              {pct(v)}
+                              {v.toFixed(2)}
                             </text>
                           )}
                         </g>
@@ -162,7 +162,7 @@ export function Heatmap({
                 )
               })}
             </svg>
-            <TipLayer tip={tip} width={w} />
+            <TipLayer tip={tip} width={w} height={h} />
           </>
         )
       }}

@@ -74,7 +74,7 @@ export const REGIONS: Region[] = REGION_SEEDS.map(([code, name, island]) => ({ c
 export const regionByCode = Object.fromEntries(REGIONS.map((r) => [r.code, r])) as Record<string, Region>
 
 /** Short label used on the map, where space is tight */
-export const mapLabel = (code: string) => (code === 'BARMM' ? 'BAR' : code.replace(/^R/, ''))
+export const mapLabel = (code: string) => code.replace(/^R(?=\d)/, '')
 
 export interface RegionYear extends Record<SectorKey, number> {
   year: Year

@@ -57,23 +57,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Recharts: quiet axes and grid */
-.recharts-cartesian-axis-tick-value,
-.recharts-polar-radius-axis-tick-value {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  fill: var(--color-muted);
-}
-.recharts-cartesian-grid line,
-.recharts-polar-grid line,
-.recharts-polar-grid polygon {
-  stroke: rgb(23 23 23 / 0.07);
-}
-.recharts-wrapper:focus,
-.recharts-surface:focus {
-  outline: none;
-}
-
 @keyframes rise {
   from {
     opacity: 0;

@@ -264,7 +264,7 @@ export function ChartTooltipBox({ title, rows }: { title: ReactNode; rows: { lab
             )}
             {r.label}
           </span>
-          <span className="num font-mono text-[11.5px] text-ink">{r.value}</span>
+          <span className="num text-[12px] font-[550] text-ink">{r.value}</span>
         </div>
       ))}
     </div>

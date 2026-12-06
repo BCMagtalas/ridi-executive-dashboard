@@ -52,11 +52,13 @@ export function Legend({ items, x = 0, y = 0 }: { items: LegendEntry[]; x?: numb
   )
 }
 
-export function TipLayer({ tip, width }: { tip: Tip | null; width: number }) {
+/** Tooltip that opens away from the nearest edges, so it never hides the mark under the cursor */
+export function TipLayer({ tip, width, height }: { tip: Tip | null; width: number; height: number }) {
   if (!tip) return null
-  const left = tip.x + 248 > width ? Math.max(0, tip.x - 244) : tip.x + 14
+  const tx = tip.x > width / 2 ? 'calc(-100% - 14px)' : '14px'
+  const ty = tip.y > height / 2 ? 'calc(-100% - 14px)' : '14px'
   return (
-    <div data-export-ignore className="pointer-events-none absolute z-20" style={{ left, top: tip.y + 14 }}>
+    <div data-export-ignore className="pointer-events-none absolute z-20" style={{ left: tip.x, top: tip.y, transform: `translate(${tx}, ${ty})` }}>
       {tip.content}
     </div>
   )

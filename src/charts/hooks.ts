@@ -7,6 +7,9 @@ export function useSize<T extends HTMLElement>() {
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
+    // Measure before first paint; the observer then keeps it current
+    const r0 = el.getBoundingClientRect()
+    setSize({ w: Math.floor(r0.width), h: Math.floor(r0.height) })
     const ro = new ResizeObserver(([entry]) => {
       const r = entry.contentRect
       setSize({ w: Math.floor(r.width), h: Math.floor(r.height) })

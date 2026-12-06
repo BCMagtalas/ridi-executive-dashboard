@@ -154,7 +154,7 @@ export function BarList({
                 </g>
               )}
             </svg>
-            <TipLayer tip={tip} width={w} />
+            <TipLayer tip={tip} width={w} height={h} />
           </>
         )
       }}

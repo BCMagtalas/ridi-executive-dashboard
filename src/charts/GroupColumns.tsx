@@ -33,7 +33,7 @@ export function GroupColumns({ groups, selected }: { groups: Group[]; selected: 
         const y = linear(0, 1, bottom, top)
         const { ticks, fmt: tf } = niceTicks(0, 1, Math.max(3, Math.min(5, Math.floor((bottom - top) / 60))))
         const band = (right - left) / groups.length
-        const colW = Math.min(30, band * 0.2)
+        const colW = Math.min(40, band * 0.22)
         const gap = 2
         const keys = [
           { k: 'EIDI' as const, color: C.econ },
@@ -68,7 +68,7 @@ export function GroupColumns({ groups, selected }: { groups: Group[]; selected: 
                 return (
                   <g key={g.group}>
                     {keys.map(({ k }, ki) => (
-                      <text key={k} x={center + (ki === 0 ? -(colW / 2 + gap / 2) : colW / 2 + gap / 2)} y={bottom + 15} textAnchor="middle" {...txt(11, INK_2, 500)}>
+                      <text key={k} x={center + (ki === 0 ? -4 : 4)} y={bottom + 15} textAnchor={ki === 0 ? 'end' : 'start'} {...txt(11, INK_2, 500)}>
                         {fmt(g[k])}
                       </text>
                     ))}
@@ -130,7 +130,7 @@ export function GroupColumns({ groups, selected }: { groups: Group[]; selected: 
               })}
               <line x1={left} x2={right} y1={bottom} y2={bottom} stroke={AXIS} />
             </svg>
-            <TipLayer tip={tip} width={w} />
+            <TipLayer tip={tip} width={w} height={h} />
           </>
         )
       }}
