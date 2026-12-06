@@ -53,16 +53,16 @@ export function Ranking({
                     type="button"
                     onClick={() => setRegion(r.code)}
                     className={cx(
-                      'grid h-9 w-full grid-cols-[24px_56px_minmax(0,1fr)_52px] items-center gap-x-3 border-b border-line text-left transition-colors duration-150 sm:grid-cols-[24px_56px_200px_minmax(0,1fr)_52px]',
+                      'group grid h-8 w-full grid-cols-[24px_56px_minmax(0,1fr)_52px] items-center gap-x-3 rounded-md text-left transition-colors duration-150 sm:grid-cols-[24px_56px_200px_minmax(0,1fr)_52px]',
                       isSel ? 'bg-accent-soft' : 'hover:bg-raised/70',
                     )}
                   >
                     <span className="num pl-1 font-mono text-[12px] text-muted">{i + 1}</span>
                     <RegionTag code={r.code} selected={isSel} />
                     <span className={cx('hidden truncate text-[13px] sm:block', isSel ? 'text-ink' : 'text-ink-2')}>{r.name}</span>
-                    <span className="relative h-3">
-                      <span className={cx('absolute inset-y-0 left-0 rounded-r-sm', isSel ? 'bg-accent' : 'bg-ink/15')} style={{ width: w(v) }} />
-                      <span className="absolute -inset-y-1.5 border-l border-dashed border-ink/40" style={{ left: w(avg) }} />
+                    <span className="relative h-2">
+                      <span className={cx('absolute inset-y-0 left-0 rounded-full', isSel ? 'bg-accent' : 'bg-ink/[0.13] group-hover:bg-ink/25')} style={{ width: w(v) }} />
+                      <span className="absolute -inset-y-2 border-l border-dashed border-ink/35" style={{ left: w(avg) }} />
                     </span>
                     <span className={cx('num pr-1 text-right font-mono text-[13px]', isSel ? 'text-ink' : 'text-ink-2')}>{fmt(v)}</span>
                   </button>
@@ -76,7 +76,7 @@ export function Ranking({
           <Stat size="lg" label={`${d.selected.code} rank`} value={`#${pos + 1}`} note={`of ${ranked.length} regions`} />
           <StatStrip cols={2}>
             <Stat label="Behind leader" value={pos === 0 ? '—' : fmt(leader.v - self.v)} note={pos === 0 ? `${self.r.code} leads` : `Leader ${leader.r.code}`} />
-            <Stat label="Against average" value={<Delta value={self.v - avg} />} />
+            <Stat label="Against average" value={<Delta quiet value={self.v - avg} />} />
           </StatStrip>
           <Stat
             label="Spread of top ten"

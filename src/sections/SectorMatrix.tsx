@@ -41,7 +41,7 @@ function SortHeader({
       <button
         type="button"
         onClick={() => setSort((s) => ({ key: k, dir: s.key === k ? (s.dir === 'desc' ? 'asc' : 'desc') : k === 'name' ? 'asc' : 'desc' }))}
-        className={cx('inline-flex h-7 items-center gap-1 rounded-md px-2 transition-colors duration-150 hover:bg-raised', active ? 'text-ink' : 'text-ink-2')}
+        className={cx('inline-flex h-7 items-center gap-1 rounded-md px-1.5 font-[500] transition-colors duration-150 hover:bg-raised', active ? 'text-ink' : 'text-ink-2')}
       >
         {children}
         {active && (sort.dir === 'desc' ? <ArrowDown size={12} strokeWidth={1.5} /> : <ArrowUp size={12} strokeWidth={1.5} />)}
@@ -63,7 +63,7 @@ export function SectorMatrix({ d, setRegion }: { d: Dashboard; setRegion: (c: st
 
   return (
     <div className="space-y-4">
-      <StatStrip cols={4}>
+      <StatStrip cols={4} flush>
         <Stat label="Selected region" value={<span className="flex items-center gap-2"><RegionTag code={sel.code} selected />{fmt(sel.RIDI)}</span>} note={sel.name} />
         <Stat label="Strongest sector" value={ex.best.name} note={`${fmt(sel[ex.best.key])} · ${scoreBand(sel[ex.best.key]).toLowerCase()}`} />
         <Stat label="Weakest sector" value={ex.worst.name} note={`${fmt(sel[ex.worst.key])} · ${scoreBand(sel[ex.worst.key]).toLowerCase()}`} />
@@ -76,19 +76,19 @@ export function SectorMatrix({ d, setRegion }: { d: Dashboard; setRegion: (c: st
         actions={
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {BANDS.map((b) => (
-              <span key={b.label} className="inline-flex items-center gap-2 text-[12px] text-ink-2">
-                <span className="h-3 w-5 rounded-[3px]" style={{ background: b.bg }} />
+              <span key={b.label} className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
+                <span className="size-2.5 rounded-[3px]" style={{ background: b.bg }} />
                 {b.label}
               </span>
             ))}
           </div>
         }
       >
-        <div className="-mx-5 overflow-x-auto md:-mx-6">
+        <div className="-mx-5 overflow-x-auto">
           <table className="w-full min-w-[920px] border-separate border-spacing-0 text-[13px]">
             <thead>
-              <tr className="text-left text-[12px]">
-                <th className="z-10 md:sticky md:left-0 w-12 border-b border-line bg-card py-2 pl-5 font-normal text-ink-2 md:pl-6">#</th>
+              <tr className="text-left text-[12px] [&>th]:bg-[#fbfbfc]">
+                <th className="z-10 md:sticky md:left-0 w-12 border-b border-line bg-card py-2 pl-5 font-normal text-ink-2">#</th>
                 <SortHeader sort={sort} setSort={setSort} k="name" className="z-10 w-[200px] md:w-[260px] border-r border-b border-line bg-card md:sticky md:left-[52px]">Region</SortHeader>
                 <SortHeader sort={sort} setSort={setSort} k="RIDI" className="border-b border-line text-right">RIDI</SortHeader>
                 {SECTORS.map((s) => (
@@ -105,7 +105,7 @@ export function SectorMatrix({ d, setRegion }: { d: Dashboard; setRegion: (c: st
                 const bg = isSel ? 'bg-accent-soft' : 'bg-card group-hover:bg-raised'
                 return (
                   <tr key={r.code} onClick={() => setRegion(r.code)} className="group cursor-pointer">
-                    <td className={cx('num z-10 md:sticky md:left-0 border-b border-line py-2 pl-5 font-mono text-[12px] text-muted md:pl-6', bg)}>
+                    <td className={cx('num z-10 md:sticky md:left-0 border-b border-line py-2 pl-5 font-mono text-[12px] text-muted', bg)}>
                       {d.rows.indexOf(r) + 1}
                       {d.set !== 'National' && <div className="text-[11px]">#{r.nationalRank}</div>}
                     </td>
@@ -126,7 +126,7 @@ export function SectorMatrix({ d, setRegion }: { d: Dashboard; setRegion: (c: st
                         <td key={s.key} className={cx('border-b border-line px-1 py-1.5 text-center', bg)}>
                           <span
                             title={`${s.name}: ${fmt(v)} (${scoreBand(v).toLowerCase()})`}
-                            className="num inline-flex h-7 w-12 items-center justify-center rounded-md font-mono text-[12px]"
+                            className="num inline-flex h-6 w-10 items-center justify-center rounded-[5px] font-mono text-[11.5px]"
                             style={{ background: b.bg, color: b.fg }}
                           >
                             {pct(v)}

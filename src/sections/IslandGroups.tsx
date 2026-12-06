@@ -30,7 +30,7 @@ export function IslandGroups({ d }: { d: Dashboard }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={groups} margin={{ top: 24, right: 8, bottom: 0, left: -12 }} barGap={4} barCategoryGap="28%">
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="group" axisLine={false} tickLine={false} tickMargin={10} tick={{ fontFamily: 'IBM Plex Sans', fontSize: 13, fill: '#525252' }} />
+              <XAxis dataKey="group" axisLine={false} tickLine={false} tickMargin={10} tick={{ fontFamily: 'Geist Variable', fontSize: 13, fill: '#525252' }} />
               <YAxis domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} axisLine={false} tickLine={false} tickFormatter={(v: number) => v.toFixed(2)} />
               <Tooltip
                 isAnimationActive={false}

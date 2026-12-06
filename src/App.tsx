@@ -41,7 +41,7 @@ const ICONS: Record<View, ComponentType<LucideProps>> = {
 
 function Mark() {
   return (
-    <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
+    <svg viewBox="0 0 32 32" className="size-6 shrink-0" aria-hidden>
       <rect width="32" height="32" rx="7" fill="#1c4f8f" />
       <g fill="#fff">
         <rect x="8" y="18" width="4" height="7" rx="1" />
@@ -86,19 +86,19 @@ export default function App() {
     )
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       {/* Sidebar */}
-      <aside className="no-print sticky top-0 hidden h-screen flex-col border-r border-line bg-card lg:flex">
-        <div className="flex h-16 items-center gap-3 border-b border-line px-5">
+      <aside className="no-print sticky top-0 hidden h-screen flex-col border-r border-line lg:flex">
+        <div className="flex h-14 items-center gap-2.5 px-4">
           <Mark />
-          <div className="min-w-0 leading-tight">
-            <div className="text-[16px] font-semibold text-ink">RIDI</div>
-            <div className="truncate text-[12px] text-ink-2">Regional infrastructure index</div>
+          <div className="min-w-0 leading-[18px]">
+            <div className="text-[13.5px] font-[600] tracking-[-0.01em] text-ink">RIDI</div>
+            <div className="truncate text-[11.5px] text-muted">Infrastructure index</div>
           </div>
         </div>
-        <nav aria-label="Dashboard sections" className="flex-1 overflow-y-auto px-3 py-4">
-          <p className="mb-2 px-2 text-[12px] text-muted">Views</p>
-          <ul className="space-y-0.5">
+        <nav aria-label="Dashboard sections" className="flex-1 overflow-y-auto px-2.5 pt-3 pb-4">
+          <p className="mb-1.5 px-2 text-[11.5px] font-[500] text-muted">Views</p>
+          <ul className="space-y-px">
             {VIEWS.map((v) => {
               const Icon = ICONS[v.id]
               const active = v.id === state.view
@@ -109,11 +109,11 @@ export default function App() {
                     onClick={() => go(v.id)}
                     aria-current={active ? 'page' : undefined}
                     className={cx(
-                      'flex h-9 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[14px] transition-colors duration-150',
-                      active ? 'bg-raised text-ink shadow-[inset_0_0_0_1px_var(--color-line)]' : 'text-ink-2 hover:bg-raised/60 hover:text-ink',
+                      'flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] transition-[background-color,color] duration-150',
+                      active ? 'bg-card font-[500] text-ink shadow-card' : 'text-ink-2 hover:bg-ink/[0.04] hover:text-ink',
                     )}
                   >
-                    <Icon size={16} strokeWidth={1.5} className={active ? 'text-accent' : 'text-muted'} aria-hidden />
+                    <Icon size={15} strokeWidth={1.75} className={active ? 'text-accent' : 'text-muted'} aria-hidden />
                     <span className="truncate">{v.title}</span>
                   </button>
                 </li>
@@ -121,66 +121,51 @@ export default function App() {
             })}
           </ul>
         </nav>
-        <div className="border-t border-line px-5 py-4 text-[12px] leading-5 text-muted">
-          <p>Synthetic panel data, 2020–2025</p>
-          <p className="mt-2 text-ink-2">Bernie Calderon Magtalas</p>
-          <p>Prototype, May 2026</p>
-          <a
-            href="mailto:magtalasbernie@suou.waseda.jp?subject=RIDI%20dashboard"
-            className="mt-1 inline-block text-ink-2 underline decoration-line-strong underline-offset-2 transition-colors hover:text-accent"
-          >
+        <div className="mx-2.5 mb-3 rounded-lg px-2 py-2 text-[11.5px] leading-[17px] text-muted">
+          <p className="text-ink-2">Bernie Calderon Magtalas</p>
+          <p>Prototype · May 2026</p>
+          <a href="mailto:magtalasbernie@suou.waseda.jp?subject=RIDI%20dashboard" className="transition-colors hover:text-accent">
             magtalasbernie@suou.waseda.jp
           </a>
         </div>
       </aside>
 
       <div className="min-w-0">
-        {/* Mobile header */}
-        <div className="no-print flex items-center gap-3 border-b border-line bg-card px-4 py-3 lg:hidden">
-          <Mark />
-          <div className="min-w-0 flex-1 leading-tight">
-            <div className="text-[15px] font-semibold text-ink">RIDI</div>
-            <div className="truncate text-[12px] text-ink-2">Regional infrastructure index</div>
-          </div>
-        </div>
-
-        {/* Filters */}
-        <div className="no-print z-20 border-b border-line bg-page/95 backdrop-blur-sm lg:sticky lg:top-0">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-end gap-3 px-4 py-3 md:px-8">
+        {/* Header: context and filters */}
+        <div className="no-print z-20 border-b border-line bg-page/85 backdrop-blur-md lg:sticky lg:top-0">
+          <div className="mx-auto flex min-h-14 max-w-[1400px] flex-wrap items-center gap-2 px-4 py-2.5 md:px-6">
+            <div className="mr-auto flex min-w-0 items-center gap-2.5 lg:hidden">
+              <Mark />
+              <span className="text-[13.5px] font-[600] text-ink">RIDI</span>
+            </div>
+            <span className="mr-auto hidden truncate text-[12.5px] text-muted lg:block">Regional Infrastructure Development Index</span>
             <Select
               label="View"
               value={state.view}
               onChange={go}
               options={VIEWS.map((v) => ({ value: v.id, label: v.title }))}
-              className="w-full sm:w-56 lg:hidden"
+              className="w-full sm:w-auto lg:hidden"
             />
-            <Select label="Year" value={state.year} onChange={(year) => update({ year })} options={YEARS.map((y) => ({ value: y, label: String(y) }))} className="w-24" />
+            <Select label="Year" value={state.year} onChange={(year) => update({ year })} options={YEARS.map((y) => ({ value: y, label: String(y) }))} />
             <Select
               label="Region"
               value={d.selected.code}
               onChange={setRegion}
               options={regionsInSet(state.set).map((r) => ({ value: r.code, label: `${r.code} · ${r.name}` }))}
-              className="w-[min(100%,300px)] min-w-0 flex-1 sm:flex-none"
+              className="max-w-[300px]"
             />
-            <Segmented
-              label="Compare within"
-              value={state.set}
-              onChange={(set) => update({ set })}
-              options={COMPARISON_SETS.map((s) => ({ value: s, label: s }))}
-            />
-            <div className="ml-auto">
-              <Button onClick={exportCsv}>
-                <Download size={16} strokeWidth={1.5} aria-hidden /> Export CSV
-              </Button>
-            </div>
+            <Segmented label="Compare within" value={state.set} onChange={(set) => update({ set })} options={COMPARISON_SETS.map((s) => ({ value: s, label: s }))} />
+            <Button onClick={exportCsv} title="Download the rows behind this view as CSV">
+              <Download size={14} strokeWidth={1.75} aria-hidden /> Export
+            </Button>
           </div>
         </div>
 
-        <main className="mx-auto max-w-[1440px] px-4 pt-8 pb-16 md:px-8">
-          <header className="mb-6">
-            <h1 className="text-[28px] leading-9 font-medium tracking-[-0.01em] text-ink">{current.title}</h1>
-            <p className="mt-1 text-[14px] text-ink-2">
-              Regional Infrastructure Development Index · {d.year} · {state.set === 'National' ? 'national comparison' : `within ${state.set}`}
+        <main className="mx-auto max-w-[1400px] px-4 pt-6 pb-12 md:px-6">
+          <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h1 className="text-[20px] leading-7 font-[600] tracking-[-0.02em] text-ink">{current.title}</h1>
+            <p className="text-[12.5px] text-muted">
+              {d.year} · {state.set === 'National' ? 'All 18 regions' : `${state.set}, ${d.rows.length} regions`} · Synthetic data
             </p>
           </header>
 
@@ -196,13 +181,10 @@ export default function App() {
             {state.view === 'framework' && <Framework d={d} />}
           </div>
 
-          <footer className="mt-12 border-t border-line pt-5 text-[12px] leading-5 text-muted">
+          <footer className="mt-10 border-t border-line pt-4 text-[11.5px] leading-[18px] text-muted">
             <p>
               Scores run from 0 to 1; higher means stronger relative infrastructure development. All figures come from a synthetic regional panel
-              built for this prototype and do not describe actual regional conditions.
-            </p>
-            <p className="mt-1">
-              Region boundaries from{' '}
+              built for this prototype and do not describe actual regional conditions. Region boundaries from{' '}
               <a href="https://github.com/faeldon/philippines-json-maps" className="underline decoration-line-strong underline-offset-2 hover:text-ink-2">
                 philippines-json-maps
               </a>{' '}

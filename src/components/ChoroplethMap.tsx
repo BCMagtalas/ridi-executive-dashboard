@@ -152,7 +152,7 @@ export function ChoroplethMap({
                 textAnchor="middle"
                 dominantBaseline="central"
                 pointerEvents="none"
-                fontSize={11 / zoom}
+                fontSize={10.5 / zoom}
                 className="font-mono"
                 fontWeight={code === selected ? 600 : 500}
                 fill="#171717"
@@ -171,10 +171,10 @@ export function ChoroplethMap({
 
       {hovered && hover && (
         <div
-          className="pointer-events-none absolute z-10 w-56 rounded-lg border border-line bg-card px-3 py-2.5 text-[13px] shadow-[0_8px_24px_rgba(0,0,0,0.08)]"
+          className="pointer-events-none absolute z-10 w-56 rounded-lg bg-card px-3 py-2.5 text-[12px] shadow-pop"
           style={{ left: Math.min(hover.x + 16, hover.w - 232), top: hover.y + 16 }}
         >
-          <div className="font-medium text-ink">{regionByCode[hovered.code].name}</div>
+          <div className="font-[550] text-ink">{regionByCode[hovered.code].name}</div>
           <div className="mt-1 flex justify-between text-ink-2">
             <span>{metricName}</span>
             <span className="num font-mono text-[12px] text-ink">{fmt(value(hovered))}</span>
@@ -186,11 +186,11 @@ export function ChoroplethMap({
         </div>
       )}
 
-      <div className="absolute top-0 right-0 flex flex-col overflow-hidden rounded-lg border border-line-strong bg-card">
-        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.4)} className="grid size-8 place-items-center text-ink-2 transition-colors hover:bg-raised hover:text-ink">
+      <div className="absolute top-0 right-0 flex flex-col overflow-hidden rounded-lg bg-card shadow-card">
+        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.4)} className="grid size-7 place-items-center text-ink-2 transition-colors hover:bg-raised hover:text-ink">
           <Plus size={16} strokeWidth={1.5} />
         </button>
-        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.4)} className="grid size-8 place-items-center border-t border-line text-ink-2 transition-colors hover:bg-raised hover:text-ink">
+        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.4)} className="grid size-7 place-items-center border-t border-line text-ink-2 transition-colors hover:bg-raised hover:text-ink">
           <Minus size={16} strokeWidth={1.5} />
         </button>
         <button
@@ -200,7 +200,7 @@ export function ChoroplethMap({
             setZoom(1)
             setPan({ x: 0, y: 0 })
           }}
-          className="grid size-8 place-items-center border-t border-line text-ink-2 transition-colors hover:bg-raised hover:text-ink"
+          className="grid size-7 place-items-center border-t border-line text-ink-2 transition-colors hover:bg-raised hover:text-ink"
         >
           <RotateCcw size={14} strokeWidth={1.5} />
         </button>

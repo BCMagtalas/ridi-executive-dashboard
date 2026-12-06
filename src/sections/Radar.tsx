@@ -72,8 +72,9 @@ export function Radar({ d }: { d: Dashboard }) {
         title={`${sel.name}: ${view === 'sector' ? 'sector' : 'dimension'} profile`}
         description="Where the region is strong and where it trails, against the comparison average and chosen peers"
       >
-        <div className="mb-6 flex flex-wrap items-end gap-3">
-          <Select label="Index" value={index} onChange={(v) => { setIndex(v); setScope('All') }} options={INDEXES.map((i) => ({ value: i, label: i }))} className="w-28" />
+        <div className="mb-5 flex flex-wrap items-center gap-2">
+          <Select label="Index" value={index} onChange={(v) => { setIndex(v); setScope('All') }} options={INDEXES.map((i) => ({ value: i, label: i }))} />
+          <span className="ml-2 text-[12px] text-muted">Axes</span>
           <Segmented label="Axes" value={view} onChange={(v) => { setView(v); setScope('All') }} options={[{ value: 'sector', label: 'Sectors' }, { value: 'dimension', label: 'Dimensions' }]} />
           {view === 'dimension' && (
             <Select
@@ -81,9 +82,10 @@ export function Radar({ d }: { d: Dashboard }) {
               value={scope}
               onChange={setScope}
               options={[{ value: 'All' as const, label: `All ${index} sectors` }, ...SECTORS.filter((s) => sectorKeys.includes(s.key)).map((s) => ({ value: s.key, label: s.name }))]}
-              className="w-44"
+             
             />
           )}
+          <span className="ml-2 text-[12px] text-muted">Compare</span>
           <Segmented
             label="Compare with"
             value={compare}
@@ -92,8 +94,8 @@ export function Radar({ d }: { d: Dashboard }) {
           />
           {compare === 'manual' && (
             <>
-              <Select label="Peer A" value={manualA} onChange={setManualA} options={peerOptions} className="w-48" />
-              <Select label="Peer B" value={manualB} onChange={setManualB} options={peerOptions} className="w-48" />
+              <Select label="Peer A" value={manualA} onChange={setManualA} options={peerOptions} />
+              <Select label="Peer B" value={manualB} onChange={setManualB} options={peerOptions} />
             </>
           )}
         </div>
@@ -110,7 +112,7 @@ export function Radar({ d }: { d: Dashboard }) {
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={data} outerRadius="72%">
                   <PolarGrid />
-                  <PolarAngleAxis dataKey="label" tick={{ fontSize: 12, fill: '#525252', fontFamily: 'IBM Plex Sans' }} />
+                  <PolarAngleAxis dataKey="label" tick={{ fontSize: 12, fill: '#525252', fontFamily: 'Geist Variable' }} />
                   <PolarRadiusAxis domain={[0, 1]} tickCount={5} angle={90} axisLine={false} tick={{ fontSize: 10 }} />
                   <Tooltip
                     isAnimationActive={false}
@@ -166,31 +168,31 @@ export function Radar({ d }: { d: Dashboard }) {
       </Panel>
 
       <Panel title="Values behind the chart" description="Gaps are signals for review, not verdicts">
-        <div className="-mx-5 overflow-x-auto md:-mx-6">
+        <div className="-mx-5 overflow-x-auto">
           <table className="w-full min-w-[640px] text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-[12px] text-ink-2">
-                <th className="py-2 pl-5 font-normal md:pl-6">Area</th>
+                <th className="py-2 pl-5 font-normal">Area</th>
                 <th className="py-2 text-right font-normal"><RegionTag code={sel.code} selected /></th>
                 {peers.map((p) => (
                   <th key={p.code} className="py-2 text-right font-normal"><RegionTag code={p.code} /></th>
                 ))}
                 <th className="py-2 text-right font-normal">Average</th>
                 <th className="py-2 text-right font-normal">Gap vs average</th>
-                {peers.length > 0 && <th className="py-2 pr-5 text-right font-normal md:pr-6">Gap vs peers</th>}
+                {peers.length > 0 && <th className="py-2 pr-5 text-right font-normal">Gap vs peers</th>}
               </tr>
             </thead>
             <tbody className="font-mono">
               {tableRows.map((r) => (
                 <tr key={r.label} className="border-b border-line last:border-0 hover:bg-raised/60">
-                  <td className="py-2 pl-5 font-sans text-ink md:pl-6">{r.label}</td>
+                  <td className="py-2 pl-5 font-sans text-ink">{r.label}</td>
                   <td className="num py-2 text-right text-ink">{fmt(r.selected)}</td>
                   {r.peerVals.map((v, i) => (
                     <td key={i} className="num py-2 text-right text-ink-2">{fmt(v)}</td>
                   ))}
                   <td className="num py-2 text-right text-ink-2">{fmt(r.avg)}</td>
-                  <td className={cx('py-2 text-right', peers.length === 0 && 'pr-5 md:pr-6')}><Delta value={r.gapAvg} /></td>
-                  {r.gapPeers != null && <td className="py-2 pr-5 text-right md:pr-6"><Delta value={r.gapPeers} /></td>}
+                  <td className={cx('py-2 text-right', peers.length === 0 && 'pr-5')}><Delta quiet value={r.gapAvg} /></td>
+                  {r.gapPeers != null && <td className="py-2 pr-5 text-right"><Delta quiet value={r.gapPeers} /></td>}
                 </tr>
               ))}
             </tbody>

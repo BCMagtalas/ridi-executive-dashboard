@@ -71,17 +71,17 @@ export function Framework({ d }: { d: Dashboard }) {
                         type="button"
                         onClick={() => setSectorKey(s.key)}
                         className={cx(
-                          'grid w-full grid-cols-[1fr_96px_48px_56px] items-center gap-3 rounded-md px-2 py-2 text-left transition-colors duration-150',
+                          'grid w-full grid-cols-[minmax(0,1fr)_minmax(40px,96px)_48px_56px] items-center gap-2 sm:gap-3 rounded-md px-2 py-2 text-left transition-colors duration-150',
                           s.key === sectorKey ? 'bg-raised' : 'hover:bg-raised/60',
                         )}
                       >
-                        <span className="flex items-center gap-2 text-ink">
-                          {s.name}
+                        <span className="flex min-w-0 items-center gap-2 text-ink">
+                          <span className="truncate">{s.name}</span>
                           <span className="font-mono text-[11px] text-muted">{s.key}</span>
                         </span>
                         <Meter value={sel[s.key]} tone={tone} />
                         <span className="num text-right font-mono text-[13px] text-ink">{fmt(sel[s.key])}</span>
-                        <Delta value={sel[s.key] - d.sectorAvgs[s.key]} className="text-right font-mono text-[12px]" />
+                        <Delta quiet value={sel[s.key] - d.sectorAvgs[s.key]} className="text-right font-mono text-[12px]" />
                       </button>
                     </li>
                   ))}
@@ -113,26 +113,25 @@ export function Framework({ d }: { d: Dashboard }) {
             value={sectorKey}
             onChange={setSectorKey}
             options={SECTORS.map((s) => ({ value: s.key, label: s.name }))}
-            className="w-44"
           />
         }
       >
         <StatStrip cols={4}>
           <Stat label="Sector score" value={fmt(sectorScore)} />
-          <Stat label="Against average" value={<Delta value={sectorScore - sectorAvg} />} note={`Average ${fmt(sectorAvg)}`} />
+          <Stat label="Against average" value={<Delta quiet value={sectorScore - sectorAvg} />} note={`Average ${fmt(sectorAvg)}`} />
           <Stat label="Strongest dimension" value={strongest.dim} note={fmt(strongest.score)} />
           <Stat label="Weakest dimension" value={weakest.dim} note={fmt(weakest.score)} />
         </StatStrip>
 
-        <div className="-mx-5 mt-6 overflow-x-auto md:-mx-6">
+        <div className="-mx-5 mt-6 overflow-x-auto">
           <table className="w-full min-w-[620px] text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-[12px] text-ink-2">
-                <th className="w-40 py-2 pl-5 font-normal md:pl-6">Dimension</th>
+                <th className="w-40 py-2 pl-5 font-normal">Dimension</th>
                 <th className="py-2 font-normal">Indicator</th>
                 <th className="w-44 py-2 font-normal" />
                 <th className="w-20 py-2 text-right font-normal">Score</th>
-                <th className="w-24 py-2 pr-5 text-right font-normal md:pr-6">Gap</th>
+                <th className="w-24 py-2 pr-5 text-right font-normal">Gap</th>
               </tr>
             </thead>
             <tbody>
@@ -143,14 +142,14 @@ export function Framework({ d }: { d: Dashboard }) {
                     const ref = clamp(sectorAvg * DIMENSION_WEIGHT[dim] * (i ? 0.97 : 1.03))
                     return (
                       <tr key={name} className={cx('hover:bg-raised/60', i === 1 && 'border-b border-line')}>
-                        <td className="py-2 pl-5 align-top text-ink-2 md:pl-6">{i === 0 ? dim : ''}</td>
+                        <td className="py-2 pl-5 align-top text-ink-2">{i === 0 ? dim : ''}</td>
                         <td className="py-2 text-ink">{name}</td>
                         <td className="py-2 pr-4">
                           <Meter value={v} tone={sector.pillar === 'Economic' ? 'accent' : 'social'} />
                         </td>
                         <td className="num py-2 text-right font-mono text-ink">{fmt(v)}</td>
-                        <td className="py-2 pr-5 text-right font-mono md:pr-6">
-                          <Delta value={v - ref} />
+                        <td className="py-2 pr-5 text-right font-mono">
+                          <Delta quiet value={v - ref} />
                         </td>
                       </tr>
                     )

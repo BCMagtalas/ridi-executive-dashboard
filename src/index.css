@@ -1,35 +1,35 @@
-@import '@fontsource/ibm-plex-sans/latin-400.css';
-@import '@fontsource/ibm-plex-sans/latin-500.css';
-@import '@fontsource/ibm-plex-sans/latin-600.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Graphite ramp */
-  --color-page: #fafafa;
+  /* Graphite ramp, slightly cool */
+  --color-page: #f7f7f8;
   --color-card: #ffffff;
-  --color-raised: #f4f4f5;
-  --color-line: rgb(23 23 23 / 0.08);
-  --color-line-strong: rgb(23 23 23 / 0.14);
-  --color-ink: #171717;
-  --color-ink-2: #525252;
-  --color-muted: #737373;
+  --color-raised: #f2f2f4;
+  --color-line: rgb(15 15 20 / 0.07);
+  --color-line-strong: rgb(15 15 20 / 0.12);
+  --color-ink: #121214;
+  --color-ink-2: #55555c;
+  --color-muted: #82828a;
 
   /* One accent: survey-map ink blue. Economic series share it. */
   --color-accent: #1c4f8f;
   --color-accent-hover: #163f73;
-  --color-accent-soft: #e8eef6;
+  --color-accent-soft: #eef3f9;
 
   /* Social series: ochre, the only second hue */
   --color-social: #a8641c;
   --color-social-soft: #f6ede2;
 
-  --color-pos: #15803d;
+  --color-pos: #16803c;
   --color-neg: #c2410c;
+
+  --shadow-card: 0 1px 2px rgb(15 15 20 / 0.04), 0 0 0 1px rgb(15 15 20 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(15 15 20 / 0.16), 0 0 0 1px rgb(15 15 20 / 0.06);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -40,7 +40,7 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-page text-ink font-sans text-[14px] leading-5;
+    @apply bg-page text-ink font-sans text-[13px] leading-5;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);

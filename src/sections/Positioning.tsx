@@ -52,7 +52,7 @@ export function Positioning({ d, setRegion }: { d: Dashboard; setRegion: (c: str
           y={cy}
           dominantBaseline="central"
           fontSize={isSel ? 12 : 10.5}
-          fontFamily="IBM Plex Mono"
+          fontFamily="Geist Mono Variable"
           fontWeight={isSel ? 500 : 400}
           fill={isSel ? '#171717' : '#737373'}
         >
