@@ -55,7 +55,7 @@ const LAYERS = [
   { id: 'airports', group: 'transport', geom: 'point', sql: pt(`aeroway = 'aerodrome'`, 'name, iata AS ref') },
   { id: 'ports', group: 'transport', geom: 'point', sql: pt(`amenity = 'ferry_terminal' OR landuse = 'port' OR industrial = 'port' OR harbour = 'yes'`, `name, CASE WHEN amenity = 'ferry_terminal' THEN 'Ferry terminal' ELSE 'Port' END AS kind`) },
   // Energy
-  { id: 'power_plants', group: 'energy', geom: 'point', sql: pt(`power = 'plant'`, `name, "plant:source" AS kind, "plant:output:electricity" AS output`) },
+  { id: 'power_plants', group: 'energy', geom: 'point', sql: pt(`power = 'plant'`, `name, plant_source AS kind, plant_output_electricity AS output`) },
   { id: 'power_lines', group: 'energy', geom: 'line', sql: `SELECT name, voltage, geom FROM lines WHERE power = 'line'` },
   { id: 'substations', group: 'energy', geom: 'point', sql: pt(`power = 'substation'`, 'name') },
   // Social
@@ -112,6 +112,14 @@ const LINE_TOL = { roads: 0.0003, power_lines: 0.0003, rail: 0.00015 }
 
 const round = (n) => Math.round(n * 1e5) / 1e5
 const roundCoords = (c) => (typeof c[0] === 'number' ? c.map(round) : c.map(roundCoords))
+// Highest voltage of a line in kV (OSM voltage is volts, ';' between circuits)
+const maxKv = (v) => {
+  const kv = String(v ?? '')
+    .split(';')
+    .map(Number)
+    .filter((n) => Number.isFinite(n) && n > 0)
+  return kv.length ? Math.max(...kv) / 1000 : undefined
+}
 const clean = (props) => Object.fromEntries(Object.entries(props).filter(([, v]) => v != null && v !== ''))
 
 const summary = Object.fromEntries(regions.map((r) => [r.code, { areaKm2: Math.round(r.areaKm2) }]))
@@ -140,6 +148,8 @@ for (const L of LAYERS) {
       features.push({ type: 'Feature', properties: clean({ ...f.properties, r: code }), geometry: { type: 'Point', coordinates: coords } })
     } else {
       const parts = f.geometry.type === 'MultiLineString' ? coords : [coords]
+      // Length per region, so the app can total filtered lines by region exactly
+      const byRegion = {}
       for (const line of parts)
         for (let i = 1; i < line.length; i++) {
           const a = line[i - 1]
@@ -148,13 +158,19 @@ for (const L of LAYERS) {
           if (!code) continue
           const km = geoDistance(a, b) * 6371.0088
           summary[code][L.id] = (summary[code][L.id] ?? 0) + km
+          byRegion[code] = (byRegion[code] ?? 0) + km
           total += km
         }
+      const codes = Object.keys(byRegion)
+      if (!codes.length) continue // wholly offshore
+      const main = codes.sort((x, y) => byRegion[y] - byRegion[x])[0]
+      const km = Math.round(codes.reduce((s, c) => s + byRegion[c], 0) * 100) / 100
+      const rk = codes.length > 1 ? Object.fromEntries(codes.map((c) => [c, Math.round(byRegion[c] * 100) / 100])) : undefined
       const tol = LINE_TOL[L.id] ?? 0.0002
       const simple = parts.map((line) => simplify(line, tol).map((p) => p.map((n) => Math.round(n * 1e4) / 1e4)))
       features.push({
         type: 'Feature',
-        properties: clean(f.properties),
+        properties: clean({ ...f.properties, r: main, km, rk, kv: maxKv(f.properties.voltage) }),
         geometry: simple.length === 1 ? { type: 'LineString', coordinates: simple[0] } : { type: 'MultiLineString', coordinates: simple },
       })
     }

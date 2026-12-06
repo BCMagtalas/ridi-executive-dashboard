@@ -48,6 +48,8 @@ The side table gives each layer's count (or length in km) for the selected regio
 - **Search** finds any named facility or road among about 64,000 features, or a region by name.
 - **Click a feature** for its attributes and surroundings: people within 2, 5 and 10 km, and the straight-line distance to the nearest hospital, clinic, school, port and airport.
 - **Heatmap** redraws one point layer as a density surface.
+- **Filter** (the funnel beside a layer) narrows it by class: road class, rail type, port or ferry terminal, power plant source (solar, hydro, wind, geothermal, coal, oil and diesel, gas, biomass), minimum transmission voltage (69 to 500 kV), university or college, and water or wastewater treatment. The map, counts, rates and ranks all follow the filter.
+- **Download** (beside the heatmap) saves the layers switched on, as filtered, for the selected region as one GeoJSON file.
 
 The **Access** tab measures the straight-line distance from every populated grid cell to the nearest hospital, clinic, school, university, port, airport, substation, water treatment plant or telecom tower, and shades the map by that distance against a threshold you choose (defaults: hospital 10 km, hospital or clinic 5 km, school 3 km). It reports:
 
@@ -75,6 +77,8 @@ The **Outlook** tab carries the region forward:
 - an ordinary least-squares trend of RIDI, EIDI or SIDI to 2030 with a 90% prediction band, against the national mean. Six annual points make this a direction, not a forecast.
 
 Facility counts are not capacities: the data has no beds, classrooms or megawatts.
+
+The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
 
 **Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
 
@@ -159,7 +163,7 @@ The infrastructure files are built from an OpenStreetMap extract of the Philippi
 OSM_DATE=2026-12-05 node scripts/build-infra.mjs path/to/philippines-latest.osm.pbf
 ```
 
-Then rebuild the search index with `node scripts/build-search.mjs`. Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
+Each line feature carries its main region (`r`), total length in km measured before simplification (`km`), its length in each region when it crosses a boundary (`rk`), and for transmission lines the highest voltage in kV (`kv`); the app totals filtered lines from these. Then rebuild the search index with `node scripts/build-search.mjs`. Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
 
 ### Population
 

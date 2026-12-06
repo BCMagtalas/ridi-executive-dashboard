@@ -6,14 +6,14 @@
    "group": "transport",
    "geom": "line",
    "features": 43048,
-   "bytes": 8421325
+   "bytes": 9292233
   },
   {
    "id": "rail",
    "group": "transport",
    "geom": "line",
    "features": 1084,
-   "bytes": 184095
+   "bytes": 206013
   },
   {
    "id": "airports",
@@ -34,14 +34,14 @@
    "group": "energy",
    "geom": "point",
    "features": 265,
-   "bytes": 50471
+   "bytes": 41911
   },
   {
    "id": "power_lines",
    "group": "energy",
    "geom": "line",
    "features": 3534,
-   "bytes": 735043
+   "bytes": 834620
   },
   {
    "id": "substations",

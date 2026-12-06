@@ -70,6 +70,8 @@ export function InfraMap({
   picked,
   focus,
   overlays = [],
+  filters = {},
+  also = [],
   clickMode,
   onMapClick,
   children,
@@ -85,6 +87,10 @@ export function InfraMap({
   picked: Pick | null
   focus: { lon: number; lat: number; zoom: number; key: number } | null
   overlays?: Overlay[]
+  /** MapLibre filter per infrastructure layer; null or missing shows everything */
+  filters?: Record<string, unknown[] | null>
+  /** Regions outlined as comparisons, dashed */
+  also?: string[]
   /** When set, clicks go to onMapClick instead of picking features */
   clickMode?: boolean
   onMapClick?: (lon: number, lat: number) => void
@@ -151,6 +157,7 @@ export function InfraMap({
       map.addLayer({ id: 'region-fill', type: 'fill', source: 'regions', paint: { 'fill-color': '#000', 'fill-opacity': 0 } })
       map.addLayer({ id: 'region-out', type: 'fill', source: 'regions', paint: { 'fill-color': '#f7f7f8', 'fill-opacity': 0.78 }, filter: ['==', 'code', ''] })
       map.addLayer({ id: 'region-line', type: 'line', source: 'regions', paint: { 'line-color': '#9a9aa2', 'line-width': 0.6 } })
+      map.addLayer({ id: 'region-also', type: 'line', source: 'regions', paint: { 'line-color': INK, 'line-width': 1.5, 'line-dasharray': [2, 1.5] }, filter: ['==', 'code', ''] })
       map.addLayer({ id: 'region-sel', type: 'line', source: 'regions', paint: { 'line-color': INK, 'line-width': 1.75 }, filter: ['==', 'code', ''] })
       map.addSource('picked', { type: 'geojson', data: empty })
       map.addLayer({
@@ -360,6 +367,25 @@ export function InfraMap({
       if (o.paint) for (const [k, v] of Object.entries(o.paint)) map.setPaintProperty(id, k as never, v as never)
     }
   }, [overlays, ready])
+
+  // Attribute filters; a layer added later picks its filter up when this runs again
+  const filterKey = JSON.stringify(filters)
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    for (const L of INFRA_LAYERS) {
+      const f = (filters[L.id] ?? null) as never
+      if (map.getLayer(L.id)) map.setFilter(L.id, f)
+      if (map.getLayer(`${L.id}-heat`)) map.setFilter(`${L.id}-heat`, f)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterKey, ready, visible])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    map.setFilter('region-also', ['in', ['get', 'code'], ['literal', also]])
+  }, [also, ready])
 
   // Outline the selected region, veil regions outside the comparison set, and frame the region
   useEffect(() => {

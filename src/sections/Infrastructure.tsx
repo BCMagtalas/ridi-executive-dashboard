@@ -8,6 +8,7 @@ import { LayersTab, type Basis } from '../components/infra/LayersTab'
 import { AccessTab } from '../components/infra/AccessTab'
 import { ProjectsTab } from '../components/infra/ProjectsTab'
 import { OutlookTab } from '../components/infra/OutlookTab'
+import { CompareTab } from '../components/infra/CompareTab'
 import { PROJECT_KINDS, circle, loadPipeline, newId, pipelineServed, projectFeature, projectImpact, projectKind, savePipeline, type Impact, type Project } from '../lib/projects'
 import { Figure } from '../components/Figure'
 import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
@@ -16,18 +17,21 @@ import { POP_CLASSES } from '../lib/infraMapStyle'
 import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
 import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, cellsGeoJSON, computeAccess, suggestSites, type Site, fmtKm, fmtPeople as people, type Access } from '../lib/access'
 import { loadPopulation } from '../lib/infraData'
+import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
 import type { FeatureCollection } from 'geojson'
 
 const nf = new Intl.NumberFormat('en-US')
-type Tab = 'layers' | 'access' | 'projects' | 'outlook'
+type Tab = 'layers' | 'access' | 'projects' | 'outlook' | 'compare'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'layers', label: 'Layers' },
   { id: 'access', label: 'Access' },
   { id: 'projects', label: 'Projects' },
   { id: 'outlook', label: 'Outlook' },
+  { id: 'compare', label: 'Compare' },
 ]
 const INK = '#121214'
 const ACCENT = '#1c4f8f'
+const NO_CODES: string[] = []
 const EMPTY_IMPACTS = new Map<string, Impact | null>()
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
 const impactKey = (p: Project, t: number) => `${p.kind}|${t}|${p.coords.map((c) => c.join(',')).join(';')}`
@@ -55,6 +59,32 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   const [picked, setPicked] = useState<Pick | null>(null)
   const [focus, setFocus] = useState<{ lon: number; lat: number; zoom: number; key: number } | null>(null)
   const toggle = (ids: string[], on: boolean) => setVisible((v) => ({ ...v, ...Object.fromEntries(ids.map((id) => [id, on])) }))
+
+  // Regions to compare with: the user's picks, or the two nearest on RIDI this year
+  const [othersRaw, setOthers] = useState<string[] | null>(null)
+  const peers = d.rows
+    .filter((r) => r.code !== d.selected.code)
+    .sort((a, b) => Math.abs(a.RIDI - d.selected.RIDI) - Math.abs(b.RIDI - d.selected.RIDI))
+    .slice(0, 2)
+    .map((r) => r.code)
+  const others = othersRaw && !othersRaw.includes(d.selected.code) ? othersRaw : peers
+
+  // Attribute filters, with per-region totals recomputed for the filtered layers
+  const [filters, setFilters] = useState<Filters>({})
+  const [filtered, setFiltered] = useState<{ key: string; totals: Record<string, Record<string, number>> }>({ key: '{}', totals: {} })
+  const filterKey = JSON.stringify(filters)
+  useEffect(() => {
+    let live = true
+    const active = FILTERS.filter((f) => isActive(filters, f.layer))
+    Promise.all(active.map(async (f) => [f.layer, await filteredTotals(f.layer, INFRA_LAYERS.find((l) => l.id === f.layer)!.geom, filters)] as const)).then((rows) => {
+      if (live) setFiltered({ key: filterKey, totals: Object.fromEntries(rows) })
+    })
+    return () => {
+      live = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterKey])
+  const mapFilters = useMemo(() => Object.fromEntries(FILTERS.map((f) => [f.layer, mapFilter(filters, f.layer)])), [filters])
 
   // Access analysis: distances are computed once per facility kind; the threshold only restyles
   const [targetId, setTargetIdRaw] = useState('hospitals')
@@ -265,7 +295,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
       <Figure
         label="Map 1"
         title={tab === 'access' ? `Distance to the nearest ${accessTarget(targetId).label.toLowerCase()}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${accessTarget(targetId).label.toLowerCase()}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${accessTarget(targetId).label.toLowerCase()}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <a
             href={GEOLIBRE_URL}
@@ -287,6 +317,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           population={population && tab === 'layers'}
           heat={tab === 'layers' ? heat : null}
           overlays={overlays}
+          filters={mapFilters}
+          also={tab === 'compare' ? others : NO_CODES}
           clickMode={tab === 'projects' && placing}
           onMapClick={onMapClick}
           selected={sel.code}
@@ -349,7 +381,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           ))}
         </div>
         {tab === 'layers' && (
-          <LayersTab d={d} basis={basis} visible={visible} toggle={toggle} population={population} setPopulation={setPopulation} heat={heat} setHeat={setHeat} />
+          <LayersTab d={d} basis={basis} visible={visible} toggle={toggle} population={population} setPopulation={setPopulation} heat={heat} setHeat={setHeat} filters={filters} setFilters={setFilters} filtered={filtered.key === filterKey ? filtered.totals : {}} />
         )}
         {tab === 'access' && (
           <AccessTab
@@ -366,6 +398,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             onAdopt={onAdopt}
           />
         )}
+        {tab === 'compare' && <CompareTab d={d} others={others} setOthers={setOthers} />}
         {tab === 'outlook' && (
           <OutlookTab
             d={d}
