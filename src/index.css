@@ -1,0 +1,103 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Graphite ramp */
+  --color-page: #fafafa;
+  --color-card: #ffffff;
+  --color-raised: #f4f4f5;
+  --color-line: rgb(23 23 23 / 0.08);
+  --color-line-strong: rgb(23 23 23 / 0.14);
+  --color-ink: #171717;
+  --color-ink-2: #525252;
+  --color-muted: #737373;
+
+  /* One accent: survey-map ink blue. Economic series share it. */
+  --color-accent: #1c4f8f;
+  --color-accent-hover: #163f73;
+  --color-accent-soft: #e8eef6;
+
+  /* Social series: ochre, the only second hue */
+  --color-social: #a8641c;
+  --color-social-soft: #f6ede2;
+
+  --color-pos: #15803d;
+  --color-neg: #c2410c;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-page text-ink font-sans text-[14px] leading-5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts: quiet axes and grid */
+.recharts-cartesian-axis-tick-value,
+.recharts-polar-radius-axis-tick-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-muted);
+}
+.recharts-cartesian-grid line,
+.recharts-polar-grid line,
+.recharts-polar-grid polygon {
+  stroke: rgb(23 23 23 / 0.07);
+}
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter {
+  animation: rise 360ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
