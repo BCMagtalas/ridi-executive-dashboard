@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowDownRight, ArrowUpRight, ChevronDown, CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { signed } from '../lib/format'
 import { cx } from '../lib/cx'
 
@@ -20,7 +20,7 @@ export function Panel({
 }) {
   const hasHeader = !!title || !!actions
   return (
-    <section className={cx('rounded-xl bg-card shadow-card', className)}>
+    <section className={cx('rounded-lg bg-card shadow-card', className)}>
       {hasHeader && (
         <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 pt-4">
           <div className="min-w-0">
@@ -87,7 +87,7 @@ export function StatStrip({ children, cols = 3, flush }: { children: ReactNode; 
   }[cols]
   const cells = Array.isArray(children) ? children : [children]
   return (
-    <div className={cx('grid gap-px overflow-hidden bg-line', flush ? 'rounded-xl shadow-card' : 'rounded-lg ring-1 ring-line', grid)}>
+    <div className={cx('grid gap-px overflow-hidden bg-line', flush ? 'rounded-lg shadow-card' : 'rounded-lg ring-1 ring-line', grid)}>
       {cells.map((c, i) => (
         <div key={i} className={cx('bg-card', flush ? 'px-5 py-4' : 'px-4 py-3')}>
           {c}
@@ -104,31 +104,14 @@ export function StatStrip({ children, cols = 3, flush }: { children: ReactNode; 
 export function Delta({ value, quiet, className }: { value: number; quiet?: boolean; className?: string }) {
   const zero = Math.abs(value) < 0.0005
   const tone = zero ? 'text-muted' : value > 0 ? (quiet ? 'text-ink-2' : 'text-pos') : 'text-neg'
-  // Changes carry an arrow as well as a colour, so the direction never rests on colour alone
-  const Icon = quiet || zero ? null : value > 0 ? ArrowUpRight : ArrowDownRight
-  return (
-    <span className={cx('num inline-flex items-center gap-0.5', tone, className)}>
-      {Icon && <Icon size="0.85em" strokeWidth={2.25} aria-hidden />}
-      {signed(value)}
-    </span>
-  )
+  return <span className={cx('num', tone, className)}>{signed(value)}</span>
 }
 
 export type StatusKind = 'good' | 'warning' | 'critical'
-const STATUS = {
-  good: { Icon: CircleCheck, cls: 'bg-pos-soft text-pos' },
-  warning: { Icon: TriangleAlert, cls: 'bg-warn-soft text-warn' },
-  critical: { Icon: CircleAlert, cls: 'bg-neg-soft text-neg' },
-}
-/** A state in words with its icon and colour: good, warning or critical */
+const STATUS = { good: 'text-pos', warning: 'text-warn', critical: 'text-neg' }
+/** A state in words, in its status colour; the word carries the meaning */
 export function Status({ kind, children, className }: { kind: StatusKind; children: ReactNode; className?: string }) {
-  const { Icon, cls } = STATUS[kind]
-  return (
-    <span className={cx('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12.5px] leading-5 font-[550] whitespace-nowrap', cls, className)}>
-      <Icon size={13} strokeWidth={2.25} aria-hidden />
-      {children}
-    </span>
-  )
+  return <span className={cx('text-[13.5px] leading-5 font-[550] whitespace-nowrap', STATUS[kind], className)}>{children}</span>
 }
 
 export function Meter({ value, tone = 'accent', className }: { value: number; tone?: 'accent' | 'social' | 'neutral'; className?: string }) {

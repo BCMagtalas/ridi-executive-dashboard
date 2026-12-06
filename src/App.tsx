@@ -47,17 +47,9 @@ const ICONS: Record<View, ComponentType<LucideProps>> = {
   methods: NotebookText,
 }
 
-function Mark() {
-  return (
-    <svg viewBox="0 0 32 32" className="size-6 shrink-0" aria-hidden>
-      <rect width="32" height="32" rx="5" fill="#b33a22" />
-      <g fill="#ffffff">
-        <rect x="8" y="18" width="4" height="7" rx="1" />
-        <rect x="14" y="13" width="4" height="12" rx="1" />
-        <rect x="20" y="7" width="4" height="18" rx="1" />
-      </g>
-    </svg>
-  )
+/** The name set in type; no symbol */
+function Wordmark({ className }: { className?: string }) {
+  return <span className={`text-[17px] leading-none font-[700] tracking-[-0.03em] text-ink ${className ?? ''}`}>RIDI</span>
 }
 
 export default function App() {
@@ -137,10 +129,9 @@ export default function App() {
       {/* Sidebar */}
       <aside className="no-print sticky top-0 hidden h-screen flex-col border-r border-line lg:flex">
         <div className="flex h-14 items-center gap-2.5 px-4">
-          <Mark />
-          <div className="min-w-0 leading-[18px]">
-            <div className="text-[13.5px] font-[600] tracking-[-0.01em] text-ink">RIDI</div>
-            <div className="truncate text-[11.5px] text-muted">Infrastructure index</div>
+          <div className="min-w-0">
+            <Wordmark />
+            <div className="mt-1 truncate text-[11.5px] leading-4 text-muted">Infrastructure index</div>
           </div>
         </div>
         <nav aria-label="Dashboard sections" className="flex-1 overflow-y-auto px-2.5 pt-3 pb-4">
@@ -182,8 +173,7 @@ export default function App() {
         <div className="no-print z-20 border-b border-line bg-page">
           <div className="mx-auto flex min-h-14 max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2.5 md:px-6 lg:flex-nowrap">
             <div className="flex min-w-0 items-center gap-2.5 sm:mr-auto lg:hidden">
-              <Mark />
-              <span className="hidden text-[13.5px] font-[600] text-ink sm:inline">RIDI</span>
+              <Wordmark />
             </div>
             <span className="mr-auto hidden min-w-0 truncate text-[12.5px] text-muted lg:block">Regional Infrastructure Development Index</span>
             <Select

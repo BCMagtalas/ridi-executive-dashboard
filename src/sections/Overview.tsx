@@ -5,7 +5,7 @@ import { Button, ChartTooltipBox, Delta, Panel, Reading, RegionTag, Stat, StatSt
 import { Figure } from '../components/Figure'
 import { StripPlot } from '../charts/StripPlot'
 import { BarList } from '../charts/BarList'
-import { SECTOR_COLOR } from '../charts/theme'
+import { C } from '../charts/theme'
 
 export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => void; setRegion: (c: string) => void }) {
   const s = d.selected
@@ -136,7 +136,7 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
               label: sec.name,
               value: sec.score,
               ref: d.sectorAvgs[sec.key],
-              color: SECTOR_COLOR[sec.key],
+              color: C.econ,
               tip: (
                 <ChartTooltipBox
                   title={`${sec.name} · ${sec.pillar}`}
