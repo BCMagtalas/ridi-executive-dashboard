@@ -14,92 +14,121 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
   const allAbove = watch.delta >= 0
   const gapToAvg = s.RIDI - d.average
   const prevYear = d.prev?.year
+  // Long official names give way to the code where space is short
+  const short = s.name.length > 28 ? s.code : s.name
+  const setNote = d.set === 'National' ? `All ${d.rows.length} regions, ${d.year}` : `${d.rows.length} ${d.set} regions, ${d.year}`
 
+  const facts: { label: string; value: string; note: string; to?: View }[] = [
+    { label: 'Position', value: gapToAvg >= 0 ? 'Above average' : 'Below average', note: signed(gapToAvg) },
+    {
+      label: 'Momentum',
+      value: !prevYear ? 'Base year' : d.yoy >= 0 ? 'Improving' : 'Declining',
+      note: prevYear ? `${signed(d.yoy)} vs ${prevYear}` : '',
+      to: 'trajectory',
+    },
+    { label: allAbove ? 'Sector to watch' : 'Main constraint', value: watch.name, note: allAbove ? 'smallest margin' : signed(watch.delta), to: 'radar' },
+  ]
+
+  // Desktop: figures on the left, key numbers and reading on the right, all on one screen.
+  // Phones stack them in reading order: numbers, Figure 1, reading, Figure 2.
   return (
-    <div className="grid gap-3 lg:h-full lg:grid-rows-[min-content_min-content_minmax(340px,1fr)]">
-      <StatStrip cols={4} flush>
-        <Stat size="lg" label={`Average RIDI, ${d.setLabel}`} value={fmt(d.average)} note={`${d.rows.length} regions in ${d.year}`} />
-        <Stat
-          size="lg"
-          label="Leading region"
-          value={
-            <span className="flex items-center gap-2">
-              {fmt(d.top.RIDI)} <RegionTag code={d.top.code} />
-            </span>
-          }
-          note={d.top.name}
-        />
-        <Stat size="lg" label="Development gap" value={fmt(d.top.RIDI - d.bottom.RIDI)} note={`${d.top.code} minus ${d.bottom.code}`} />
-        <Stat
-          size="lg"
-          label={`${s.code} change in RIDI`}
-          value={prevYear ? <Delta value={d.yoy} /> : '—'}
-          note={prevYear ? `${prevYear} to ${d.year}` : 'No earlier year in the panel'}
-        />
-      </StatStrip>
+    <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.42fr)] lg:grid-rows-[min-content_minmax(0,1fr)]">
+      <div className="lg:col-start-2 lg:row-start-1">
+        <StatStrip cols={2} flush>
+          <Stat size="lg" label="Average RIDI" value={fmt(d.average)} note={setNote} />
+          <Stat
+            size="lg"
+            label="Leading region"
+            value={
+              <span className="flex items-center gap-2">
+                {fmt(d.top.RIDI)} <RegionTag code={d.top.code} />
+              </span>
+            }
+            note={d.top.name}
+          />
+          <Stat size="lg" label="Development gap" value={fmt(d.top.RIDI - d.bottom.RIDI)} note={`${d.top.code} minus ${d.bottom.code}`} />
+          <Stat
+            size="lg"
+            label="Change in RIDI"
+            value={prevYear ? <Delta value={d.yoy} /> : '—'}
+            note={prevYear ? `${s.code}, ${prevYear} to ${d.year}` : `${s.code}, base year`}
+          />
+        </StatStrip>
+      </div>
 
       <Figure
         label="Figure 1"
         title={`RIDI of every region, ${d.year}`}
-        subtitle={`${s.name} highlighted against ${d.setLabel}; select a mark to change region`}
-        bodyClassName="h-[124px]"
+        subtitle={`${short} highlighted against ${d.setLabel}; select a mark to change region`}
+        bodyClassName="h-[112px]"
+        className="lg:col-start-1 lg:row-start-1"
         fixed
       >
         <StripPlot rows={d.rows} selected={s.code} average={d.average} avgLabel={`Average ${fmt(d.average)}`} onSelect={setRegion} />
       </Figure>
 
-      <div className="grid gap-3 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <Panel title="Reading" description={`${s.code} against ${d.setLabel}`} className="lg:min-h-0 lg:overflow-y-auto">
-          <Reading>
-            {s.code} ranks <b>#{d.setRank}</b> of {d.rows.length} {d.set === 'National' ? 'regions' : `${d.set} regions`} with a RIDI of{' '}
-            <b className="num">{fmt(s.RIDI)}</b>
-            {d.set !== 'National' && <> (#{s.nationalRank} nationally)</>}. Its strongest sector is <b>{lc(d.sectors[0].name)}</b>.{' '}
-            {allAbove ? (
+      <Panel title="Reading" description={`${s.code} against ${d.setLabel}`} className="flex flex-col lg:col-start-2 lg:row-start-2 lg:min-h-0 lg:overflow-y-auto" bodyClassName="flex flex-1 flex-col">
+        <Reading>
+          {s.code} ranks <b>#{d.setRank}</b> of {d.rows.length} {d.set === 'National' ? 'regions' : `${d.set} regions`} with a RIDI of{' '}
+          <b className="num">{fmt(s.RIDI)}</b>
+          {d.set !== 'National' && <> (#{s.nationalRank} nationally)</>}. Its strongest sector is <b>{lc(d.sectors[0].name)}</b>.{' '}
+          {allAbove ? (
+            <>
+              Every sector is above the comparison average; <b>{lc(watch.name)}</b> has the smallest margin and is the one to watch.
+            </>
+          ) : (
+            <>
+              <b>{watch.name}</b> is the main constraint, <b className="num">{signed(watch.delta)}</b> against the comparison average.
+            </>
+          )}
+        </Reading>
+        <div className="mt-4 divide-y divide-line border-y border-line">
+          {facts.map((f) => {
+            const body = (
               <>
-                Every sector is above the comparison average; <b>{lc(watch.name)}</b> has the smallest margin and is the one to watch.
+                <span className="text-[12px] whitespace-nowrap text-muted">{f.label}</span>
+                <span className="flex items-center gap-2 text-right">
+                  <span className="whitespace-nowrap">
+                    <span className="text-[13.5px] leading-5 font-[550] text-ink">{f.value}</span>
+                    <span className="num ml-1.5 text-[12px] text-muted">{f.note}</span>
+                  </span>
+                  {f.to && <ArrowRight size={14} strokeWidth={1.75} className="shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden />}
+                </span>
               </>
+            )
+            const row = 'flex w-full items-center justify-between gap-3 py-2 text-left'
+            return f.to ? (
+              <button
+                key={f.label}
+                type="button"
+                onClick={() => go(f.to!)}
+                aria-label={`${f.label}: ${f.value}. Open ${f.to === 'radar' ? 'sector diagnostic' : 'trajectory'}`}
+                className={`group -mx-2 rounded-md px-2 transition-colors duration-150 hover:bg-raised ${row}`}
+                style={{ width: 'calc(100% + 1rem)' }}
+              >
+                {body}
+              </button>
             ) : (
-              <>
-                <b>{watch.name}</b> is the main constraint, <b className="num">{signed(watch.delta)}</b> against the comparison average.
-              </>
-            )}
-          </Reading>
-          <div className="mt-5">
-            <StatStrip cols={3}>
-              <Stat label="Position" value={gapToAvg >= 0 ? 'Above average' : 'Below average'} note={`${signed(gapToAvg)} vs average`} />
-              <Stat
-                label="Momentum"
-                value={!prevYear ? 'Base year' : d.yoy >= 0 ? 'Improving' : 'Declining'}
-                note={prevYear ? `${signed(d.yoy)} vs ${prevYear}` : 'First year of the panel'}
-              />
-              <Stat
-                label={allAbove ? 'Sector to watch' : 'Main constraint'}
-                value={watch.name}
-                note={allAbove ? 'Smallest margin above average' : 'Largest gap below average'}
-              />
-            </StatStrip>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Button onClick={() => go('radar')}>
-              Sector diagnostic <ArrowRight size={14} strokeWidth={1.75} />
-            </Button>
-            <Button variant="ghost" onClick={() => go('trajectory')}>
-              Trajectory <ArrowRight size={14} strokeWidth={1.75} />
-            </Button>
-          </div>
-        </Panel>
+              <div key={f.label} className={row}>
+                {body}
+              </div>
+            )
+          })}
+        </div>
+      </Panel>
 
-        <Figure
-          label="Figure 2"
-          title={`Sector scores, ${s.name}, ${d.year}`}
-          subtitle="Strongest sector first; the tick marks the comparison average"
-          controls={
-            <Button variant="ghost" onClick={() => go('sectors')} className="h-8 px-2 text-[12.5px]">
-              All regions <ArrowRight size={14} strokeWidth={1.75} />
-            </Button>
-          }
-          bodyClassName="h-[300px] lg:h-auto"
-        >
+      <Figure
+        label="Figure 2"
+        title={`Sector scores, ${short}, ${d.year}`}
+        subtitle="Strongest sector first; the tick marks the comparison average"
+        className="lg:col-start-1 lg:row-start-2"
+        controls={
+          <Button variant="ghost" onClick={() => go('sectors')} className="h-8 px-2 text-[12.5px]">
+            All regions <ArrowRight size={14} strokeWidth={1.75} />
+          </Button>
+        }
+        bodyClassName="h-[300px] lg:h-auto"
+      >
           <BarList
             rows={d.sectors.map((sec) => ({
               key: sec.key,
@@ -129,7 +158,6 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
             fmtValue={fmt}
           />
         </Figure>
-      </div>
     </div>
   )
 }

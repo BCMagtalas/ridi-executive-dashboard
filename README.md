@@ -12,7 +12,7 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 
 ## Views
 
-![Executive summary view: headline figures, position of the selected region among all regions, and its sector profile](docs/overview.png)
+![Executive summary view: position of the selected region among all regions, its sector profile, headline figures and a short reading](docs/overview.png)
 
 | View | What it answers |
 | --- | --- |

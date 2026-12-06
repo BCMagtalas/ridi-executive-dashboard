@@ -26,10 +26,11 @@ export function StripPlot({
         const values = rows.map((r) => r.RIDI)
         const lo = Math.floor(Math.min(...values) * 10) / 10
         const hi = Math.min(1, Math.ceil(Math.max(...values) * 10) / 10)
-        const left = 8
-        const right = w - 8
-        const x = linear(lo, hi, left, right)
         const { ticks, fmt: tf } = niceTicks(lo, hi, Math.max(3, Math.floor(w / 90)))
+        // End tick labels are centred on the ends, so leave half a label of room
+        const left = Math.max(8, textWidth(tf(ticks[0]), 11) / 2 + 2)
+        const right = w - Math.max(8, textWidth(tf(ticks[ticks.length - 1]), 11) / 2 + 2)
+        const x = linear(lo, hi, left, right)
         const axisY = h - 34
         const LANE = 11
         const R = 4.5
