@@ -27,6 +27,11 @@ setWorkerUrl(workerUrl)
 const BASEMAP = 'https://tiles.openfreemap.org/styles/positron'
 
 const pointRadius = (size: number) => ['interpolate', ['linear'], ['zoom'], 4, size * 0.55, 8, size, 13, size * 1.9]
+// Power plants matched to the DOE list grow with installed capacity: area roughly with MW, up to three times the base
+const capacityRadius = (size: number) => {
+  const k = ['+', 1, ['min', 2, ['/', ['sqrt', ['to-number', ['get', 'mw'], 0]], 15]]]
+  return ['interpolate', ['linear'], ['zoom'], 4, ['*', size * 0.55, k], 8, ['*', size, k], 13, ['*', size * 1.9, k]]
+}
 
 export interface Pick {
   layer: InfraLayer
@@ -53,7 +58,7 @@ function hoverTip(layer: InfraLayer, props: Record<string, unknown>) {
   return (
     <ChartTooltipBox
       title={props.name ? String(props.name) : <span className="font-normal text-muted">No name in OpenStreetMap</span>}
-      rows={[{ label: layer.name, value: r ? r.code : '' }]}
+      rows={[{ label: layer.name, value: r ? r.code : '' }, ...(props.mw ? [{ label: 'Installed, DOE', value: `${Number(props.mw).toLocaleString('en-US')} MW` }] : [])]}
     />
   )
 }
@@ -250,7 +255,7 @@ export function InfraMap({
             source: L.id,
             paint: {
               'circle-color': L.color,
-              'circle-radius': pointRadius(L.size ?? 2) as never,
+              'circle-radius': (L.id === 'power_plants' ? capacityRadius(L.size ?? 2) : pointRadius(L.size ?? 2)) as never,
               'circle-stroke-color': '#ffffff',
               'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0.4, 10, 1] as never,
             },

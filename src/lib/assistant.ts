@@ -4,6 +4,7 @@ import { ACCESS_TARGETS, accessTarget, computeAccess, equity, gaps, suggestSites
 import { INFRA_LAYERS, NATIONAL_POP, infraArea, infraRegion, infraTotal, perCapita, regionGrowth, regionPop } from './infra'
 import { facilitiesNeeded, popAt, trend } from './outlook'
 import { lengthKm, projectKind, type Impact, type Project } from './projects'
+import { FUEL_LABEL, POWER, installed, mwPer100k, regionPower, renewableShare } from './power'
 
 /*
  * The planning assistant: Claude, called straight from the browser with the
@@ -52,7 +53,8 @@ const SYSTEM = `You are the planning assistant inside the RIDI dashboard, a tool
 Answer from the tools, not from memory: call them for every figure you state, and say which figure came from which measure when it matters. Region codes are R01, R02, R03, R04A (CALABARZON), R05 to R13, NCR, CAR, MIM (MIMAROPA), NIR (Negros Island Region) and BARMM.
 
 What the data is, and its limits, which you state when they bear on an answer:
-- Infrastructure is what OpenStreetMap volunteers have mapped (extract of 5 December 2026), not an official inventory; coverage varies by region, so a low count can mean unmapped as well as absent. Facility counts are not capacities (no beds, classrooms or megawatts).
+- Generating capacity (the power tool) comes from the Department of Energy's official lists of plants and projects; plant points on the map are from OpenStreetMap, and 133 of 265 carry DOE capacity by name match.
+- Infrastructure is what OpenStreetMap volunteers have mapped (extract of 5 December 2026), not an official inventory; coverage varies by region, so a low count can mean unmapped as well as absent. Facility counts are not capacities (no beds or classrooms); for power, use the DOE capacity from the power tool.
 - Population is the Kontur 2023 grid (H3 cells of about 5 km²); growth is each region's 2022–2025 rate.
 - Distances are straight-line, which understates travel across water and mountains.
 - The RIDI, EIDI and SIDI index scores in this prototype are an illustrative panel, not official statistics; treat trends in them as illustrative.
@@ -105,6 +107,12 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
     description:
       "A region's outlook: population in 2030 and 2035 at its recent growth rate, extra hospitals, clinics, schools and universities needed to hold today's ratio or reach the national one, and a straight-line trend of an index to 2030 with a 90% band.",
     input_schema: { type: 'object', properties: { region: regionProp, index: { type: 'string', enum: [...INDEXES] } }, required: ['region'] },
+  },
+  {
+    name: 'power',
+    description:
+      "A region's generating capacity from the Department of Energy's lists: installed MW by fuel (grid-connected and off-grid), dependable MW, MW per 100,000 people against the national figure, renewable share, and the private sector's committed and indicative projects by fuel and target year. Installed capacity, not output; indicative projects are early proposals.",
+    input_schema: { type: 'object', properties: { region: regionProp }, required: ['region'] },
   },
   {
     name: 'pipeline',
@@ -250,6 +258,26 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
               extra_by_2035_national_ratio: facilitiesNeeded(code, id, 2035, 'national').need,
             })),
             index_trend_2030: { index: idx, fit: r2(tr.fit, 3), band_90: [r2(tr.lo, 3), r2(tr.hi, 3)], note: 'straight-line trend through 2020–2025, illustrative panel' },
+          }),
+        }
+      }
+      case 'power': {
+        const code = asRegion(input.region)
+        const rp = regionPower(code)
+        const named = (m: Record<string, number>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [FUEL_LABEL[k] ?? k, r2(v, 1)]))
+        return {
+          note: `Read ${code}'s power supply`,
+          content: JSON.stringify({
+            region: code,
+            source: `DOE lists of existing plants (${POWER.existingAsOf}; off-grid ${POWER.offgridAsOf}) and private sector-initiated projects (${POWER.projectsAsOf})`,
+            installed_mw_by_fuel: named(installed(code)),
+            offgrid_mw_by_fuel: named(rp.offgrid),
+            dependable_mw: rp.dep,
+            mw_per_100k_people: r2(mwPer100k(code), 1),
+            national_mw_per_100k_people: r2(mwPer100k(null), 1),
+            renewable_share_of_generation_capacity: r2(renewableShare(installed(code)), 3),
+            committed: { projects: rp.committed.n, mw_by_fuel: named(rp.committed.fuel), mw_by_target_year: rp.committed.year },
+            indicative: { projects: rp.indicative.n, mw_by_fuel: named(rp.indicative.fuel), mw_by_target_year: rp.indicative.year },
           }),
         }
       }

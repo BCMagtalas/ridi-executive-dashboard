@@ -76,11 +76,12 @@ The **Outlook** tab carries the region forward:
 - population to 2030 and 2035 at its 2022–2025 growth rate (OCHA ADM1 figures), compounded from the 2023 grid;
 - the extra hospitals, clinics, schools and universities that growth implies, either to keep today's people per facility or to reach the national ratio, next to the pipeline projects of each kind in the region;
 - the share of people beyond the Access threshold today and after each opening year of matching pipeline projects;
+- power supply from the Department of Energy's lists: installed generating capacity by fuel group (fossil, renewable, storage), grid and off-grid, in MW per 100,000 people against the national figure, with the committed and indicative private-sector projects on the same scale and committed capacity by target year;
 - an ordinary least-squares trend of RIDI, EIDI or SIDI to 2030 with a 90% prediction band, against the national mean. Six annual points make this a direction, not a forecast.
 
-Facility counts are not capacities: the data has no beds, classrooms or megawatts.
+Facility counts are not capacities: the data has no beds or classrooms. Power is the exception, with DOE capacity in megawatts (below).
 
-The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
+The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; installed and committed generating capacity per 100,000 people and the renewable share (DOE); and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
 
 The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites, the outlook to 2035, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
 
@@ -172,6 +173,18 @@ OSM_DATE=2026-12-05 node scripts/build-infra.mjs path/to/philippines-latest.osm.
 ```
 
 Each line feature carries its main region (`r`), total length in km measured before simplification (`km`), its length in each region when it crosses a boundary (`rk`), and for transmission lines the highest voltage in kV (`kv`); the app totals filtered lines from these. Then rebuild the search index with `node scripts/build-search.mjs`. Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
+
+### Power plants and projects (DOE)
+
+Generating capacity comes from the Department of Energy's monthly lists, downloaded as PDF from [doe.gov.ph](https://doe.gov.ph/electric-power-industry-projects/list-of-existing-power-plants-grid-connected): the List of Existing Power Plants, grid-connected (as of 31 October 2026) and off-grid (31 March 2026), and the [Private Sector-Initiated Power Projects](https://doe.gov.ph/electric-power-industry-projects/private-sector-initiated-power-projects), committed and indicative (31 October 2026). To refresh them, save the PDFs under the names listed at the top of `scripts/doe/extract_doe.py`, then run:
+
+```bash
+pip install pdfplumber
+DOE_EXISTING=2026-10-31 DOE_OFFGRID=2026-03-31 DOE_PROJECTS=2026-10-31 python scripts/doe/extract_doe.py path/to/pdfs public/power/doe.json
+node scripts/build-power.mjs
+```
+
+The first writes every generating unit and project to `public/power/doe.json`. The second groups units into stations, writes the per-region summary the app reads (`src/data/power-summary.json`), and matches stations to the OpenStreetMap power plants by name, region and fuel, adding `mw`, `dep` (dependable MW) and `doe` to the matched points; run it after `build-infra.mjs`, which rewrites that file. The grid totals per region and fuel agree with DOE's own summary per region (36.3 GW including battery storage, which DOE's summary leaves out). 133 of 265 mapped plants match a station, about 70% of installed MW; plant points on the map grow with their capacity. Projects spanning two regions are counted in the first one DOE names, and DOE's region is taken as given. Indicative projects are early proposals, and many will not be built.
 
 ### Population
 

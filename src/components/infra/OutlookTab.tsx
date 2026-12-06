@@ -7,6 +7,7 @@ import { fmtPeople, targetNoun, type Access } from '../../lib/access'
 import { INFRA_LAYERS, POP_YEAR, regionGrowth, regionPop } from '../../lib/infra'
 import { accessTimeline, facilitiesNeeded, popAt, trend, type PaceMode } from '../../lib/outlook'
 import type { Impact, Project } from '../../lib/projects'
+import { FUEL_GROUPS, FUEL_LABEL, POWER, byGroup, fmtMW, installed, monthLabel, mwPer100k, pipelineBy, regionPower, renewableShare } from '../../lib/power'
 
 const nf = new Intl.NumberFormat('en-US')
 const pct = (v: number) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`
@@ -18,6 +19,85 @@ function SubHead({ children, hint }: { children: ReactNode; hint?: ReactNode }) 
     <div className="mt-1 flex items-baseline justify-between gap-2 border-b border-line pb-1">
       <h3 className="text-[12px] font-[550] text-ink">{children}</h3>
       {hint && <span className="text-[11.5px] text-muted">{hint}</span>}
+    </div>
+  )
+}
+
+/** Installed, committed and indicative capacity in one region, from the DOE lists, on one scale */
+function PowerSupply({ code }: { code: string }) {
+  const rp = regionPower(code)
+  const rows = [
+    { label: 'Installed', fuel: installed(code), note: 'operating now, grid and off-grid' },
+    { label: 'Committed', fuel: rp.committed.fuel, note: `${rp.committed.n} projects with financing or permits in place` },
+    { label: 'Indicative', fuel: rp.indicative.fuel, note: `${rp.indicative.n} proposed projects at an early stage` },
+  ].map((r) => ({ ...r, groups: byGroup(r.fuel), total: Object.values(r.fuel).reduce((a, b) => a + b, 0) }))
+  const max = Math.max(1, ...rows.map((r) => r.total))
+  const off = Object.values(rp.offgrid).reduce((a, b) => a + b, 0)
+  const by2030 = pipelineBy(rp.committed, HORIZON)
+  const years = Object.entries(rp.committed.year)
+    .filter(([y]) => y !== 'tbd')
+    .sort(([a], [b]) => Number(a) - Number(b))
+  const share = renewableShare(installed(code))
+  return (
+    <div>
+      <SubHead hint={`DOE, ${monthLabel(POWER.existingAsOf)}`}>Power supply</SubHead>
+      <Reading className="mt-1.5 text-[13px] leading-5">
+        {code} has <b>{fmtMW(rows[0].total)}</b> of generating capacity installed{off > 0 ? `, ${fmtMW(off)} of it off-grid` : ''}: <b>{Math.round(mwPer100k(code))} MW</b> per 100,000 people,
+        against {Math.round(mwPer100k(null))} nationally. {Math.round(share * 100)}% of it is renewable. Committed projects add <b>{fmtMW(by2030)}</b> by {HORIZON}
+        {rp.indicative.n ? (
+          <>
+            ; indicative ones propose {fmtMW(rows[2].total)} more.
+          </>
+        ) : (
+          '.'
+        )}
+      </Reading>
+      <div className="mt-2 space-y-1.5" role="list">
+        {rows.map((r) => (
+          <div key={r.label} role="listitem" className="grid grid-cols-[64px_minmax(0,1fr)_52px] items-center gap-2 text-[12px]" title={`${r.label}: ${r.note}`}>
+            <span className="text-ink-2">{r.label}</span>
+            <span className="flex h-[9px] gap-[2px]">
+              {r.groups
+                .filter((g) => g.mw > 0)
+                .map((g) => (
+                  <span
+                    key={g.id}
+                    className="h-full first:rounded-l-[2px] last:rounded-r-[3px]"
+                    style={{ width: `${(g.mw / max) * 100}%`, background: g.color, minWidth: 2 }}
+                    title={`${g.label}, ${fmtMW(g.mw)}: ${g.fuels
+                      .filter((f) => r.fuel[f])
+                      .map((f) => `${FUEL_LABEL[f]} ${fmtMW(r.fuel[f])}`)
+                      .join(', ')}`}
+                  />
+                ))}
+            </span>
+            <span className="num text-right text-ink">{fmtMW(r.total)}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] text-ink-2">
+        {FUEL_GROUPS.map((g) => (
+          <span key={g.id} className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="size-2 rounded-[2px]" style={{ background: g.color }} />
+            {g.label}
+          </span>
+        ))}
+      </div>
+      {years.length > 0 && (
+        <p className="mt-1.5 text-[12px] leading-[18px] text-ink-2">
+          <span className="text-muted">Committed by target year: </span>
+          {years.map(([y, v], i) => (
+            <span key={y} className="whitespace-nowrap">
+              {i > 0 && <span className="text-muted"> · </span>}
+              {y} <span className="num text-ink">{fmtMW(v)}</span>
+            </span>
+          ))}
+        </p>
+      )}
+      <p className="mt-1 text-[11.5px] leading-4 text-muted">
+        Installed capacity, not output: solar and wind run well below it. Indicative projects are proposals; many are never built. Lists as of {monthLabel(POWER.existingAsOf)} (off-grid{' '}
+        {monthLabel(POWER.offgridAsOf)}).
+      </p>
     </div>
   )
 }
@@ -228,6 +308,8 @@ export function OutlookTab({
           facility size and beds are not in the data.
         </p>
       </div>
+
+      <PowerSupply code={sel} />
 
       <div>
         <SubHead hint={`beyond ${threshold} km`}>Access as the pipeline opens</SubHead>

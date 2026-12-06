@@ -19,7 +19,7 @@ import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
 import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
 import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, targetNoun, cellsGeoJSON, computeAccess, suggestSites, type Site, fmtKm, fmtPeople as people, type Access } from '../lib/access'
-import { loadPopulation } from '../lib/infraData'
+import { loadLayer, loadPopulation } from '../lib/infraData'
 import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
 import type { FeatureCollection } from 'geojson'
 
@@ -284,6 +284,15 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   const onSearch = (h: SearchHit) => {
     if (!visible[h.layer.id]) toggle([h.layer.id], true)
     setPicked({ layer: h.layer, props: { name: h.name, r: h.region }, lon: h.lon, lat: h.lat })
+    // The search index keeps only names; fetch the point's full attributes (capacity, kind) for its card
+    if (h.layer.geom === 'point')
+      loadLayer(h.layer.id).then((fc) => {
+        const f = fc.features.find((x) => {
+          const c = x.geometry.type === 'Point' ? x.geometry.coordinates : null
+          return c && x.properties?.name === h.name && Math.abs(c[0] - h.lon) < 1e-4 && Math.abs(c[1] - h.lat) < 1e-4
+        })
+        if (f) setPicked((cur) => (cur && cur.lon === h.lon && cur.lat === h.lat ? { ...cur, props: { ...f.properties } } : cur))
+      })
     if (h.region && h.region !== d.selected.code) setRegion(h.region)
     fly(h.lon, h.lat, h.layer.geom === 'line' ? 12 : 14)
   }
@@ -322,7 +331,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           </a>
         }
         notes="Shows what volunteers have mapped, not an official inventory; coverage differs by region, so a gap can mean unmapped as well as absent. Distances are straight-line. Regions outside the comparison set are greyed."
-        source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
+        source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
         bodyClassName="h-[460px] lg:h-auto"
         vector={false}
       >

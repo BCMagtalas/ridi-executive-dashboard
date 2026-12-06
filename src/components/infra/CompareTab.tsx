@@ -4,6 +4,7 @@ import { cx } from '../../lib/cx'
 import type { Dashboard } from '../../lib/state'
 import { INDEXES, PANEL, REGIONS, mean } from '../../lib/data'
 import { accessTarget, computeAccess, fmtPeople, summarise } from '../../lib/access'
+import { POWER, installed, mwPer100k, nationalInstalled, pipelineBy, regionPower, renewableShare } from '../../lib/power'
 import { INFRA_LAYERS, NATIONAL_GROWTH, NATIONAL_POP, densityFmt, infraArea, infraTotal, perCapita, regionGrowth, regionPop } from '../../lib/infra'
 
 const ACCESS_ROWS = ['hospitals', 'health', 'schools']
@@ -65,6 +66,21 @@ export function CompareTab({ d, others, setOthers }: { d: Dashboard; others: str
           fmt: (v: number) => (Number.isNaN(v) ? '…' : pct(v)),
         }
       }),
+    },
+    {
+      title: 'Power, DOE lists',
+      rows: [
+        { label: 'Installed MW per 100k', title: 'Installed generating capacity, grid and off-grid, per 100,000 people', better: 'high' as const, value: (c: string | null) => mwPer100k(c), fmt: (v: number) => Math.round(v).toLocaleString('en-US') },
+        { label: 'Renewable share', title: 'Share of installed generating capacity (storage left out) that is renewable', better: 'high' as const, value: (c: string | null) => renewableShare(c ? installed(c) : nationalInstalled()), fmt: pct },
+        {
+          label: 'Committed by 2030, MW/100k',
+          title: 'Committed projects with a target operation date by 2030, MW per 100,000 people',
+          better: 'high' as const,
+          value: (c: string | null) =>
+            c ? pipelineBy(regionPower(c).committed, 2030) / (regionPop(c) / 1e5) : Object.keys(POWER.regions).reduce((a, r) => a + pipelineBy(regionPower(r).committed, 2030), 0) / (NATIONAL_POP / 1e5),
+          fmt: (v: number) => Math.round(v).toLocaleString('en-US'),
+        },
+      ],
     },
     {
       title: 'Per 100,000 people',
