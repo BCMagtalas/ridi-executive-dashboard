@@ -50,6 +50,7 @@ export function FeatureCard({ pick, onClose, onZoom }: { pick: Pick; onClose: ()
   const rows: [string, string][] = []
   if (p.kind) rows.push(['Type', String(p.kind).replace(/_/g, ' ')])
   if (p.ref) rows.push(['Reference', String(p.ref)])
+  if (p.m) rows.push(['Length', `${Number(p.m).toLocaleString('en-US')} m`])
   if (p.voltage) rows.push(['Voltage', String(p.voltage).split(';').map((v) => `${Math.round(Number(v) / 1000)} kV`).join(', ')])
   if (p.mw) rows.push(['Capacity', `${Number(p.mw).toLocaleString('en-US')} MW installed${p.dep ? `, ${Number(p.dep).toLocaleString('en-US')} MW dependable` : ''}`])
   if (p.doe) rows.push(['DOE list', String(p.doe).replace(/ · .*/, '')])

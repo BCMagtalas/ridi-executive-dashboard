@@ -17,8 +17,23 @@
   },
   {
    "id": "water",
-   "name": "Water and telecom",
+   "name": "Water and flood control",
    "color": "#0f8f6f"
+  },
+  {
+   "id": "telecom",
+   "name": "Telecom",
+   "color": "#4f6d8f"
+  },
+  {
+   "id": "safety",
+   "name": "Disaster response and safety",
+   "color": "#b8323a"
+  },
+  {
+   "id": "services",
+   "name": "Local government, markets and industry",
+   "color": "#7a6a2e"
   }
  ],
  "layers": [
@@ -32,6 +47,38 @@
    "on": true,
    "short": "major roads",
    "desc": "Motorways, trunk and primary roads"
+  },
+  {
+   "id": "secondary_roads",
+   "group": "transport",
+   "name": "Secondary roads",
+   "color": "#a9c0dc",
+   "on": false,
+   "short": "secondary roads",
+   "desc": "Secondary roads (highway=secondary)",
+   "unit": "km",
+   "width": 0.8
+  },
+  {
+   "id": "local_roads",
+   "group": "transport",
+   "name": "Tertiary roads",
+   "color": "#c9d6e6",
+   "on": false,
+   "short": "tertiary roads",
+   "desc": "Tertiary roads, mostly provincial and municipal (highway=tertiary)",
+   "unit": "km",
+   "width": 0.6
+  },
+  {
+   "id": "bridges",
+   "group": "transport",
+   "name": "Bridges",
+   "color": "#1f4f8a",
+   "on": false,
+   "short": "bridges",
+   "desc": "Road bridges on tertiary roads and above, one point per bridge",
+   "size": 2
   },
   {
    "id": "rail",
@@ -64,6 +111,38 @@
    "on": true,
    "short": "ports",
    "desc": "Ports, harbours and ferry terminals"
+  },
+  {
+   "id": "ferry_routes",
+   "group": "transport",
+   "name": "Ferry routes",
+   "color": "#2a62a8",
+   "on": false,
+   "short": "ferry routes",
+   "desc": "Ferry and RoRo routes (route=ferry)",
+   "unit": "km",
+   "width": 0.9,
+   "dash": true
+  },
+  {
+   "id": "bus_terminals",
+   "group": "transport",
+   "name": "Bus terminals",
+   "color": "#2a62a8",
+   "on": false,
+   "short": "bus terminals",
+   "desc": "Bus and jeepney terminals (amenity=bus_station)",
+   "size": 2.5
+  },
+  {
+   "id": "lighthouses",
+   "group": "transport",
+   "name": "Lighthouses",
+   "color": "#6f8fb8",
+   "on": false,
+   "short": "lighthouses",
+   "desc": "Lighthouses",
+   "size": 2
   },
   {
    "id": "hospitals",
@@ -157,14 +236,126 @@
    "desc": "Water and wastewater treatment plants"
   },
   {
-   "id": "telecom",
+   "id": "water_storage",
    "group": "water",
+   "name": "Water storage",
+   "color": "#4fb39a",
+   "on": false,
+   "short": "water storage",
+   "desc": "Water towers, tanks and covered reservoirs",
+   "size": 1.75
+  },
+  {
+   "id": "canals",
+   "group": "water",
+   "name": "Canals",
+   "color": "#4fb39a",
+   "on": false,
+   "short": "canals",
+   "desc": "Irrigation and drainage canals (waterway=canal)",
+   "unit": "km",
+   "width": 0.9
+  },
+  {
+   "id": "flood_defences",
+   "group": "water",
+   "name": "Flood and coastal defences",
+   "color": "#0b6b53",
+   "on": false,
+   "short": "flood and coastal defences",
+   "desc": "Dikes, sea walls, flood walls, breakwaters and groynes",
+   "unit": "km",
+   "width": 1.4
+  },
+  {
+   "id": "telecom",
+   "group": "telecom",
    "name": "Telecom towers",
-   "color": "#7bc1b0",
+   "color": "#8aa3bf",
    "size": 1.75,
    "on": false,
    "short": "telecom masts",
    "desc": "Telecom masts and communication towers"
+  },
+  {
+   "id": "data_centres",
+   "group": "telecom",
+   "name": "Data centres",
+   "color": "#4f6d8f",
+   "on": false,
+   "short": "data centres",
+   "desc": "Data centres (telecom=data_center)",
+   "size": 3
+  },
+  {
+   "id": "fire_stations",
+   "group": "safety",
+   "name": "Fire stations",
+   "color": "#b8323a",
+   "on": false,
+   "short": "fire stations",
+   "desc": "Fire stations",
+   "size": 2.5
+  },
+  {
+   "id": "police",
+   "group": "safety",
+   "name": "Police stations",
+   "color": "#d68a8f",
+   "on": false,
+   "short": "police stations",
+   "desc": "Police stations",
+   "size": 2
+  },
+  {
+   "id": "evacuation",
+   "group": "safety",
+   "name": "Evacuation centres",
+   "color": "#8e1f28",
+   "on": false,
+   "short": "evacuation centres",
+   "desc": "Evacuation centres and assembly points, as mapped",
+   "size": 2.5
+  },
+  {
+   "id": "town_halls",
+   "group": "services",
+   "name": "Government halls",
+   "color": "#7a6a2e",
+   "on": false,
+   "short": "government halls",
+   "desc": "Barangay, municipal, city and provincial halls (amenity=townhall)",
+   "size": 3
+  },
+  {
+   "id": "markets",
+   "group": "services",
+   "name": "Public markets",
+   "color": "#b5a46a",
+   "on": false,
+   "short": "public markets",
+   "desc": "Public markets (amenity=marketplace)",
+   "size": 2
+  },
+  {
+   "id": "waste",
+   "group": "services",
+   "name": "Waste facilities",
+   "color": "#5e5a50",
+   "on": false,
+   "short": "waste facilities",
+   "desc": "Landfills, transfer stations and materials recovery facilities",
+   "size": 2.5
+  },
+  {
+   "id": "economic_zones",
+   "group": "services",
+   "name": "Economic zones",
+   "color": "#7a6a2e",
+   "on": false,
+   "short": "economic zones",
+   "desc": "Economic zones, industrial estates and parks, as mapped",
+   "size": 3.5
   }
  ]
 }

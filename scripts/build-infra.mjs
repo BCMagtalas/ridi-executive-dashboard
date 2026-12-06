@@ -47,9 +47,25 @@ const pt = (where, cols) => `
 const LAYERS = [
   // Transport
   { id: 'roads', group: 'transport', geom: 'line', sql: `SELECT name, ref, highway AS kind, geom FROM lines WHERE highway IN ('motorway','trunk','primary')` },
+  { id: 'secondary_roads', group: 'transport', geom: 'line', sql: `SELECT name, ref, highway AS kind, geom FROM lines WHERE highway = 'secondary'` },
+  { id: 'local_roads', group: 'transport', geom: 'line', sql: `SELECT name, ref, highway AS kind, geom FROM lines WHERE highway = 'tertiary'` },
+  {
+    id: 'bridges',
+    group: 'transport',
+    geom: 'point',
+    // One point per bridge at its middle, with its deck length m (mid). Twin carriageways are merged below (near)
+    near: true,
+    mid: true,
+    sql: `SELECT COALESCE(bridge_name, name) AS name, highway AS kind, geom
+      FROM lines WHERE bridge IN ('yes','viaduct','movable','cantilever','suspension','trestle','covered')
+      AND highway IN ('motorway','trunk','primary','secondary','tertiary','motorway_link','trunk_link','primary_link','secondary_link')`,
+  },
   { id: 'rail', group: 'transport', geom: 'line', sql: `SELECT name, railway AS kind, geom FROM lines WHERE railway IN ('rail','light_rail','subway','narrow_gauge','monorail')` },
   { id: 'airports', group: 'transport', geom: 'point', sql: pt(`aeroway = 'aerodrome'`, 'name, iata AS ref') },
   { id: 'ports', group: 'transport', geom: 'point', sql: pt(`amenity = 'ferry_terminal' OR landuse = 'port' OR industrial = 'port' OR harbour = 'yes'`, `name, CASE WHEN amenity = 'ferry_terminal' THEN 'Ferry terminal' ELSE 'Port' END AS kind`) },
+  { id: 'ferry_routes', group: 'transport', geom: 'line', sql: `SELECT name, geom FROM lines WHERE route = 'ferry'` },
+  { id: 'bus_terminals', group: 'transport', geom: 'point', sql: pt(`amenity = 'bus_station'`, 'name, operator') },
+  { id: 'lighthouses', group: 'transport', geom: 'point', sql: pt(`man_made = 'lighthouse'`, 'name') },
   // Energy
   { id: 'power_plants', group: 'energy', geom: 'point', sql: pt(`power = 'plant'`, `name, plant_source AS kind, plant_output_electricity AS output`) },
   { id: 'power_lines', group: 'energy', geom: 'line', sql: `SELECT name, voltage, geom FROM lines WHERE power = 'line'` },
@@ -59,7 +75,7 @@ const LAYERS = [
   { id: 'health_centres', group: 'social', geom: 'point', sql: pt(`(amenity IN ('clinic','doctors') OR healthcare IN ('clinic','centre')) AND COALESCE(amenity,'') <> 'hospital'`, 'name') },
   { id: 'schools', group: 'social', geom: 'point', sql: pt(`amenity = 'school'`, 'name') },
   { id: 'universities', group: 'social', geom: 'point', sql: pt(`amenity IN ('university','college')`, 'name, amenity AS kind') },
-  // Water and telecom
+  // Water supply and flood control
   {
     id: 'dams',
     group: 'water',
@@ -68,7 +84,48 @@ const LAYERS = [
       UNION ALL SELECT name, ST_Line_Interpolate_Point(geom, 0.5) AS geom FROM lines WHERE waterway = 'dam'`,
   },
   { id: 'water_works', group: 'water', geom: 'point', sql: pt(`man_made IN ('water_works','wastewater_plant')`, `name, CASE man_made WHEN 'water_works' THEN 'Water treatment' ELSE 'Wastewater treatment' END AS kind`) },
-  { id: 'telecom', group: 'water', geom: 'point', sql: pt(`man_made = 'mast' OR (man_made = 'tower' AND "tower:type" = 'communication')`, 'name, operator') },
+  { id: 'water_storage', group: 'water', geom: 'point', sql: pt(`man_made IN ('water_tower','reservoir_covered','water_tank')`, `name, CASE man_made WHEN 'water_tower' THEN 'Water tower' WHEN 'reservoir_covered' THEN 'Covered reservoir' ELSE 'Water tank' END AS kind`) },
+  { id: 'canals', group: 'water', geom: 'line', sql: `SELECT name, usage AS kind, geom FROM lines WHERE waterway = 'canal'` },
+  {
+    id: 'flood_defences',
+    group: 'water',
+    geom: 'line',
+    sql: `SELECT name, CASE WHEN man_made = 'dyke' THEN 'Dike' WHEN man_made = 'breakwater' THEN 'Breakwater' WHEN man_made = 'groyne' THEN 'Groyne' ELSE 'Sea or flood wall' END AS kind, geom
+      FROM lines WHERE man_made IN ('dyke','breakwater','groyne') OR barrier IN ('sea_wall','flood_wall')`,
+  },
+  // Telecom
+  { id: 'telecom', group: 'telecom', geom: 'point', sql: pt(`man_made = 'mast' OR (man_made = 'tower' AND tower_type = 'communication')`, 'name, operator') },
+  { id: 'data_centres', group: 'telecom', geom: 'point', sql: pt(`telecom = 'data_center'`, 'name, operator') },
+  // Disaster response and public safety
+  { id: 'fire_stations', group: 'safety', geom: 'point', sql: pt(`amenity = 'fire_station'`, 'name') },
+  { id: 'police', group: 'safety', geom: 'point', sql: pt(`amenity = 'police'`, 'name') },
+  {
+    id: 'evacuation',
+    group: 'safety',
+    geom: 'point',
+    sql: pt(`emergency IN ('assembly_point','evacuation_centre','shelter') OR LOWER(COALESCE(name,'')) LIKE '%evacuation%'`, 'name'),
+  },
+  // Local government, markets, waste and industry
+  { id: 'town_halls', group: 'services', geom: 'point', sql: pt(`amenity = 'townhall'`, 'name') },
+  { id: 'markets', group: 'services', geom: 'point', sql: pt(`amenity = 'marketplace'`, 'name') },
+  {
+    id: 'waste',
+    group: 'services',
+    geom: 'point',
+    sql: pt(
+      `landuse = 'landfill' OR amenity = 'waste_transfer_station' OR (amenity = 'recycling' AND recycling_type = 'centre')`,
+      `name, CASE WHEN landuse = 'landfill' THEN 'Landfill' WHEN amenity = 'waste_transfer_station' THEN 'Transfer station' ELSE 'Materials recovery' END AS kind`,
+    ),
+  },
+  {
+    id: 'economic_zones',
+    group: 'services',
+    geom: 'point',
+    sql: pt(
+      `landuse = 'industrial' AND (industrial = 'estate' OR LOWER(COALESCE(name,'')) LIKE '%economic zone%' OR LOWER(COALESCE(name,'')) LIKE '%ecozone%' OR LOWER(COALESCE(name,'')) LIKE '%industrial park%' OR LOWER(COALESCE(name,'')) LIKE '%industrial estate%' OR LOWER(COALESCE(name,'')) LIKE '%techno%park%' OR LOWER(COALESCE(name,'')) LIKE '%freeport%')`,
+      'name, operator',
+    ),
+  },
 ]
 
 // Douglas–Peucker on lon/lat; lengths are measured before simplifying, so totals stay exact
@@ -104,7 +161,11 @@ function simplify(line, tol) {
   }
   return line.filter((_, k) => keep[k])
 }
-const LINE_TOL = { roads: 0.0003, power_lines: 0.0003, rail: 0.00015 }
+const LINE_TOL = { roads: 0.0003, secondary_roads: 0.0004, local_roads: 0.0005, power_lines: 0.0003, rail: 0.00015 }
+
+// ONLY=a,b rebuilds just those layers and keeps the rest of the summary as it is
+const only = process.env.ONLY?.split(',').filter(Boolean)
+const BUILD = only ? LAYERS.filter((l) => only.includes(l.id)) : LAYERS
 
 const round = (n) => Math.round(n * 1e5) / 1e5
 const roundCoords = (c) => (typeof c[0] === 'number' ? c.map(round) : c.map(roundCoords))
@@ -118,11 +179,13 @@ const maxKv = (v) => {
 }
 const clean = (props) => Object.fromEntries(Object.entries(props).filter(([, v]) => v != null && v !== ''))
 
-const summary = Object.fromEntries(regions.map((r) => [r.code, { areaKm2: Math.round(r.areaKm2) }]))
-const totals = {}
-const meta = []
+const prev = only && existsSync('src/data/infra-summary.json') ? JSON.parse(readFileSync('src/data/infra-summary.json', 'utf8')) : null
+const summary = Object.fromEntries(regions.map((r) => [r.code, { ...prev?.regions[r.code], areaKm2: Math.round(r.areaKm2) }]))
+const totals = { ...prev?.totals }
+const meta = prev ? prev.layers.filter((m) => !BUILD.some((l) => l.id === m.id)) : []
+for (const L of BUILD) for (const code of Object.keys(summary)) delete summary[code][L.id]
 
-for (const L of LAYERS) {
+for (const L of BUILD) {
   const raw = join(work, `${L.id}.geojson`)
   rmSync(raw, { force: true })
   execFileSync('ogr2ogr', ['-f', 'GeoJSON', raw, gpkg, '-dialect', 'SQLite', '-sql', L.sql.replace(/\s+/g, ' '), '-nln', L.id, '-overwrite'], { stdio: 'inherit' })
@@ -132,9 +195,23 @@ for (const L of LAYERS) {
   let total = 0
   for (const f of fc.features) {
     if (!f.geometry) continue
+    if (L.mid) {
+      // The bridge line becomes its middle point, with its length in metres
+      const line = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : f.geometry.coordinates
+      const seg = line.slice(1).map((b, i) => geoDistance(line[i], b) * 6371008.8)
+      const m = seg.reduce((a, b) => a + b, 0)
+      let at = m / 2
+      let k = 0
+      while (k < seg.length - 1 && at > seg[k]) at -= seg[k++]
+      const t = seg[k] ? at / seg[k] : 0
+      const [a, b] = [line[k], line[k + 1] ?? line[k]]
+      f.properties.m = Math.round(m)
+      f.geometry = { type: 'Point', coordinates: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] }
+    }
     const coords = roundCoords(f.geometry.coordinates)
     if (L.geom === 'point') {
-      const key = coords.join(',')
+      // Twin carriageways of one bridge sit a few metres apart: one point per ~100 m cell
+      const key = L.near ? coords.map((n) => n.toFixed(3)).join(',') : coords.join(',')
       if (seen.has(key)) continue
       seen.add(key)
       const code = regionOf(coords)
@@ -179,7 +256,7 @@ for (const L of LAYERS) {
 }
 
 for (const code of Object.keys(summary))
-  for (const L of LAYERS) {
+  for (const L of BUILD) {
     const v = summary[code][L.id] ?? 0
     summary[code][L.id] = L.geom === 'line' ? Math.round(v) : v
   }
@@ -187,7 +264,7 @@ for (const code of Object.keys(summary))
 const extractDate = process.env.OSM_DATE ?? new Date(statSync(pbf).mtime).toISOString().slice(0, 10)
 writeFileSync(
   'src/data/infra-summary.json',
-  JSON.stringify({ extract: extractDate, layers: meta, totals, regions: summary }, null, 1),
+  JSON.stringify({ extract: extractDate, layers: LAYERS.map((l) => meta.find((m) => m.id === l.id)).filter(Boolean), totals, regions: summary }, null, 1),
 )
 
-console.log(`Extract ${extractDate}; wrote ${LAYERS.length} layers; run build-geolibre.mjs for the GeoLibre project`)
+console.log(`Extract ${extractDate}; wrote ${BUILD.length} layers; run build-geolibre.mjs for the GeoLibre project`)

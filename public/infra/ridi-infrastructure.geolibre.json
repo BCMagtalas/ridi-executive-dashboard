@@ -2834,6 +2834,206 @@
    }
   },
   {
+   "id": "secondary_roads",
+   "name": "Secondary roads",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/secondary_roads.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#a9c0dc",
+    "strokeWidth": 1.2000000000000002,
+    "fillColor": "#a9c0dc",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Secondary roads",
+    "abstract": "Secondary roads (highway=secondary). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "local_roads",
+   "name": "Tertiary roads",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/local_roads.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#c9d6e6",
+    "strokeWidth": 0.8999999999999999,
+    "fillColor": "#c9d6e6",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Tertiary roads",
+    "abstract": "Tertiary roads, mostly provincial and municipal (highway=tertiary). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
    "id": "rail",
    "name": "Railways",
    "type": "geojson",
@@ -2932,6 +3132,109 @@
    "descriptiveMetadata": {
     "title": "Railways",
     "abstract": "Heavy rail, light rail and metro. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "ferry_routes",
+   "name": "Ferry routes",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ferry_routes.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [
+     2,
+     1.5
+    ],
+    "strokeBlur": 0,
+    "strokeColor": "#2a62a8",
+    "strokeWidth": 1.35,
+    "fillColor": "#2a62a8",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Ferry routes",
+    "abstract": "Ferry and RoRo routes (route=ferry). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -3037,6 +3340,206 @@
    }
   },
   {
+   "id": "canals",
+   "name": "Canals",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/canals.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#4fb39a",
+    "strokeWidth": 1.35,
+    "fillColor": "#4fb39a",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Canals",
+    "abstract": "Irrigation and drainage canals (waterway=canal). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "flood_defences",
+   "name": "Flood and coastal defences",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/flood_defences.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#0b6b53",
+    "strokeWidth": 2.0999999999999996,
+    "fillColor": "#0b6b53",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Flood and coastal defences",
+    "abstract": "Dikes, sea walls, flood walls, breakwaters and groynes. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
    "id": "schools",
    "name": "Schools",
    "type": "geojson",
@@ -3128,6 +3631,97 @@
    }
   },
   {
+   "id": "water_storage",
+   "name": "Water storage",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/water_storage.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#4fb39a",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 1.75,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Water storage",
+    "abstract": "Water towers, tanks and covered reservoirs. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
    "id": "telecom",
    "name": "Telecom towers",
    "type": "geojson",
@@ -3145,7 +3739,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#7bc1b0",
+    "fillColor": "#8aa3bf",
     "fillOpacity": 0.95,
     "strokeColor": "#ffffff",
     "strokeWidth": 0.75,
@@ -3214,6 +3808,197 @@
    "descriptiveMetadata": {
     "title": "Telecom towers",
     "abstract": "Telecom masts and communication towers. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "bridges",
+   "name": "Bridges",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/bridges.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1f4f8a",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "m",
+      "label": "Length, m",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 0
+      }
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Bridges",
+    "abstract": "Road bridges on tertiary roads and above, one point per bridge. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "lighthouses",
+   "name": "Lighthouses",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/lighthouses.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#6f8fb8",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Lighthouses",
+    "abstract": "Lighthouses. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -3401,6 +4186,279 @@
    }
   },
   {
+   "id": "police",
+   "name": "Police stations",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/police.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#d68a8f",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Police stations",
+    "abstract": "Police stations. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "markets",
+   "name": "Public markets",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/markets.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#b5a46a",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Public markets",
+    "abstract": "Public markets (amenity=marketplace). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "bus_terminals",
+   "name": "Bus terminals",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/bus_terminals.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#2a62a8",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Bus terminals",
+    "abstract": "Bus and jeepney terminals (amenity=bus_station). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
    "id": "universities",
    "name": "Universities",
    "type": "geojson",
@@ -3578,6 +4636,279 @@
    "descriptiveMetadata": {
     "title": "Water treatment",
     "abstract": "Water and wastewater treatment plants. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "fire_stations",
+   "name": "Fire stations",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/fire_stations.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#b8323a",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Fire stations",
+    "abstract": "Fire stations. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "evacuation",
+   "name": "Evacuation centres",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/evacuation.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#8e1f28",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Evacuation centres",
+    "abstract": "Evacuation centres and assembly points, as mapped. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "waste",
+   "name": "Waste facilities",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/waste.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#5e5a50",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 2.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Waste facilities",
+    "abstract": "Landfills, transfer stations and materials recovery facilities. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -3765,6 +5096,188 @@
    }
   },
   {
+   "id": "data_centres",
+   "name": "Data centres",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/data_centres.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#4f6d8f",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Data centres",
+    "abstract": "Data centres (telecom=data_center). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "town_halls",
+   "name": "Government halls",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/town_halls.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#7a6a2e",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Government halls",
+    "abstract": "Barangay, municipal, city and provincial halls (amenity=townhall). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
    "id": "dams",
    "name": "Dams",
    "type": "geojson",
@@ -3851,6 +5364,97 @@
    "descriptiveMetadata": {
     "title": "Dams",
     "abstract": "Dams and weirs (waterway=dam). Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "id": "economic_zones",
+   "name": "Economic zones",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/economic_zones.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-infra",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#7a6a2e",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 3.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type",
+      "hover": true
+     },
+     {
+      "field": "kv",
+      "label": "Voltage, kV"
+     },
+     {
+      "field": "ref",
+      "label": "Reference"
+     },
+     {
+      "field": "operator",
+      "label": "Operator"
+     },
+     {
+      "field": "r",
+      "label": "Region"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Economic zones",
+    "abstract": "Economic zones, industrial estates and parks, as mapped. Mapped in OpenStreetMap (extract of 2026-12-05); not an official inventory, and coverage differs by region.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }

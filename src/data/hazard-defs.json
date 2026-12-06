@@ -1,7 +1,7 @@
 {
  "grid": { "x0": 13013000, "y0": 501000, "x1": 14104000, "y1": 2416000, "res": 1000 },
  "faultKm": 2,
- "layers": ["hospitals", "health_centres", "schools", "universities", "power_plants", "substations", "power_lines", "roads", "rail", "airports", "ports", "water_works", "telecom"],
+ "layers": ["hospitals", "health_centres", "schools", "universities", "power_plants", "substations", "power_lines", "roads", "secondary_roads", "local_roads", "bridges", "rail", "airports", "ports", "bus_terminals", "dams", "water_works", "water_storage", "canals", "flood_defences", "telecom", "data_centres", "fire_stations", "police", "evacuation", "town_halls", "markets", "waste", "economic_zones"],
  "hazards": [
   {
    "id": "river",

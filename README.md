@@ -33,14 +33,17 @@ Filters (year, region, comparison set) and the open view live in the URL, so any
 
 ![Infrastructure map view: OpenStreetMap roads, rail, ports, hospitals, power and dams around Central Visayas, with the region's counts, density and rank for each layer](docs/infrastructure.png)
 
-The infrastructure map draws 14 layers in four groups on a [MapLibre](https://maplibre.org/) map over the [OpenFreeMap](https://openfreemap.org/) Positron basemap:
+The infrastructure map draws 31 layers in seven groups on a [MapLibre](https://maplibre.org/) map over the [OpenFreeMap](https://openfreemap.org/) Positron basemap:
 
 | Group | Layers |
 | --- | --- |
-| Transport | Major roads (motorway, trunk, primary), railways, airports and airstrips, ports and ferry terminals |
+| Transport | Major roads (motorway, trunk, primary), secondary roads, tertiary roads, road bridges, railways, airports and airstrips, ports and ferry terminals, ferry routes, bus terminals, lighthouses |
 | Social | Hospitals, clinics and health centres, schools, universities and colleges |
 | Energy | Power plants, transmission lines, substations |
-| Water and telecom | Dams, water and wastewater treatment, telecom masts and towers |
+| Water and flood control | Dams, water and wastewater treatment, water storage (towers, tanks, covered reservoirs), canals, flood and coastal defences (dikes, sea and flood walls, breakwaters, groynes) |
+| Telecom | Telecom masts and towers, data centres |
+| Disaster response and safety | Fire stations, police stations, evacuation centres and assembly points |
+| Local government, markets and industry | Barangay, municipal, city and provincial halls, public markets, waste facilities (landfills, transfer stations, materials recovery), economic zones and industrial estates |
 
 The side table gives each layer's count (or length in km) for the selected region, per 100,000 people or per 1,000 km² of land, and its rank among the regions in the comparison set. **Export CSV** on this view downloads those figures for every region.
 
@@ -74,7 +77,7 @@ The **Risk** tab shows five natural hazards from open global datasets and counts
 | Typhoon wind | 100-year wind of 160 km/h or more (10-minute sustained) | STORM tropical cyclone wind speed return periods, West Pacific |
 | Active fault | Within 2 km of a mapped active fault | GEM Global Active Faults Database |
 
-It reports the share and number of people exposed, the count or length of each kind of infrastructure exposed (hospitals, clinics, schools, universities, power plants, substations, transmission lines, roads, rail, airports, ports, water treatment, telecom towers), and every region ranked by the share of people exposed; for typhoon wind, also the average 100-year wind where people live. The map shades the hazard's classes, or draws the faults. Compare carries the same shares, and the assistant can read them, or the hazards at any point.
+It reports the share and number of people exposed, the count or length of each kind of infrastructure exposed (29 of the 31 layers; ferry routes and lighthouses are left out), and every region ranked by the share of people exposed; for typhoon wind, also the average 100-year wind where people live. The map shades the hazard's classes, or draws the faults. Compare carries the same shares, and the assistant can read them, or the hazards at any point.
 
 These are global models on a grid of about 1 km, and fault traces are mapped at regional scale: they show where hazard is likely, not what will happen at a given site. The official hazard maps of PHIVOLCS, MGB and PAGASA are in [HazardHunterPH](https://hazardhunter.georisk.gov.ph/map); its data is served through token-protected services, so the dashboard links to it rather than reading from it. Feature cards and project sites give the longitude and latitude to enter in its Long-Lat tool.
 
@@ -113,7 +116,7 @@ The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthr
 | Regional analysis | One polygon per region carrying every regional figure, mapped as eleven choropleths in five classes at the quintiles: people beyond 10 km of a hospital, 5 km of a hospital or clinic and 3 km of a school; MW per 100,000 people and the renewable share; people exposed to river floods, coastal floods, landslides and faults; the 100-year typhoon wind where people live; and RIDI 2025, marked illustrative. Switch on one at a time. |
 | Access gaps | Populated H3 cells beyond each of the three distances, shaded by distance, with the people in each cell |
 | Natural hazards | River and coastal flood depth, landslide susceptibility and typhoon wind zones by class, and the active faults |
-| Infrastructure | The fourteen OpenStreetMap layers, with roads, transmission lines and hospitals on |
+| Infrastructure | The 31 OpenStreetMap layers, with roads, transmission lines and hospitals on |
 
 The project also carries bar charts by region (the Dashboard panel), bookmarks for the three island groups and every region, and a print layout set up as an atlas: one A4 landscape page per region, worst hospital access first. Each page frames the region with its surroundings masked, shows its cells beyond 10 km of a hospital and its hospitals, names the region and its share beyond 10 km in the title, and carries a one-row table of its access figures, with legend, scale bar, north arrow, attribution and a footer on the data's limits. **Export PDF** saves all 18 pages as one file. Turn **Atlas** off for a single national page. The opening map shows the same three layers (regions by hospital access, gap cells and hospitals); switch layers to print another topic. Rebuild the project and its layers with `node scripts/build-geolibre.mjs` after the other build scripts; set `SITE_URL` to serve the layers from another address.
 
@@ -200,6 +203,8 @@ The infrastructure files are built from an OpenStreetMap extract of the Philippi
 ```bash
 OSM_DATE=2026-12-05 node scripts/build-infra.mjs path/to/philippines-latest.osm.pbf
 ```
+
+To rebuild only some layers and keep the rest of the summary, list them in `ONLY`, for example `ONLY=bridges,ferry_routes`. Bridges are one point per bridge at its middle, with its length in metres (`m`); the two carriageways of a divided road's bridge count once.
 
 Each line feature carries its main region (`r`), total length in km measured before simplification (`km`), its length in each region when it crosses a boundary (`rk`), and for transmission lines the highest voltage in kV (`kv`); the app totals filtered lines from these. Then rebuild the search index with `node scripts/build-search.mjs`. Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
 

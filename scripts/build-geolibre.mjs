@@ -421,6 +421,7 @@ const infraLayers = [...LAYERS.layers]
         { field: 'kind', label: 'Type', hover: true },
         ...(l.id === 'power_plants' ? [num('mw', 'Installed, MW (DOE)', { decimals: 1 }), num('dep', 'Dependable, MW (DOE)', { decimals: 1 }), { field: 'doe', label: 'DOE list name' }] : []),
         ...(l.geom === 'line' ? [num('km', 'Length, km', { decimals: 2 })] : []),
+        ...(l.id === 'bridges' ? [num('m', 'Length, m', { decimals: 0 })] : []),
         { field: 'kv', label: 'Voltage, kV' },
         { field: 'ref', label: 'Reference' },
         { field: 'operator', label: 'Operator' },
