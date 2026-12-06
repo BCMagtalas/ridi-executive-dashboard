@@ -46,7 +46,7 @@
  "layers": [
   {
    "id": "report-table",
-   "name": "Regional figures for the printed table",
+   "name": "Region pages (atlas)",
    "type": "geojson",
    "source": {
     "type": "geojson",
@@ -101,8 +101,8 @@
     }
    },
    "descriptiveMetadata": {
-    "title": "Regional figures for the printed table",
-    "abstract": "Hospital-access figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers. To print another figure, choose its layer in the table block.",
+    "title": "Region pages (atlas)",
+    "abstract": "One polygon per region with its access figures under plain column names. It drives the Print Layout atlas, one page per region, and each page's table. The same values as the regional analysis layers.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -2273,7 +2273,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/access-gaps.geojson"
    },
-   "visible": false,
+   "visible": true,
    "opacity": 1,
    "groupId": "g-access",
    "filterExpression": [
@@ -3681,7 +3681,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/hospitals.geojson"
    },
-   "visible": false,
+   "visible": true,
    "opacity": 1,
    "groupId": "g-infra",
    "style": {
@@ -4379,8 +4379,8 @@
   }
  },
  "printLayout": {
-  "title": "Access to hospitals by region, Philippines",
-  "subtitle": "People more than 10 km in a straight line from a mapped hospital; population 2023, OpenStreetMap 2026-12-05",
+  "title": "{atlas.name}: access to hospitals",
+  "subtitle": "{atlas.attr:Beyond 10 km of a hospital, %}% of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap 2026-12-05",
   "paperSize": "a4",
   "orientation": "landscape",
   "showLegend": true,
@@ -4389,27 +4389,33 @@
   "showDate": true,
   "showAttribution": true,
   "showFooter": true,
-  "footerText": "Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
+  "footerText": "Page {atlas.pagenumber} of {atlas.total}. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
   "showDataTable": true,
   "tableLayerId": "report-table",
-  "tableTitle": "By region, worst hospital access first",
+  "tableTitle": "",
   "tableColumns": [
    "Region",
    "People",
-   "Beyond 10 km, %",
-   "Hospitals per 100k"
+   "Beyond 10 km of a hospital, %",
+   "Beyond 5 km of a clinic, %",
+   "Beyond 3 km of a school, %",
+   "Hospitals per 100k",
+   "Rank of 18 on hospital access"
   ],
-  "tableSortField": "Beyond 10 km, %",
-  "tableSortDesc": true,
+  "tableFilterToAtlasFeature": true,
   "tableMaxRows": 18,
-  "tableFitRows": true,
   "tablePosition": "bottom-left",
   "tablePageFilter": "all",
-  "atlasEnabled": false,
-  "atlasLayerId": "map-hosp-gap",
-  "atlasNameField": "code",
-  "atlasSortField": "code",
-  "atlasFilenamePattern": "RIDI-{atlas.name}"
+  "atlasEnabled": true,
+  "atlasLayerId": "report-table",
+  "atlasCoverage": "features",
+  "atlasNameField": "name",
+  "atlasExtentMode": "margin",
+  "atlasMarginPct": 20,
+  "atlasMaskEnabled": true,
+  "atlasSortField": "Beyond 10 km of a hospital, %",
+  "atlasSortDescending": true,
+  "atlasFilenamePattern": "RIDI-{atlas.pagenumber}-{atlas.name}"
  },
  "interaction": {
   "identify": "all",
@@ -4423,7 +4429,7 @@
   }
  },
  "metadata": {
-  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens with a hospital-access page; turn on Atlas for one page per region.",
+  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)",

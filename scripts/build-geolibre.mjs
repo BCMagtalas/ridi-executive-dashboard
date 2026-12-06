@@ -166,29 +166,30 @@ const regionsFc = {
 }
 writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
 
-// The hospital-access figures under plain column names, for the printed table (GeoLibre prints raw
-// field names); kept narrow so the table clears the islands
+// The atlas layer: each region with its hospital-access figures under plain column names, because
+// GeoLibre prints raw field names. It drives one print page per region and that page's one-row table.
 const TABLE = [
   ['Region', 'code'],
   ['People', 'pop_2023', (v) => v.toLocaleString('en-US')],
-  ['Beyond 10 km, %', 'hosp_gap_pct'],
+  ['Beyond 10 km of a hospital, %', 'hosp_gap_pct'],
+  ['Beyond 5 km of a clinic, %', 'health_gap_pct'],
+  ['Beyond 3 km of a school, %', 'school_gap_pct'],
   ['Hospitals per 100k', 'hospitals_100k'],
+  ['Rank of 18 on hospital access', 'hosp_rank'],
 ]
-const centre = (g) => {
-  let [a, b, c, d] = [180, 90, -180, -90]
-  const walk = (x) => (typeof x[0] === 'number' ? ((a = Math.min(a, x[0])), (b = Math.min(b, x[1])), (c = Math.max(c, x[0])), (d = Math.max(d, x[1]))) : x.forEach(walk))
-  walk(g.coordinates)
-  return [Math.round(((a + c) / 2) * 1e3) / 1e3, Math.round(((b + d) / 2) * 1e3) / 1e3]
-}
+const hospOrder = [...regionsFc.features].sort((x, y) => y.properties.hosp_gap_pct - x.properties.hosp_gap_pct).map((f) => f.properties.code)
 writeFileSync(
   'public/geolibre/regions-table.geojson',
   JSON.stringify({
     type: 'FeatureCollection',
-    features: regionsFc.features.map((f) => ({
-      type: 'Feature',
-      properties: Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(f.properties[v]) : f.properties[v]])),
-      geometry: { type: 'Point', coordinates: centre(f.geometry) },
-    })),
+    features: regionsFc.features.map((f) => {
+      const p = { ...f.properties, hosp_rank: `${hospOrder.indexOf(f.properties.code) + 1} (1 = worst)` }
+      return {
+        type: 'Feature',
+        properties: { name: p.name, ...Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(p[v]) : p[v]])) },
+        geometry: f.geometry,
+      }
+    }),
   }),
 )
 
@@ -357,7 +358,7 @@ const gapLayer = (id, name, field, km, steps, on = false) => ({
   ...meta(name, `Populated H3 cells (about 5 km²) whose straight-line distance to the nearest mapped facility is more than ${km} km, with the people living in each. Kontur Population 2023; facilities from OpenStreetMap.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 })
 const accessLayers = [
-  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50]),
+  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50], true),
   gapLayer('gap-health', 'More than 5 km from a hospital or clinic', 'health_km', 5, [5, 10, 15, 25]),
   gapLayer('gap-school', 'More than 3 km from a school', 'school_km', 3, [3, 5, 10, 20]),
 ]
@@ -430,18 +431,21 @@ const infraLayers = [...LAYERS.layers]
   }))
 // The main networks stay on for context
 
-// Feeds the printed table; kept hidden
+// Drives the atlas and its table; kept hidden, as the mask and the choropleth already show the region
 const tableLayer = {
   id: 'report-table',
-  name: 'Regional figures for the printed table',
+  name: 'Region pages (atlas)',
   type: 'geojson',
   source: { type: 'geojson', data: `${SITE}geolibre/regions-table.geojson` },
   visible: false,
   opacity: 1,
   groupId: 'g-regions',
   style: { ...base, fillColor: '#111827', fillOpacity: 1, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 3, labels: labels('') },
-  ...meta('Regional figures for the printed table', 'Hospital-access figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers. To print another figure, choose its layer in the table block.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
+  ...meta('Region pages (atlas)', 'One polygon per region with its access figures under plain column names. It drives the Print Layout atlas, one page per region, and each page\'s table. The same values as the regional analysis layers.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 }
+
+// Hospitals on, so each region page shows them against the gap cells
+for (const L of infraLayers) if (L.id === 'hospitals') L.visible = true
 
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
 const layers = [tableLayer, ...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers]
@@ -499,9 +503,11 @@ const project = {
   widgets,
   dashboardColumns: 2,
   legend: { title: 'Legend', groupByLayer: true, overrides: { 'map-hosp-gap': { label: 'People beyond 10 km of a hospital' } } },
+  // One page per region, worst hospital access first: the region masked in its surroundings, its
+  // gap cells and hospitals, and a one-row table of its figures. Turn Atlas off for a national page.
   printLayout: {
-    title: 'Access to hospitals by region, Philippines',
-    subtitle: `People more than 10 km in a straight line from a mapped hospital; population 2023, OpenStreetMap ${INFRA.extract}`,
+    title: '{atlas.name}: access to hospitals',
+    subtitle: `{atlas.attr:Beyond 10 km of a hospital, %}% of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap ${INFRA.extract}`,
     paperSize: 'a4',
     orientation: 'landscape',
     showLegend: true,
@@ -510,27 +516,30 @@ const project = {
     showDate: true,
     showAttribution: true,
     showFooter: true,
-    footerText: 'Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
+    footerText: 'Page {atlas.pagenumber} of {atlas.total}. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
     showDataTable: true,
     tableLayerId: 'report-table',
-    tableTitle: 'By region, worst hospital access first',
+    tableTitle: '',
     tableColumns: TABLE.map(([k]) => k),
-    tableSortField: 'Beyond 10 km, %',
-    tableSortDesc: true,
+    tableFilterToAtlasFeature: true,
     tableMaxRows: 18,
-    tableFitRows: true,
     tablePosition: 'bottom-left',
     tablePageFilter: 'all',
-    atlasEnabled: false,
-    atlasLayerId: 'map-hosp-gap',
-    atlasNameField: 'code',
-    atlasSortField: 'code',
-    atlasFilenamePattern: 'RIDI-{atlas.name}',
+    atlasEnabled: true,
+    atlasLayerId: 'report-table',
+    atlasCoverage: 'features',
+    atlasNameField: 'name',
+    atlasExtentMode: 'margin',
+    atlasMarginPct: 20,
+    atlasMaskEnabled: true,
+    atlasSortField: 'Beyond 10 km of a hospital, %',
+    atlasSortDescending: true,
+    atlasFilenamePattern: 'RIDI-{atlas.pagenumber}-{atlas.name}',
   },
   interaction: { identify: 'all', controls: { search: true, scale: true, measure: { visible: true, collapsed: true } } },
   metadata: {
     description:
-      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens with a hospital-access page; turn on Atlas for one page per region.',
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.',
     sources: [
       'OpenStreetMap contributors (ODbL)',
       'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',
