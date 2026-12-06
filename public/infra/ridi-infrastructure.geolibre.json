@@ -7376,71 +7376,10 @@
  ],
  "dashboardColumns": 2,
  "mapLayout": {
-  "rows": 2,
-  "cols": 2,
+  "rows": 1,
+  "cols": 1,
   "syncView": true
  },
- "primaryMapLabel": "Hospital over 30 min",
- "secondaryMapViews": [
-  {
-   "id": "dash-rai",
-   "label": "Rural access",
-   "view": {
-    "center": [
-     119.6,
-     11.9
-    ],
-    "zoom": 4.75,
-    "bearing": 0,
-    "pitch": 0
-   },
-   "layerVisibility": {
-    "map-hosp-30": false,
-    "tt-hosp": false,
-    "hospitals": false,
-    "map-rai": true
-   }
-  },
-  {
-   "id": "dash-bridges",
-   "label": "Critical bridges",
-   "view": {
-    "center": [
-     119.6,
-     11.9
-    ],
-    "zoom": 4.75,
-    "bearing": 0,
-    "pitch": 0
-   },
-   "layerVisibility": {
-    "map-hosp-30": false,
-    "tt-hosp": false,
-    "hospitals": false,
-    "map-bridges": true,
-    "bridges-critical": true
-   }
-  },
-  {
-   "id": "dash-river",
-   "label": "River flood",
-   "view": {
-    "center": [
-     119.6,
-     11.9
-    ],
-    "zoom": 4.75,
-    "bearing": 0,
-    "pitch": 0
-   },
-   "layerVisibility": {
-    "map-hosp-30": false,
-    "tt-hosp": false,
-    "hospitals": false,
-    "map-river": true
-   }
-  }
- ],
  "legend": {
   "title": "Legend",
   "groupByLayer": true,
@@ -7505,7 +7444,7 @@
   }
  },
  "metadata": {
-  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as four synced maps: hospital travel time, Rural Access Index, critical bridges and river flood exposure; View > Split view returns to one map. Bar charts by region: switch the workspace (top bar) to Analyst, then Processing > Dashboard. Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.",
+  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time with its legend; switch layers to see the others. Bar charts by region: switch the workspace (top bar) to Analyst, then Processing > Dashboard. Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)",
