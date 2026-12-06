@@ -33,9 +33,9 @@ export const POWER = summary as unknown as {
 
 /** Fuels in three groups, coloured for the stacked bars (validated for colour-vision deficiency) */
 export const FUEL_GROUPS = [
-  { id: 'fossil', label: 'Fossil', color: '#c45a2c', fuels: ['coal', 'oil', 'gas'] },
-  { id: 'renewable', label: 'Renewable', color: '#16917f', fuels: ['geothermal', 'hydro', 'solar', 'wind', 'bio'] },
-  { id: 'storage', label: 'Storage', color: '#6a5acd', fuels: ['battery'] },
+  { id: 'fossil', label: 'Fossil', color: '#a8501f', fuels: ['coal', 'oil', 'gas'] },
+  { id: 'renewable', label: 'Renewable', color: '#2e7d4f', fuels: ['geothermal', 'hydro', 'solar', 'wind', 'bio'] },
+  { id: 'storage', label: 'Storage', color: '#6a5aa8', fuels: ['battery'] },
 ] as const
 
 export const FUEL_LABEL: Record<string, string> = {

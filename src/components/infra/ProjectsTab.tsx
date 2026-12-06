@@ -231,7 +231,7 @@ export function ProjectsTab({
           {editing && (
             <Button
               variant="ghost"
-              className="ml-auto text-[#a2382b] hover:text-[#a2382b]"
+              className="ml-auto text-neg hover:text-neg"
               onClick={() => {
                 setPipeline(pipeline.filter((p) => p.id !== draft.id))
                 setDraft(null)
