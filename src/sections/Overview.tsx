@@ -1,8 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import type { Dashboard, View } from '../lib/state'
 import { fmt, lc, signed } from '../lib/format'
-import { Button, Delta, Meter, Panel, Reading, RegionTag, Stat, StatStrip } from '../components/ui'
-import { PositionStrip } from '../components/PositionStrip'
+import { Button, ChartTooltipBox, Delta, Panel, Reading, RegionTag, Stat, StatStrip } from '../components/ui'
+import { Figure } from '../components/Figure'
+import { StripPlot } from '../charts/StripPlot'
+import { BarList } from '../charts/BarList'
+import { C } from '../charts/theme'
 
 export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => void; setRegion: (c: string) => void }) {
   const s = d.selected
@@ -13,7 +16,7 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
   const prevYear = d.prev?.year
 
   return (
-    <div className="space-y-4">
+    <div className="grid gap-3 lg:h-full lg:grid-rows-[min-content_min-content_minmax(340px,1fr)]">
       <StatStrip cols={4} flush>
         <Stat size="lg" label={`Average RIDI, ${d.setLabel}`} value={fmt(d.average)} note={`${d.rows.length} regions in ${d.year}`} />
         <Stat
@@ -35,12 +38,18 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
         />
       </StatStrip>
 
-      <Panel title={`Where ${s.name} sits`} description={`RIDI of every region in ${d.year}. Select a mark to switch region.`}>
-        <PositionStrip d={d} setRegion={setRegion} />
-      </Panel>
+      <Figure
+        label="Figure 1"
+        title={`RIDI of every region, ${d.year}`}
+        subtitle={`${s.name} highlighted against ${d.setLabel}; select a mark to change region`}
+        bodyClassName="h-[124px]"
+        fixed
+      >
+        <StripPlot rows={d.rows} selected={s.code} average={d.average} avgLabel={`Average ${fmt(d.average)}`} onSelect={setRegion} />
+      </Figure>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <Panel title="Reading" description={`${s.code} against ${d.setLabel}`}>
+      <div className="grid gap-3 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <Panel title="Reading" description={`${s.code} against ${d.setLabel}`} className="lg:min-h-0 lg:overflow-y-auto">
           <Reading>
             {s.code} ranks <b>#{d.setRank}</b> of {d.rows.length} {d.set === 'National' ? 'regions' : `${d.set} regions`} with a RIDI of{' '}
             <b className="num">{fmt(s.RIDI)}</b>
@@ -80,39 +89,46 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
           </div>
         </Panel>
 
-        <Panel
-          title="Sector profile"
-          description="Score, and margin against the comparison average"
-          actions={
-            <Button variant="ghost" onClick={() => go('sectors')} className="-mr-2 h-7 px-2 text-[12.5px]">
-              Matrix <ArrowRight size={14} strokeWidth={1.75} />
+        <Figure
+          label="Figure 2"
+          title={`Sector scores, ${s.name}, ${d.year}`}
+          subtitle="Strongest sector first; the tick marks the comparison average"
+          controls={
+            <Button variant="ghost" onClick={() => go('sectors')} className="h-8 px-2 text-[12.5px]">
+              All regions <ArrowRight size={14} strokeWidth={1.75} />
             </Button>
           }
+          bodyClassName="h-[300px] lg:h-auto"
         >
-          <ul className="-my-1.5">
-            {d.sectors.map((sec) => (
-              <li key={sec.key} className="grid h-9 grid-cols-[minmax(96px,0.9fr)_minmax(0,1.2fr)_44px_52px] items-center gap-x-3">
-                <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-ink">
-                  <span className="truncate">{sec.name}</span>
-                  {sec.key === watch.key && (
-                    <span className="shrink-0 rounded-[4px] bg-neg/10 px-1.5 text-[10.5px] leading-[17px] text-neg">{allAbove ? 'Watch' : 'Gap'}</span>
-                  )}
-                </span>
-                <Meter value={sec.score} tone={sec.pillar === 'Economic' ? 'accent' : 'social'} />
-                <span className="num text-right font-mono text-[12px] text-ink">{fmt(sec.score)}</span>
-                <Delta quiet value={sec.delta} className="text-right font-mono text-[12px]" />
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 flex gap-4 border-t border-line pt-3">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-              <span className="h-[3px] w-3 rounded-full bg-accent" /> Economic
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-              <span className="h-[3px] w-3 rounded-full bg-social" /> Social
-            </span>
-          </div>
-        </Panel>
+          <BarList
+            rows={d.sectors.map((sec) => ({
+              key: sec.key,
+              label: sec.name,
+              value: sec.score,
+              ref: d.sectorAvgs[sec.key],
+              color: sec.pillar === 'Economic' ? C.econ : C.social,
+              tip: (
+                <ChartTooltipBox
+                  title={`${sec.name} · ${sec.pillar}`}
+                  rows={[
+                    { label: s.code, value: fmt(sec.score) },
+                    { label: 'Average', value: fmt(d.sectorAvgs[sec.key]) },
+                  ]}
+                />
+              ),
+            }))}
+            legend={[
+              { label: 'Economic sector', color: C.econ, kind: 'square' },
+              { label: 'Social sector', color: C.social, kind: 'square' },
+              { label: 'Comparison average', color: '#121214', kind: 'tick' },
+            ]}
+            axisTitle="Sector score (0–1)"
+            valueHeader={s.code}
+            deltaHeader="Gap vs avg"
+            delta={(r) => r.value - (r.ref ?? 0)}
+            fmtValue={fmt}
+          />
+        </Figure>
       </div>
     </div>
   )

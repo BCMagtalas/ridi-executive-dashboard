@@ -1,0 +1,171 @@
+import { SECTORS, scoreBand, type RegionYear, type SectorKey } from '../lib/data'
+import { fmt, pct } from '../lib/format'
+import { ChartTooltipBox } from '../components/ui'
+import { PlotHost, SwatchMark, TipLayer } from './kit'
+import { useTip } from './hooks'
+import { AXIS, GRID, INK, INK_2, MUTED, SURFACE, fitText, textWidth, txt } from './theme'
+
+export type SortKey = 'name' | 'RIDI' | SectorKey
+export type Sort = { key: SortKey; dir: 'asc' | 'desc' }
+
+/** Four ordered classes of one hue; text on each class is white or near-black by luminance */
+const BANDS = [
+  { min: 0.75, label: '75–100', fill: '#24548f', text: '#ffffff' },
+  { min: 0.6, label: '60–74', fill: '#7d9fcb', text: '#0d1f38' },
+  { min: 0.45, label: '45–59', fill: '#c8d6ea', text: '#1b2433' },
+  { min: -1, label: 'Under 45', fill: '#f0f1f4', text: '#3d3d44' },
+]
+const band = (v: number) => BANDS.find((b) => v >= b.min)!
+
+export function Heatmap({
+  rows,
+  selected,
+  sort,
+  onSort,
+  onSelect,
+  rankOf,
+}: {
+  rows: RegionYear[]
+  selected: string
+  sort: Sort
+  onSort: (k: SortKey) => void
+  onSelect: (code: string) => void
+  rankOf: (r: RegionYear) => number
+}) {
+  const { tip, show, hide } = useTip()
+  return (
+    <PlotHost className="absolute inset-0 overflow-auto">
+      {({ w: hostW, h }) => {
+        const w = Math.max(hostW, 720)
+        const legendY = 8
+        const headY = 40
+        const top = 52
+        const rh = Math.max(16, (h - top) / rows.length)
+        const rankW = 26
+        const codeW = Math.max(...rows.map((r) => textWidth(r.code, 11.5, 600))) + 10
+        const cellMin = 44
+        const nameW = Math.max(110, Math.min(260, w - rankW - codeW - 64 - cellMin * SECTORS.length))
+        const ridiX = rankW + codeW + nameW + 8
+        const ridiW = 52
+        const gx = ridiX + ridiW + 12
+        const cw = (w - gx) / SECTORS.length
+        const cellH = Math.max(12, Math.min(26, rh - 4))
+        const cellW = Math.min(cw - 4, 56)
+        const showText = cellH >= 14
+
+        const header = (k: SortKey, label: string, cx: number, anchor: 'start' | 'middle' | 'end') => {
+          const active = sort.key === k
+          const arrow = active ? (sort.dir === 'desc' ? ' ↓' : ' ↑') : ''
+          return (
+            <text
+              key={k}
+              x={cx}
+              y={headY}
+              textAnchor={anchor}
+              style={{ cursor: 'pointer', fontVariantNumeric: 'tabular-nums' }}
+              fontFamily={txt().fontFamily}
+              fontSize={11.5}
+              fontWeight={active ? 600 : 500}
+              fill={active ? INK : INK_2}
+              onClick={() => onSort(k)}
+              role="button"
+              aria-label={`Sort by ${label}`}
+            >
+              {fitText(label, anchor === 'middle' ? cw - 4 : 200, 11.5, 500)}
+              {arrow}
+            </text>
+          )
+        }
+
+        let lx = 0
+        return (
+          <>
+            <svg data-plot width={w} height={top + rh * rows.length} role="img" aria-label="Sector scores by region">
+              <text x={0} y={legendY} dominantBaseline="central" {...txt(11.5, INK_2)}>
+                Score out of 100
+              </text>
+              {BANDS.map((b) => {
+                lx = lx || textWidth('Score out of 100', 11.5) + 14
+                const at = lx
+                lx += 22 + textWidth(b.label, 11.5) + 16
+                return (
+                  <g key={b.label}>
+                    <SwatchMark kind="square" color={b.fill} x={at} y={legendY} />
+                    {b.min < 0 && <rect x={at + 3} y={legendY - 5} width={10} height={10} rx={2} fill="none" stroke={AXIS} strokeWidth={0.75} />}
+                    <text x={at + 22} y={legendY} dominantBaseline="central" {...txt(11.5, INK_2)}>
+                      {b.label}
+                    </text>
+                  </g>
+                )
+              })}
+
+              <text x={0} y={headY} {...txt(11.5, MUTED)}>
+                #
+              </text>
+              {header('name', 'Region', rankW, 'start')}
+              {header('RIDI', 'RIDI', ridiX + ridiW, 'end')}
+              {SECTORS.map((s, i) => header(s.key, s.name, gx + cw * (i + 0.5), 'middle'))}
+              <line x1={0} x2={w} y1={top - 4} y2={top - 4} stroke={AXIS} />
+
+              {rows.map((r, i) => {
+                const y0 = top + rh * i
+                const yc = y0 + rh / 2
+                const isSel = r.code === selected
+                const ink = isSel ? INK : INK_2
+                return (
+                  <g key={r.code} style={{ cursor: 'pointer' }} onClick={() => onSelect(r.code)}>
+                    <rect x={0} y={y0} width={w} height={rh} fill={isSel ? '#eef3f9' : SURFACE} />
+                    {i > 0 && <line x1={0} x2={gx - 6} y1={y0} y2={y0} stroke={GRID} />}
+                    <text x={0} y={yc} dominantBaseline="central" {...txt(11, MUTED)}>
+                      {rankOf(r)}
+                    </text>
+                    <text x={rankW} y={yc} dominantBaseline="central" {...txt(11.5, ink, 600)}>
+                      {r.code}
+                    </text>
+                    <text x={rankW + codeW} y={yc} dominantBaseline="central" {...txt(12, ink, isSel ? 500 : 400)}>
+                      {fitText(r.name, nameW - 6, 12)}
+                    </text>
+                    <text x={ridiX + ridiW} y={yc} textAnchor="end" dominantBaseline="central" {...txt(12, ink, isSel ? 600 : 400)}>
+                      {fmt(r.RIDI)}
+                    </text>
+                    {SECTORS.map((s, k) => {
+                      const v = r[s.key]
+                      const b = band(v)
+                      const cx = gx + cw * (k + 0.5)
+                      return (
+                        <g
+                          key={s.key}
+                          onPointerMove={(e) =>
+                            show(
+                              e,
+                              <ChartTooltipBox
+                                title={`${r.code} · ${s.name}`}
+                                rows={[
+                                  { label: 'Score', value: fmt(v) },
+                                  { label: 'Band', value: scoreBand(v) },
+                                ]}
+                              />,
+                            )
+                          }
+                          onPointerLeave={hide}
+                        >
+                          <rect x={cx - cellW / 2} y={yc - cellH / 2} width={cellW} height={cellH} rx={3} fill={b.fill} />
+                          {showText && (
+                            <text x={cx} y={yc} textAnchor="middle" dominantBaseline="central" {...txt(11, b.text, 500)}>
+                              {pct(v)}
+                            </text>
+                          )}
+                        </g>
+                      )
+                    })}
+                  </g>
+                )
+              })}
+            </svg>
+            <TipLayer tip={tip} width={w} />
+          </>
+        )
+      }}
+    </PlotHost>
+  )
+}

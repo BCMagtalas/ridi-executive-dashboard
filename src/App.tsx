@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import {
   Download,
   Grid3x3,
@@ -54,6 +54,10 @@ function Mark() {
 
 export default function App() {
   const [state, update] = useGlobalState()
+  const [, setFontsReady] = useState(false)
+  useEffect(() => {
+    document.fonts?.ready.then(() => setFontsReady(true))
+  }, [])
   const d = useDashboard(state)
   const [metrics, setMetrics] = useState<Record<'map' | 'trajectory' | 'ranking', MetricChoice>>({
     map: DEFAULT_METRIC,
@@ -64,6 +68,7 @@ export default function App() {
   const go = (view: View) => {
     update({ view })
     window.scrollTo({ top: 0 })
+    document.getElementById('main')?.scrollTo({ top: 0 })
   }
   const setRegion = (region: string) => update({ region })
   const current = VIEWS.find((v) => v.id === state.view)!
@@ -86,7 +91,7 @@ export default function App() {
     )
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+    <div className="min-h-screen lg:grid lg:h-dvh lg:grid-cols-[232px_minmax(0,1fr)] lg:overflow-hidden">
       {/* Sidebar */}
       <aside className="no-print sticky top-0 hidden h-screen flex-col border-r border-line lg:flex">
         <div className="flex h-14 items-center gap-2.5 px-4">
@@ -130,10 +135,10 @@ export default function App() {
         </div>
       </aside>
 
-      <div className="min-w-0">
+      <div className="min-w-0 lg:flex lg:h-dvh lg:flex-col">
         {/* Header: context and filters */}
-        <div className="no-print z-20 border-b border-line bg-page/85 backdrop-blur-md lg:sticky lg:top-0">
-          <div className="mx-auto flex min-h-14 max-w-[1400px] flex-wrap items-center gap-2 px-4 py-2.5 md:px-6">
+        <div className="no-print z-20 border-b border-line bg-page">
+          <div className="mx-auto flex min-h-14 max-w-[1600px] flex-wrap items-center gap-2 px-4 py-2.5 md:px-6">
             <div className="flex min-w-0 items-center gap-2.5 sm:mr-auto lg:hidden">
               <Mark />
               <span className="hidden text-[13.5px] font-[600] text-ink sm:inline">RIDI</span>
@@ -163,15 +168,17 @@ export default function App() {
           </div>
         </div>
 
-        <main className="mx-auto max-w-[1400px] px-4 pt-6 pb-12 md:px-6">
-          <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h1 className="text-[20px] leading-7 font-[600] tracking-[-0.02em] text-ink">{current.title}</h1>
+        <main id="main" className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+          {/* On desktop a view fills the screen below the header; shorter windows scroll */}
+          <div className="mx-auto flex max-w-[1600px] flex-col px-4 pt-5 pb-10 md:px-6 lg:h-full lg:min-h-[660px] lg:pt-4 lg:pb-4">
+          <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h1 className="text-[18px] leading-7 font-[600] tracking-[-0.02em] text-ink">{current.title}</h1>
             <p className="text-[12.5px] text-muted">
               {d.year} · {state.set === 'National' ? 'All 18 regions' : `${state.set}, ${d.rows.length} regions`} · Synthetic data
             </p>
           </header>
 
-          <div key={state.view} className="enter">
+          <div key={state.view} className="enter lg:min-h-0 lg:flex-1">
             {state.view === 'overview' && <Overview d={d} go={go} setRegion={setRegion} />}
             {state.view === 'map' && <MapSection d={d} metric={metrics.map} setMetric={setMetric('map')} setRegion={setRegion} />}
             {state.view === 'trajectory' && <Trajectory d={d} metric={metrics.trajectory} setMetric={setMetric('trajectory')} />}
@@ -183,7 +190,7 @@ export default function App() {
             {state.view === 'framework' && <Framework d={d} />}
           </div>
 
-          <footer className="mt-10 border-t border-line pt-4 text-[11.5px] leading-[18px] text-muted">
+          <footer className="mt-10 border-t border-line pt-4 text-[11.5px] leading-[18px] text-muted lg:hidden">
             <p>
               Scores run from 0 to 1; higher means stronger relative infrastructure development. All figures come from a synthetic regional panel
               built for this prototype and do not describe actual regional conditions. Region boundaries from{' '}
@@ -193,6 +200,7 @@ export default function App() {
               (MIT).
             </p>
           </footer>
+          </div>
         </main>
       </div>
     </div>

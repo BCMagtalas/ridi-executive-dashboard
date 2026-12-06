@@ -7,6 +7,8 @@ import { mapLabel, regionByCode, type RegionYear } from '../lib/data'
 import { fmt } from '../lib/format'
 import { RAMP, classOf } from '../lib/ramp'
 import { cx } from '../lib/cx'
+import { C, FONT, INK, INK_2, MUTED, txt } from '../charts/theme'
+import { useSize } from '../charts/hooks'
 
 type RegionFeature = Feature<Polygon | MultiPolygon, { code: string }>
 const GEO = regionsGeo as unknown as FeatureCollection<Polygon | MultiPolygon, { code: string }>
@@ -31,19 +33,24 @@ export function ChoroplethMap({
   selected,
   onSelect,
   metricName,
+  legendTitle,
+  outside,
 }: {
   rows: RegionYear[]
   value: (r: RegionYear) => number
   selected: string
   onSelect: (code: string) => void
   metricName: string
+  legendTitle: string
+  /** Some regions sit outside the comparison set and are drawn grey */
+  outside?: boolean
 }) {
   const byCode = useMemo(() => Object.fromEntries(rows.map((r) => [r.code, r])), [rows])
   const values = rows.map(value)
   const lo = Math.min(...values)
   const hi = Math.max(...values)
 
-  const { path, features } = useMemo(() => {
+  const { path, features, kmPx } = useMemo(() => {
     const projection = geoIdentity().reflectY(true).fitExtent(
       [
         [16, 16],
@@ -51,14 +58,17 @@ export function ChoroplethMap({
       ],
       GEO,
     )
-    return { path: geoPath(projection), features: GEO.features as RegionFeature[] }
+    // Plain longitude and latitude; one degree of longitude near 12°N is about 108.9 km
+    return { path: geoPath(projection), features: GEO.features as RegionFeature[], kmPx: projection.scale() / 108.9 }
   }, [])
 
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [hover, setHover] = useState<{ code: string; x: number; y: number; w: number } | null>(null)
   const drag = useRef<{ id: number; x: number; y: number; ox: number; oy: number; moved: boolean } | null>(null)
-  const box = useRef<HTMLDivElement>(null)
+  const [box, boxSize] = useSize<HTMLDivElement>()
+  // viewBox units per screen pixel: keeps legend and labels at a fixed on-screen size
+  const k = boxSize.w && boxSize.h ? Math.max(W / boxSize.w, H / boxSize.h) : 1
 
   const clampPan = (p: { x: number; y: number }, z: number) => {
     const lim = ((z - 1) / 2) * W + 40
@@ -70,7 +80,11 @@ export function ChoroplethMap({
     setPan((p) => (z === 1 ? { x: 0, y: 0 } : clampPan(p, z)))
   }
 
-  const svgScale = () => (box.current ? W / box.current.getBoundingClientRect().width : 1)
+  // viewBox units per screen pixel, given the map is fitted inside the box
+  const svgScale = () => {
+    const r = box.current?.getBoundingClientRect()
+    return r ? Math.max(W / r.width, H / r.height) : 1
+  }
 
   const onPointerDown = (e: React.PointerEvent) => {
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: pan.x, oy: pan.y, moved: false }
@@ -108,10 +122,12 @@ export function ChoroplethMap({
   const ordered = [...features].sort((a, b) => (a.properties.code === selected ? 1 : b.properties.code === selected ? -1 : 0))
 
   return (
-    <div ref={box} className="relative select-none">
+    <div ref={box} className="absolute inset-0 select-none">
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className={cx('block h-auto w-full touch-none', zoom > 1 ? 'cursor-grab active:cursor-grabbing' : '')}
+        data-plot
+        className={cx('absolute inset-0 block h-full w-full touch-none', zoom > 1 ? 'cursor-grab active:cursor-grabbing' : '')}
+        preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={`Map of Philippine regions shaded by ${metricName}`}
         onPointerDown={onPointerDown}
@@ -130,7 +146,7 @@ export function ChoroplethMap({
                 key={code}
                 d={path(f) ?? undefined}
                 data-code={row ? code : undefined}
-                fill={row ? RAMP[classOf(value(row), lo, hi)] : '#ededed'}
+                fill={row ? RAMP[classOf(value(row), lo, hi)] : C.outside}
                 stroke={isSel ? '#171717' : '#ffffff'}
                 strokeWidth={(isSel ? 1.6 : 0.8) / zoom}
                 strokeLinejoin="round"
@@ -152,13 +168,13 @@ export function ChoroplethMap({
                 textAnchor="middle"
                 dominantBaseline="central"
                 pointerEvents="none"
-                fontSize={10.5 / zoom}
-                className="font-mono"
-                fontWeight={code === selected ? 600 : 500}
-                fill="#171717"
+                fontSize={(11 * k) / zoom}
+                fontFamily={FONT}
+                fontWeight={code === selected ? 650 : 500}
+                fill={INK}
                 stroke="#ffffff"
                 strokeOpacity={0.9}
-                strokeWidth={3 / zoom}
+                strokeWidth={(3 * k) / zoom}
                 strokeLinejoin="round"
                 paintOrder="stroke"
               >
@@ -167,10 +183,58 @@ export function ChoroplethMap({
             )
           })}
         </g>
+
+        {/* legend, scale and north arrow sit outside the zoom group */}
+        <g transform={`translate(16 ${16 + 12 * k}) scale(${k})`}>
+          <text x={0} y={0} {...txt(12, INK, 600)}>
+            {legendTitle}
+          </text>
+          {RAMP.map((c, i) => {
+            const a = lo + ((hi - lo) * i) / RAMP.length
+            const b = lo + ((hi - lo) * (i + 1)) / RAMP.length
+            return (
+              <g key={c} transform={`translate(0 ${16 + (RAMP.length - 1 - i) * 19})`}>
+                <rect width={18} height={13} rx={2} fill={c} />
+                <text x={26} y={7} dominantBaseline="central" {...txt(11.5, INK_2)} stroke="#ffffff" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
+                  {fmt(a)}–{fmt(b)}
+                </text>
+              </g>
+            )
+          })}
+          {outside && (
+            <g transform={`translate(0 ${16 + RAMP.length * 19})`}>
+              <rect width={18} height={13} rx={2} fill={C.outside} stroke="#d4d4da" strokeWidth={0.75} />
+              <text x={26} y={7} dominantBaseline="central" {...txt(11.5, INK_2)}>
+                Outside comparison set
+              </text>
+            </g>
+          )}
+          <text x={0} y={16 + (RAMP.length + (outside ? 1 : 0)) * 19 + 10} {...txt(10.5, MUTED)} stroke="#ffffff" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">
+            Equal intervals, lowest to highest
+          </text>
+        </g>
+        <g transform={`translate(${W - 16 - 30 * k - 200 * kmPx * zoom} ${H - 16 - 18 * k})`}>
+          <g transform={`translate(${200 * kmPx * zoom - 6 * k} ${-46 * k}) scale(${k})`}>
+            <path d="M0 -14 L6 4 L0 0 L-6 4 Z" fill={INK} />
+            <text x={0} y={18} textAnchor="middle" {...txt(11, INK, 600)}>
+              N
+            </text>
+          </g>
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={i * 50 * kmPx * zoom} y={0} width={50 * kmPx * zoom} height={5 * k} fill={i % 2 ? '#ffffff' : INK} stroke={INK} strokeWidth={0.75 * k} />
+          ))}
+          <text x={0} y={18 * k} textAnchor="middle" {...txt(10.5 * k, INK_2)}>0</text>
+          {(100 * kmPx * zoom) / k >= 34 && (
+            <text x={100 * kmPx * zoom} y={18 * k} textAnchor="middle" {...txt(10.5 * k, INK_2)}>100</text>
+          )}
+          <text x={200 * kmPx * zoom} y={18 * k} textAnchor="middle" {...txt(10.5 * k, INK_2)}>200</text>
+          <text x={200 * kmPx * zoom + 6 * k} y={4 * k} dominantBaseline="central" {...txt(10.5 * k, INK_2)}>km</text>
+        </g>
       </svg>
 
       {hovered && hover && (
         <div
+          data-export-ignore
           className="pointer-events-none absolute z-10 w-56 rounded-lg bg-card px-3 py-2.5 text-[12px] shadow-pop"
           style={{ left: Math.min(hover.x + 16, hover.w - 232), top: hover.y + 16 }}
         >
@@ -186,7 +250,7 @@ export function ChoroplethMap({
         </div>
       )}
 
-      <div className="absolute top-0 right-0 flex flex-col overflow-hidden rounded-lg bg-card shadow-card">
+      <div data-export-ignore className="absolute top-0 right-0 flex flex-col overflow-hidden rounded-lg bg-card shadow-card">
         <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.4)} className="grid size-7 place-items-center text-ink-2 transition-colors hover:bg-raised hover:text-ink">
           <Plus size={16} strokeWidth={1.5} />
         </button>

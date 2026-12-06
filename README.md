@@ -16,17 +16,26 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 
 | View | What it answers |
 | --- | --- |
-| Executive summary | Where the selected region sits, how it moved, which sector to watch |
-| Regional map | Choropleth of any index, sector or dimension score |
-| Trajectory | 2020–2025 trend against the island-group and national averages |
-| Sector diagnostic | Radar profile by sector or dimension, with optional peer regions |
-| Ranking | All regions ordered by any metric, against the average |
-| Economic–social position | EIDI against SIDI, by quadrant |
-| Sector matrix | Every region and sector in one sortable table |
-| Island groups | Luzon, Visayas and Mindanao averages |
-| Index framework | How the index is built, down to indicator level |
+| Executive summary | Where the selected region sits (Figure 1) and its sector profile (Figure 2) |
+| Regional map | Choropleth of any index, sector or dimension score, with legend, scale bar and north arrow (Figure 3) |
+| Trajectory | 2020–2025 trend against the island-group and national averages (Figure 4) |
+| Sector diagnostic | Dot plot of each sector or dimension against the average, with optional peer regions (Figure 5) |
+| Ranking | All regions ordered by any metric, against the average (Figure 6) |
+| Economic–social position | EIDI against SIDI, by quadrant (Figure 7) |
+| Sector matrix | Every region and sector as a sortable heat map (Figure 8) |
+| Island groups | Luzon, Visayas and Mindanao means, with each region shown (Figure 9) |
+| Index framework | Tree diagram of how the index is built, down to indicator level (Figure 10) |
 
 Filters (year, region, comparison set) and the open view live in the URL, so any view can be shared as a link, for example `?view=map&region=R07&set=visayas`. **Export CSV** downloads the rows behind the current year and comparison set.
+
+### Figures
+
+Every chart is a numbered figure, drawn as plain SVG in the style of a printed report: title, subtitle, plot with its own legend, then note and source. Bars start at zero, colours were checked for colour-blind separation, and hovering shows exact values. The download button on each figure saves it as:
+
+- **PNG**: four times screen size, for slides and print.
+- **SVG**: an editable vector file with the title and notes as text, for journals and reports.
+
+On a desktop screen (1440 × 900 or larger) each view fits on one screen without scrolling. On shorter screens the page scrolls, but each figure and panel still fits on screen.
 
 ## Run it
 
@@ -57,7 +66,9 @@ The build is a static site in `dist/` with relative asset paths, so it works at 
 src/
   lib/data.ts          index framework, regions and the synthetic panel
   lib/state.ts         URL-backed filters and the figures shared by every view
-  components/          UI primitives, map, metric picker, position strip
+  charts/              SVG figures (strip, bars, lines, dots, scatter, heat map, tree)
+  components/          UI primitives, figure frame, map, metric picker
+  lib/exportFigure.ts  PNG and SVG download
   sections/            one file per view
   data/regions.geo.json  region boundaries (generated, see below)
 scripts/build-geo.mjs  rebuilds the boundary file
