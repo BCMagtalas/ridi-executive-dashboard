@@ -221,7 +221,8 @@ const project = {
   basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
   basemapVisible: true,
   basemapOpacity: 1,
-  layers: LAYERS.map((L) => ({
+  // Later layers draw on top: lines first, then points from smallest to largest
+  layers: [...LAYERS].sort((a, b) => (a.geom === b.geom ? (COLORS[a.id].size ?? 0) - (COLORS[b.id].size ?? 0) : a.geom === 'line' ? -1 : 1)).map((L) => ({
     id: L.id,
     name: COLORS[L.id].name,
     type: 'geojson',
@@ -229,8 +230,8 @@ const project = {
     visible: COLORS[L.id].on,
     opacity: 1,
     style: L.geom === 'line'
-      ? { strokeColor: COLORS[L.id].color, strokeWidth: COLORS[L.id].width ?? 1.5 }
-      : { fillColor: COLORS[L.id].color, fillOpacity: 0.9, strokeColor: '#ffffff', strokeWidth: 0.75 },
+      ? { strokeColor: COLORS[L.id].color, strokeWidth: (COLORS[L.id].width ?? 1) * 1.5, strokeWidthUnit: 'pixels', strokeOpacity: 1, strokeDash: COLORS[L.id].dash ? [2, 1.5] : [] }
+      : { fillColor: COLORS[L.id].color, fillOpacity: 0.95, strokeColor: '#ffffff', strokeWidth: 0.75, strokeWidthUnit: 'pixels', circleRadius: COLORS[L.id].size ?? 2 },
   })),
 }
 writeFileSync('public/infra/ridi-infrastructure.geolibre.json', JSON.stringify(project, null, 1))
