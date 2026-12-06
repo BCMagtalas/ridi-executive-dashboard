@@ -331,7 +331,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           </a>
         }
         notes="Shows what volunteers have mapped, not an official inventory; coverage differs by region, so a gap can mean unmapped as well as absent. Distances are straight-line. Regions outside the comparison set are greyed."
-        source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
+        source={`© OpenStreetMap contributors (ODbL), extract of ${extractLabel()}; population: Kontur Population ${POP_YEAR} (CC BY 4.0); power capacity: Department of Energy plant and project lists, October 2026; solar and wind resource: Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP) and Global Wind Atlas 3.0 (DTU, World Bank/ESMAP), CC BY 4.0; basemap OpenFreeMap, © OpenMapTiles. Boundaries: philippines-json-maps (MIT).`}
         bodyClassName="h-[460px] lg:h-auto"
         vector={false}
       >

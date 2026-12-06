@@ -76,12 +76,12 @@ The **Outlook** tab carries the region forward:
 - population to 2030 and 2035 at its 2022–2025 growth rate (OCHA ADM1 figures), compounded from the 2023 grid;
 - the extra hospitals, clinics, schools and universities that growth implies, either to keep today's people per facility or to reach the national ratio, next to the pipeline projects of each kind in the region;
 - the share of people beyond the Access threshold today and after each opening year of matching pipeline projects;
-- power supply from the Department of Energy's lists: installed generating capacity by fuel group (fossil, renewable, storage), grid and off-grid, in MW per 100,000 people against the national figure, with the committed and indicative private-sector projects on the same scale and committed capacity by target year;
+- power supply from the Department of Energy's lists: installed generating capacity by fuel group (fossil, renewable, storage), grid and off-grid, in MW per 100,000 people against the national figure, with the committed and indicative private-sector projects on the same scale and committed capacity by target year; and the solar and wind resource over its land (Global Solar Atlas, Global Wind Atlas);
 - an ordinary least-squares trend of RIDI, EIDI or SIDI to 2030 with a 90% prediction band, against the national mean. Six annual points make this a direction, not a forecast.
 
 Facility counts are not capacities: the data has no beds or classrooms. Power is the exception, with DOE capacity in megawatts (below).
 
-The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; installed and committed generating capacity per 100,000 people and the renewable share (DOE); and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
+The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; installed and committed generating capacity per 100,000 people, the renewable share (DOE), solar PV output and the share of land with strong wind; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
 
 The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites, the outlook to 2035, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
 
@@ -185,6 +185,19 @@ node scripts/build-power.mjs
 ```
 
 The first writes every generating unit and project to `public/power/doe.json`. The second groups units into stations, writes the per-region summary the app reads (`src/data/power-summary.json`), and matches stations to the OpenStreetMap power plants by name, region and fuel, adding `mw`, `dep` (dependable MW) and `doe` to the matched points; run it after `build-infra.mjs`, which rewrites that file. The grid totals per region and fuel agree with DOE's own summary per region (36.3 GW including battery storage, which DOE's summary leaves out). 133 of 265 mapped plants match a station, about 70% of installed MW; plant points on the map grow with their capacity. Projects spanning two regions are counted in the first one DOE names, and DOE's region is taken as given. Indicative projects are early proposals, and many will not be built.
+
+### Solar and wind resource
+
+The resource figures in Outlook, Compare and the assistant average two long-term rasters over each region's land, after resampling them to a 0.025° grid with GDAL:
+
+```bash
+node scripts/build-resources.mjs path/to/PVOUT.asc path/to/PHL_wind-speed_100m.tif
+```
+
+- Solar: yearly photovoltaic power potential (PVOUT, kWh/kWp), from the Philippines GIS data (LTAy_YearlyMonthlyTotals) at [globalsolaratlas.info](https://globalsolaratlas.info/download/philippines). Data obtained from the "Global Solar Atlas 2.0, a free, web-based application is developed and operated by the company Solargis s.r.o. on behalf of the World Bank Group, utilizing Solargis data, with funding provided by the Energy Sector Management Assistance Program (ESMAP). For additional information: https://globalsolaratlas.info". CC BY 4.0, with the World Bank's added terms. The country data were last updated in 2019.
+- Wind: mean wind speed at 100 m, from the [Global Wind Atlas](https://globalwindatlas.info/) country GIS files. Data obtained from the "Global Wind Atlas 3.0, a free, web-based application developed, owned and operated by the Technical University of Denmark (DTU). The Global Wind Atlas 3.0 is released in partnership with the World Bank Group, utilizing data provided by Vortex, using funding provided by the Energy Sector Management Assistance Program (ESMAP). For additional information: https://globalwindatlas.info". CC BY 4.0.
+
+"Good" land is PV output of 1,400 kWh/kWp a year or more, and mean wind of 7 m/s or more at 100 m. Offshore wind, a large part of the DOE's indicative pipeline, is not counted, and ridge-top speeds raise the wind figures of mountainous regions.
 
 ### Population
 

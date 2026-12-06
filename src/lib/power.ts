@@ -1,4 +1,5 @@
 import summary from '../data/power-summary.json'
+import resources from '../data/resource-summary.json'
 import { NATIONAL_POP, regionPop } from './infra'
 
 /*
@@ -86,3 +87,19 @@ export const fmtMW = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 1000
 
 /** "October 2026" from "2026-10-31" */
 export const monthLabel = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+
+interface ResourceStats {
+  mean: number
+  p90: number
+  good: number
+  cells: number
+}
+interface Resource {
+  unit: string
+  good: number
+  source: string
+  national: ResourceStats
+  regions: Record<string, ResourceStats | null>
+}
+/** Solar PV output (kWh/kWp a year) and wind speed at 100 m (m/s) over each region's land */
+export const RESOURCE = resources as unknown as { solar: Resource; wind: Resource }

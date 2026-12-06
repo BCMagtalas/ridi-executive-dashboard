@@ -7,7 +7,7 @@ import { fmtPeople, targetNoun, type Access } from '../../lib/access'
 import { INFRA_LAYERS, POP_YEAR, regionGrowth, regionPop } from '../../lib/infra'
 import { accessTimeline, facilitiesNeeded, popAt, trend, type PaceMode } from '../../lib/outlook'
 import type { Impact, Project } from '../../lib/projects'
-import { FUEL_GROUPS, FUEL_LABEL, POWER, byGroup, fmtMW, installed, monthLabel, mwPer100k, pipelineBy, regionPower, renewableShare } from '../../lib/power'
+import { FUEL_GROUPS, FUEL_LABEL, POWER, RESOURCE, byGroup, fmtMW, installed, monthLabel, mwPer100k, pipelineBy, regionPower, renewableShare } from '../../lib/power'
 
 const nf = new Intl.NumberFormat('en-US')
 const pct = (v: number) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`
@@ -38,12 +38,14 @@ function PowerSupply({ code }: { code: string }) {
     .filter(([y]) => y !== 'tbd')
     .sort(([a], [b]) => Number(a) - Number(b))
   const share = renewableShare(installed(code))
+  const sol = RESOURCE.solar.regions[code]
+  const wnd = RESOURCE.wind.regions[code]
   return (
     <div>
       <SubHead hint={`DOE, ${monthLabel(POWER.existingAsOf)}`}>Power supply</SubHead>
       <Reading className="mt-1.5 text-[13px] leading-5">
         {code} has <b>{fmtMW(rows[0].total)}</b> of generating capacity installed{off > 0 ? `, ${fmtMW(off)} of it off-grid` : ''}: <b>{Math.round(mwPer100k(code))} MW</b> per 100,000 people,
-        against {Math.round(mwPer100k(null))} nationally. {Math.round(share * 100)}% of it is renewable. Committed projects add <b>{fmtMW(by2030)}</b> by {HORIZON}
+        against {Math.round(mwPer100k(null))} nationally. {Math.round(share * 100)}% of it is renewable. Committed projects add <b>{fmtMW(by2030)}</b> by {HORIZON}{rows[1].total - by2030 >= 1 ? ` (${fmtMW(rows[1].total)} in all, some later or undated)` : ''}
         {rp.indicative.n ? (
           <>
             ; indicative ones propose {fmtMW(rows[2].total)} more.
@@ -94,9 +96,16 @@ function PowerSupply({ code }: { code: string }) {
           ))}
         </p>
       )}
+      {sol && wnd && (
+        <p className="mt-1.5 text-[12.5px] leading-[19px] text-ink-2">
+          <span className="text-muted">Resource on land: </span>solar PV yields <b className="font-[550] text-ink">{nf.format(Math.round(sol.mean))} kWh/kWp</b> a year on average (national{' '}
+          {nf.format(Math.round(RESOURCE.solar.national.mean))}), {pct(sol.good)} of land at {nf.format(RESOURCE.solar.good)} or more; wind averages{' '}
+          <b className="font-[550] text-ink">{wnd.mean.toFixed(1)} m/s</b> at 100 m (national {RESOURCE.wind.national.mean.toFixed(1)}), with {pct(wnd.good)} of land at {RESOURCE.wind.good} m/s or more.
+        </p>
+      )}
       <p className="mt-1 text-[11.5px] leading-4 text-muted">
         Installed capacity, not output: solar and wind run well below it. Indicative projects are proposals; many are never built. Lists as of {monthLabel(POWER.existingAsOf)} (off-grid{' '}
-        {monthLabel(POWER.offgridAsOf)}).
+        {monthLabel(POWER.offgridAsOf)}). Resource: Global Solar Atlas and Global Wind Atlas long-term averages; offshore wind is not counted.
       </p>
     </div>
   )

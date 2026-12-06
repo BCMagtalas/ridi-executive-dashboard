@@ -4,7 +4,7 @@ import { ACCESS_TARGETS, accessTarget, computeAccess, equity, gaps, suggestSites
 import { INFRA_LAYERS, NATIONAL_POP, infraArea, infraRegion, infraTotal, perCapita, regionGrowth, regionPop } from './infra'
 import { facilitiesNeeded, popAt, trend } from './outlook'
 import { lengthKm, projectKind, type Impact, type Project } from './projects'
-import { FUEL_LABEL, POWER, installed, mwPer100k, regionPower, renewableShare } from './power'
+import { FUEL_LABEL, POWER, RESOURCE, installed, mwPer100k, regionPower, renewableShare } from './power'
 
 /*
  * The planning assistant: Claude, called straight from the browser with the
@@ -111,7 +111,7 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'power',
     description:
-      "A region's generating capacity from the Department of Energy's lists: installed MW by fuel (grid-connected and off-grid), dependable MW, MW per 100,000 people against the national figure, renewable share, and the private sector's committed and indicative projects by fuel and target year. Installed capacity, not output; indicative projects are early proposals.",
+      "A region's generating capacity from the Department of Energy's lists: installed MW by fuel (grid-connected and off-grid), dependable MW, MW per 100,000 people against the national figure, renewable share, the private sector's committed and indicative projects by fuel and target year, and the solar and wind resource over its land. Installed capacity, not output; indicative projects are early proposals.",
     input_schema: { type: 'object', properties: { region: regionProp }, required: ['region'] },
   },
   {
@@ -278,6 +278,11 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
             renewable_share_of_generation_capacity: r2(renewableShare(installed(code)), 3),
             committed: { projects: rp.committed.n, mw_by_fuel: named(rp.committed.fuel), mw_by_target_year: rp.committed.year },
             indicative: { projects: rp.indicative.n, mw_by_fuel: named(rp.indicative.fuel), mw_by_target_year: rp.indicative.year },
+            resource_on_land: {
+              solar_pv_kwh_per_kwp_year: { mean: RESOURCE.solar.regions[code]?.mean, best_tenth: RESOURCE.solar.regions[code]?.p90, share_of_land_at_1400_plus: RESOURCE.solar.regions[code]?.good, national_mean: RESOURCE.solar.national.mean },
+              wind_m_per_s_at_100m: { mean: RESOURCE.wind.regions[code]?.mean, best_tenth: RESOURCE.wind.regions[code]?.p90, share_of_land_at_7_plus: RESOURCE.wind.regions[code]?.good, national_mean: RESOURCE.wind.national.mean },
+              note: 'Global Solar Atlas and Global Wind Atlas long-term averages; offshore wind not included; ridge-top wind speeds raise mountainous regions',
+            },
           }),
         }
       }

@@ -4,7 +4,7 @@ import { cx } from '../../lib/cx'
 import type { Dashboard } from '../../lib/state'
 import { INDEXES, PANEL, REGIONS, mean } from '../../lib/data'
 import { accessTarget, computeAccess, fmtPeople, summarise } from '../../lib/access'
-import { POWER, installed, mwPer100k, nationalInstalled, pipelineBy, regionPower, renewableShare } from '../../lib/power'
+import { POWER, RESOURCE, installed, mwPer100k, nationalInstalled, pipelineBy, regionPower, renewableShare } from '../../lib/power'
 import { INFRA_LAYERS, NATIONAL_GROWTH, NATIONAL_POP, densityFmt, infraArea, infraTotal, perCapita, regionGrowth, regionPop } from '../../lib/infra'
 
 const ACCESS_ROWS = ['hospitals', 'health', 'schools']
@@ -72,6 +72,8 @@ export function CompareTab({ d, others, setOthers }: { d: Dashboard; others: str
       rows: [
         { label: 'Installed MW per 100k', title: 'Installed generating capacity, grid and off-grid, per 100,000 people', better: 'high' as const, value: (c: string | null) => mwPer100k(c), fmt: (v: number) => Math.round(v).toLocaleString('en-US') },
         { label: 'Renewable share', title: 'Share of installed generating capacity (storage left out) that is renewable', better: 'high' as const, value: (c: string | null) => renewableShare(c ? installed(c) : nationalInstalled()), fmt: pct },
+        { label: 'Solar PV, kWh/kWp', title: 'Average yearly PV output over land, Global Solar Atlas', better: 'high' as const, value: (c: string | null) => (c ? (RESOURCE.solar.regions[c]?.mean ?? NaN) : RESOURCE.solar.national.mean), fmt: (v: number) => (Number.isNaN(v) ? '—' : Math.round(v).toLocaleString('en-US')) },
+        { label: 'Land with wind ≥ 7 m/s', title: 'Share of land with mean wind speed of 7 m/s or more at 100 m, Global Wind Atlas', better: 'high' as const, value: (c: string | null) => (c ? (RESOURCE.wind.regions[c]?.good ?? NaN) : RESOURCE.wind.national.good), fmt: (v: number) => (Number.isNaN(v) ? '—' : pct(v)) },
         {
           label: 'Committed by 2030, MW/100k',
           title: 'Committed projects with a target operation date by 2030, MW per 100,000 people',
