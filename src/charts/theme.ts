@@ -17,16 +17,16 @@ export const SURFACE = '#ffffff'
 
 /** Series colours, validated for colour-vision deficiency on white */
 export const C = {
-  econ: '#1f63a3',
-  social: '#b0761f',
-  selected: '#1f63a3',
-  peerA: '#b0761f',
+  econ: '#1d5bc6',
+  social: '#b8860b',
+  selected: '#1d5bc6',
+  peerA: '#b8860b',
   peerB: '#8a4a88',
   other: '#c3c8d0',
   avg: '#4b5059',
   outside: '#eceef2',
   /** Row or node highlight: the accent-soft wash */
-  highlight: '#e9eff7',
+  highlight: '#e8eefa',
 }
 
 /**
@@ -44,11 +44,11 @@ export const SECTOR_COLOR: Record<SectorKey, string> = {
   SWM: '#008a17',
 }
 
-/** Island groups: the first three reference hues, which stay distinct in every pairing */
+/** Island groups: flag blue and gold, with a sea green for Mindanao (red stays reserved for shortfalls) */
 export const ISLAND_COLOR: Record<string, string> = {
-  Luzon: '#257de0',
-  Visayas: '#f47230',
-  Mindanao: '#00b894',
+  Luzon: '#1d5bc6',
+  Visayas: '#b8860b',
+  Mindanao: '#0b8f74',
 }
 
 export const linear =

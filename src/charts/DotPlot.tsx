@@ -101,7 +101,7 @@ export function DotPlot({ rows, series, axisTitle }: { rows: DotRow[]; series: D
                     <text x={w - gapW - 2} y={yc} textAnchor="end" dominantBaseline="central" {...txt(12, INK, 500)}>
                       {fmt(selV)}
                     </text>
-                    <text x={w - 2} y={yc} textAnchor="end" dominantBaseline="central" {...txt(12, gap < -0.0005 ? '#c5282b' : INK_2)}>
+                    <text x={w - 2} y={yc} textAnchor="end" dominantBaseline="central" {...txt(12, gap < -0.0005 ? '#ce1126' : INK_2)}>
                       {signed(gap)}
                     </text>
                   </g>

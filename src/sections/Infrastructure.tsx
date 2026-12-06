@@ -39,7 +39,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'ask', label: 'Ask' },
 ]
 const INK = '#15171b'
-const ACCENT = '#1d4f80'
+const ACCENT = '#0038a8'
 const NO_CODES: string[] = []
 const EMPTY_IMPACTS = new Map<string, Impact | null>()
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }

@@ -17,21 +17,21 @@
   --color-muted: #6b717b;
 
   /* One accent: Prussian blue of the sky and sea. Economic series share it. */
-  --color-accent: #1d4f80;
-  --color-accent-hover: #163d63;
-  --color-accent-soft: #e9eff7;
+  --color-accent: #0038a8;
+  --color-accent-hover: #002b82;
+  --color-accent-soft: #e8eefa;
 
   /* Social series: ochre of the cliff faces, the only second hue */
-  --color-social: #9c5814;
-  --color-social-soft: #f7eedf;
+  --color-social: #8a6200;
+  --color-social-soft: #fbf3dc;
 
   /* Status: always a word in the status colour, never colour alone */
   --color-pos: #0b7a28;
   --color-pos-soft: #e7f6ea;
   --color-warn: #a15c00;
   --color-warn-soft: #fff4dc;
-  --color-neg: #c5282b;
-  --color-neg-soft: #fdecec;
+  --color-neg: #ce1126;
+  --color-neg-soft: #fdecee;
 
   --shadow-card: 0 0 0 1px rgb(15 20 30 / 0.1);
   --shadow-pop: 0 12px 32px -8px rgb(15 20 30 / 0.2), 0 0 0 1px rgb(15 20 30 / 0.08);
