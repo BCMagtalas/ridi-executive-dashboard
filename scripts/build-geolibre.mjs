@@ -340,7 +340,7 @@ const fmtN = (v) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US')
 
 const base = { minZoom: 0, maxZoom: 24, strokeWidthUnit: 'pixels', strokeOpacity: 1, strokeDash: [], strokeBlur: 0 }
 const labels = (field) => ({
-  enabled: true, field, expression: '', placement: 'point', lineGap: false, lineGapPadding: 3, lineSpacing: 250, onePerPolygon: true, size: 12, color: '#111827',
+  enabled: true, field, expression: '', placement: 'point', lineGap: false, lineGapPadding: 3, lineSpacing: 250, onePerPolygon: true, size: 12, color: '#221f1b',
   haloColor: '#ffffff', haloWidth: 1.5, minZoom: 0, maxZoom: 24, allowOverlap: false, anchor: 'center', offsetX: 0, offsetY: 0, rotation: 0, maxWidth: 10, transform: 'none',
   numberFormatEnabled: false, numberDecimals: 0, numberLocale: '', dedupe: 'off', sizeExpression: '', colorExpression: '', opacityExpression: '', visibilityExpression: '', priorityExpression: '',
 })
@@ -669,16 +669,18 @@ const bookmarks = [
   }),
 ]
 
+// Bar colours from the dashboard's print palette: ochre for health and school access, pine for roads,
+// vermilion for bridges, plum for power, Prussian blue for floods, sienna for landslides, rose for wind
 const widgets = [
-  { id: 'w-hosp', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#e6550d' },
-  { id: 'w-school', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#fd8d3c' },
-  { id: 'w-hosp30', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_30min_pct', title: 'People more than 30 min from a hospital by road, %', color: '#a63603' },
-  { id: 'w-rai', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'rai_pct', title: 'Rural Access Index, %', color: '#31a354' },
-  { id: 'w-bridges', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'bridge_hours_1000', title: 'Bridge closures: person-hours per 1,000 people', color: '#c75a3c' },
-  { id: 'w-mw', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'mw_100k', title: 'Installed MW per 100,000 people', color: '#756bb1' },
-  { id: 'w-river', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'river_pct', title: 'People in a 100-year river flood zone, %', color: '#3182bd' },
-  { id: 'w-slide', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'landslide_pct', title: 'People on high landslide susceptibility, %', color: '#d95f0e' },
-  { id: 'w-wind', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#c51b8a' },
+  { id: 'w-hosp', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#b0761f' },
+  { id: 'w-school', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#b38a2e' },
+  { id: 'w-hosp30', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_30min_pct', title: 'People more than 30 min from a hospital by road, %', color: '#8a5a14' },
+  { id: 'w-rai', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'rai_pct', title: 'Rural Access Index, %', color: '#23824a' },
+  { id: 'w-bridges', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'bridge_hours_1000', title: 'Bridge closures: person-hours per 1,000 people', color: '#b8361f' },
+  { id: 'w-mw', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'mw_100k', title: 'Installed MW per 100,000 people', color: '#8e4a8c' },
+  { id: 'w-river', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'river_pct', title: 'People in a 100-year river flood zone, %', color: '#1f5fa8' },
+  { id: 'w-slide', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'landslide_pct', title: 'People on high landslide susceptibility, %', color: '#a8501f' },
+  { id: 'w-wind', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#d0708a' },
 ]
 
 const project = {
