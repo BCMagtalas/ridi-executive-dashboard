@@ -31,6 +31,8 @@ Filters (year, region, comparison set) and the open view live in the URL, so any
 
 ### Infrastructure map
 
+![Infrastructure map view: OpenStreetMap roads, rail, ports, hospitals, power and dams around Central Visayas, with the region's counts, density and rank for each layer](docs/infrastructure.png)
+
 The infrastructure map draws 14 layers in four groups on a [MapLibre](https://maplibre.org/) map over the [OpenFreeMap](https://openfreemap.org/) Positron basemap:
 
 | Group | Layers |
