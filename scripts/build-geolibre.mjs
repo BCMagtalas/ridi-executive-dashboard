@@ -683,6 +683,9 @@ const widgets = [
   { id: 'w-wind', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#d0708a' },
 ]
 
+// Layers on when the project opens: the main map shows them, the other dashboard maps hide them
+const OPENING_LAYERS = layers.filter((l) => l.visible).map((l) => l.id)
+
 const project = {
   version: '0.2.0',
   name: 'RIDI: regional infrastructure, access and hazards, Philippines',
@@ -706,6 +709,21 @@ const project = {
   bookmarks,
   widgets,
   dashboardColumns: 2,
+  // Opens as a dashboard: four synced maps, one question each. The bar charts (widgets) are under
+  // Processing > Dashboard, which GeoLibre shows in its Analyst workspace; a project cannot open that panel.
+  mapLayout: { rows: 2, cols: 2, syncView: true },
+  primaryMapLabel: 'More than 30 min from a hospital',
+  secondaryMapViews: [
+    { id: 'dash-rai', label: 'Rural Access Index', show: ['map-rai'] },
+    { id: 'dash-bridges', label: 'Critical bridges', show: ['map-bridges', 'bridges-critical'] },
+    { id: 'dash-river', label: 'River flood exposure', show: ['map-river'] },
+  ].map(({ id, label, show }) => ({
+    id,
+    label,
+    view: { center: [119.6, 11.9], zoom: 4.75, bearing: 0, pitch: 0 },
+    // The opening layers off, this view's layers on
+    layerVisibility: Object.fromEntries([...OPENING_LAYERS.map((l) => [l, false]), ...show.map((l) => [l, true])]),
+  })),
   legend: { title: 'Legend', groupByLayer: true, overrides: { 'map-hosp-30': { label: 'People more than 30 min from a hospital' }, 'tt-hosp': { label: 'Travel time to a hospital' } } },
   // One page per region, worst hospital travel time first: the region masked in its surroundings,
   // its cells more than 30 minutes from a hospital and the hospitals, and a one-row table of its figures. Turn Atlas off for a national page.
@@ -743,7 +761,7 @@ const project = {
   interaction: { identify: 'all', controls: { search: true, scale: true, measure: { visible: true, collapsed: true } } },
   metadata: {
     description:
-      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.',
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as four synced maps: hospital travel time, Rural Access Index, critical bridges and river flood exposure; View > Split view returns to one map. Bar charts by region: switch the workspace (top bar) to Analyst, then Processing > Dashboard. Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.',
     sources: [
       'OpenStreetMap contributors (ODbL)',
       'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',
