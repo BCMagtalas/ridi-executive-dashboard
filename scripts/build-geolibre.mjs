@@ -171,11 +171,11 @@ writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
 const TABLE = [
   ['Region', 'code'],
   ['People', 'pop_2023', (v) => v.toLocaleString('en-US')],
-  ['Beyond 10 km of a hospital, %', 'hosp_gap_pct'],
-  ['Beyond 5 km of a clinic, %', 'health_gap_pct'],
-  ['Beyond 3 km of a school, %', 'school_gap_pct'],
-  ['Hospitals per 100k', 'hospitals_100k'],
-  ['Rank of 18 on hospital access', 'hosp_rank'],
+  ['Hospital >10 km', 'hosp_gap_pct', (v) => `${v}%`],
+  ['Clinic >5 km', 'health_gap_pct', (v) => `${v}%`],
+  ['School >3 km', 'school_gap_pct', (v) => `${v}%`],
+  ['Hospitals/100k', 'hospitals_100k'],
+  ['Rank of 18', 'hosp_rank'],
 ]
 const hospOrder = [...regionsFc.features].sort((x, y) => y.properties.hosp_gap_pct - x.properties.hosp_gap_pct).map((f) => f.properties.code)
 writeFileSync(
@@ -183,10 +183,10 @@ writeFileSync(
   JSON.stringify({
     type: 'FeatureCollection',
     features: regionsFc.features.map((f) => {
-      const p = { ...f.properties, hosp_rank: `${hospOrder.indexOf(f.properties.code) + 1} (1 = worst)` }
+      const p = { ...f.properties, hosp_rank: hospOrder.indexOf(f.properties.code) + 1 }
       return {
         type: 'Feature',
-        properties: { name: p.name, ...Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(p[v]) : p[v]])) },
+        properties: { name: p.name, sort: p.hosp_gap_pct, ...Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(p[v]) : p[v]])) },
         geometry: f.geometry,
       }
     }),
@@ -507,7 +507,7 @@ const project = {
   // gap cells and hospitals, and a one-row table of its figures. Turn Atlas off for a national page.
   printLayout: {
     title: '{atlas.name}: access to hospitals',
-    subtitle: `{atlas.attr:Beyond 10 km of a hospital, %}% of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap ${INFRA.extract}`,
+    subtitle: `{atlas.attr:Hospital >10 km} of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap ${INFRA.extract}`,
     paperSize: 'a4',
     orientation: 'landscape',
     showLegend: true,
@@ -516,7 +516,7 @@ const project = {
     showDate: true,
     showAttribution: true,
     showFooter: true,
-    footerText: 'Page {atlas.pagenumber} of {atlas.total}. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
+    footerText: 'Page {atlas.pagenumber} of {atlas.total}. Table: share of people beyond each distance; rank 1 has the worst hospital access. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
     showDataTable: true,
     tableLayerId: 'report-table',
     tableTitle: '',
@@ -532,7 +532,7 @@ const project = {
     atlasExtentMode: 'margin',
     atlasMarginPct: 20,
     atlasMaskEnabled: true,
-    atlasSortField: 'Beyond 10 km of a hospital, %',
+    atlasSortField: 'sort',
     atlasSortDescending: true,
     atlasFilenamePattern: 'RIDI-{atlas.pagenumber}-{atlas.name}',
   },

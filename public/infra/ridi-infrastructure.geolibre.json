@@ -4380,7 +4380,7 @@
  },
  "printLayout": {
   "title": "{atlas.name}: access to hospitals",
-  "subtitle": "{atlas.attr:Beyond 10 km of a hospital, %}% of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap 2026-12-05",
+  "subtitle": "{atlas.attr:Hospital >10 km} of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap 2026-12-05",
   "paperSize": "a4",
   "orientation": "landscape",
   "showLegend": true,
@@ -4389,18 +4389,18 @@
   "showDate": true,
   "showAttribution": true,
   "showFooter": true,
-  "footerText": "Page {atlas.pagenumber} of {atlas.total}. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
+  "footerText": "Page {atlas.pagenumber} of {atlas.total}. Table: share of people beyond each distance; rank 1 has the worst hospital access. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
   "showDataTable": true,
   "tableLayerId": "report-table",
   "tableTitle": "",
   "tableColumns": [
    "Region",
    "People",
-   "Beyond 10 km of a hospital, %",
-   "Beyond 5 km of a clinic, %",
-   "Beyond 3 km of a school, %",
-   "Hospitals per 100k",
-   "Rank of 18 on hospital access"
+   "Hospital >10 km",
+   "Clinic >5 km",
+   "School >3 km",
+   "Hospitals/100k",
+   "Rank of 18"
   ],
   "tableFilterToAtlasFeature": true,
   "tableMaxRows": 18,
@@ -4413,7 +4413,7 @@
   "atlasExtentMode": "margin",
   "atlasMarginPct": 20,
   "atlasMaskEnabled": true,
-  "atlasSortField": "Beyond 10 km of a hospital, %",
+  "atlasSortField": "sort",
   "atlasSortDescending": true,
   "atlasFilenamePattern": "RIDI-{atlas.pagenumber}-{atlas.name}"
  },
