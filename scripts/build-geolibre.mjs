@@ -326,7 +326,11 @@ function breaks(values, k = 5) {
   }
   return out
 }
+// Flag palette, light to dark: blue for access, red for hazard exposure, gold for power
 const RAMPS = {
+  FlagBlue: ['#e8eefa', '#b3c7ee', '#6f94dc', '#1d5bc6', '#002b82'],
+  FlagRed: ['#fdecee', '#f5b0b8', '#e5677a', '#ce1126', '#850a18'],
+  Gold: ['#fbf3dc', '#efd38a', '#d6a42c', '#a87a06', '#6e4f00'],
   Blues: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'],
   Oranges: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'],
   Purples: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'],
@@ -366,55 +370,55 @@ const num = (field, label, o = {}) => ({ field, label, kind: 'number', format: {
 const CORE_POPUP = [num('pop_2023', 'People, 2023'), num('growth_pct', 'Growth a year', { decimals: 1, suffix: '%' })]
 const CHOROPLETHS = [
   {
-    id: 'map-hosp-gap', name: 'People beyond 10 km of a hospital, %', field: 'hosp_gap_pct', ramp: 'Oranges', unit: '%',
+    id: 'map-hosp-gap', name: 'People beyond 10 km of a hospital, %', field: 'hosp_gap_pct', ramp: 'FlagBlue', unit: '%',
     popup: [num('hosp_gap_pct', 'Beyond 10 km of a hospital', { decimals: 1, suffix: '%' }), num('hosp_gap_people', 'People beyond 10 km'), num('hospitals_100k', 'Hospitals per 100k', { decimals: 1 }), num('extra_hospitals_2035', 'Extra hospitals by 2035 at today\'s ratio')],
     abstract: 'Share of residents whose straight-line distance to the nearest mapped hospital is more than 10 km. Kontur Population 2023 on H3 cells of about 5 km²; hospitals from OpenStreetMap. Straight-line distance understates travel.',
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-health-gap', name: 'People beyond 5 km of a hospital or clinic, %', field: 'health_gap_pct', ramp: 'Oranges', unit: '%',
+    id: 'map-health-gap', name: 'People beyond 5 km of a hospital or clinic, %', field: 'health_gap_pct', ramp: 'FlagBlue', unit: '%',
     popup: [num('health_gap_pct', 'Beyond 5 km of a hospital or clinic', { decimals: 1, suffix: '%' }), num('clinics_100k', 'Clinics per 100k', { decimals: 1 })],
     abstract: 'Share of residents more than 5 km in a straight line from the nearest mapped hospital, clinic or health centre.',
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-school-gap', name: 'People beyond 3 km of a school, %', field: 'school_gap_pct', ramp: 'Oranges', unit: '%',
+    id: 'map-school-gap', name: 'People beyond 3 km of a school, %', field: 'school_gap_pct', ramp: 'FlagBlue', unit: '%',
     popup: [num('school_gap_pct', 'Beyond 3 km of a school', { decimals: 1, suffix: '%' }), num('schools_100k', 'Schools per 100k', { decimals: 1 }), num('extra_schools_2035', 'Extra schools by 2035 at today\'s ratio')],
     abstract: 'Share of residents more than 3 km in a straight line from the nearest mapped school.',
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-hosp-30', name: 'People more than 30 min from a hospital by road and ferry, %', field: 'hosp_30min_pct', ramp: 'Oranges', unit: '%', on: true,
+    id: 'map-hosp-30', name: 'People more than 30 min from a hospital by road and ferry, %', field: 'hosp_30min_pct', ramp: 'FlagBlue', unit: '%', on: true,
     popup: [num('hosp_30min_pct', 'More than 30 min from a hospital', { decimals: 1, suffix: '%' }), num('hosp_30min_people', 'People more than 30 min away'), num('no_route_pct', 'No road or ferry route to one', { decimals: 1, suffix: '%' }), num('hosp_gap_pct', 'Beyond 10 km in a straight line', { decimals: 1, suffix: '%' })],
     abstract: `Share of residents whose quickest trip to the nearest mapped hospital by road and ferry takes more than ${TRAVEL_MIN} minutes. Each road class has a typical speed (motorway ${TRAVEL.speeds.motorway} km/h, tertiary ${TRAVEL.speeds.tertiary}, residential streets ${TRAVEL.speeds.residential}, tracks ${TRAVEL.speeds.track}); people walk to the road at ${TRAVEL.walk} km/h; ferries run at ${TRAVEL.ferry} km/h plus ${TRAVEL.ferryWait} minutes waiting. No traffic, no schedules: a lower bound on real trips.`,
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-town-30', name: 'People more than 30 min from a town or city hall by road and ferry, %', field: 'town_30min_pct', ramp: 'Oranges', unit: '%',
+    id: 'map-town-30', name: 'People more than 30 min from a town or city hall by road and ferry, %', field: 'town_30min_pct', ramp: 'FlagBlue', unit: '%',
     popup: [num('town_30min_pct', 'More than 30 min from a town or city hall', { decimals: 1, suffix: '%' })],
     abstract: `Share of residents more than ${TRAVEL_MIN} minutes by road and ferry from the nearest municipal hall, city hall or provincial capitol mapped in OpenStreetMap: a proxy for reaching a town centre and its services. Same travel model as the hospital layer.`,
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-rai', name: 'Rural Access Index: rural people within 2 km of an all-season road, %', field: 'rai_pct', ramp: 'Greens', unit: '%',
+    id: 'map-rai', name: 'Rural Access Index: rural people within 2 km of an all-season road, %', field: 'rai_pct', ramp: 'FlagBlue', unit: '%',
     popup: [num('rai_pct', 'Rural Access Index', { decimals: 1, suffix: '%' }), num('rural_pop', 'Rural people')],
     abstract: `SDG indicator 9.1.1: share of rural people living within ${RAI_KM} km of an all-season road. Rural means a grid cell with fewer than ${RURAL_DENSITY} people per km². All-season roads are every mapped road class in OpenStreetMap except tracks; distance is straight-line from the cell centre. Higher is better.`,
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-bridges', name: 'Bridge closures: person-hours at stake per 1,000 people (hospital trips)', field: 'bridge_hours_1000', ramp: 'Reds', unit: ' h',
+    id: 'map-bridges', name: 'Bridge closures: person-hours at stake per 1,000 people (hospital trips)', field: 'bridge_hours_1000', ramp: 'FlagRed', unit: ' h',
     popup: [num('bridge_hours_1000', 'Person-hours per 1,000 people', { decimals: 1 }), num('bridge_person_hours', 'Person-hours at stake'), num('bridges_no_way_round', 'Bridges with no way round'), num('bridges_detour_1h', 'Bridges adding an hour or more')],
     abstract: `For each bridge on someone's fastest road route to a hospital: the people crossing it times the detour if it closed, with no way round within ${BR.detourCap / 60} hours counted as ${BR.detourCap / 60} hours. Summed over the region's bridges and divided by its population. A measure of how much hospital access depends on single bridges; a missing road or ferry in OpenStreetMap makes bridges look more critical than they are.`,
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-mw', name: 'Installed generating capacity, MW per 100,000 people', field: 'mw_100k', ramp: 'Purples', unit: ' MW',
+    id: 'map-mw', name: 'Installed generating capacity, MW per 100,000 people', field: 'mw_100k', ramp: 'Gold', unit: ' MW',
     popup: [num('mw_100k', 'MW per 100,000 people', { decimals: 1 }), num('mw_installed', 'Installed, MW'), num('renewable_pct', 'Renewable share', { decimals: 1, suffix: '%' }), num('committed_2030_mw', 'Committed by 2030, MW')],
     abstract: 'Installed capacity of grid-connected and off-grid plants per 100,000 people, from the Department of Energy lists of existing power plants (October 2026; off-grid March 2026). Committed projects: DOE private sector-initiated power projects with a target date by 2030.',
     license: 'other-open', attribution: 'Department of Energy, Philippines',
   },
   {
-    id: 'map-renewable', name: 'Renewable share of generating capacity, %', field: 'renewable_pct', ramp: 'Greens', unit: '%',
+    id: 'map-renewable', name: 'Renewable share of generating capacity, %', field: 'renewable_pct', ramp: 'Gold', unit: '%',
     popup: [num('renewable_pct', 'Renewable share', { decimals: 1, suffix: '%' }), num('mw_installed', 'Installed, MW'), num('solar_kwh_kwp', 'Solar PV output, kWh/kWp a year')],
     abstract: 'Geothermal, hydro, solar, wind and biomass as a share of installed generating capacity, battery storage left out. DOE lists; solar resource from the Global Solar Atlas 2.0.',
     license: 'other-open', attribution: 'Department of Energy, Philippines; Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP), CC BY 4.0',
@@ -423,20 +427,20 @@ const CHOROPLETHS = [
     const h = HDEFS.hazards.find((x) => x.id === id)
     return {
       id: `map-${id}`, name: { river: 'People in a 100-year river flood zone (0.5 m or deeper), %', coast: 'People in a 100-year coastal flood zone (0.5 m or deeper), %', landslide: 'People on high or very high landslide susceptibility, %', fault: `People within ${HDEFS.faultKm} km of an active fault, %` }[id], field: `${id}_pct`,
-      ramp: { river: 'Blues', coast: 'BuGn', landslide: 'YlOrBr', fault: 'Reds' }[id], unit: '%',
+      ramp: 'FlagRed', unit: '%',
       popup: [num(`${id}_pct`, `${h.label}: people exposed`, { decimals: 1, suffix: '%' })],
       abstract: `Share of residents living ${h.exposed}. ${HAZ.sources[id]}. A global model on a grid of about 1 km: it shows where hazard is likely, not what will happen at a site; check sites in HazardHunterPH (PHIVOLCS, MGB, PAGASA).`,
       license: id === 'fault' ? 'CC-BY-SA-4.0' : id === 'landslide' ? 'public domain' : 'CC-BY-4.0', attribution: HAZ.sources[id],
     }
   }),
   {
-    id: 'map-wind', name: 'Typhoon wind, 100-year, km/h, where people live', field: 'wind_100yr_kmh', ramp: 'RdPu', unit: ' km/h',
+    id: 'map-wind', name: 'Typhoon wind, 100-year, km/h, where people live', field: 'wind_100yr_kmh', ramp: 'FlagRed', unit: ' km/h',
     popup: [num('wind_100yr_kmh', '100-year typhoon wind, km/h')],
     abstract: `Strongest typhoon wind expected once in 100 years (10-minute sustained), averaged over where people live. ${HAZ.sources.wind}.`,
     license: 'CC0-1.0', attribution: HAZ.sources.wind,
   },
   {
-    id: 'map-ridi', name: 'RIDI 2025 (illustrative panel)', field: 'ridi_2025', ramp: 'Blues', unit: '',
+    id: 'map-ridi', name: 'RIDI 2025 (illustrative panel)', field: 'ridi_2025', ramp: 'FlagBlue', unit: '',
     popup: [num('ridi_2025', 'RIDI 2025', { decimals: 3 }), num('ridi_rank', 'Rank of 18'), num('eidi_2025', 'EIDI 2025', { decimals: 3 }), num('sidi_2025', 'SIDI 2025', { decimals: 3 })],
     abstract: 'Regional Infrastructure Development Index, 2025. The index panel in this prototype is illustrative, generated for the dashboard, not official statistics.',
     license: 'other', attribution: 'RIDI dashboard prototype (illustrative)',
@@ -467,9 +471,9 @@ const gapLayer = (id, name, field, km, steps, on = false) => ({
   groupId: 'g-access',
   filterExpression: ['>', ['get', field], km],
   style: {
-    ...base, fillColor: '#fd8d3c', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
-    vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: steps.length, vectorStyleColorRamp: 'Oranges', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
-    vectorStyleStops: steps.map((v, i) => ({ value: v, color: RAMPS.Oranges.slice(1)[i], label: i < steps.length - 1 ? `${v} to ${steps[i + 1]} km` : `${v} km or more` })),
+    ...base, fillColor: '#1d5bc6', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+    vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: steps.length, vectorStyleColorRamp: 'FlagBlue', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+    vectorStyleStops: steps.map((v, i) => ({ value: v, color: RAMPS.FlagBlue.slice(1)[i], label: i < steps.length - 1 ? `${v} to ${steps[i + 1]} km` : `${v} km or more` })),
   },
   popup: { click: true, hover: true, titleField: 'region', fields: [num(field, 'Distance, km', { decimals: 1, suffix: ' km', thousands: false }), num('people', 'People in the cell'), num('hosp_km', 'To a hospital, km', { decimals: 1 }), num('health_km', 'To a hospital or clinic, km', { decimals: 1 }), num('school_km', 'To a school, km', { decimals: 1 })].map((f, i) => ({ ...f, hover: i < 2 })) },
   ...meta(name, `Populated H3 cells (about 5 km²) whose straight-line distance to the nearest mapped facility is more than ${km} km, with the people living in each. Kontur Population 2023; facilities from OpenStreetMap.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
@@ -491,13 +495,13 @@ const travelLayer = (id, name, field, label, on = false) => ({
   id, name, type: 'geojson', source: travelSource, visible: on, opacity: 1, groupId: 'g-access',
   filterExpression: ['>', ['get', field], TRAVEL_MIN],
   style: {
-    ...base, fillColor: '#fd8d3c', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
-    vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: 5, vectorStyleColorRamp: 'Oranges', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+    ...base, fillColor: '#1d5bc6', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+    vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: 5, vectorStyleColorRamp: 'FlagBlue', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
     vectorStyleStops: [
-      { value: 30, color: RAMPS.Oranges[1], label: '30 min to 1 h' },
-      { value: 60, color: RAMPS.Oranges[2], label: '1 to 2 h' },
-      { value: 120, color: RAMPS.Oranges[3], label: '2 to 4 h' },
-      { value: 240, color: RAMPS.Oranges[4], label: '4 h or more' },
+      { value: 30, color: RAMPS.FlagBlue[1], label: '30 min to 1 h' },
+      { value: 60, color: RAMPS.FlagBlue[2], label: '1 to 2 h' },
+      { value: 120, color: RAMPS.FlagBlue[3], label: '2 to 4 h' },
+      { value: 240, color: RAMPS.FlagBlue[4], label: '4 h or more' },
       { value: NO_ROUTE, color: '#2b2b33', label: 'No road or ferry route' },
     ],
   },
@@ -511,9 +515,9 @@ accessLayers.push(
     id: 'tt-rai', name: 'Rural, more than 2 km from an all-season road', type: 'geojson', source: travelSource, visible: false, opacity: 1, groupId: 'g-access',
     filterExpression: ['all', ['==', ['get', 'rural'], 'yes'], ['>', ['get', 'road_km'], RAI_KM]],
     style: {
-      ...base, fillColor: '#d95f0e', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
-      vectorStyleMode: 'graduated', vectorStyleProperty: 'road_km', vectorStyleClassCount: 4, vectorStyleColorRamp: 'YlOrBr', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
-      vectorStyleStops: [2, 5, 10, 20].map((v, i, a) => ({ value: v, color: RAMPS.YlOrBr[i + 1], label: i < a.length - 1 ? `${v} to ${a[i + 1]} km` : `${v} km or more` })),
+      ...base, fillColor: '#1d5bc6', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+      vectorStyleMode: 'graduated', vectorStyleProperty: 'road_km', vectorStyleClassCount: 4, vectorStyleColorRamp: 'FlagBlue', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+      vectorStyleStops: [2, 5, 10, 20].map((v, i, a) => ({ value: v, color: RAMPS.FlagBlue[i + 1], label: i < a.length - 1 ? `${v} to ${a[i + 1]} km` : `${v} km or more` })),
     },
     popup: minPopup('road_km', 'To an all-season road, km'),
     ...meta('Rural, more than 2 km from an all-season road', `The people left out of the Rural Access Index (SDG 9.1.1): rural cells (fewer than ${RURAL_DENSITY} people per km²) more than ${RAI_KM} km in a straight line from a mapped road other than a track. ${TRAVEL_ABSTRACT}`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
@@ -530,13 +534,13 @@ const bridgeLayer = {
   opacity: 1,
   groupId: 'g-access',
   style: {
-    ...base, fillColor: '#c75a3c', fillOpacity: 0.92, strokeColor: '#ffffff', strokeWidth: 0.75, circleRadius: 3.5, labels: labels(''),
+    ...base, fillColor: '#ce1126', fillOpacity: 0.92, strokeColor: '#ffffff', strokeWidth: 0.75, circleRadius: 3.5, labels: labels(''),
     vectorStyleMode: 'graduated', vectorStyleProperty: 'detour_min', vectorStyleClassCount: 5, vectorStyleColorRamp: 'custom', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
     vectorStyleStops: [
-      { value: 0, color: '#f2c9a9', label: 'Under 10 min' },
-      { value: 10, color: '#e3916a', label: '10 to 30 min' },
-      { value: 30, color: '#c75a3c', label: '30 min to 1 h' },
-      { value: 60, color: '#952f25', label: 'Over 1 h' },
+      { value: 0, color: '#f5b0b8', label: 'Under 10 min' },
+      { value: 10, color: '#e5677a', label: '10 to 30 min' },
+      { value: 30, color: '#ce1126', label: '30 min to 1 h' },
+      { value: 60, color: '#850a18', label: 'Over 1 h' },
       { value: NO_ROUTE, color: '#2b2b33', label: `No way round within ${BR.detourCap / 60} h` },
     ],
   },

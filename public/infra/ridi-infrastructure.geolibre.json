@@ -169,32 +169,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "hosp_gap_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#feedde",
+      "color": "#e8eefa",
       "label": "0 to 7.1%"
      },
      {
       "value": 7.1,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "7.1 to 21%"
      },
      {
       "value": 21,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "21 to 24%"
      },
      {
       "value": 24,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "24 to 34%"
      },
      {
       "value": 34,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "34% or more"
      }
     ],
@@ -338,32 +338,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "health_gap_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#feedde",
+      "color": "#e8eefa",
       "label": "0 to 20%"
      },
      {
       "value": 20,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "20 to 31%"
      },
      {
       "value": 31,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "31 to 41%"
      },
      {
       "value": 41,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "41 to 45%"
      },
      {
       "value": 45,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "45% or more"
      }
     ],
@@ -489,32 +489,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "school_gap_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#feedde",
+      "color": "#e8eefa",
       "label": "0 to 0.2%"
      },
      {
       "value": 0.2,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "0.2 to 0.6%"
      },
      {
       "value": 0.6,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "0.6 to 1.2%"
      },
      {
       "value": 1.2,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "1.2 to 2.5%"
      },
      {
       "value": 2.5,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "2.5% or more"
      }
     ],
@@ -649,32 +649,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "hosp_30min_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#feedde",
+      "color": "#e8eefa",
       "label": "0 to 6.6%"
      },
      {
       "value": 6.6,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "6.6 to 17%"
      },
      {
       "value": 17,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "17 to 21%"
      },
      {
       "value": 21,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "21 to 27%"
      },
      {
       "value": 27,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "27% or more"
      }
     ],
@@ -821,32 +821,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "town_30min_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#feedde",
+      "color": "#e8eefa",
       "label": "0 to 5.6%"
      },
      {
       "value": 5.6,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "5.6 to 17%"
      },
      {
       "value": 17,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "17 to 19%"
      },
      {
       "value": 19,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "19 to 22%"
      },
      {
       "value": 22,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "22% or more"
      }
     ],
@@ -962,32 +962,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "rai_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Greens",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 88,
-      "color": "#edf8e9",
+      "color": "#e8eefa",
       "label": "88 to 90%"
      },
      {
       "value": 90,
-      "color": "#bae4b3",
+      "color": "#b3c7ee",
       "label": "90 to 93%"
      },
      {
       "value": 93,
-      "color": "#74c476",
+      "color": "#6f94dc",
       "label": "93 to 95%"
      },
      {
       "value": 95,
-      "color": "#31a354",
+      "color": "#1d5bc6",
       "label": "95 to 98%"
      },
      {
       "value": 98,
-      "color": "#006d2c",
+      "color": "#002b82",
       "label": "98% or more"
      }
     ],
@@ -1112,32 +1112,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "bridge_hours_1000",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Reds",
+    "vectorStyleColorRamp": "FlagRed",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 47,
-      "color": "#fee5d9",
+      "color": "#fdecee",
       "label": "47 to 770 h"
      },
      {
       "value": 770,
-      "color": "#fcae91",
+      "color": "#f5b0b8",
       "label": "770 to 1,400 h"
      },
      {
       "value": 1400,
-      "color": "#fb6a4a",
+      "color": "#e5677a",
       "label": "1,400 to 1,800 h"
      },
      {
       "value": 1800,
-      "color": "#de2d26",
+      "color": "#ce1126",
       "label": "1,800 to 2,700 h"
      },
      {
       "value": 2700,
-      "color": "#a50f15",
+      "color": "#850a18",
       "label": "2,700 h or more"
      }
     ],
@@ -1279,32 +1279,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "mw_100k",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Purples",
+    "vectorStyleColorRamp": "Gold",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 2,
-      "color": "#f2f0f7",
+      "color": "#fbf3dc",
       "label": "2 to 9.2 MW"
      },
      {
       "value": 9.2,
-      "color": "#cbc9e2",
+      "color": "#efd38a",
       "label": "9.2 to 14 MW"
      },
      {
       "value": 14,
-      "color": "#9e9ac8",
+      "color": "#d6a42c",
       "label": "14 to 20 MW"
      },
      {
       "value": 20,
-      "color": "#756bb1",
+      "color": "#a87a06",
       "label": "20 to 53 MW"
      },
      {
       "value": 53,
-      "color": "#54278f",
+      "color": "#6e4f00",
       "label": "53 MW or more"
      }
     ],
@@ -1448,32 +1448,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "renewable_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Greens",
+    "vectorStyleColorRamp": "Gold",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 3,
-      "color": "#edf8e9",
+      "color": "#fbf3dc",
       "label": "3 to 11%"
      },
      {
       "value": 11,
-      "color": "#bae4b3",
+      "color": "#efd38a",
       "label": "11 to 23%"
      },
      {
       "value": 23,
-      "color": "#74c476",
+      "color": "#d6a42c",
       "label": "23 to 43%"
      },
      {
       "value": 43,
-      "color": "#31a354",
+      "color": "#a87a06",
       "label": "43 to 89%"
      },
      {
       "value": 89,
-      "color": "#006d2c",
+      "color": "#6e4f00",
       "label": "89% or more"
      }
     ],
@@ -1607,32 +1607,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "river_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Blues",
+    "vectorStyleColorRamp": "FlagRed",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 1,
-      "color": "#eff3ff",
+      "color": "#fdecee",
       "label": "1 to 3.2%"
      },
      {
       "value": 3.2,
-      "color": "#bdd7e7",
+      "color": "#f5b0b8",
       "label": "3.2 to 5.2%"
      },
      {
       "value": 5.2,
-      "color": "#6baed6",
+      "color": "#e5677a",
       "label": "5.2 to 6.8%"
      },
      {
       "value": 6.8,
-      "color": "#3182bd",
+      "color": "#ce1126",
       "label": "6.8 to 14%"
      },
      {
       "value": 14,
-      "color": "#08519c",
+      "color": "#850a18",
       "label": "14% or more"
      }
     ],
@@ -1748,32 +1748,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "coast_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "BuGn",
+    "vectorStyleColorRamp": "FlagRed",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#edf8fb",
+      "color": "#fdecee",
       "label": "0 to 0.3%"
      },
      {
       "value": 0.3,
-      "color": "#b2e2e2",
+      "color": "#f5b0b8",
       "label": "0.3 to 0.8%"
      },
      {
       "value": 0.8,
-      "color": "#66c2a4",
+      "color": "#e5677a",
       "label": "0.8 to 2.1%"
      },
      {
       "value": 2.1,
-      "color": "#2ca25f",
+      "color": "#ce1126",
       "label": "2.1 to 4.7%"
      },
      {
       "value": 4.7,
-      "color": "#006d2c",
+      "color": "#850a18",
       "label": "4.7% or more"
      }
     ],
@@ -1889,32 +1889,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "landslide_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "YlOrBr",
+    "vectorStyleColorRamp": "FlagRed",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#ffffd4",
+      "color": "#fdecee",
       "label": "0 to 5%"
      },
      {
       "value": 5,
-      "color": "#fed98e",
+      "color": "#f5b0b8",
       "label": "5 to 7.6%"
      },
      {
       "value": 7.6,
-      "color": "#fe9929",
+      "color": "#e5677a",
       "label": "7.6 to 14%"
      },
      {
       "value": 14,
-      "color": "#d95f0e",
+      "color": "#ce1126",
       "label": "14 to 15%"
      },
      {
       "value": 15,
-      "color": "#993404",
+      "color": "#850a18",
       "label": "15% or more"
      }
     ],
@@ -2030,32 +2030,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "fault_pct",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Reds",
+    "vectorStyleColorRamp": "FlagRed",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 3,
-      "color": "#fee5d9",
+      "color": "#fdecee",
       "label": "3 to 3.8%"
      },
      {
       "value": 3.8,
-      "color": "#fcae91",
+      "color": "#f5b0b8",
       "label": "3.8 to 5.7%"
      },
      {
       "value": 5.7,
-      "color": "#fb6a4a",
+      "color": "#e5677a",
       "label": "5.7 to 7.3%"
      },
      {
       "value": 7.3,
-      "color": "#de2d26",
+      "color": "#ce1126",
       "label": "7.3 to 10%"
      },
      {
       "value": 10,
-      "color": "#a50f15",
+      "color": "#850a18",
       "label": "10% or more"
      }
     ],
@@ -2171,27 +2171,27 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "wind_100yr_kmh",
     "vectorStyleClassCount": 4,
-    "vectorStyleColorRamp": "RdPu",
+    "vectorStyleColorRamp": "FlagRed",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 81,
-      "color": "#fbb4b9",
+      "color": "#f5b0b8",
       "label": "81 to 92 km/h"
      },
      {
       "value": 92,
-      "color": "#f768a1",
+      "color": "#e5677a",
       "label": "92 to 150 km/h"
      },
      {
       "value": 150,
-      "color": "#c51b8a",
+      "color": "#ce1126",
       "label": "150 to 160 km/h"
      },
      {
       "value": 160,
-      "color": "#7a0177",
+      "color": "#850a18",
       "label": "160 km/h or more"
      }
     ],
@@ -2305,32 +2305,32 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "ridi_2025",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Blues",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#eff3ff",
+      "color": "#e8eefa",
       "label": "0 to 0.5"
      },
      {
       "value": 0.5,
-      "color": "#bdd7e7",
+      "color": "#b3c7ee",
       "label": "0.5 to 0.61"
      },
      {
       "value": 0.61,
-      "color": "#6baed6",
+      "color": "#6f94dc",
       "label": "0.61 to 0.63"
      },
      {
       "value": 0.63,
-      "color": "#3182bd",
+      "color": "#1d5bc6",
       "label": "0.63 to 0.74"
      },
      {
       "value": 0.74,
-      "color": "#08519c",
+      "color": "#002b82",
       "label": "0.74 or more"
      }
     ],
@@ -2921,7 +2921,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#fd8d3c",
+    "fillColor": "#1d5bc6",
     "fillOpacity": 0.8,
     "strokeColor": "#ffffff",
     "strokeWidth": 0,
@@ -2961,28 +2961,28 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "hosp_km",
     "vectorStyleClassCount": 4,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleExpression": "",
     "vectorStyleStops": [
      {
       "value": 10,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "10 to 15 km"
      },
      {
       "value": 15,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "15 to 25 km"
      },
      {
       "value": 25,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "25 to 50 km"
      },
      {
       "value": 50,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "50 km or more"
      }
     ]
@@ -3077,7 +3077,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#fd8d3c",
+    "fillColor": "#1d5bc6",
     "fillOpacity": 0.8,
     "strokeColor": "#ffffff",
     "strokeWidth": 0,
@@ -3117,28 +3117,28 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "health_km",
     "vectorStyleClassCount": 4,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleExpression": "",
     "vectorStyleStops": [
      {
       "value": 5,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "5 to 10 km"
      },
      {
       "value": 10,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "10 to 15 km"
      },
      {
       "value": 15,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "15 to 25 km"
      },
      {
       "value": 25,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "25 km or more"
      }
     ]
@@ -3233,7 +3233,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#fd8d3c",
+    "fillColor": "#1d5bc6",
     "fillOpacity": 0.8,
     "strokeColor": "#ffffff",
     "strokeWidth": 0,
@@ -3273,28 +3273,28 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "school_km",
     "vectorStyleClassCount": 4,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleExpression": "",
     "vectorStyleStops": [
      {
       "value": 3,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "3 to 5 km"
      },
      {
       "value": 5,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "5 to 10 km"
      },
      {
       "value": 10,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "10 to 20 km"
      },
      {
       "value": 20,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "20 km or more"
      }
     ]
@@ -3389,7 +3389,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#fd8d3c",
+    "fillColor": "#1d5bc6",
     "fillOpacity": 0.8,
     "strokeColor": "#ffffff",
     "strokeWidth": 0,
@@ -3429,28 +3429,28 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "hosp_min",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleExpression": "",
     "vectorStyleStops": [
      {
       "value": 30,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "30 min to 1 h"
      },
      {
       "value": 60,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "1 to 2 h"
      },
      {
       "value": 120,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "2 to 4 h"
      },
      {
       "value": 240,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "4 h or more"
      },
      {
@@ -3583,7 +3583,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#fd8d3c",
+    "fillColor": "#1d5bc6",
     "fillOpacity": 0.8,
     "strokeColor": "#ffffff",
     "strokeWidth": 0,
@@ -3623,28 +3623,28 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "town_min",
     "vectorStyleClassCount": 5,
-    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleExpression": "",
     "vectorStyleStops": [
      {
       "value": 30,
-      "color": "#fdbe85",
+      "color": "#b3c7ee",
       "label": "30 min to 1 h"
      },
      {
       "value": 60,
-      "color": "#fd8d3c",
+      "color": "#6f94dc",
       "label": "1 to 2 h"
      },
      {
       "value": 120,
-      "color": "#e6550d",
+      "color": "#1d5bc6",
       "label": "2 to 4 h"
      },
      {
       "value": 240,
-      "color": "#a63603",
+      "color": "#002b82",
       "label": "4 h or more"
      },
      {
@@ -3788,7 +3788,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#d95f0e",
+    "fillColor": "#1d5bc6",
     "fillOpacity": 0.8,
     "strokeColor": "#ffffff",
     "strokeWidth": 0,
@@ -3828,28 +3828,28 @@
     "vectorStyleMode": "graduated",
     "vectorStyleProperty": "road_km",
     "vectorStyleClassCount": 4,
-    "vectorStyleColorRamp": "YlOrBr",
+    "vectorStyleColorRamp": "FlagBlue",
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleExpression": "",
     "vectorStyleStops": [
      {
       "value": 2,
-      "color": "#fed98e",
+      "color": "#b3c7ee",
       "label": "2 to 5 km"
      },
      {
       "value": 5,
-      "color": "#fe9929",
+      "color": "#6f94dc",
       "label": "5 to 10 km"
      },
      {
       "value": 10,
-      "color": "#d95f0e",
+      "color": "#1d5bc6",
       "label": "10 to 20 km"
      },
      {
       "value": 20,
-      "color": "#993404",
+      "color": "#002b82",
       "label": "20 km or more"
      }
     ]
@@ -3969,7 +3969,7 @@
     "strokeOpacity": 1,
     "strokeDash": [],
     "strokeBlur": 0,
-    "fillColor": "#c75a3c",
+    "fillColor": "#ce1126",
     "fillOpacity": 0.92,
     "strokeColor": "#ffffff",
     "strokeWidth": 0.75,
@@ -4015,22 +4015,22 @@
     "vectorStyleStops": [
      {
       "value": 0,
-      "color": "#f2c9a9",
+      "color": "#f5b0b8",
       "label": "Under 10 min"
      },
      {
       "value": 10,
-      "color": "#e3916a",
+      "color": "#e5677a",
       "label": "10 to 30 min"
      },
      {
       "value": 30,
-      "color": "#c75a3c",
+      "color": "#ce1126",
       "label": "30 min to 1 h"
      },
      {
       "value": 60,
-      "color": "#952f25",
+      "color": "#850a18",
       "label": "Over 1 h"
      },
      {
