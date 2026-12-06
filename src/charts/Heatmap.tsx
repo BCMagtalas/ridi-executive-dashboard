@@ -3,17 +3,17 @@ import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { PlotHost, SwatchMark, TipLayer } from './kit'
 import { useTip } from './hooks'
-import { AXIS, GRID, INK, INK_2, MUTED, SURFACE, fitText, textWidth, txt } from './theme'
+import { AXIS, C, GRID, INK, INK_2, MUTED, SURFACE, fitText, textWidth, txt } from './theme'
 
 export type SortKey = 'name' | 'RIDI' | SectorKey
 export type Sort = { key: SortKey; dir: 'asc' | 'desc' }
 
 /** Four ordered classes of one hue; text on each class is white or near-black by luminance */
 const BANDS = [
-  { min: 0.75, label: '0.75–1.00', fill: '#24548f', text: '#ffffff' },
-  { min: 0.6, label: '0.60–0.74', fill: '#7d9fcb', text: '#0d1f38' },
-  { min: 0.45, label: '0.45–0.59', fill: '#c8d6ea', text: '#1b2433' },
-  { min: -1, label: 'Under 0.45', fill: '#f0f1f4', text: '#3d3d44' },
+  { min: 0.75, label: '0.75–1.00', fill: '#1d4f80', text: '#fbf7ee' },
+  { min: 0.6, label: '0.60–0.74', fill: '#7f9fbd', text: '#10233a' },
+  { min: 0.45, label: '0.45–0.59', fill: '#c3d1dc', text: '#1b2433' },
+  { min: -1, label: 'Under 0.45', fill: '#ede5d4', text: '#3d3730' },
 ]
 const band = (v: number) => BANDS.find((b) => v >= b.min)!
 
@@ -119,7 +119,7 @@ export function Heatmap({
                 const ink = isSel ? INK : INK_2
                 return (
                   <g key={r.code} style={{ cursor: 'pointer' }} onClick={() => onSelect(r.code)} opacity={muted?.(r) ? 0.4 : 1}>
-                    <rect x={0} y={y0} width={w} height={rh} fill={isSel ? '#eef3f9' : SURFACE} />
+                    <rect x={0} y={y0} width={w} height={rh} fill={isSel ? C.highlight : SURFACE} />
                     {i > 0 && <line x1={0} x2={gx - 6} y1={y0} y2={y0} stroke={GRID} />}
                     <text x={0} y={yc} dominantBaseline="central" {...txt(11, MUTED)}>
                       {rankOf(r)}

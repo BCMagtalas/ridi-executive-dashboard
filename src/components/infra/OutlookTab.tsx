@@ -180,8 +180,8 @@ function TrendChart({ code, index }: { code: string; index: IndexKey }) {
         ))}
         <line x1={x(years[years.length - 1])} x2={x(years[years.length - 1])} y1={T} y2={B} stroke="var(--color-line-strong)" strokeDasharray="2 3" />
         <path d={band} fill="var(--color-accent-soft)" />
-        <path d={line(years.map((yr, i) => [yr, nat[i]]))} fill="none" stroke="#a7a7b0" strokeWidth={2} />
-        <path d={line(tn.path.map((p) => [p.year, p.fit]))} fill="none" stroke="#a7a7b0" strokeWidth={2} strokeDasharray="4 3" />
+        <path d={line(years.map((yr, i) => [yr, nat[i]]))} fill="none" stroke="#a39882" strokeWidth={2} />
+        <path d={line(tn.path.map((p) => [p.year, p.fit]))} fill="none" stroke="#a39882" strokeWidth={2} strokeDasharray="4 3" />
         <path d={line(years.map((yr, i) => [yr, own[i]]))} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeLinejoin="round" />
         <path d={line(t.path.map((p) => [p.year, p.fit]))} fill="none" stroke="var(--color-accent)" strokeWidth={2} strokeDasharray="4 3" />
         <text x={R + 6} y={y(end.fit)} dominantBaseline="central" fontSize={11} fontWeight={600} fill="var(--color-ink)">
@@ -193,8 +193,8 @@ function TrendChart({ code, index }: { code: string; index: IndexKey }) {
         {hover !== null && hv && (
           <>
             <line x1={x(hover)} x2={x(hover)} y1={T} y2={B} stroke="var(--color-ink-2)" strokeWidth={1} />
-            <circle cx={x(hover)} cy={y(hv.own)} r={3.5} fill="var(--color-accent)" stroke="#fff" strokeWidth={1.5} />
-            <circle cx={x(hover)} cy={y(hv.nat)} r={3.5} fill="#a7a7b0" stroke="#fff" strokeWidth={1.5} />
+            <circle cx={x(hover)} cy={y(hv.own)} r={3.5} fill="var(--color-accent)" stroke="var(--color-card)" strokeWidth={1.5} />
+            <circle cx={x(hover)} cy={y(hv.nat)} r={3.5} fill="#a39882" stroke="var(--color-card)" strokeWidth={1.5} />
           </>
         )}
       </svg>
@@ -337,7 +337,7 @@ export function OutlookTab({
               <li key={i} className="grid grid-cols-[64px_minmax(0,1fr)_44px] items-center gap-2 border-b border-line py-1 text-[12px] last:border-0">
                 <span className="text-ink-2">{i === 0 ? 'Today' : m.year ? `By ${m.year}` : 'Undated'}</span>
                 <span className="h-[7px] rounded-r-[3px] bg-raised">
-                  <span className="block h-full rounded-r-[3px]" style={{ width: `${(m.share / Math.max(0.0001, timeline.now.share)) * 100}%`, background: i === 0 ? '#a7a7b0' : 'var(--color-accent)' }} />
+                  <span className="block h-full rounded-r-[3px]" style={{ width: `${(m.share / Math.max(0.0001, timeline.now.share)) * 100}%`, background: i === 0 ? '#a39882' : 'var(--color-accent)' }} />
                 </span>
                 <span className="num text-right text-ink" title={`${fmtPeople(m.beyond)} people beyond ${threshold} km`}>
                   {pct(m.share)}

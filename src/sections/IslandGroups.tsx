@@ -129,7 +129,7 @@ function RegionsByGroup({
                   <td className="num py-1 pl-2 text-right">{fmt(r.RIDI)}</td>
                   <td className="num py-1 pl-2 text-right">{fmt(r.EIDI)}</td>
                   <td className="num py-1 pl-2 text-right">{fmt(r.SIDI)}</td>
-                  <td className={cx('num py-1 pl-2 text-right', r.RIDI - g.RIDI < -0.0005 && 'text-[#c2410c]')}>{signed(r.RIDI - g.RIDI)}</td>
+                  <td className={cx('num py-1 pl-2 text-right', r.RIDI - g.RIDI < -0.0005 && 'text-neg')}>{signed(r.RIDI - g.RIDI)}</td>
                 </tr>
               ))}
           </tbody>

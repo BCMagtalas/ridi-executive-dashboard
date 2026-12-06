@@ -50,8 +50,8 @@ const ICONS: Record<View, ComponentType<LucideProps>> = {
 function Mark() {
   return (
     <svg viewBox="0 0 32 32" className="size-6 shrink-0" aria-hidden>
-      <rect width="32" height="32" rx="7" fill="#1c4f8f" />
-      <g fill="#fff">
+      <rect width="32" height="32" rx="5" fill="#b33a22" />
+      <g fill="#fbf7ee">
         <rect x="8" y="18" width="4" height="7" rx="1" />
         <rect x="14" y="13" width="4" height="12" rx="1" />
         <rect x="20" y="7" width="4" height="18" rx="1" />

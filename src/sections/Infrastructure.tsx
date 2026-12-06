@@ -38,8 +38,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'compare', label: 'Compare' },
   { id: 'ask', label: 'Ask' },
 ]
-const INK = '#121214'
-const ACCENT = '#1c4f8f'
+const INK = '#221f1b'
+const ACCENT = '#1d4f80'
 const NO_CODES: string[] = []
 const EMPTY_IMPACTS = new Map<string, Impact | null>()
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }

@@ -245,7 +245,7 @@ export function AssistantTab({
           className="min-h-0 flex-1 resize-none bg-transparent px-1.5 py-1 text-[13px] leading-5 text-ink outline-none placeholder:text-muted"
         />
         {running ? (
-          <button type="button" onClick={() => abort.current?.abort()} aria-label="Stop" title="Stop" className="grid size-7 shrink-0 place-items-center rounded-md bg-ink text-white">
+          <button type="button" onClick={() => abort.current?.abort()} aria-label="Stop" title="Stop" className="grid size-7 shrink-0 place-items-center rounded-md bg-ink text-card">
             <Square size={11} fill="currentColor" aria-hidden />
           </button>
         ) : (
@@ -254,7 +254,7 @@ export function AssistantTab({
             disabled={!q.trim()}
             aria-label="Send"
             title="Send (Enter)"
-            className="grid size-7 shrink-0 place-items-center rounded-md bg-accent text-white transition-opacity disabled:opacity-35"
+            className="grid size-7 shrink-0 place-items-center rounded-md bg-accent text-card transition-opacity disabled:opacity-35"
           >
             <ArrowUp size={14} strokeWidth={2} aria-hidden />
           </button>

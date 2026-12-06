@@ -33,7 +33,7 @@ export function Swatch({ layer }: { layer: InfraLayer }) {
   const s = Math.round(4 + (layer.size ?? 2) * 1.5)
   return (
     <span className="grid w-3.5 shrink-0 place-items-center" aria-hidden>
-      <span className="rounded-full ring-1 ring-white" style={{ width: s, height: s, background: layer.color }} />
+      <span className="rounded-full ring-1 ring-card" style={{ width: s, height: s, background: layer.color }} />
     </span>
   )
 }
@@ -220,7 +220,7 @@ export function LayersTab({
                                   }}
                                   className={cx(
                                     'rounded-md px-1.5 py-0.5 text-[11.5px] transition-colors',
-                                    on ? 'bg-accent text-white' : 'bg-raised text-ink-2 hover:text-ink',
+                                    on ? 'bg-accent text-card' : 'bg-raised text-ink-2 hover:text-ink',
                                   )}
                                 >
                                   {o.label}

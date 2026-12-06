@@ -155,7 +155,7 @@ export function AccessTab({
                     >
                       <span>{r.code}</span>
                       <span className="h-[7px] rounded-r-[3px] bg-raised">
-                        <span className="block h-full rounded-r-[3px]" style={{ width: `${(r.share / maxShare) * 100}%`, background: r.code === sel ? 'var(--color-accent)' : '#a7a7b0' }} />
+                        <span className="block h-full rounded-r-[3px]" style={{ width: `${(r.share / maxShare) * 100}%`, background: r.code === sel ? 'var(--color-accent)' : '#a39882' }} />
                       </span>
                       <span className="num text-right">{pct(r.share)}</span>
                     </button>
@@ -259,7 +259,7 @@ export function AccessTab({
                   <ol className="mt-1">
                     {suggestion.sites.map((g, i) => (
                       <li key={`${g.lon},${g.lat}`} className="flex items-center gap-2 border-b border-line py-1 text-[12px] last:border-0">
-                        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-ink text-[10px] font-[600] text-white">{i + 1}</span>
+                        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-ink text-[10px] font-[600] text-card">{i + 1}</span>
                         <span className="min-w-0 flex-1 text-ink-2">
                           <b className="font-[550] text-ink">+{people(g.people)}</b> people
                           <span className="text-muted">

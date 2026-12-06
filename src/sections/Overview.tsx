@@ -149,7 +149,7 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
             legend={[
               { label: 'Economic sector', color: C.econ, kind: 'square' },
               { label: 'Social sector', color: C.social, kind: 'square' },
-              { label: 'Comparison average', color: '#121214', kind: 'tick' },
+              { label: 'Comparison average', color: '#221f1b', kind: 'tick' },
             ]}
             axisTitle="Sector score (0–1)"
             valueHeader={s.code}

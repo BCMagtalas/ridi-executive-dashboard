@@ -48,7 +48,7 @@ export function GroupColumns({ groups, selected }: { groups: Group[]; selected: 
                 items={[
                   { label: 'EIDI mean', color: C.econ, kind: 'square' },
                   { label: 'SIDI mean', color: C.social, kind: 'square' },
-                  { label: 'Region', color: '#55555c', kind: 'ring' },
+                  { label: 'Region', color: '#5a5146', kind: 'ring' },
                   { label: selected, color: INK, kind: 'dot' },
                 ]}
               />

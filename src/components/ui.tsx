@@ -41,7 +41,7 @@ export function RegionTag({ code, selected, className }: { code: string; selecte
     <span
       className={cx(
         'inline-flex h-[18px] shrink-0 items-center rounded-[4px] px-1.5 font-mono text-[10.5px] leading-none font-medium tracking-[0.02em]',
-        selected ? 'bg-accent text-white' : 'bg-raised text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]',
+        selected ? 'bg-accent text-card' : 'bg-raised text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]',
         className,
       )}
     >
@@ -224,7 +224,7 @@ export function Button({
   disabled?: boolean
 }) {
   const styles = {
-    primary: 'bg-accent text-white hover:bg-accent-hover',
+    primary: 'bg-accent text-card hover:bg-accent-hover',
     secondary: 'bg-card text-ink shadow-card hover:bg-raised',
     ghost: 'text-ink-2 hover:bg-raised hover:text-ink',
   }[variant]

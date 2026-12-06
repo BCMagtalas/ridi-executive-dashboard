@@ -54,8 +54,8 @@ function Box({
         width={n.w}
         height={n.h}
         rx={5}
-        fill={active ? '#eef3f9' : SURFACE}
-        stroke={active ? C.selected : '#d4d4da'}
+        fill={active ? C.highlight : SURFACE}
+        stroke={active ? C.selected : AXIS}
         strokeWidth={active ? 1.5 : 1}
       />
       {stripe && <rect x={n.x + 1} y={n.y - n.h / 2 + 4} width={3} height={n.h - 8} rx={1.5} fill={stripe} />}

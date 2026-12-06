@@ -6,30 +6,31 @@
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Graphite ramp, slightly cool */
-  --color-page: #f7f7f8;
-  --color-card: #ffffff;
-  --color-raised: #f2f2f4;
-  --color-line: rgb(15 15 20 / 0.07);
-  --color-line-strong: rgb(15 15 20 / 0.12);
-  --color-ink: #121214;
-  --color-ink-2: #55555c;
-  --color-muted: #82828a;
+  /* Washi paper and sumi ink, after a woodblock print: warm, never pure white */
+  --color-page: #f3ecdd;
+  --color-card: #fbf7ee;
+  --color-raised: #f1e9d8;
+  --color-line: rgb(70 50 25 / 0.1);
+  --color-line-strong: rgb(70 50 25 / 0.17);
+  --color-ink: #221f1b;
+  --color-ink-2: #5a5146;
+  --color-muted: #746959;
 
-  /* One accent: survey-map ink blue. Economic series share it. */
-  --color-accent: #1c4f8f;
-  --color-accent-hover: #163f73;
-  --color-accent-soft: #eef3f9;
+  /* One accent: Prussian blue of the sky and sea. Economic series share it. */
+  --color-accent: #1d4f80;
+  --color-accent-hover: #163d63;
+  --color-accent-soft: #e4e9e8;
 
-  /* Social series: ochre, the only second hue */
-  --color-social: #a8641c;
-  --color-social-soft: #f6ede2;
+  /* Social series: ochre of the cliff faces, the only second hue */
+  --color-social: #9c5814;
+  --color-social-soft: #f4e6cf;
 
-  --color-pos: #16803c;
-  --color-neg: #c2410c;
+  /* Pine green and cartouche vermilion */
+  --color-pos: #3a6b47;
+  --color-neg: #a8361f;
 
-  --shadow-card: 0 1px 2px rgb(15 15 20 / 0.04), 0 0 0 1px rgb(15 15 20 / 0.06);
-  --shadow-pop: 0 12px 32px -8px rgb(15 15 20 / 0.16), 0 0 0 1px rgb(15 15 20 / 0.06);
+  --shadow-card: 0 1px 2px rgb(60 40 15 / 0.05), 0 0 0 1px rgb(60 40 15 / 0.08);
+  --shadow-pop: 0 12px 32px -8px rgb(60 40 15 / 0.2), 0 0 0 1px rgb(60 40 15 / 0.08);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -81,6 +82,6 @@
     display: none !important;
   }
   body {
-    background: #fff;
+    background: #fbf7ee;
   }
 }

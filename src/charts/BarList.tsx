@@ -117,7 +117,7 @@ export function BarList({
                     onPointerLeave={hide}
                     opacity={r.muted ? 0.4 : 1}
                   >
-                    <rect x={0} y={yc - rh / 2} width={w} height={rh} fill={r.highlight ? '#eef3f9' : SURFACE} rx={4} />
+                    <rect x={0} y={yc - rh / 2} width={w} height={rh} fill={r.highlight ? C.highlight : SURFACE} rx={4} />
                     {hasCode && (
                       <text x={4} y={yc} dominantBaseline="central" {...txt(11.5, ink, 600)}>
                         {r.code}
@@ -139,7 +139,7 @@ export function BarList({
                         y={yc}
                         dominantBaseline="central"
                         textAnchor="end"
-                        {...txt(12, delta(r) < -0.0005 ? '#c2410c' : INK_2)}
+                        {...txt(12, delta(r) < -0.0005 ? '#a8361f' : INK_2)}
                       >
                         {signed(delta(r))}
                       </text>

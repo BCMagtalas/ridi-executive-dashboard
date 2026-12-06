@@ -7,7 +7,7 @@ import { mapLabel, regionByCode, type RegionYear } from '../lib/data'
 import { fmt } from '../lib/format'
 import { RAMP, classOf } from '../lib/ramp'
 import { cx } from '../lib/cx'
-import { AXIS, FONT, INK, INK_2, textWidth, txt } from '../charts/theme'
+import { AXIS, FONT, INK, INK_2, SURFACE, textWidth, txt } from '../charts/theme'
 import { useSize } from '../charts/hooks'
 import { ChartTooltipBox } from './ui'
 
@@ -271,7 +271,7 @@ export function ChoroplethMap({
         >
           <defs>
             <pattern id={HATCH} width={5} height={5} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width={5} height={5} fill="#ffffff" />
+              <rect width={5} height={5} fill={SURFACE} />
               <line x1={0} y1={0} x2={0} y2={5} stroke={AXIS} strokeWidth={1.4} />
             </pattern>
           </defs>
@@ -286,7 +286,7 @@ export function ChoroplethMap({
                   d={path(f) ?? undefined}
                   data-code={row ? code : undefined}
                   fill={row ? RAMP[classOf(value(row), lo, hi)] : `url(#${HATCH})`}
-                  stroke={isSel ? INK : '#ffffff'}
+                  stroke={isSel ? INK : SURFACE}
                   strokeWidth={(isSel ? 1.75 : 0.75) / zoom}
                   strokeLinejoin="round"
                   className={cx(row && 'cursor-pointer transition-opacity duration-150 hover:opacity-80')}
@@ -321,7 +321,7 @@ export function ChoroplethMap({
                   fontFamily={FONT}
                   fontWeight={l.bold ? 650 : 500}
                   fill={INK}
-                  stroke="#ffffff"
+                  stroke={SURFACE}
                   strokeOpacity={0.9}
                   strokeWidth={3}
                   strokeLinejoin="round"
@@ -367,7 +367,7 @@ export function ChoroplethMap({
               </text>
             </g>
             {[0, 1, 2, 3].map((i) => (
-              <rect key={i} x={(i * barW) / 4} y={0} width={barW / 4} height={5} fill={i % 2 ? '#ffffff' : INK} stroke={INK} strokeWidth={0.75} />
+              <rect key={i} x={(i * barW) / 4} y={0} width={barW / 4} height={5} fill={i % 2 ? SURFACE : INK} stroke={INK} strokeWidth={0.75} />
             ))}
             <text x={0} y={17} textAnchor="middle" {...txt(10.5, INK_2)}>
               0

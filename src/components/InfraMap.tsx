@@ -146,6 +146,17 @@ export function InfraMap({
       for (const l of map.getStyle().layers ?? []) {
         if (l.type === 'symbol' && /poi|housenumber|road/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none')
       }
+      // Warm the basemap to the page's paper, with a quiet indigo-grey sea
+      const tint: Record<string, [string, string]> = {
+        background: ['background-color', '#f3ecdd'],
+        road_area_pier: ['fill-color', '#f3ecdd'],
+        water: ['fill-color', '#c9d4d6'],
+        park: ['fill-color', '#e7e3cd'],
+        landcover_wood: ['fill-color', '#e1ddc5'],
+        landuse_residential: ['fill-color', '#ede4d1'],
+        building: ['fill-color', '#e9e0cc'],
+      }
+      for (const [id, [prop, colour]] of Object.entries(tint)) if (map.getLayer(id)) map.setPaintProperty(id, prop as never, colour as never)
       const empty: FeatureCollection = { type: 'FeatureCollection', features: [] }
       map.addSource('population', { type: 'geojson', data: empty })
       map.addLayer({
@@ -163,8 +174,8 @@ export function InfraMap({
       map.addLayer({ id: 'anchor-infra', type: 'background', paint: { 'background-opacity': 0 } })
       map.addSource('regions', { type: 'geojson', data: regions })
       map.addLayer({ id: 'region-fill', type: 'fill', source: 'regions', paint: { 'fill-color': '#000', 'fill-opacity': 0 } })
-      map.addLayer({ id: 'region-out', type: 'fill', source: 'regions', paint: { 'fill-color': '#f7f7f8', 'fill-opacity': 0.78 }, filter: ['==', 'code', ''] })
-      map.addLayer({ id: 'region-line', type: 'line', source: 'regions', paint: { 'line-color': '#9a9aa2', 'line-width': 0.6 } })
+      map.addLayer({ id: 'region-out', type: 'fill', source: 'regions', paint: { 'fill-color': '#f3ecdd', 'fill-opacity': 0.78 }, filter: ['==', 'code', ''] })
+      map.addLayer({ id: 'region-line', type: 'line', source: 'regions', paint: { 'line-color': '#a39882', 'line-width': 0.6 } })
       map.addLayer({ id: 'region-also', type: 'line', source: 'regions', paint: { 'line-color': INK, 'line-width': 1.5, 'line-dasharray': [2, 1.5] }, filter: ['==', 'code', ''] })
       map.addLayer({ id: 'region-sel', type: 'line', source: 'regions', paint: { 'line-color': INK, 'line-width': 1.75 }, filter: ['==', 'code', ''] })
       map.addSource('picked', { type: 'geojson', data: empty })

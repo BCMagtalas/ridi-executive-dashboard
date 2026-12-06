@@ -36,7 +36,7 @@ export async function exportPng(node: HTMLElement, meta: FigureMeta) {
   try {
     url = await toPng(node, {
       pixelRatio: 4,
-      backgroundColor: '#ffffff',
+      backgroundColor: '#fbf7ee',
       filter: skip,
       style: { boxShadow: 'none', borderRadius: '0' },
     })
@@ -111,7 +111,7 @@ export function exportSvg(node: HTMLElement, meta: FigureMeta) {
   const body = new XMLSerializer().serializeToString(clone)
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<rect width="100%" height="100%" fill="#ffffff"/>
+<rect width="100%" height="100%" fill="#fbf7ee"/>
 ${head.join('\n')}
 ${body}
 ${foot.join('\n')}
