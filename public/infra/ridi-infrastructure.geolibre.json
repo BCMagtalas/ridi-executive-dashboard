@@ -7380,11 +7380,11 @@
   "cols": 2,
   "syncView": true
  },
- "primaryMapLabel": "More than 30 min from a hospital",
+ "primaryMapLabel": "Hospital over 30 min",
  "secondaryMapViews": [
   {
    "id": "dash-rai",
-   "label": "Rural Access Index",
+   "label": "Rural access",
    "view": {
     "center": [
      119.6,
@@ -7423,7 +7423,7 @@
   },
   {
    "id": "dash-river",
-   "label": "River flood exposure",
+   "label": "River flood",
    "view": {
     "center": [
      119.6,
@@ -7444,6 +7444,7 @@
  "legend": {
   "title": "Legend",
   "groupByLayer": true,
+  "panelVisible": true,
   "overrides": {
    "map-hosp-30": {
     "label": "People more than 30 min from a hospital"

@@ -715,11 +715,11 @@ const project = {
   // Opens as a dashboard: four synced maps, one question each. The bar charts (widgets) are under
   // Processing > Dashboard, which GeoLibre shows in its Analyst workspace; a project cannot open that panel.
   mapLayout: { rows: 2, cols: 2, syncView: true },
-  primaryMapLabel: 'More than 30 min from a hospital',
+  primaryMapLabel: 'Hospital over 30 min',
   secondaryMapViews: [
-    { id: 'dash-rai', label: 'Rural Access Index', show: ['map-rai'] },
+    { id: 'dash-rai', label: 'Rural access', show: ['map-rai'] },
     { id: 'dash-bridges', label: 'Critical bridges', show: ['map-bridges', 'bridges-critical'] },
-    { id: 'dash-river', label: 'River flood exposure', show: ['map-river'] },
+    { id: 'dash-river', label: 'River flood', show: ['map-river'] },
   ].map(({ id, label, show }) => ({
     id,
     label,
@@ -727,7 +727,8 @@ const project = {
     // The opening layers off, this view's layers on
     layerVisibility: Object.fromEntries([...OPENING_LAYERS.map((l) => [l, false]), ...show.map((l) => [l, true])]),
   })),
-  legend: { title: 'Legend', groupByLayer: true, overrides: { 'map-hosp-30': { label: 'People more than 30 min from a hospital' }, 'tt-hosp': { label: 'Travel time to a hospital' } } },
+  // The legend opens with the project; the chart panel cannot (GeoLibre keeps it closed on load)
+  legend: { title: 'Legend', groupByLayer: true, panelVisible: true, overrides: { 'map-hosp-30': { label: 'People more than 30 min from a hospital' }, 'tt-hosp': { label: 'Travel time to a hospital' } } },
   // One page per region, worst hospital travel time first: the region masked in its surroundings,
   // its cells more than 30 minutes from a hospital and the hospitals, and a one-row table of its figures. Turn Atlas off for a national page.
   printLayout: {
