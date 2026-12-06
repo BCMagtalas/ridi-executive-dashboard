@@ -18,7 +18,7 @@ import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
 import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
 import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
-import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, cellsGeoJSON, computeAccess, suggestSites, type Site, fmtKm, fmtPeople as people, type Access } from '../lib/access'
+import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, targetNoun, cellsGeoJSON, computeAccess, suggestSites, type Site, fmtKm, fmtPeople as people, type Access } from '../lib/access'
 import { loadPopulation } from '../lib/infraData'
 import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
 import type { FeatureCollection } from 'geojson'
@@ -89,8 +89,6 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterKey])
-  const mapFilters = useMemo(() => Object.fromEntries(FILTERS.map((f) => [f.layer, mapFilter(filters, f.layer)])), [filters])
-
   // Access analysis: distances are computed once per facility kind; the threshold only restyles
   const [targetId, setTargetIdRaw] = useState('hospitals')
   const [threshold, setThreshold] = useState(accessTarget('hospitals').km)
@@ -193,7 +191,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
       <ChartTooltipBox
         title={`${people(Number(p.p))} people`}
         rows={[
-          { label: `To nearest ${accessTarget(targetId).label.toLowerCase()}`, value: fmtKm(Number(p.km)) },
+          { label: `To nearest ${targetNoun(accessTarget(targetId))}`, value: fmtKm(Number(p.km)) },
           { label: 'Region', value: String(p.r) },
         ]}
       />
@@ -290,6 +288,17 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     fly(h.lon, h.lat, h.layer.geom === 'line' ? 12 : 14)
   }
 
+  // On the Access tab, a transmission line target shows only the lines it measures to
+  const lineTarget = tab === 'access' ? accessTarget(targetId).line : undefined
+  const mapFilters = useMemo(() => {
+    const out: Record<string, unknown[] | null> = Object.fromEntries(FILTERS.map((f) => [f.layer, mapFilter(filters, f.layer)]))
+    if (lineTarget) {
+      const atLeast = ['>=', ['to-number', ['get', 'kv'], 0], lineTarget.minKv]
+      out[lineTarget.layer] = lineTarget.minKv <= 69 ? ['any', ['!', ['has', 'kv']], atLeast] : atLeast
+    }
+    return out
+  }, [filters, lineTarget])
+
   const sel = d.selected
   const codes = d.rows.map((r) => r.code)
   const pop = regionPop(sel.code)
@@ -299,8 +308,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_380px]">
       <Figure
         label="Map 1"
-        title={tab === 'access' ? `Distance to the nearest ${accessTarget(targetId).label.toLowerCase()}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${accessTarget(targetId).label.toLowerCase()}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        title={tab === 'access' ? `Distance to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
+        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <a
             href={GEOLIBRE_URL}

@@ -217,6 +217,7 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
         const code = asRegion(input.region)
         const T = asKm(input.threshold_km, accessTarget(t).km)
         const k = Math.max(1, Math.min(10, Math.round(Number(input.k ?? 3)) || 3))
+        if (accessTarget(t).line) throw new InputError('Site suggestions are for point facilities; transmission lines are measured as a network. Use the access tool for them.')
         const res = suggestSites(await computeAccess(t), T, code, k)
         const added = res.sites.reduce((s, x) => s + x.people, 0)
         return {

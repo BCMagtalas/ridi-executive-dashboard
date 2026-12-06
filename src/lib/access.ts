@@ -1,5 +1,5 @@
 import type { FeatureCollection } from 'geojson'
-import { loadPoints, loadPopulation, type Population } from './infraData'
+import { loadLineIndex, loadPoints, loadPopulation, type Population } from './infraData'
 
 /*
  * Access analysis: straight-line distance from every populated grid cell to the
@@ -14,6 +14,8 @@ export interface AccessTarget {
   layers: string[]
   /** default threshold in km */
   km: number
+  /** measured to the nearest point on these lines instead of to point facilities */
+  line?: { layer: string; minKv: number }
 }
 
 export const ACCESS_TARGETS: AccessTarget[] = [
@@ -24,11 +26,17 @@ export const ACCESS_TARGETS: AccessTarget[] = [
   { id: 'ports', label: 'Port or ferry terminal', short: 'a port', layers: ['ports'], km: 20 },
   { id: 'airports', label: 'Airport', short: 'an airport', layers: ['airports'], km: 50 },
   { id: 'substations', label: 'Substation', short: 'a substation', layers: ['substations'], km: 20 },
+  { id: 'grid', label: 'Power line, 69 kV+', short: 'a transmission line', layers: ['power_lines'], km: 10, line: { layer: 'power_lines', minKv: 69 } },
+  { id: 'grid230', label: 'Power line, 230 kV+', short: 'a 230 kV or higher line', layers: ['power_lines'], km: 20, line: { layer: 'power_lines', minKv: 230 } },
+  { id: 'grid500', label: 'Power line, 500 kV', short: 'a 500 kV line', layers: ['power_lines'], km: 50, line: { layer: 'power_lines', minKv: 500 } },
   { id: 'water_works', label: 'Water treatment', short: 'water treatment', layers: ['water_works'], km: 25 },
   { id: 'telecom', label: 'Telecom tower', short: 'a telecom tower', layers: ['telecom'], km: 10 },
 ]
 
 export const THRESHOLDS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100]
+
+/** The target's label for running text: lower case, keeping kV */
+export const targetNoun = (t: AccessTarget) => t.label.toLowerCase().replace(/kv/g, 'kV')
 
 export const accessTarget = (id: string) => ACCESS_TARGETS.find((t) => t.id === id) ?? ACCESS_TARGETS[0]
 
@@ -68,7 +76,7 @@ export function computeAccess(targetId: string): Promise<Access> {
   let p = distCache.get(targetId)
   if (!p) {
     const target = accessTarget(targetId)
-    p = Promise.all([loadPopulation(), Promise.all(target.layers.map(loadPoints)), import('h3-js')]).then(([pop, layers, h3]) => {
+    p = Promise.all([loadPopulation(), target.line ? loadLineIndex(target.line.layer, target.line.minKv).then((index) => [{ index }]) : Promise.all(target.layers.map(loadPoints)), import('h3-js')]).then(([pop, layers, h3]) => {
       const n = pop.pop.length
       const dist = new Float32Array(n)
       const { lon, lat } = pop.index

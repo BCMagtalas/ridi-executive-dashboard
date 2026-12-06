@@ -58,6 +58,8 @@ The **Access** tab measures the straight-line distance from every populated grid
 - the largest gaps: underserved people grouped into H3 areas of about 250 km², each with a button that zooms the map to it.
 - where to build next: 1 to 10 suggested sites for the selected region, chosen by greedy maximal coverage (each site adds the most people not yet within the threshold, after the sites before it), drawn as numbered points with their reach. **Add them to the pipeline** turns them into proposals on the Projects tab.
 
+Access to power is measured to the transmission grid, as the distance from each grid cell to the nearest mapped power line of 69 kV and up (with lines of untagged voltage), 230 kV and up, or 500 kV (defaults 10, 20 and 50 km). It shows how far places are from the grid backbone, not whether households have electricity: that depends on the local distribution network, which OpenStreetMap barely maps. Household electrification rates (PSA census, NEA) would be the measure for that. Power plants are not an access target, since people are served through the grid, not by the nearest plant. Site suggestions apply to point facilities only.
+
 Straight-line distance understates travel, most of all across water and mountains, so read the figures as a lower bound on what people actually face.
 
 The **Projects** tab tests a proposal before it is built. Choose a type, click the map to place a facility or trace a road, railway or transmission line, and it reports:

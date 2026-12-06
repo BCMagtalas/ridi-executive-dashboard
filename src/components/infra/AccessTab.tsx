@@ -169,6 +169,12 @@ export function AccessTab({
               <p className="mt-1 text-[11.5px] leading-4 text-muted">Underserved people grouped into areas of about 250 km².</p>
             </div>
 
+            {target.line ? (
+              <p className="text-[11.5px] leading-4 text-muted">
+                Distance to the {target.line.minKv > 69 ? `${target.line.minKv} kV and higher` : 'high-voltage'} grid backbone as mapped in OpenStreetMap{target.line.minKv <= 69 ? ' (69 kV and up, plus lines with no voltage tagged)' : ''}. It shows how far
+                places are from transmission, not whether households have power: that depends on the local distribution network, which is barely mapped.
+              </p>
+            ) : (
             <div>
               <SubHead hint="greedy maximal coverage">Where to build next in {sel}</SubHead>
               <div className="mt-2 flex items-center gap-2">
@@ -228,6 +234,7 @@ export function AccessTab({
                 Each site is chosen for the most people it adds after the ones before it. Check land, access roads and ownership before treating a point as a site.
               </p>
             </div>
+            )}
           </>
         )}
       </div>

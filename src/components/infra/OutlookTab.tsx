@@ -3,7 +3,7 @@ import { Reading, Segmented, Select } from '../ui'
 import { cx } from '../../lib/cx'
 import type { Dashboard } from '../../lib/state'
 import { INDEXES, PANEL, YEARS, mean, seriesFor, type IndexKey } from '../../lib/data'
-import { fmtPeople, type Access } from '../../lib/access'
+import { fmtPeople, targetNoun, type Access } from '../../lib/access'
 import { INFRA_LAYERS, POP_YEAR, regionGrowth, regionPop } from '../../lib/infra'
 import { accessTimeline, facilitiesNeeded, popAt, trend, type PaceMode } from '../../lib/outlook'
 import type { Impact, Project } from '../../lib/projects'
@@ -235,8 +235,10 @@ export function OutlookTab({
           <p className="mt-1.5 text-[12px] text-muted">Measuring…</p>
         ) : timeline.steps.length === 0 ? (
           <p className="mt-1.5 text-[12.5px] leading-[19px] text-ink-2">
-            Today <b className="text-ink">{pct(timeline.now.share)}</b> of {sel} lives beyond {threshold} km of {access!.target.short}. No {access!.target.label.toLowerCase()} projects in the pipeline yet: add them on the
-            Projects tab, or from suggested sites on the Access tab.
+            Today <b className="text-ink">{pct(timeline.now.share)}</b> of {sel} lives beyond {threshold} km of {access!.target.short}.{' '}
+            {access!.target.line
+              ? 'Planned transmission lines are not counted here; the Projects tab gives each line’s corridor population.'
+              : `No ${targetNoun(access!.target)} projects in the pipeline yet: add them on the Projects tab, or from suggested sites on the Access tab.`}
           </p>
         ) : (
           <ol className="mt-1">
@@ -253,7 +255,7 @@ export function OutlookTab({
             ))}
           </ol>
         )}
-        <p className="mt-1 text-[11.5px] leading-4 text-muted">Share of people beyond the threshold set on the Access tab as {access?.target.label.toLowerCase() ?? 'facility'} projects open, at {POP_YEAR} population.</p>
+        <p className="mt-1 text-[11.5px] leading-4 text-muted">Share of people beyond the threshold set on the Access tab as {access ? targetNoun(access.target) : 'facility'} projects open, at {POP_YEAR} population.</p>
       </div>
 
       <div>

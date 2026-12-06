@@ -173,9 +173,13 @@ export async function populationGeoJSON(p: Population): Promise<FeatureCollectio
 
 const lineCache = new Map<string, Promise<PointIndex>>()
 
-/** A line layer as points every half kilometre along its lines, for distance-to-network queries */
-export function loadLineIndex(id: string): Promise<PointIndex> {
-  let p = lineCache.get(id)
+/**
+ * A line layer as points every half kilometre along its lines, for distance-to-network queries.
+ * minKv keeps only lines of at least that voltage; lines with no voltage tag count when minKv is 69 or less.
+ */
+export function loadLineIndex(id: string, minKv = 0): Promise<PointIndex> {
+  const key = `${id}|${minKv}`
+  let p = lineCache.get(key)
   if (!p) {
     p = loadLayer(id).then((fc) => {
       const lon: number[] = []
@@ -196,13 +200,15 @@ export function loadLineIndex(id: string): Promise<PointIndex> {
         }
       }
       for (const f of fc.features) {
+        const kv = Number(f.properties?.kv)
+        if (minKv && (kv ? kv < minKv : minKv > 69)) continue
         const g = f.geometry
         if (g.type === 'LineString') add(g.coordinates)
         else if (g.type === 'MultiLineString') g.coordinates.forEach(add)
       }
       return new PointIndex(lon, lat)
     })
-    lineCache.set(id, p)
+    lineCache.set(key, p)
   }
   return p
 }
