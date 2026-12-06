@@ -5,7 +5,7 @@ import { MetricPicker } from '../components/MetricPicker'
 import { ChartTooltipBox, Delta, MiniTable, Panel, Reading, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { BarList } from '../charts/BarList'
-import { C } from '../charts/theme'
+import { ISLAND_COLOR } from '../charts/theme'
 
 export function Ranking({
   d,
@@ -39,7 +39,7 @@ export function Ranking({
       <Figure
         label="Figure 6"
         title={`Regions ranked by ${label}, ${d.year}`}
-        subtitle={`All 18 regions${d.set === 'National' ? '' : `, ${d.set} in full colour`}; select a bar to change region`}
+        subtitle={`All 18 regions, coloured by island group${d.set === 'National' ? '' : `, ${d.set} in full colour`}; the selected region is shaded; select a bar to change region`}
         controls={<MetricPicker value={metric} onChange={setMetric} />}
         notes="Bars start at zero. The dashed rule is the unweighted mean of all 18 regions."
         bodyClassName="h-[560px] lg:h-auto"
@@ -50,7 +50,7 @@ export function Ranking({
             code: r.code,
             label: r.name,
             value: v,
-            color: r.code === d.selected.code ? C.selected : C.other,
+            color: ISLAND_COLOR[r.island],
             highlight: r.code === d.selected.code,
             muted: !inSet(r),
             tip: (
@@ -63,6 +63,7 @@ export function Ranking({
               />
             ),
           }))}
+          legend={Object.entries(ISLAND_COLOR).map(([g, color]) => ({ label: g, color, kind: 'square' as const }))}
           axisTitle={`${label} score (0–1)`}
           average={avg}
           valueHeader="Score"

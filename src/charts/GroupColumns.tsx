@@ -3,7 +3,7 @@ import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { Legend, PlotHost, TipLayer } from './kit'
 import { useTip } from './hooks'
-import { AXIS, C, GRID, INK, INK_2, MUTED, SURFACE, linear, niceTicks, txt } from './theme'
+import { AXIS, C, GRID, INK, INK_2, ISLAND_COLOR, MUTED, SURFACE, linear, niceTicks, txt } from './theme'
 
 export interface Group {
   group: string
@@ -72,6 +72,7 @@ export function GroupColumns({ groups, selected }: { groups: Group[]; selected: 
                         {fmt(g[k])}
                       </text>
                     ))}
+                    <rect x={center - 18} y={bottom + 40} width={36} height={3} rx={1.5} fill={ISLAND_COLOR[g.group] ?? AXIS} />
                     <text x={center} y={bottom + 34} textAnchor="middle" {...txt(12, INK, 500)}>
                       {g.group}
                       <tspan {...txt(11, MUTED)}> (n = {g.regions.length})</tspan>

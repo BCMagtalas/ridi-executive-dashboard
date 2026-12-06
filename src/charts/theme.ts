@@ -4,6 +4,8 @@
  * outside the page.
  */
 
+import type { SectorKey } from '../lib/data'
+
 export const FONT = "'Geist Variable', Geist, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 export const INK = '#15171b'
@@ -25,6 +27,28 @@ export const C = {
   outside: '#eceef2',
   /** Row or node highlight: the accent-soft wash */
   highlight: '#e9eff7',
+}
+
+/**
+ * One colour per sector, used the same way in every chart. The reference categorical hues
+ * (dataviz skill), ordered so neighbouring sectors pass the colour-vision checks; yellow,
+ * orange and aqua sit under 3:1 on white, so sector marks always carry their name.
+ */
+export const SECTOR_COLOR: Record<SectorKey, string> = {
+  ENR: '#f2a600',
+  WTR: '#257de0',
+  ICT: '#00b894',
+  TRN: '#f47230',
+  EDU: '#6a4ce2',
+  HLT: '#ec4647',
+  SWM: '#008a17',
+}
+
+/** Island groups: the first three reference hues, which stay distinct in every pairing */
+export const ISLAND_COLOR: Record<string, string> = {
+  Luzon: '#257de0',
+  Visayas: '#f47230',
+  Mindanao: '#00b894',
 }
 
 export const linear =

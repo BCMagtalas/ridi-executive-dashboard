@@ -139,7 +139,7 @@ export function BarList({
                         y={yc}
                         dominantBaseline="central"
                         textAnchor="end"
-                        {...txt(12, delta(r) < -0.0005 ? '#a8361f' : INK_2)}
+                        {...txt(12, delta(r) < -0.0005 ? '#c5282b' : INK_2)}
                       >
                         {signed(delta(r))}
                       </text>

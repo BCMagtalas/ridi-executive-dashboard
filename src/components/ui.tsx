@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, ChevronDown, CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react'
 import { signed } from '../lib/format'
 import { cx } from '../lib/cx'
 
@@ -104,7 +104,31 @@ export function StatStrip({ children, cols = 3, flush }: { children: ReactNode; 
 export function Delta({ value, quiet, className }: { value: number; quiet?: boolean; className?: string }) {
   const zero = Math.abs(value) < 0.0005
   const tone = zero ? 'text-muted' : value > 0 ? (quiet ? 'text-ink-2' : 'text-pos') : 'text-neg'
-  return <span className={cx('num', tone, className)}>{signed(value)}</span>
+  // Changes carry an arrow as well as a colour, so the direction never rests on colour alone
+  const Icon = quiet || zero ? null : value > 0 ? ArrowUpRight : ArrowDownRight
+  return (
+    <span className={cx('num inline-flex items-center gap-0.5', tone, className)}>
+      {Icon && <Icon size="0.85em" strokeWidth={2.25} aria-hidden />}
+      {signed(value)}
+    </span>
+  )
+}
+
+export type StatusKind = 'good' | 'warning' | 'critical'
+const STATUS = {
+  good: { Icon: CircleCheck, cls: 'bg-pos-soft text-pos' },
+  warning: { Icon: TriangleAlert, cls: 'bg-warn-soft text-warn' },
+  critical: { Icon: CircleAlert, cls: 'bg-neg-soft text-neg' },
+}
+/** A state in words with its icon and colour: good, warning or critical */
+export function Status({ kind, children, className }: { kind: StatusKind; children: ReactNode; className?: string }) {
+  const { Icon, cls } = STATUS[kind]
+  return (
+    <span className={cx('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12.5px] leading-5 font-[550] whitespace-nowrap', cls, className)}>
+      <Icon size={13} strokeWidth={2.25} aria-hidden />
+      {children}
+    </span>
+  )
 }
 
 export function Meter({ value, tone = 'accent', className }: { value: number; tone?: 'accent' | 'social' | 'neutral'; className?: string }) {

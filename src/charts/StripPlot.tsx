@@ -3,7 +3,7 @@ import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { Legend, PlotHost, TipLayer } from './kit'
 import { useTip } from './hooks'
-import { AXIS, C, GRID, INK, INK_2, MUTED, SURFACE, linear, niceTicks, textWidth, txt } from './theme'
+import { AXIS, C, GRID, INK, INK_2, ISLAND_COLOR, MUTED, SURFACE, linear, niceTicks, textWidth, txt } from './theme'
 
 /** Every region on one RIDI axis; the selected region is marked and labelled */
 export function StripPlot({
@@ -60,8 +60,10 @@ export function StripPlot({
                 x={0}
                 y={8}
                 items={[
-                  { label: 'Region', color: C.other, kind: 'dot' },
-                  { label: selected, color: C.selected, kind: 'dot' },
+                  ...Object.entries(ISLAND_COLOR)
+                    .filter(([g]) => rows.some((r) => r.island === g))
+                    .map(([g, color]) => ({ label: g, color, kind: 'dot' as const })),
+                  { label: selected, color: INK, kind: 'ring' },
                   { label: avgLabel, color: C.avg, kind: 'dashed' },
                 ]}
               />
@@ -88,7 +90,7 @@ export function StripPlot({
                     cx={px}
                     cy={cy}
                     r={R}
-                    fill={C.other}
+                    fill={ISLAND_COLOR[r.island]}
                     stroke={SURFACE}
                     strokeWidth={2}
                     style={{ cursor: 'pointer' }}
@@ -99,7 +101,8 @@ export function StripPlot({
                 )
               })}
               <line x1={sel.px} x2={sel.px} y1={topY + 4} y2={sel.cy - 6} stroke={INK} strokeWidth={1} />
-              <circle cx={sel.px} cy={sel.cy} r={6} fill={C.selected} stroke={SURFACE} strokeWidth={2} />
+              <circle cx={sel.px} cy={sel.cy} r={8.5} fill="none" stroke={INK} strokeWidth={2} />
+              <circle cx={sel.px} cy={sel.cy} r={6} fill={ISLAND_COLOR[sel.r.island]} stroke={SURFACE} strokeWidth={1.5} />
               <text x={tx} y={topY} {...txt(12, INK, 600)}>
                 {selText}
               </text>

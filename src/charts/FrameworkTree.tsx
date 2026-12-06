@@ -9,7 +9,7 @@ import {
 } from '../lib/data'
 import { fmt } from '../lib/format'
 import { PlotHost } from './kit'
-import { AXIS, C, INK, INK_2, MUTED, SURFACE, fitText, textWidth, txt } from './theme'
+import { AXIS, C, INK, INK_2, MUTED, SECTOR_COLOR, SURFACE, fitText, textWidth, txt } from './theme'
 
 interface Node {
   x: number
@@ -153,7 +153,7 @@ export function FrameworkTree({
                 n={secNodes[k]}
                 title={s.name}
                 value={row[s.key]}
-                stripe={s.pillar === 'Economic' ? C.econ : C.social}
+                stripe={SECTOR_COLOR[s.key]}
                 active={s.key === sector}
                 onClick={() => onSector(s.key)}
               />

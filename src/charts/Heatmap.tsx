@@ -3,17 +3,17 @@ import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { PlotHost, SwatchMark, TipLayer } from './kit'
 import { useTip } from './hooks'
-import { AXIS, C, GRID, INK, INK_2, MUTED, SURFACE, fitText, textWidth, txt } from './theme'
+import { AXIS, C, GRID, INK, INK_2, MUTED, SECTOR_COLOR, SURFACE, fitText, textWidth, txt } from './theme'
 
 export type SortKey = 'name' | 'RIDI' | SectorKey
 export type Sort = { key: SortKey; dir: 'asc' | 'desc' }
 
-/** Four ordered classes of one hue; text on each class is white or near-black by luminance */
+/** Four ordered classes on a yellow-green-blue scale, light to dark; text white or near-black by luminance */
 const BANDS = [
-  { min: 0.75, label: '0.75–1.00', fill: '#1d4f80', text: '#ffffff' },
-  { min: 0.6, label: '0.60–0.74', fill: '#7f9fbd', text: '#10233a' },
-  { min: 0.45, label: '0.45–0.59', fill: '#c3d1dc', text: '#1b2433' },
-  { min: -1, label: 'Under 0.45', fill: '#eff1f4', text: '#3b3f46' },
+  { min: 0.75, label: '0.75–1.00', fill: '#253494', text: '#ffffff' },
+  { min: 0.6, label: '0.60–0.74', fill: '#2c7fb8', text: '#ffffff' },
+  { min: 0.45, label: '0.45–0.59', fill: '#86d0bd', text: '#0f2a33' },
+  { min: -1, label: 'Under 0.45', fill: '#eaf6bd', text: '#3b3f46' },
 ]
 const band = (v: number) => BANDS.find((b) => v >= b.min)!
 
@@ -110,6 +110,10 @@ export function Heatmap({
               {header('name', 'Region', rankW, 'start')}
               {header('RIDI', 'RIDI', ridiX + ridiW, 'end')}
               {SECTORS.map((s, i) => header(s.key, s.name, gx + cw * (i + 0.5), 'middle'))}
+              {/* Each sector's colour, as in every other chart */}
+              {SECTORS.map((s, i) => (
+                <rect key={`sw-${s.key}`} x={gx + cw * i + 8} y={headY + 6} width={Math.max(8, cw - 16)} height={3} rx={1.5} fill={SECTOR_COLOR[s.key]} />
+              ))}
               <line x1={0} x2={w} y1={top - 4} y2={top - 4} stroke={AXIS} />
 
               {rows.map((r, i) => {

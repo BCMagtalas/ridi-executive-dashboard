@@ -3,7 +3,7 @@ import { fmt } from '../lib/format'
 import { ChartTooltipBox } from '../components/ui'
 import { Legend, PlotHost, TipLayer } from './kit'
 import { useTip } from './hooks'
-import { AXIS, C, GRID, INK, INK_2, MUTED, SURFACE, linear, niceTicks, textWidth, txt } from './theme'
+import { AXIS, C, GRID, INK, INK_2, ISLAND_COLOR, MUTED, SURFACE, linear, niceTicks, textWidth, txt } from './theme'
 
 type Box = { x0: number; y0: number; x1: number; y1: number }
 const hits = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1
@@ -83,8 +83,10 @@ export function ScatterPlot({
                 x={left - 44}
                 y={top - 36}
                 items={[
-                  { label: 'Region', color: C.other, kind: 'dot' },
-                  { label: selected, color: C.selected, kind: 'dot' },
+                  ...Object.entries(ISLAND_COLOR)
+                    .filter(([g]) => rows.some((r) => r.island === g))
+                    .map(([g, color]) => ({ label: g, color, kind: 'dot' as const })),
+                  { label: selected, color: INK, kind: 'ring' },
                   { label: 'Comparison average', color: C.avg, kind: 'dashed' },
                   { label: 'EIDI = SIDI', color: AXIS, kind: 'dotted' },
                 ]}
@@ -131,10 +133,10 @@ export function ScatterPlot({
                     key={r.code}
                     cx={x(r.EIDI)}
                     cy={y(r.SIDI)}
-                    r={isSel ? 6 : R}
-                    fill={isSel ? C.selected : C.other}
-                    stroke={SURFACE}
-                    strokeWidth={2}
+                    r={isSel ? 6.5 : R}
+                    fill={ISLAND_COLOR[r.island]}
+                    stroke={isSel ? INK : SURFACE}
+                    strokeWidth={isSel ? 2.5 : 2}
                     style={{ cursor: 'pointer' }}
                     onClick={() => onSelect(r.code)}
                     onPointerMove={(e) =>

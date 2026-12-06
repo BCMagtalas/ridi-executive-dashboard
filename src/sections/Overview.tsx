@@ -1,11 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import type { Dashboard, View } from '../lib/state'
 import { fmt, lc, signed } from '../lib/format'
-import { Button, ChartTooltipBox, Delta, Panel, Reading, RegionTag, Stat, StatStrip } from '../components/ui'
+import { Button, ChartTooltipBox, Delta, Panel, Reading, RegionTag, Stat, StatStrip, Status, type StatusKind } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { StripPlot } from '../charts/StripPlot'
 import { BarList } from '../charts/BarList'
-import { C } from '../charts/theme'
+import { SECTOR_COLOR } from '../charts/theme'
 
 export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => void; setRegion: (c: string) => void }) {
   const s = d.selected
@@ -18,15 +18,16 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
   const short = s.name.length > 28 ? s.code : s.name
   const setNote = d.set === 'National' ? `All ${d.rows.length} regions, ${d.year}` : `${d.rows.length} ${d.set} regions, ${d.year}`
 
-  const facts: { label: string; value: string; note: string; to?: View }[] = [
-    { label: 'Position', value: gapToAvg >= 0 ? 'Above average' : 'Below average', note: signed(gapToAvg) },
+  const facts: { label: string; value: string; note: string; to?: View; status?: StatusKind }[] = [
+    { label: 'Position', value: gapToAvg >= 0 ? 'Above average' : 'Below average', note: signed(gapToAvg), status: gapToAvg >= 0 ? 'good' : 'critical' },
     {
       label: 'Momentum',
       value: !prevYear ? 'Base year' : d.yoy >= 0 ? 'Improving' : 'Declining',
       note: prevYear ? `${signed(d.yoy)} vs ${prevYear}` : '',
       to: 'trajectory',
+      status: !prevYear ? undefined : d.yoy >= 0 ? 'good' : 'critical',
     },
-    { label: allAbove ? 'Sector to watch' : 'Main constraint', value: watch.name, note: allAbove ? 'smallest margin' : signed(watch.delta), to: 'radar' },
+    { label: allAbove ? 'Sector to watch' : 'Main constraint', value: watch.name, note: allAbove ? 'smallest margin' : signed(watch.delta), to: 'radar', status: allAbove ? 'warning' : 'critical' },
   ]
 
   // Desktop: figures on the left, key numbers and reading on the right, all on one screen.
@@ -89,7 +90,7 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
                 <span className="text-[12px] whitespace-nowrap text-muted">{f.label}</span>
                 <span className="flex items-center gap-2 text-right">
                   <span className="whitespace-nowrap">
-                    <span className="text-[13.5px] leading-5 font-[550] text-ink">{f.value}</span>
+                    {f.status ? <Status kind={f.status}>{f.value}</Status> : <span className="text-[13.5px] leading-5 font-[550] text-ink">{f.value}</span>}
                     <span className="num ml-1.5 text-[12px] text-muted">{f.note}</span>
                   </span>
                   {f.to && <ArrowRight size={14} strokeWidth={1.75} className="shrink-0 text-muted transition-colors group-hover:text-ink" aria-hidden />}
@@ -135,7 +136,7 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
               label: sec.name,
               value: sec.score,
               ref: d.sectorAvgs[sec.key],
-              color: sec.pillar === 'Economic' ? C.econ : C.social,
+              color: SECTOR_COLOR[sec.key],
               tip: (
                 <ChartTooltipBox
                   title={`${sec.name} · ${sec.pillar}`}
@@ -147,8 +148,6 @@ export function Overview({ d, go, setRegion }: { d: Dashboard; go: (v: View) => 
               ),
             }))}
             legend={[
-              { label: 'Economic sector', color: C.econ, kind: 'square' },
-              { label: 'Social sector', color: C.social, kind: 'square' },
               { label: 'Comparison average', color: '#15171b', kind: 'tick' },
             ]}
             axisTitle="Sector score (0–1)"

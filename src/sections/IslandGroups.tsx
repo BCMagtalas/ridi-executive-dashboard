@@ -5,6 +5,7 @@ import { cx } from '../lib/cx'
 import { Delta, MiniTable, Panel, Reading, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { GroupColumns } from '../charts/GroupColumns'
+import { ISLAND_COLOR } from '../charts/theme'
 
 export function IslandGroups({ d, setRegion }: { d: Dashboard; setRegion: (code: string) => void }) {
   const groups = ISLAND_GROUPS.map((g) => {
@@ -106,6 +107,7 @@ function RegionsByGroup({
           <tbody key={g.group}>
             <tr>
               <th scope="rowgroup" colSpan={5} className="pt-2 pb-0.5 text-left text-[11.5px] font-[550] text-ink">
+                <span aria-hidden className="mr-1.5 inline-block size-2 rounded-full align-[1px]" style={{ background: ISLAND_COLOR[g.group] }} />
                 {g.group} <span className="font-normal text-muted">· mean {fmt(g.RIDI)}</span>
               </th>
             </tr>
