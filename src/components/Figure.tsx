@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Download } from 'lucide-react'
+import { ChevronRight, Download } from 'lucide-react'
 import { exportPng, exportSvg, type FigureMeta } from '../lib/exportFigure'
 import { cx } from '../lib/cx'
 
@@ -117,15 +117,23 @@ export function Figure({
         </div>
       </header>
       <div className={cx('relative mx-5 mt-3 min-h-0', fixed ? 'flex-none' : 'flex-none lg:min-h-[220px] lg:flex-1', bodyClassName ?? 'h-[340px] lg:h-auto')}>{children}</div>
-      <figcaption className="px-5 pt-2.5 pb-4 text-[11px] leading-4 text-muted">
-        {notes && (
-          <p>
-            <span className="text-ink-2">Note:</span> {notes}
-          </p>
-        )}
-        <p>
-          <span className="text-ink-2">Source:</span> {source}
-        </p>
+      <figcaption className="px-5 pt-1.5 pb-3 text-[11px] leading-4 text-muted">
+        <details data-caption className="group">
+          <summary data-export-ignore className="inline-flex cursor-pointer list-none items-center gap-1 rounded py-0.5 text-ink-2 select-none hover:text-ink [&::-webkit-details-marker]:hidden">
+            <ChevronRight size={12} strokeWidth={2} aria-hidden className="transition-transform duration-150 group-open:rotate-90" />
+            {notes ? 'Notes and sources' : 'Source'}
+          </summary>
+          <div className="pt-1">
+            {notes && (
+              <p>
+                <span className="text-ink-2">Note:</span> {notes}
+              </p>
+            )}
+            <p>
+              <span className="text-ink-2">Source:</span> {source}
+            </p>
+          </div>
+        </details>
       </figcaption>
     </figure>
   )

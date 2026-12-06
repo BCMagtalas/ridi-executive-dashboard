@@ -28,12 +28,21 @@ const skip = (n: Node) => !(n instanceof Element && n.hasAttribute('data-export-
 /** Whole figure (number, title, plot, notes) as a PNG at four times screen size */
 export async function exportPng(node: HTMLElement, meta: FigureMeta) {
   const { toPng } = await import('html-to-image')
-  const url = await toPng(node, {
-    pixelRatio: 4,
-    backgroundColor: '#ffffff',
-    filter: skip,
-    style: { boxShadow: 'none', borderRadius: '0' },
-  })
+  // Notes and sources fold away on screen; the exported figure always prints them
+  const caption = node.querySelector<HTMLDetailsElement>('details[data-caption]')
+  const wasOpen = caption?.open ?? true
+  if (caption) caption.open = true
+  let url: string
+  try {
+    url = await toPng(node, {
+      pixelRatio: 4,
+      backgroundColor: '#ffffff',
+      filter: skip,
+      style: { boxShadow: 'none', borderRadius: '0' },
+    })
+  } finally {
+    if (caption) caption.open = wasOpen
+  }
   save(url, `${fileName(meta)}.png`)
 }
 
