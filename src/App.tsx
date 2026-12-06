@@ -7,6 +7,7 @@ import {
   ListOrdered,
   Map as MapIcon,
   Network,
+  NotebookText,
   Radar as RadarIcon,
   ScatterChart,
   TrendingUp,
@@ -29,6 +30,7 @@ import { IslandGroups } from './sections/IslandGroups'
 import { Framework } from './sections/Framework'
 
 // MapLibre is large; load it only when the infrastructure view opens
+const Methods = lazy(() => import('./sections/Methods').then((m) => ({ default: m.Methods })))
 const Infrastructure = lazy(() => import('./sections/Infrastructure').then((m) => ({ default: m.Infrastructure })))
 
 const ICONS: Record<View, ComponentType<LucideProps>> = {
@@ -42,6 +44,7 @@ const ICONS: Record<View, ComponentType<LucideProps>> = {
   sectors: Grid3x3,
   island: Waypoints,
   framework: Network,
+  methods: NotebookText,
 }
 
 function Mark() {
@@ -213,8 +216,12 @@ export default function App() {
           <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h1 className="text-[18px] leading-7 font-[600] tracking-[-0.02em] text-ink">{current.title}</h1>
             <p className="text-[12.5px] text-muted">
-              {state.view === 'infrastructure' ? 'OpenStreetMap' : d.year} · {state.set === 'National' ? 'All 18 regions' : `${state.set}, ${d.rows.length} regions`} ·{' '}
-              {state.view === 'infrastructure' ? 'Mapped features, not an official inventory' : 'Synthetic data'}
+              {state.view === 'methods'
+                ? 'OpenStreetMap, Kontur Population · Applies to the infrastructure figures, not the synthetic index'
+                : <>
+                    {state.view === 'infrastructure' ? 'OpenStreetMap' : d.year} · {state.set === 'National' ? 'All 18 regions' : `${state.set}, ${d.rows.length} regions`} ·{' '}
+                    {state.view === 'infrastructure' ? 'Mapped features, not an official inventory' : 'Synthetic data'}
+                  </>}
             </p>
           </header>
 
@@ -233,6 +240,11 @@ export default function App() {
             {state.view === 'sectors' && <SectorMatrix d={d} setRegion={setRegion} />}
             {state.view === 'island' && <IslandGroups d={d} setRegion={setRegion} />}
             {state.view === 'framework' && <Framework d={d} />}
+            {state.view === 'methods' && (
+              <Suspense fallback={<p className="text-[12.5px] text-muted">Loading…</p>}>
+                <Methods />
+              </Suspense>
+            )}
           </div>
 
           <footer className="mt-10 border-t border-line pt-4 text-[11.5px] leading-[18px] text-muted lg:hidden">

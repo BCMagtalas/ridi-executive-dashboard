@@ -27,6 +27,7 @@ export const VIEWS = [
   { id: 'sectors', title: 'Sector matrix', hint: 'All regions, all sectors' },
   { id: 'island', title: 'Island groups', hint: 'Luzon, Visayas, Mindanao' },
   { id: 'framework', title: 'Index framework', hint: 'Structure and indicators' },
+  { id: 'methods', title: 'Methods', hint: 'How the figures are built' },
 ] as const
 export type View = (typeof VIEWS)[number]['id']
 
