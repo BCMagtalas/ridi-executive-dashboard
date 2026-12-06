@@ -11,7 +11,6 @@
 //
 // Writes:
 //   public/infra/<layer>.geojson        one file per layer, slim properties
-//   public/infra/ridi-infrastructure.geolibre.json   the same layers as a GeoLibre project
 //   src/data/infra-summary.json         counts and lengths per region
 
 import { execFileSync } from 'node:child_process'
@@ -28,9 +27,6 @@ if (!pbf) {
 const work = resolve(process.argv[3] ?? join(pbf, '..', 'infra-work'))
 mkdirSync(work, { recursive: true })
 mkdirSync('public/infra', { recursive: true })
-
-// Public address of the deployed files; GeoLibre fetches the layers from here
-const SITE = process.env.SITE_URL ?? 'https://bcmagtalas.github.io/ridi-executive-dashboard/'
 
 const gpkg = join(work, 'osm.gpkg')
 if (!existsSync(gpkg)) {
@@ -194,27 +190,4 @@ writeFileSync(
   JSON.stringify({ extract: extractDate, layers: meta, totals, regions: summary }, null, 1),
 )
 
-// GeoLibre project with the same layers, colours and view
-const COLORS = Object.fromEntries(JSON.parse(readFileSync('src/data/infra-layers.json', 'utf8')).layers.map((l) => [l.id, l]))
-const project = {
-  version: '0.1.0',
-  name: 'Philippine infrastructure (OpenStreetMap)',
-  mapView: { center: [122.5, 12.3], zoom: 5.2, bearing: 0, pitch: 0 },
-  basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
-  basemapVisible: true,
-  basemapOpacity: 1,
-  // Later layers draw on top: lines first, then points from smallest to largest
-  layers: [...LAYERS].sort((a, b) => (a.geom === b.geom ? (COLORS[a.id].size ?? 0) - (COLORS[b.id].size ?? 0) : a.geom === 'line' ? -1 : 1)).map((L) => ({
-    id: L.id,
-    name: COLORS[L.id].name,
-    type: 'geojson',
-    source: { type: 'geojson', data: `${SITE}infra/${L.id}.geojson` },
-    visible: COLORS[L.id].on,
-    opacity: 1,
-    style: L.geom === 'line'
-      ? { strokeColor: COLORS[L.id].color, strokeWidth: (COLORS[L.id].width ?? 1) * 1.5, strokeWidthUnit: 'pixels', strokeOpacity: 1, strokeDash: COLORS[L.id].dash ? [2, 1.5] : [] }
-      : { fillColor: COLORS[L.id].color, fillOpacity: 0.95, strokeColor: '#ffffff', strokeWidth: 0.75, strokeWidthUnit: 'pixels', circleRadius: COLORS[L.id].size ?? 2 },
-  })),
-}
-writeFileSync('public/infra/ridi-infrastructure.geolibre.json', JSON.stringify(project, null, 1))
-console.log(`Extract ${extractDate}; wrote ${LAYERS.length} layers and the GeoLibre project`)
+console.log(`Extract ${extractDate}; wrote ${LAYERS.length} layers; run build-geolibre.mjs for the GeoLibre project`)

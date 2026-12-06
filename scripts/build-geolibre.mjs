@@ -1,0 +1,511 @@
+// The GeoLibre project behind "Open in GeoLibre": the dashboard's analyses as layers ready to map,
+// query, chart and print.
+//
+//   node scripts/build-geolibre.mjs
+//
+// Run after build-infra, build-population, build-power, build-resources and build-hazards: it reads
+// their outputs. Needs GDAL (gdal_translate, gdal raster polygonize, ogr2ogr) for the hazard zones.
+// Writes:
+//   public/geolibre/regions.geojson          one polygon per region with every regional figure
+//   public/geolibre/access-gaps.geojson      populated H3 cells far from a hospital, clinic or school
+//   public/geolibre/hazard-<id>.geojson      hazard zones by class, from public/hazards/<id>.png
+//   public/infra/ridi-infrastructure.geolibre.json   the project (the address the dashboard links to)
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { cellToBoundary, cellToLatLng } from 'h3-js'
+import { PANEL, REGIONS } from '../src/lib/data.ts'
+
+// Public address of the deployed files; GeoLibre fetches the layers from here
+const SITE = process.env.SITE_URL ?? 'https://bcmagtalas.github.io/ridi-executive-dashboard/'
+const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
+const POP = json('src/data/population-summary.json')
+const INFRA = json('src/data/infra-summary.json')
+const POWER = json('src/data/power-summary.json')
+const RES = json('src/data/resource-summary.json')
+const HAZ = json('src/data/hazard-summary.json')
+const HDEFS = json('src/data/hazard-defs.json')
+const LAYERS = json('src/data/infra-layers.json')
+const CELLS = json('public/infra/population.json')
+mkdirSync('public/geolibre', { recursive: true })
+const r1 = (v) => Math.round(v * 10) / 10
+const pct = (a, b) => (b ? r1((a / b) * 100) : 0)
+
+// ---------------------------------------------------------------------------------------------
+// Access: straight-line distance from each populated cell to the nearest facility, as in the app
+
+const KM = 6371.0088
+const RAD = Math.PI / 180
+const dist = (lon1, lat1, lon2, lat2) => {
+  const a = Math.sin(((lat2 - lat1) * RAD) / 2) ** 2 + Math.cos(lat1 * RAD) * Math.cos(lat2 * RAD) * Math.sin(((lon2 - lon1) * RAD) / 2) ** 2
+  return 2 * KM * Math.asin(Math.min(1, Math.sqrt(a)))
+}
+function pointIndex(ids) {
+  const C = 0.1
+  const buckets = new Map()
+  for (const id of ids)
+    for (const f of json(`public/infra/${id}.geojson`).features) {
+      const [x, y] = f.geometry.coordinates
+      const k = `${Math.floor(x / C)},${Math.floor(y / C)}`
+      if (!buckets.has(k)) buckets.set(k, [])
+      buckets.get(k).push(x, y)
+    }
+  return (lon, lat) => {
+    const cx = Math.floor(lon / C)
+    const cy = Math.floor(lat / C)
+    let best = Infinity
+    for (let ring = 0; ring < 60; ring++) {
+      for (let x = cx - ring; x <= cx + ring; x++)
+        for (let y = cy - ring; y <= cy + ring; y++) {
+          if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) !== ring) continue
+          const b = buckets.get(`${x},${y}`)
+          if (b) for (let i = 0; i < b.length; i += 2) best = Math.min(best, dist(lon, lat, b[i], b[i + 1]))
+        }
+      if (best < ring * C * 111 * Math.cos(lat * RAD)) break
+    }
+    return best
+  }
+}
+const TARGETS = [
+  { id: 'hosp', layers: ['hospitals'], km: 10 },
+  { id: 'health', layers: ['hospitals', 'health_centres'], km: 5 },
+  { id: 'school', layers: ['schools'], km: 3 },
+]
+const nearest = Object.fromEntries(TARGETS.map((t) => [t.id, pointIndex(t.layers)]))
+const beyond = Object.fromEntries(REGIONS.map((r) => [r.code, { pop: 0, hosp: 0, health: 0, school: 0 }]))
+const gapFeatures = []
+CELLS.h3.forEach((h, i) => {
+  const [lat, lon] = cellToLatLng(h)
+  const code = CELLS.regions[CELLS.r[i]]
+  const people = CELLS.pop[i]
+  const d = Object.fromEntries(TARGETS.map((t) => [t.id, nearest[t.id](lon, lat)]))
+  const B = beyond[code]
+  B.pop += people
+  for (const t of TARGETS) if (d[t.id] > t.km) B[t.id] += people
+  if (people > 0 && TARGETS.some((t) => d[t.id] > t.km)) {
+    const ring = cellToBoundary(h, true).map(([x, y]) => [Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4])
+    gapFeatures.push({
+      type: 'Feature',
+      properties: { region: code, people: Math.round(people), hosp_km: r1(d.hosp), health_km: r1(d.health), school_km: r1(d.school) },
+      geometry: { type: 'Polygon', coordinates: [ring] },
+    })
+  }
+})
+writeFileSync('public/geolibre/access-gaps.geojson', JSON.stringify({ type: 'FeatureCollection', features: gapFeatures }))
+
+// ---------------------------------------------------------------------------------------------
+// One polygon per region, carrying every regional figure the dashboard shows
+
+const RENEWABLE = ['geothermal', 'hydro', 'solar', 'wind', 'bio']
+const sum = (o) => Object.values(o ?? {}).reduce((a, b) => a + b, 0)
+const per100k = (code, id) => ((INFRA.regions[code]?.[id] ?? 0) / POP.regions[code].pop) * 1e5
+const year2025 = Object.fromEntries(PANEL.filter((r) => r.year === 2025).map((r) => [r.code, r]))
+const rank = (code, key) => 1 + Object.values(year2025).filter((r) => r[key] > year2025[code][key]).length
+
+function regionProps(code) {
+  const meta = REGIONS.find((r) => r.code === code)
+  const pop = POP.regions[code].pop
+  const growth = POP.regions[code].growth
+  const pop2035 = pop * (1 + growth) ** (2035 - POP.year)
+  const area = INFRA.regions[code].areaKm2
+  const P = POWER.regions[code] ?? { mw: {}, offgrid: {}, committed: { year: {} } }
+  const fuel = { ...P.mw }
+  for (const [k, v] of Object.entries(P.offgrid ?? {})) fuel[k] = (fuel[k] ?? 0) + v
+  const installed = sum(fuel)
+  const gen = installed - (fuel.battery ?? 0)
+  const committed2030 = Object.entries(P.committed?.year ?? {}).reduce((s, [y, v]) => s + (y !== 'tbd' && Number(y) <= 2030 ? v : 0), 0)
+  const H = HAZ.regions[code]
+  const extra = (id) => {
+    const now = INFRA.regions[code]?.[id] ?? 0
+    return now ? Math.max(0, Math.ceil(now * (pop2035 / pop) - now)) : 0
+  }
+  const row = year2025[code]
+  return {
+    code,
+    name: meta.name,
+    island: meta.island,
+    pop_2023: Math.round(pop),
+    growth_pct: Math.round(growth * 1000) / 10,
+    pop_2035: Math.round(pop2035),
+    density_km2: Math.round(pop / area),
+    land_km2: Math.round(area),
+    ridi_2025: Math.round(row.RIDI * 1000) / 1000,
+    eidi_2025: Math.round(row.EIDI * 1000) / 1000,
+    sidi_2025: Math.round(row.SIDI * 1000) / 1000,
+    ridi_rank: rank(code, 'RIDI'),
+    hosp_gap_pct: pct(beyond[code].hosp, beyond[code].pop),
+    health_gap_pct: pct(beyond[code].health, beyond[code].pop),
+    school_gap_pct: pct(beyond[code].school, beyond[code].pop),
+    hosp_gap_people: Math.round(beyond[code].hosp),
+    hospitals_100k: r1(per100k(code, 'hospitals')),
+    clinics_100k: r1(per100k(code, 'health_centres')),
+    schools_100k: r1(per100k(code, 'schools')),
+    roads_km_100k: r1(per100k(code, 'roads')),
+    extra_hospitals_2035: extra('hospitals'),
+    extra_schools_2035: extra('schools'),
+    mw_installed: Math.round(installed),
+    mw_100k: r1((installed / pop) * 1e5),
+    renewable_pct: gen ? r1((RENEWABLE.reduce((s, f) => s + (fuel[f] ?? 0), 0) / gen) * 100) : 0,
+    committed_2030_mw: Math.round(committed2030),
+    solar_kwh_kwp: Math.round(RES.solar.regions[code]?.mean ?? 0),
+    river_pct: pct(H.river.pop, H.total.pop),
+    coast_pct: pct(H.coast.pop, H.total.pop),
+    landslide_pct: pct(H.landslide.pop, H.total.pop),
+    fault_pct: pct(H.fault.pop, H.total.pop),
+    wind_100yr_kmh: Math.round(H.windMean * 3.6),
+  }
+}
+const rounded = (g) => {
+  const r = (c) => (typeof c[0] === 'number' ? [Math.round(c[0] * 1e4) / 1e4, Math.round(c[1] * 1e4) / 1e4] : c.map(r))
+  return { ...g, coordinates: r(g.coordinates) }
+}
+const regionsFc = {
+  type: 'FeatureCollection',
+  features: json('src/data/regions.geo.json').features.map((f) => ({ type: 'Feature', properties: regionProps(f.properties.code), geometry: rounded(f.geometry) })),
+}
+writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
+
+// ---------------------------------------------------------------------------------------------
+// Hazard zones: the app's class images turned into polygons, one multipolygon per class
+
+const tmp = mkdtempSync(join(tmpdir(), 'ridi-gl-'))
+const [[w, n], , [e, s]] = HAZ.corners
+const merc = (lon, lat) => [(lon * Math.PI * 6378137) / 180, 6378137 * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))]
+const [x0, y1] = merc(w, n)
+const [x1, y0] = merc(e, s)
+for (const h of HDEFS.hazards.filter((d) => d.id !== 'fault')) {
+  const tif = join(tmp, `${h.id}.tif`)
+  const gpkg = join(tmp, `${h.id}.gpkg`)
+  const raw = join(tmp, `${h.id}.geojson`)
+  execFileSync('gdal_translate', ['-q', '-a_srs', 'EPSG:3857', '-a_ullr', x0, y1, x1, y0, '-a_nodata', '0', `public/hazards/${h.id}.png`, tif].map(String))
+  execFileSync('gdal', ['raster', 'polygonize', '-i', tif, '-o', gpkg, '-l', 'zones', '--attribute-name', 'cls'], { stdio: 'ignore' })
+  execFileSync('ogr2ogr', ['-f', 'GeoJSON', '-t_srs', 'EPSG:4326', '-lco', 'COORDINATE_PRECISION=4', '-dialect', 'SQLite', '-sql', 'SELECT ST_Union(geom) AS geom, cls FROM zones GROUP BY cls', raw, gpkg])
+  const fc = json(raw)
+  for (const f of fc.features) {
+    const c = f.properties.cls
+    f.properties = { hazard: h.label, cls: c, class: h.classes[c - 1], exposed: c >= h.from ? 'yes' : 'no' }
+  }
+  writeFileSync(`public/geolibre/hazard-${h.id}.geojson`, JSON.stringify(fc))
+}
+
+// ---------------------------------------------------------------------------------------------
+// The project
+
+/** Five classes at the quintiles of the 18 regional values, rounded to two significant figures */
+function breaks(values, k = 5) {
+  const v = [...values].sort((a, b) => a - b)
+  const nice = (x) => {
+    if (!x) return 0
+    return Number(x.toPrecision(2))
+  }
+  const out = [Math.floor(v[0])]
+  for (let i = 1; i < k; i++) {
+    const b = nice(v[Math.floor((i * v.length) / k)])
+    if (b > out.at(-1)) out.push(b)
+  }
+  return out
+}
+const RAMPS = {
+  Blues: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'],
+  Oranges: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'],
+  Purples: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'],
+  Greens: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'],
+  YlOrBr: ['#ffffd4', '#fed98e', '#fe9929', '#d95f0e', '#993404'],
+  BuGn: ['#edf8fb', '#b2e2e2', '#66c2a4', '#2ca25f', '#006d2c'],
+  Reds: ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'],
+  RdPu: ['#feebe2', '#fbb4b9', '#f768a1', '#c51b8a', '#7a0177'],
+}
+const fmtN = (v) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : String(v))
+
+const base = { minZoom: 0, maxZoom: 24, strokeWidthUnit: 'pixels', strokeOpacity: 1, strokeDash: [], strokeBlur: 0 }
+const labels = (field) => ({
+  enabled: true, field, expression: '', placement: 'point', lineGap: false, lineGapPadding: 3, lineSpacing: 250, onePerPolygon: true, size: 12, color: '#111827',
+  haloColor: '#ffffff', haloWidth: 1.5, minZoom: 0, maxZoom: 24, allowOverlap: false, anchor: 'center', offsetX: 0, offsetY: 0, rotation: 0, maxWidth: 10, transform: 'none',
+  numberFormatEnabled: false, numberDecimals: 0, numberLocale: '', dedupe: 'off', sizeExpression: '', colorExpression: '', opacityExpression: '', visibilityExpression: '', priorityExpression: '',
+})
+const graduated = (field, ramp, unit = '') => {
+  const b = breaks(regionsFc.features.map((f) => f.properties[field]))
+  const colors = RAMPS[ramp].slice(RAMPS[ramp].length - b.length)
+  return {
+    vectorStyleMode: 'graduated',
+    vectorStyleProperty: field,
+    vectorStyleClassCount: b.length,
+    vectorStyleColorRamp: ramp,
+    vectorStyleClassificationScheme: 'manual',
+    vectorStyleStops: b.map((v, i) => ({ value: v, color: colors[i], label: i < b.length - 1 ? `${fmtN(v)} to ${fmtN(b[i + 1])}${unit}` : `${fmtN(v)}${unit} or more` })),
+    vectorStyleExpression: '',
+  }
+}
+const regionSource = { type: 'geojson', data: `${SITE}geolibre/regions.geojson` }
+const ATTR_OSM = '© OpenStreetMap contributors (ODbL)'
+const meta = (title, abstract, license, attribution, extra = {}) => ({ descriptiveMetadata: { title, abstract, license, attribution, ...extra } })
+const num = (field, label, o = {}) => ({ field, label, kind: 'number', format: { thousands: true, ...o } })
+
+// Region figures, one choropleth each; the popups lead with the figure mapped
+const CORE_POPUP = [num('pop_2023', 'People, 2023'), num('growth_pct', 'Growth a year', { decimals: 1, suffix: '%' })]
+const CHOROPLETHS = [
+  {
+    id: 'map-hosp-gap', name: 'People beyond 10 km of a hospital, %', field: 'hosp_gap_pct', ramp: 'Oranges', unit: '%', on: true,
+    popup: [num('hosp_gap_pct', 'Beyond 10 km of a hospital', { decimals: 1, suffix: '%' }), num('hosp_gap_people', 'People beyond 10 km'), num('hospitals_100k', 'Hospitals per 100k', { decimals: 1 }), num('extra_hospitals_2035', 'Extra hospitals by 2035 at today\'s ratio')],
+    abstract: 'Share of residents whose straight-line distance to the nearest mapped hospital is more than 10 km. Kontur Population 2023 on H3 cells of about 5 km²; hospitals from OpenStreetMap. Straight-line distance understates travel.',
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
+    id: 'map-health-gap', name: 'People beyond 5 km of a hospital or clinic, %', field: 'health_gap_pct', ramp: 'Oranges', unit: '%',
+    popup: [num('health_gap_pct', 'Beyond 5 km of a hospital or clinic', { decimals: 1, suffix: '%' }), num('clinics_100k', 'Clinics per 100k', { decimals: 1 })],
+    abstract: 'Share of residents more than 5 km in a straight line from the nearest mapped hospital, clinic or health centre.',
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
+    id: 'map-school-gap', name: 'People beyond 3 km of a school, %', field: 'school_gap_pct', ramp: 'Oranges', unit: '%',
+    popup: [num('school_gap_pct', 'Beyond 3 km of a school', { decimals: 1, suffix: '%' }), num('schools_100k', 'Schools per 100k', { decimals: 1 }), num('extra_schools_2035', 'Extra schools by 2035 at today\'s ratio')],
+    abstract: 'Share of residents more than 3 km in a straight line from the nearest mapped school.',
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
+    id: 'map-mw', name: 'Installed generating capacity, MW per 100,000 people', field: 'mw_100k', ramp: 'Purples', unit: ' MW',
+    popup: [num('mw_100k', 'MW per 100,000 people', { decimals: 1 }), num('mw_installed', 'Installed, MW'), num('renewable_pct', 'Renewable share', { decimals: 1, suffix: '%' }), num('committed_2030_mw', 'Committed by 2030, MW')],
+    abstract: 'Installed capacity of grid-connected and off-grid plants per 100,000 people, from the Department of Energy lists of existing power plants (October 2026; off-grid March 2026). Committed projects: DOE private sector-initiated power projects with a target date by 2030.',
+    license: 'other-open', attribution: 'Department of Energy, Philippines',
+  },
+  {
+    id: 'map-renewable', name: 'Renewable share of generating capacity, %', field: 'renewable_pct', ramp: 'Greens', unit: '%',
+    popup: [num('renewable_pct', 'Renewable share', { decimals: 1, suffix: '%' }), num('mw_installed', 'Installed, MW'), num('solar_kwh_kwp', 'Solar PV output, kWh/kWp a year')],
+    abstract: 'Geothermal, hydro, solar, wind and biomass as a share of installed generating capacity, battery storage left out. DOE lists; solar resource from the Global Solar Atlas 2.0.',
+    license: 'other-open', attribution: 'Department of Energy, Philippines; Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP), CC BY 4.0',
+  },
+  ...['river', 'coast', 'landslide', 'fault'].map((id) => {
+    const h = HDEFS.hazards.find((x) => x.id === id)
+    return {
+      id: `map-${id}`, name: { river: 'People in a 100-year river flood zone (0.5 m or deeper), %', coast: 'People in a 100-year coastal flood zone (0.5 m or deeper), %', landslide: 'People on high or very high landslide susceptibility, %', fault: `People within ${HDEFS.faultKm} km of an active fault, %` }[id], field: `${id}_pct`,
+      ramp: { river: 'Blues', coast: 'BuGn', landslide: 'YlOrBr', fault: 'Reds' }[id], unit: '%',
+      popup: [num(`${id}_pct`, `${h.label}: people exposed`, { decimals: 1, suffix: '%' })],
+      abstract: `Share of residents living ${h.exposed}. ${HAZ.sources[id]}. A global model on a grid of about 1 km: it shows where hazard is likely, not what will happen at a site; check sites in HazardHunterPH (PHIVOLCS, MGB, PAGASA).`,
+      license: id === 'fault' ? 'CC-BY-SA-4.0' : id === 'landslide' ? 'public domain' : 'CC-BY-4.0', attribution: HAZ.sources[id],
+    }
+  }),
+  {
+    id: 'map-wind', name: 'Typhoon wind, 100-year, km/h, where people live', field: 'wind_100yr_kmh', ramp: 'RdPu', unit: ' km/h',
+    popup: [num('wind_100yr_kmh', '100-year typhoon wind, km/h')],
+    abstract: `Strongest typhoon wind expected once in 100 years (10-minute sustained), averaged over where people live. ${HAZ.sources.wind}.`,
+    license: 'CC0-1.0', attribution: HAZ.sources.wind,
+  },
+  {
+    id: 'map-ridi', name: 'RIDI 2025 (illustrative panel)', field: 'ridi_2025', ramp: 'Blues', unit: '',
+    popup: [num('ridi_2025', 'RIDI 2025', { decimals: 3 }), num('ridi_rank', 'Rank of 18'), num('eidi_2025', 'EIDI 2025', { decimals: 3 }), num('sidi_2025', 'SIDI 2025', { decimals: 3 })],
+    abstract: 'Regional Infrastructure Development Index, 2025. The index panel in this prototype is illustrative, generated for the dashboard, not official statistics.',
+    license: 'other', attribution: 'RIDI dashboard prototype (illustrative)',
+  },
+]
+const regionLayers = CHOROPLETHS.map((c) => ({
+  id: c.id,
+  name: c.name,
+  type: 'geojson',
+  source: regionSource,
+  visible: !!c.on,
+  opacity: 1,
+  groupId: 'g-regions',
+  style: { ...base, fillColor: '#cccccc', fillOpacity: 0.85, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 4, textColor: '#111827', textHaloColor: '#ffffff', textHaloWidth: 1.5, textSize: 12, labels: labels('code'), ...graduated(c.field, c.ramp, c.unit) },
+  popup: { click: true, hover: true, titleField: 'name', fields: [...c.popup.map((f, i) => ({ ...f, hover: i === 0 })), ...CORE_POPUP] },
+  ...meta(c.name, c.abstract, c.license, c.attribution, { keywords: ['Philippines', 'regions', 'infrastructure planning'] }),
+}))
+
+// Access gaps: cells beyond each threshold, shaded by distance
+const gapSource = { type: 'geojson', data: `${SITE}geolibre/access-gaps.geojson` }
+const gapLayer = (id, name, field, km, steps, on = false) => ({
+  id,
+  name,
+  type: 'geojson',
+  source: gapSource,
+  visible: on,
+  opacity: 1,
+  groupId: 'g-access',
+  filterExpression: ['>', ['get', field], km],
+  style: {
+    ...base, fillColor: '#fd8d3c', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+    vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: steps.length, vectorStyleColorRamp: 'Oranges', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+    vectorStyleStops: steps.map((v, i) => ({ value: v, color: RAMPS.Oranges.slice(1)[i], label: i < steps.length - 1 ? `${v} to ${steps[i + 1]} km` : `${v} km or more` })),
+  },
+  popup: { click: true, hover: true, titleField: 'region', fields: [num(field, 'Distance, km', { decimals: 1, suffix: ' km', thousands: false }), num('people', 'People in the cell'), num('hosp_km', 'To a hospital, km', { decimals: 1 }), num('health_km', 'To a hospital or clinic, km', { decimals: 1 }), num('school_km', 'To a school, km', { decimals: 1 })].map((f, i) => ({ ...f, hover: i < 2 })) },
+  ...meta(name, `Populated H3 cells (about 5 km²) whose straight-line distance to the nearest mapped facility is more than ${km} km, with the people living in each. Kontur Population 2023; facilities from OpenStreetMap.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
+})
+const accessLayers = [
+  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50], true),
+  gapLayer('gap-health', 'More than 5 km from a hospital or clinic', 'health_km', 5, [5, 10, 15, 25]),
+  gapLayer('gap-school', 'More than 3 km from a school', 'school_km', 3, [3, 5, 10, 20]),
+]
+
+// Hazard zones by class, and the faults
+const hazardLayers = [
+  ...HDEFS.hazards
+    .filter((h) => h.id !== 'fault')
+    .map((h) => ({
+      id: `hz-${h.id}`,
+      name: h.what.replace(/ \(.*\)$/, ''),
+      type: 'geojson',
+      source: { type: 'geojson', data: `${SITE}geolibre/hazard-${h.id}.geojson` },
+      visible: h.id === 'river',
+      opacity: 0.75,
+      groupId: 'g-hazards',
+      style: {
+        ...base, fillColor: h.colors[1], fillOpacity: 0.85, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+        vectorStyleMode: 'categorized', vectorStyleProperty: 'cls', vectorStyleClassCount: h.classes.length, vectorStyleColorRamp: 'custom', vectorStyleClassificationScheme: 'first',
+        vectorStyleStops: h.classes.map((label, i) => ({ value: i + 1, color: h.colors[i], label })), vectorStyleExpression: '',
+      },
+      popup: { click: true, hover: true, titleField: 'hazard', fields: [{ field: 'class', label: 'Class', hover: true }, { field: 'exposed', label: 'Counted as exposed' }] },
+      ...meta(h.what, `${h.what}, in classes, on a Web Mercator grid of 1 km cells. Exposed means ${h.exposed}. ${HAZ.sources[h.id]}. For a site decision, use HazardHunterPH (PHIVOLCS, MGB, PAGASA).`, h.id === 'landslide' ? 'public domain' : h.id === 'wind' ? 'CC0-1.0' : 'CC-BY-4.0', HAZ.sources[h.id]),
+    })),
+  {
+    id: 'hz-fault',
+    name: 'Active faults',
+    type: 'geojson',
+    source: { type: 'geojson', data: `${SITE}hazards/faults.geojson` },
+    visible: false,
+    opacity: 1,
+    groupId: 'g-hazards',
+    style: { ...base, fillColor: '#a3271f', fillOpacity: 1, strokeColor: '#a3271f', strokeWidth: 1.8, circleRadius: 3, labels: labels('') },
+    popup: { click: true, hover: true, titleField: 'name', fields: [{ field: 'slip', label: 'Slip', hover: true }] },
+    ...meta('Active faults', `Mapped active faults near the Philippines. ${HAZ.sources.fault}. Traces are mapped at regional scale and can be off by a kilometre or more.`, 'CC-BY-SA-4.0', HAZ.sources.fault),
+  },
+]
+
+// The infrastructure layers, as on the dashboard map: lines first, then points smallest to largest
+const infraLayers = [...LAYERS.layers]
+  .map((l) => ({ ...l, geom: INFRA.layers.find((m) => m.id === l.id)?.geom ?? 'point' }))
+  .sort((a, b) => (a.geom === b.geom ? (a.size ?? 0) - (b.size ?? 0) : a.geom === 'line' ? -1 : 1))
+  .map((l) => ({
+    id: l.id,
+    name: l.name,
+    type: 'geojson',
+    source: { type: 'geojson', data: `${SITE}infra/${l.id}.geojson` },
+    visible: false,
+    opacity: 1,
+    groupId: 'g-infra',
+    style:
+      l.geom === 'line'
+        ? { ...base, strokeColor: l.color, strokeWidth: (l.width ?? 1) * 1.5, strokeDash: l.dash ? [2, 1.5] : [], fillColor: l.color, fillOpacity: 1, circleRadius: 3, labels: labels('') }
+        : { ...base, fillColor: l.color, fillOpacity: 0.95, strokeColor: '#ffffff', strokeWidth: 0.75, circleRadius: l.size ?? 2, labels: labels('') },
+    popup: {
+      click: true,
+      hover: true,
+      titleField: 'name',
+      fields: [
+        { field: 'kind', label: 'Type', hover: true },
+        ...(l.id === 'power_plants' ? [num('mw', 'Installed, MW (DOE)', { decimals: 1 }), num('dep', 'Dependable, MW (DOE)', { decimals: 1 }), { field: 'doe', label: 'DOE list name' }] : []),
+        ...(l.geom === 'line' ? [num('km', 'Length, km', { decimals: 2 })] : []),
+        { field: 'kv', label: 'Voltage, kV' },
+        { field: 'ref', label: 'Reference' },
+        { field: 'operator', label: 'Operator' },
+        { field: 'r', label: 'Region' },
+      ],
+    },
+    ...meta(l.name, `${l.desc}. Mapped in OpenStreetMap (extract of ${INFRA.extract}); not an official inventory, and coverage differs by region.`, 'ODbL-1.0', ATTR_OSM),
+  }))
+// The main networks stay on for context
+for (const L of infraLayers) if (['roads', 'power_lines', 'hospitals'].includes(L.id)) L.visible = true
+
+// GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
+const layers = [...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers]
+
+const ISLANDS = { Luzon: [121.3, 15.6, 6.2], Visayas: [123.4, 10.8, 7], Mindanao: [125, 7.6, 6.8] }
+const bbox = (geom) => {
+  let [a, b, c, d] = [180, 90, -180, -90]
+  const walk = (x) => (typeof x[0] === 'number' ? ((a = Math.min(a, x[0])), (b = Math.min(b, x[1])), (c = Math.max(c, x[0])), (d = Math.max(d, x[1]))) : x.forEach(walk))
+  walk(geom.coordinates)
+  return [a, b, c, d]
+}
+const bookmarks = [
+  ...Object.entries(ISLANDS).map(([name, [lng, lat, zoom]]) => ({ id: `bm-${name.toLowerCase()}`, name, lng, lat, zoom, pitch: 0, bearing: 0, createdAt: 0, groupId: 'bg-islands' })),
+  ...regionsFc.features.map((f) => {
+    const [a, b, c, d] = bbox(f.geometry)
+    // Fit the region in a map of about 900 x 560 pixels (512-pixel tiles)
+    const merY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
+    const zx = Math.log2((900 / 512) * (360 / (c - a)))
+    const zy = Math.log2((560 / 512) * ((2 * Math.PI) / (merY(d) - merY(b))))
+    const zoom = Math.round(Math.max(5, Math.min(11, Math.min(zx, zy) - 0.15)) * 10) / 10
+    return { id: `bm-${f.properties.code}`, name: `${f.properties.code} · ${f.properties.name}`, lng: Math.round(((a + c) / 2) * 100) / 100, lat: Math.round(((b + d) / 2) * 100) / 100, zoom, pitch: 0, bearing: 0, createdAt: 0, groupId: 'bg-regions' }
+  }),
+]
+
+const widgets = [
+  { id: 'w-hosp', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#e6550d' },
+  { id: 'w-school', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#fd8d3c' },
+  { id: 'w-mw', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'mw_100k', title: 'Installed MW per 100,000 people', color: '#756bb1' },
+  { id: 'w-river', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'river_pct', title: 'People in a 100-year river flood zone, %', color: '#3182bd' },
+  { id: 'w-slide', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'landslide_pct', title: 'People on high landslide susceptibility, %', color: '#d95f0e' },
+  { id: 'w-wind', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#c51b8a' },
+]
+
+const project = {
+  version: '0.2.0',
+  name: 'RIDI: regional infrastructure, access and hazards, Philippines',
+  mapView: { center: [122.2, 12.2], zoom: 5.3, bearing: 0, pitch: 0 },
+  basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
+  basemapVisible: true,
+  basemapOpacity: 1,
+  layerGroups: [
+    { id: 'g-infra', name: 'Infrastructure (OpenStreetMap)', collapsed: true, visible: true, opacity: 1 },
+    { id: 'g-access', name: 'Access gaps (population cells)', collapsed: false, visible: true, opacity: 1 },
+    { id: 'g-hazards', name: 'Natural hazards', collapsed: false, visible: true, opacity: 1 },
+    { id: 'g-regions', name: 'Regional analysis (one at a time)', collapsed: false, visible: true, opacity: 1 },
+  ],
+  layers,
+  selectedLayerId: 'map-hosp-gap',
+  bookmarkGroups: [
+    { id: 'bg-islands', name: 'Island groups', collapsed: false },
+    { id: 'bg-regions', name: 'Regions', collapsed: true },
+  ],
+  bookmarks,
+  widgets,
+  dashboardColumns: 2,
+  legend: { title: 'Legend', groupByLayer: true },
+  printLayout: {
+    title: 'Access to hospitals by region, Philippines',
+    subtitle: `People more than 10 km in a straight line from a mapped hospital; population 2023, OpenStreetMap ${INFRA.extract}`,
+    paperSize: 'a4',
+    orientation: 'landscape',
+    showLegend: true,
+    showScaleBar: true,
+    showNorthArrow: true,
+    showDate: true,
+    showAttribution: true,
+    showFooter: true,
+    footerText: 'Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
+    showDataTable: true,
+    tableLayerId: 'map-hosp-gap',
+    tableTitle: 'By region',
+    tableColumns: ['code', 'pop_2023', 'hosp_gap_pct', 'school_gap_pct', 'mw_100k', 'river_pct', 'landslide_pct'],
+    tableSortField: 'hosp_gap_pct',
+    tableSortDesc: true,
+    tableMaxRows: 18,
+    tableFitRows: true,
+    tablePosition: 'bottom-left',
+    tablePageFilter: 'all',
+    atlasEnabled: false,
+    atlasLayerId: 'map-hosp-gap',
+    atlasNameField: 'code',
+    atlasSortField: 'code',
+    atlasFilenamePattern: 'RIDI-{atlas.name}',
+  },
+  interaction: { identify: 'all', controls: { search: true, scale: true, measure: { visible: true, collapsed: true } } },
+  metadata: {
+    description:
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens with a hospital-access page; turn on Atlas for one page per region.',
+    sources: [
+      'OpenStreetMap contributors (ODbL)',
+      'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',
+      'Department of Energy, Philippines: existing power plants and private sector-initiated projects',
+      'Global Solar Atlas 2.0 and Global Wind Atlas 3.0 (World Bank/ESMAP, CC BY 4.0)',
+      ...Object.values(HAZ.sources),
+      'RIDI, EIDI and SIDI: illustrative panel of the dashboard prototype, not official statistics',
+    ],
+  },
+}
+writeFileSync('public/infra/ridi-infrastructure.geolibre.json', JSON.stringify(project, null, 1))
+const size = (p) => `${(readFileSync(p).length / 1e6).toFixed(1)} MB`
+console.log(`${layers.length} layers; ${gapFeatures.length} gap cells (${size('public/geolibre/access-gaps.geojson')}); regions ${size('public/geolibre/regions.geojson')}`)
+for (const c of REGIONS) {
+  const p = regionsFc.features.find((f) => f.properties.code === c.code).properties
+  console.log(c.code.padEnd(6), `hosp ${p.hosp_gap_pct}%  health ${p.health_gap_pct}%  school ${p.school_gap_pct}%  mw/100k ${p.mw_100k}  river ${p.river_pct}%`)
+}

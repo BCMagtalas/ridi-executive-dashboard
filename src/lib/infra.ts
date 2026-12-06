@@ -44,7 +44,7 @@ export const infraDensity = (code: string, id: string) => {
 
 export const infraUrl = (id: string) => `${import.meta.env.BASE_URL}infra/${id}.geojson`
 
-/** The same layers in the full GeoLibre app; the project file only resolves on the deployed site */
+/** The analyses as a GeoLibre project (scripts/build-geolibre.mjs); the project file only resolves on the deployed site */
 export const GEOLIBRE_URL = `https://web.geolibre.app/?url=${encodeURIComponent('https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json')}`
 
 const nf = new Intl.NumberFormat('en-US')

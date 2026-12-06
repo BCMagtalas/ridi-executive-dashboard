@@ -106,7 +106,16 @@ The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthr
 - The default model is Claude Opus 5.5, with Sonnet 5.5 and Haiku 5.5 to choose from. On Opus and Sonnet, server-side fallback is on: if the model declines a question, the API can answer it with a fallback model.
 - The assistant's answers carry the same limits as the figures it reads (OpenStreetMap coverage, straight-line distance, the illustrative index panel), and it is told to say so where they matter.
 
-**Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
+**Open in GeoLibre** opens the dashboard's analyses in [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, as a project ready to query, chart and print. It reads `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server. The project holds four groups of layers, each with its own popup, legend and metadata (abstract, source and licence):
+
+| Group | Layers |
+| --- | --- |
+| Regional analysis | One polygon per region carrying every regional figure, mapped as eleven choropleths in five classes at the quintiles: people beyond 10 km of a hospital, 5 km of a hospital or clinic and 3 km of a school; MW per 100,000 people and the renewable share; people exposed to river floods, coastal floods, landslides and faults; the 100-year typhoon wind where people live; and RIDI 2025, marked illustrative. Switch on one at a time. |
+| Access gaps | Populated H3 cells beyond each of the three distances, shaded by distance, with the people in each cell |
+| Natural hazards | River and coastal flood depth, landslide susceptibility and typhoon wind zones by class, and the active faults |
+| Infrastructure | The fourteen OpenStreetMap layers, with roads, transmission lines and hospitals on |
+
+The project also carries bar charts by region (the Dashboard panel), bookmarks for the three island groups and every region, and a print layout: A4 landscape with legend, scale bar, north arrow, attribution, a footer on the data's limits and a table of the regions sorted by hospital access. Switch on **Atlas** in Print Layout for one page per region. Rebuild the project and its layers with `node scripts/build-geolibre.mjs` after the other build scripts; set `SITE_URL` to serve the layers from another address.
 
 OpenStreetMap is mapped by volunteers. It is not an official inventory, and coverage differs by region, so a low count can mean unmapped as well as absent.
 
@@ -163,10 +172,13 @@ src/
   lib/projects.ts      proposed projects, their impact, and the pipeline
   lib/outlook.ts       population, facility needs, index trend and access by opening year
 public/infra/          one GeoJSON file per infrastructure layer, the population grid, the search index and the GeoLibre project (generated)
+public/geolibre/       the regional analysis, access gaps and hazard zones as GeoJSON for GeoLibre (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
 scripts/build-search.mjs  rebuilds the search index from the layers
 scripts/build-population.mjs  rebuilds the population grid
+scripts/build-hazards.mjs  rebuilds the hazard maps and exposure counts
+scripts/build-geolibre.mjs  rebuilds the GeoLibre project and its analysis layers
 ```
 
 ### Using real data

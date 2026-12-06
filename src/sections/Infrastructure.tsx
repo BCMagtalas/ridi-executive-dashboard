@@ -359,7 +359,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             href={GEOLIBRE_URL}
             target="_blank"
             rel="noreferrer"
-            title="Open these layers in GeoLibre, a free browser GIS, to filter, measure and analyse them"
+            title="Open the regional analysis, access gaps, hazards and infrastructure in GeoLibre, a free browser GIS, to query, chart and print a report"
             className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] text-ink-2 shadow-card transition-colors duration-150 hover:bg-raised hover:text-ink"
           >
             Open in GeoLibre <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
