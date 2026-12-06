@@ -7291,7 +7291,7 @@
    "aggregation": "sum",
    "valueField": "hosp_gap_pct",
    "title": "People beyond 10 km of a hospital, %",
-   "color": "#b0761f"
+   "color": "#1d5bc6"
   },
   {
    "id": "w-school",
@@ -7301,7 +7301,7 @@
    "aggregation": "sum",
    "valueField": "school_gap_pct",
    "title": "People beyond 3 km of a school, %",
-   "color": "#b38a2e"
+   "color": "#1d5bc6"
   },
   {
    "id": "w-hosp30",
@@ -7311,7 +7311,7 @@
    "aggregation": "sum",
    "valueField": "hosp_30min_pct",
    "title": "People more than 30 min from a hospital by road, %",
-   "color": "#8a5a14"
+   "color": "#1d5bc6"
   },
   {
    "id": "w-rai",
@@ -7321,7 +7321,7 @@
    "aggregation": "sum",
    "valueField": "rai_pct",
    "title": "Rural Access Index, %",
-   "color": "#23824a"
+   "color": "#1d5bc6"
   },
   {
    "id": "w-bridges",
@@ -7331,7 +7331,7 @@
    "aggregation": "sum",
    "valueField": "bridge_hours_1000",
    "title": "Bridge closures: person-hours per 1,000 people",
-   "color": "#b8361f"
+   "color": "#ce1126"
   },
   {
    "id": "w-mw",
@@ -7341,7 +7341,7 @@
    "aggregation": "sum",
    "valueField": "mw_100k",
    "title": "Installed MW per 100,000 people",
-   "color": "#8e4a8c"
+   "color": "#b8860b"
   },
   {
    "id": "w-river",
@@ -7351,7 +7351,7 @@
    "aggregation": "sum",
    "valueField": "river_pct",
    "title": "People in a 100-year river flood zone, %",
-   "color": "#1f5fa8"
+   "color": "#ce1126"
   },
   {
    "id": "w-slide",
@@ -7361,7 +7361,7 @@
    "aggregation": "sum",
    "valueField": "landslide_pct",
    "title": "People on high landslide susceptibility, %",
-   "color": "#a8501f"
+   "color": "#ce1126"
   },
   {
    "id": "w-wind",
@@ -7371,7 +7371,7 @@
    "aggregation": "sum",
    "valueField": "wind_100yr_kmh",
    "title": "100-year typhoon wind where people live, km/h",
-   "color": "#d0708a"
+   "color": "#ce1126"
   }
  ],
  "dashboardColumns": 2,
