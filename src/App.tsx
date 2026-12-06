@@ -134,9 +134,9 @@ export default function App() {
         {/* Header: context and filters */}
         <div className="no-print z-20 border-b border-line bg-page/85 backdrop-blur-md lg:sticky lg:top-0">
           <div className="mx-auto flex min-h-14 max-w-[1400px] flex-wrap items-center gap-2 px-4 py-2.5 md:px-6">
-            <div className="mr-auto flex min-w-0 items-center gap-2.5 lg:hidden">
+            <div className="flex min-w-0 items-center gap-2.5 sm:mr-auto lg:hidden">
               <Mark />
-              <span className="text-[13.5px] font-[600] text-ink">RIDI</span>
+              <span className="hidden text-[13.5px] font-[600] text-ink sm:inline">RIDI</span>
             </div>
             <span className="mr-auto hidden truncate text-[12.5px] text-muted lg:block">Regional Infrastructure Development Index</span>
             <Select
@@ -144,19 +144,21 @@ export default function App() {
               value={state.view}
               onChange={go}
               options={VIEWS.map((v) => ({ value: v.id, label: v.title }))}
-              className="w-full sm:w-auto lg:hidden"
+              className="flex-1 sm:flex-none lg:hidden"
             />
-            <Select label="Year" value={state.year} onChange={(year) => update({ year })} options={YEARS.map((y) => ({ value: y, label: String(y) }))} />
+            {/* phones: end the first row after view and export */}
+            <div aria-hidden className="h-0 basis-full max-sm:order-1 sm:hidden" />
+            <Select label="Year" value={state.year} onChange={(year) => update({ year })} options={YEARS.map((y) => ({ value: y, label: String(y) }))} className="max-sm:order-2" />
             <Select
               label="Region"
               value={d.selected.code}
               onChange={setRegion}
               options={regionsInSet(state.set).map((r) => ({ value: r.code, label: `${r.code} · ${r.name}` }))}
-              className="max-w-[300px]"
+              className="max-w-[300px] max-sm:order-2 max-sm:max-w-none max-sm:flex-1"
             />
-            <Segmented label="Compare within" value={state.set} onChange={(set) => update({ set })} options={COMPARISON_SETS.map((s) => ({ value: s, label: s }))} />
-            <Button onClick={exportCsv} title="Download the rows behind this view as CSV">
-              <Download size={14} strokeWidth={1.75} aria-hidden /> Export
+            <Segmented fill className="max-sm:order-3" label="Compare within" value={state.set} onChange={(set) => update({ set })} options={COMPARISON_SETS.map((s) => ({ value: s, label: s }))} />
+            <Button onClick={exportCsv} title="Download the rows behind this view as CSV" aria-label="Export CSV" className="max-sm:w-8 max-sm:px-0">
+              <Download size={14} strokeWidth={1.75} aria-hidden /> <span className="max-sm:hidden">Export</span>
             </Button>
           </div>
         </div>

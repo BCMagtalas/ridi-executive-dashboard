@@ -170,14 +170,19 @@ export function Segmented<T extends string>({
   onChange,
   options,
   label,
+  fill,
+  className,
 }: {
   value: T
   onChange: (v: T) => void
   options: { value: T; label: string }[]
   label: string
+  /** Stretch to the full row on phones, segments shared equally */
+  fill?: boolean
+  className?: string
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex h-8 shrink-0 rounded-lg bg-raised p-[3px] shadow-[inset_0_0_0_1px_var(--color-line)]">
+    <div role="radiogroup" aria-label={label} className={cx('inline-flex h-8 shrink-0 rounded-lg', fill && 'max-sm:w-full', 'bg-raised p-[3px] shadow-[inset_0_0_0_1px_var(--color-line)]', className)}>
       {options.map((o) => {
         const active = o.value === value
         return (
@@ -189,6 +194,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cx(
               'rounded-md px-2.5 text-[12.5px] whitespace-nowrap transition-[color,background-color,box-shadow] duration-150',
+              fill && 'max-sm:flex-1',
               active ? 'bg-card font-[500] text-ink shadow-card' : 'text-ink-2 hover:text-ink',
             )}
           >
