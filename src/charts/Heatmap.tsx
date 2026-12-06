@@ -10,10 +10,10 @@ export type Sort = { key: SortKey; dir: 'asc' | 'desc' }
 
 /** Four ordered classes of one hue; text on each class is white or near-black by luminance */
 const BANDS = [
-  { min: 0.75, label: '0.75–1.00', fill: '#1d4f80', text: '#fbf7ee' },
+  { min: 0.75, label: '0.75–1.00', fill: '#1d4f80', text: '#ffffff' },
   { min: 0.6, label: '0.60–0.74', fill: '#7f9fbd', text: '#10233a' },
   { min: 0.45, label: '0.45–0.59', fill: '#c3d1dc', text: '#1b2433' },
-  { min: -1, label: 'Under 0.45', fill: '#ede5d4', text: '#3d3730' },
+  { min: -1, label: 'Under 0.45', fill: '#eff1f4', text: '#3b3f46' },
 ]
 const band = (v: number) => BANDS.find((b) => v >= b.min)!
 

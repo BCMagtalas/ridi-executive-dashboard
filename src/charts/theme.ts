@@ -6,25 +6,25 @@
 
 export const FONT = "'Geist Variable', Geist, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
-export const INK = '#221f1b'
-export const INK_2 = '#5a5146'
-export const MUTED = '#746959'
-export const GRID = '#e9e0cd'
-export const AXIS = '#c9bca4'
-export const SURFACE = '#fbf7ee'
+export const INK = '#15171b'
+export const INK_2 = '#4b5059'
+export const MUTED = '#6b717b'
+export const GRID = '#eceef2'
+export const AXIS = '#c8cdd4'
+export const SURFACE = '#ffffff'
 
-/** Series colours, validated for colour-vision deficiency on the paper surface (#fbf7ee) */
+/** Series colours, validated for colour-vision deficiency on white */
 export const C = {
   econ: '#1f63a3',
   social: '#b0761f',
   selected: '#1f63a3',
   peerA: '#b0761f',
   peerB: '#8a4a88',
-  other: '#c9bfae',
-  avg: '#5a5146',
-  outside: '#e9e0cd',
+  other: '#c3c8d0',
+  avg: '#4b5059',
+  outside: '#eceef2',
   /** Row or node highlight: the accent-soft wash */
-  highlight: '#e4e9e8',
+  highlight: '#e9eff7',
 }
 
 export const linear =

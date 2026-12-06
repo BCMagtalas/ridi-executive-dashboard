@@ -61,7 +61,7 @@ export function Trajectory({ d, metric, setMetric }: { d: Dashboard; metric: Met
           series={[
             { key: 'selected', label: sel.code, color: C.selected, kind: 'line', values: data.map((p) => p.selected), emphasis: true },
             { key: 'group', label: `${group} average`, color: C.avg, kind: 'dashed', values: data.map((p) => p.group) },
-            { key: 'national', label: 'National average', color: '#a39882', kind: 'dotted', values: data.map((p) => p.national) },
+            { key: 'national', label: 'National average', color: '#a2a8b1', kind: 'dotted', values: data.map((p) => p.national) },
           ]}
         />
       </Figure>

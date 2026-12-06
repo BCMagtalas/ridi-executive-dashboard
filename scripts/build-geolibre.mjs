@@ -340,7 +340,7 @@ const fmtN = (v) => (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US')
 
 const base = { minZoom: 0, maxZoom: 24, strokeWidthUnit: 'pixels', strokeOpacity: 1, strokeDash: [], strokeBlur: 0 }
 const labels = (field) => ({
-  enabled: true, field, expression: '', placement: 'point', lineGap: false, lineGapPadding: 3, lineSpacing: 250, onePerPolygon: true, size: 12, color: '#221f1b',
+  enabled: true, field, expression: '', placement: 'point', lineGap: false, lineGapPadding: 3, lineSpacing: 250, onePerPolygon: true, size: 12, color: '#15171b',
   haloColor: '#ffffff', haloWidth: 1.5, minZoom: 0, maxZoom: 24, allowOverlap: false, anchor: 'center', offsetX: 0, offsetY: 0, rotation: 0, maxWidth: 10, transform: 'none',
   numberFormatEnabled: false, numberDecimals: 0, numberLocale: '', dedupe: 'off', sizeExpression: '', colorExpression: '', opacityExpression: '', visibilityExpression: '', priorityExpression: '',
 })

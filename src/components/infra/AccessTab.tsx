@@ -155,7 +155,7 @@ export function AccessTab({
                     >
                       <span>{r.code}</span>
                       <span className="h-[7px] rounded-r-[3px] bg-raised">
-                        <span className="block h-full rounded-r-[3px]" style={{ width: `${(r.share / maxShare) * 100}%`, background: r.code === sel ? 'var(--color-accent)' : '#a39882' }} />
+                        <span className="block h-full rounded-r-[3px]" style={{ width: `${(r.share / maxShare) * 100}%`, background: r.code === sel ? 'var(--color-accent)' : '#a2a8b1' }} />
                       </span>
                       <span className="num text-right">{pct(r.share)}</span>
                     </button>
