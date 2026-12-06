@@ -17,7 +17,8 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { geoArea, geoBounds, geoContains, geoDistance } from 'd3-geo'
+import { geoDistance } from 'd3-geo'
+import { regions, regionOf } from './regions.mjs'
 
 const pbf = process.argv[2]
 if (!pbf) {
@@ -73,41 +74,6 @@ const LAYERS = [
   { id: 'water_works', group: 'water', geom: 'point', sql: pt(`man_made IN ('water_works','wastewater_plant')`, `name, CASE man_made WHEN 'water_works' THEN 'Water treatment' ELSE 'Wastewater treatment' END AS kind`) },
   { id: 'telecom', group: 'water', geom: 'point', sql: pt(`man_made = 'mast' OR (man_made = 'tower' AND "tower:type" = 'communication')`, 'name, operator') },
 ]
-
-// Regions, for counts and lengths
-// d3 reads polygons on the sphere, where ring order matters: the boundary file winds the
-// RFC 7946 way (counter-clockwise), which d3 takes as everything outside the region
-const rewind = (f) => {
-  if (geoArea(f) <= 2 * Math.PI) return f
-  const rev = (rings) => rings.map((ring) => [...ring].reverse())
-  const g = f.geometry
-  const coordinates = g.type === 'Polygon' ? rev(g.coordinates) : g.coordinates.map(rev)
-  return { ...f, geometry: { ...g, coordinates } }
-}
-const regions = JSON.parse(readFileSync('src/data/regions.geo.json', 'utf8')).features.map(rewind).map((f) => ({
-  code: f.properties.code,
-  feature: f,
-  bounds: geoBounds(f),
-  areaKm2: geoArea(f) * 6371.0088 ** 2,
-}))
-const inBounds = ([x, y], [[x0, y0], [x1, y1]]) => x >= x0 && x <= x1 && y >= y0 && y <= y1
-// Islands sit close to region edges; points just off the simplified coast go to the nearest region
-function regionOf(p) {
-  for (const r of regions) if (inBounds(p, r.bounds) && geoContains(r.feature, p)) return r.code
-  let best = null
-  let bestD = Infinity
-  for (const r of regions) {
-    const [[x0, y0], [x1, y1]] = r.bounds
-    const dx = Math.max(x0 - p[0], 0, p[0] - x1)
-    const dy = Math.max(y0 - p[1], 0, p[1] - y1)
-    const d = dx * dx + dy * dy
-    if (d < bestD) {
-      bestD = d
-      best = r.code
-    }
-  }
-  return bestD < 0.1 * 0.1 ? best : null // about 11 km
-}
 
 // Douglas–Peucker on lon/lat; lengths are measured before simplifying, so totals stay exact
 function simplify(line, tol) {

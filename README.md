@@ -18,7 +18,7 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 | --- | --- |
 | Executive summary | Where the selected region sits (Figure 1) and its sector profile (Figure 2) |
 | Regional map | Choropleth of any index, sector or dimension score, with legend, scale bar and north arrow (Figure 3) |
-| Infrastructure map | Roads, rail, airports, ports, power, health, education, water and telecom from OpenStreetMap, with counts, density and rank for the selected region (Map 1) |
+| Infrastructure planning | Roads, rail, airports, ports, power, health, education, water and telecom from OpenStreetMap over a population grid, with search, facility details and per-person or per-area rank for the selected region (Map 1) |
 | Trajectory | 2020–2025 trend against the island-group and national averages (Figure 4) |
 | Sector diagnostic | Dot plot of each sector or dimension against the average, with optional peer regions (Figure 5) |
 | Ranking | All regions ordered by any metric, against the average (Figure 6) |
@@ -29,7 +29,7 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 
 Filters (year, region, comparison set) and the open view live in the URL, so any view can be shared as a link, for example `?view=map&region=R07&set=visayas`. **Export CSV** downloads the rows behind the current year and comparison set.
 
-### Infrastructure map
+### Infrastructure planning
 
 ![Infrastructure map view: OpenStreetMap roads, rail, ports, hospitals, power and dams around Central Visayas, with the region's counts, density and rank for each layer](docs/infrastructure.png)
 
@@ -42,7 +42,12 @@ The infrastructure map draws 14 layers in four groups on a [MapLibre](https://ma
 | Energy | Power plants, transmission lines, substations |
 | Water and telecom | Dams, water and wastewater treatment, telecom masts and towers |
 
-The side table gives each layer's count (or length in km) for the selected region, its density per 1,000 km² of land, and its rank among the regions in the comparison set. **Export CSV** on this view downloads those figures for every region.
+The side table gives each layer's count (or length in km) for the selected region, per 100,000 people or per 1,000 km² of land, and its rank among the regions in the comparison set. **Export CSV** on this view downloads those figures for every region.
+
+- **Population density** shades the map with the [Kontur Population](https://data.humdata.org/dataset/kontur-population-philippines) grid (2023, H3 hexagons of about 5 km²).
+- **Search** finds any named facility or road among about 64,000 features, or a region by name.
+- **Click a feature** for its attributes and surroundings: people within 2, 5 and 10 km, and the straight-line distance to the nearest hospital, clinic, school, port and airport.
+- **Heatmap** redraws one point layer as a density surface.
 
 **Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
 
@@ -95,9 +100,13 @@ src/
   data/regions.geo.json  region boundaries (generated, see below)
   data/infra-layers.json   infrastructure layer names and colours
   data/infra-summary.json  infrastructure counts per region (generated)
-public/infra/          one GeoJSON file per infrastructure layer, plus the GeoLibre project (generated)
+  data/population-summary.json  population and growth per region (generated)
+  lib/infraData.ts     layer loading, spatial index, population grid
+public/infra/          one GeoJSON file per infrastructure layer, the population grid, the search index and the GeoLibre project (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
+scripts/build-search.mjs  rebuilds the search index from the layers
+scripts/build-population.mjs  rebuilds the population grid
 ```
 
 ### Using real data
@@ -120,7 +129,15 @@ The infrastructure files are built from an OpenStreetMap extract of the Philippi
 OSM_DATE=2026-12-05 node scripts/build-infra.mjs path/to/philippines-latest.osm.pbf
 ```
 
-Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
+Then rebuild the search index with `node scripts/build-search.mjs`. Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
+
+### Population
+
+The population grid comes from [Kontur Population: Philippines](https://data.humdata.org/dataset/kontur-population-philippines) (2023-11-01 release, CC BY 4.0), aggregated from H3 resolution 8 to resolution 7. Regional growth rates come from the 2022 and 2025 ADM1 population statistics in OCHA's [Philippines subnational population dataset](https://data.humdata.org/dataset/cod-ps-phl) (CC BY-IGO). Download the Kontur GeoPackage and the two ADM1 CSV files, then run:
+
+```bash
+node scripts/build-population.mjs path/to/kontur_population_PH_20231101.gpkg path/to/adm1_2022.csv path/to/adm1_2025.csv
+```
 
 ## Credits
 

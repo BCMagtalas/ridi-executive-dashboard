@@ -1,10 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
-import { AttributionControl, Map as MlMap, NavigationControl, ScaleControl, setWorkerUrl, type MapLayerMouseEvent } from 'maplibre-gl'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  AttributionControl,
+  Map as MlMap,
+  NavigationControl,
+  ScaleControl,
+  setWorkerUrl,
+  type GeoJSONSource,
+  type MapLayerMouseEvent,
+  type MapMouseEvent,
+} from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { FeatureCollection } from 'geojson'
-import regionsGeo from '../data/regions.geo.json'
-import { INFRA_LAYERS, infraUrl, type InfraLayer } from '../lib/infra'
+import { POP_CLASSES, PH, REGION_BOUNDS, regions } from '../lib/infraMapStyle'
+import { INFRA_LAYERS, infraTotal, type InfraLayer } from '../lib/infra'
+import { loadLayer, loadPopulation, populationGeoJSON } from '../lib/infraData'
 import { regionByCode } from '../lib/data'
 import { TipLayer } from '../charts/kit'
 import type { Tip } from '../charts/hooks'
@@ -14,66 +24,85 @@ import { ChartTooltipBox } from './ui'
 // The bundler moves MapLibre, so tell it where its worker file ended up
 setWorkerUrl(workerUrl)
 
-const regions = regionsGeo as FeatureCollection
-// Plain longitude/latitude box; d3's spherical bounds misread the RFC 7946 ring order
-const bbox = (c: unknown, b = [Infinity, Infinity, -Infinity, -Infinity]): number[] => {
-  if (Array.isArray(c) && typeof c[0] === 'number') {
-    b[0] = Math.min(b[0], c[0])
-    b[1] = Math.min(b[1], c[1] as number)
-    b[2] = Math.max(b[2], c[0])
-    b[3] = Math.max(b[3], c[1] as number)
-  } else if (Array.isArray(c)) for (const x of c) bbox(x, b)
-  return b
-}
-const BOUNDS = Object.fromEntries(
-  regions.features.map((f) => {
-    const [x0, y0, x1, y1] = bbox((f.geometry as { coordinates: unknown }).coordinates)
-    return [f.properties!.code as string, [[x0, y0], [x1, y1]]]
-  }),
-)
-const PH: [[number, number], [number, number]] = [
-  [116.9, 4.6],
-  [126.6, 21.1],
-]
 const BASEMAP = 'https://tiles.openfreemap.org/styles/positron'
 
 const pointRadius = (size: number) => ['interpolate', ['linear'], ['zoom'], 4, size * 0.55, 8, size, 13, size * 1.9]
 
-function featureTip(layer: InfraLayer, props: Record<string, unknown>) {
-  const rows: { label: string; value: string }[] = []
-  const kind = props.kind ? String(props.kind) : null
-  if (kind) rows.push({ label: 'Type', value: kind.replace(/_/g, ' ') })
-  if (props.ref) rows.push({ label: 'Ref', value: String(props.ref) })
-  if (props.voltage) rows.push({ label: 'Voltage', value: `${Math.round(Number(String(props.voltage).split(';')[0]) / 1000)} kV` })
-  if (props.output) rows.push({ label: 'Output', value: String(props.output) })
-  if (props.operator) rows.push({ label: 'Operator', value: String(props.operator) })
-  const r = props.r ? regionByCode[String(props.r)] : null
-  if (r) rows.push({ label: 'Region', value: r.code })
-  return <ChartTooltipBox title={props.name ? String(props.name) : <span className="font-normal text-muted">No name in OpenStreetMap</span>} rows={[{ label: 'Layer', value: layer.name }, ...rows]} />
+export interface Pick {
+  layer: InfraLayer
+  props: Record<string, unknown>
+  lon: number
+  lat: number
 }
 
-/** OpenStreetMap infrastructure on a MapLibre basemap; the selected region is outlined */
+/** Extra GeoJSON drawn on the map by the planning tools */
+export interface Overlay {
+  id: string
+  data: FeatureCollection
+  type: 'fill' | 'line' | 'circle' | 'symbol'
+  paint?: Record<string, unknown>
+  layout?: Record<string, unknown>
+  /** under: below the infrastructure layers (area shading); over: above everything */
+  place?: 'under' | 'over'
+}
+
+function hoverTip(layer: InfraLayer, props: Record<string, unknown>) {
+  const r = props.r ? regionByCode[String(props.r)] : null
+  return (
+    <ChartTooltipBox
+      title={props.name ? String(props.name) : <span className="font-normal text-muted">No name in OpenStreetMap</span>}
+      rows={[{ label: layer.name, value: r ? r.code : '' }]}
+    />
+  )
+}
+
+/** OpenStreetMap infrastructure and the population grid on a MapLibre basemap */
 export function InfraMap({
   visible,
+  population,
+  heat,
   selected,
   inSet,
   onSelect,
+  onPick,
+  picked,
+  focus,
+  overlays = [],
+  clickMode,
+  onMapClick,
+  children,
 }: {
   visible: Record<string, boolean>
+  population: boolean
+  /** Point layer drawn as a heatmap instead of dots */
+  heat: string | null
   selected: string
   inSet: string[]
   onSelect: (code: string) => void
+  onPick: (p: Pick | null) => void
+  picked: Pick | null
+  focus: { lon: number; lat: number; zoom: number; key: number } | null
+  overlays?: Overlay[]
+  /** When set, clicks go to onMapClick instead of picking features */
+  clickMode?: boolean
+  onMapClick?: (lon: number, lat: number) => void
+  children?: ReactNode
 }) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MlMap | null>(null)
   const [ready, setReady] = useState(false)
-  const [loading, setLoading] = useState(0)
+  const [loading, setLoading] = useState<string[]>([])
   const [tip, setTip] = useState<Tip | null>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
-  const onSelectRef = useRef(onSelect)
+  // Loading notes are set from promise callbacks, never synchronously inside an effect
+  const track = useCallback((id: string, p: Promise<unknown>) => {
+    queueMicrotask(() => setLoading((l) => [...l, id]))
+    p.finally(() => setLoading((l) => l.filter((x) => x !== id)))
+  }, [])
+  const handlers = useRef({ onSelect, onPick, onMapClick, clickMode })
   useEffect(() => {
-    onSelectRef.current = onSelect
-  }, [onSelect])
+    handlers.current = { onSelect, onPick, onMapClick, clickMode }
+  }, [onSelect, onPick, onMapClick, clickMode])
 
   useEffect(() => {
     const el = box.current!
@@ -85,7 +114,7 @@ export function InfraMap({
       attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
-      maxZoom: 16,
+      maxZoom: 17,
       minZoom: 4,
       // Keeps the canvas readable for the PNG export
       canvasContextAttributes: { preserveDrawingBuffer: true },
@@ -101,20 +130,56 @@ export function InfraMap({
       for (const l of map.getStyle().layers ?? []) {
         if (l.type === 'symbol' && /poi|housenumber|road/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none')
       }
+      const empty: FeatureCollection = { type: 'FeatureCollection', features: [] }
+      map.addSource('population', { type: 'geojson', data: empty })
+      map.addLayer({
+        id: 'population',
+        type: 'fill',
+        source: 'population',
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-color': ['step', ['get', 'd'], ...POP_CLASSES.flatMap((c, i) => (i === 0 ? [c.color] : [c.min, c.color]))] as never,
+          'fill-opacity': 0.72,
+        },
+      })
+      // Anchors that keep layer order stable as layers load: under < infra < veil < over
+      map.addLayer({ id: 'anchor-infra', type: 'background', paint: { 'background-opacity': 0 } })
       map.addSource('regions', { type: 'geojson', data: regions })
       map.addLayer({ id: 'region-fill', type: 'fill', source: 'regions', paint: { 'fill-color': '#000', 'fill-opacity': 0 } })
       map.addLayer({ id: 'region-out', type: 'fill', source: 'regions', paint: { 'fill-color': '#f7f7f8', 'fill-opacity': 0.78 }, filter: ['==', 'code', ''] })
       map.addLayer({ id: 'region-line', type: 'line', source: 'regions', paint: { 'line-color': '#9a9aa2', 'line-width': 0.6 } })
       map.addLayer({ id: 'region-sel', type: 'line', source: 'regions', paint: { 'line-color': INK, 'line-width': 1.75 }, filter: ['==', 'code', ''] })
-      map.on('click', 'region-fill', (e) => {
-        // A click on a feature belongs to the feature, not the region below it
-        const hit = map.queryRenderedFeatures(e.point, { layers: INFRA_LAYERS.filter((l) => map.getLayer(l.id)).map((l) => l.id) })
-        const code = e.features?.[0]?.properties?.code
-        if (!hit.length && code) onSelectRef.current(code)
+      map.addSource('picked', { type: 'geojson', data: empty })
+      map.addLayer({
+        id: 'picked',
+        type: 'circle',
+        source: 'picked',
+        paint: { 'circle-radius': 9, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': INK, 'circle-stroke-width': 2 },
       })
-      map.on('sourcedataloading', () => setLoading((n) => n + 1))
-      // On narrow maps the credits fold into the (i) button; the figure source repeats them
-      if (el.clientWidth < 520) el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
+
+      map.on('click', (e: MapMouseEvent) => {
+        const h = handlers.current
+        if (h.clickMode) {
+          h.onMapClick?.(e.lngLat.lng, e.lngLat.lat)
+          return
+        }
+        const ids = INFRA_LAYERS.filter((l) => map.getLayer(l.id)).map((l) => l.id)
+        const box: [[number, number], [number, number]] = [
+          [e.point.x - 4, e.point.y - 4],
+          [e.point.x + 4, e.point.y + 4],
+        ]
+        const hit = map.queryRenderedFeatures(box, { layers: ids })[0]
+        if (hit) {
+          const layer = INFRA_LAYERS.find((l) => l.id === hit.layer.id)!
+          const c = hit.geometry.type === 'Point' ? (hit.geometry.coordinates as number[]) : [e.lngLat.lng, e.lngLat.lat]
+          h.onPick({ layer, props: hit.properties ?? {}, lon: c[0], lat: c[1] })
+          return
+        }
+        h.onPick(null)
+        const region = map.queryRenderedFeatures(e.point, { layers: ['region-fill'] })[0]
+        const code = region?.properties?.code
+        if (code) h.onSelect(code)
+      })
       setReady(true)
     })
 
@@ -136,26 +201,40 @@ export function InfraMap({
     if (!map || !ready) return
     for (const L of INFRA_LAYERS) {
       const on = !!visible[L.id]
-      if (!map.getSource(L.id)) {
-        if (!on) continue
-        map.addSource(L.id, { type: 'geojson', data: infraUrl(L.id) })
-        if (L.geom === 'line') {
-          map.addLayer(
-            {
-              id: L.id,
-              type: 'line',
-              source: L.id,
-              layout: { 'line-cap': 'round', 'line-join': 'round' },
-              paint: {
-                'line-color': L.color,
-                'line-width': ['interpolate', ['linear'], ['zoom'], 5, L.width ?? 1, 12, (L.width ?? 1) * 2.4],
-                ...(L.dash ? { 'line-dasharray': [2, 1.5] } : {}),
-              },
+      if (map.getSource(L.id)) {
+        const show = on && heat !== L.id
+        map.setLayoutProperty(L.id, 'visibility', show ? 'visible' : 'none')
+        if (map.getLayer(`${L.id}-heat`)) map.setLayoutProperty(`${L.id}-heat`, 'visibility', on && heat === L.id ? 'visible' : 'none')
+        continue
+      }
+      if (!on) continue
+      map.addSource(L.id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } })
+      if (L.geom === 'line') {
+        const w = L.width ?? 1
+        // Road class and line voltage set the stroke weight
+        const weight =
+          L.id === 'roads'
+            ? ['match', ['get', 'kind'], 'motorway', 2.2, 'trunk', 1.5, 1]
+            : L.id === 'power_lines'
+              ? ['step', ['to-number', ['get', 'voltage'], 0], 1, 100000, 1.5, 300000, 2.2]
+              : 1
+        map.addLayer(
+          {
+            id: L.id,
+            type: 'line',
+            source: L.id,
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': L.color,
+              'line-width': ['interpolate', ['linear'], ['zoom'], 5, ['*', w, weight], 12, ['*', w * 2.4, weight]] as never,
+              ...(L.dash ? { 'line-dasharray': [2, 1.5] } : {}),
             },
-            'region-sel',
-          )
-        } else {
-          map.addLayer({
+          },
+          'anchor-infra',
+        )
+      } else {
+        map.addLayer(
+          {
             id: L.id,
             type: 'circle',
             source: L.id,
@@ -165,48 +244,137 @@ export function InfraMap({
               'circle-stroke-color': '#ffffff',
               'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0.4, 10, 1] as never,
             },
-          })
-        }
-        const show = (e: MapLayerMouseEvent) => {
-          map.getCanvas().style.cursor = 'pointer'
-          const f = e.features?.[0]
-          if (f) setTip({ x: e.point.x, y: e.point.y, content: featureTip(L, f.properties ?? {}) })
-        }
-        map.on('mousemove', L.id, show)
-        map.on('mouseleave', L.id, () => {
-          map.getCanvas().style.cursor = ''
-          setTip(null)
-        })
+          },
+          'region-fill',
+        )
+        map.addLayer(
+          {
+            id: `${L.id}-heat`,
+            type: 'heatmap',
+            source: L.id,
+            layout: { visibility: 'none' },
+            paint: {
+              // Dense layers (50,000 schools) would saturate into one blanket: weight each point down by the layer's size
+              'heatmap-weight': Math.min(1, (250 / Math.max(1, infraTotal(L.id))) ** 0.3),
+              'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 4, 5, 9, 14, 13, 26] as never,
+              'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 4, 0.9, 12, 2.5] as never,
+              'heatmap-opacity': 0.85,
+              'heatmap-color': [
+                'interpolate',
+                ['linear'],
+                ['heatmap-density'],
+                0,
+                'rgba(255,255,255,0)',
+                0.15,
+                `${L.color}33`,
+                0.5,
+                `${L.color}99`,
+                1,
+                L.color,
+              ] as never,
+            },
+          },
+          'anchor-infra',
+        )
       }
-      map.setLayoutProperty(L.id, 'visibility', on ? 'visible' : 'none')
+      const show = (e: MapLayerMouseEvent) => {
+        if (handlers.current.clickMode) return
+        map.getCanvas().style.cursor = 'pointer'
+        const f = e.features?.[0]
+        if (f) setTip({ x: e.point.x, y: e.point.y, content: hoverTip(L, f.properties ?? {}) })
+      }
+      map.on('mousemove', L.id, show)
+      map.on('mouseleave', L.id, () => {
+        map.getCanvas().style.cursor = handlers.current.clickMode ? 'crosshair' : ''
+        setTip(null)
+      })
+      track(
+        L.id,
+        loadLayer(L.id).then((fc) => (map.getSource(L.id) as GeoJSONSource | undefined)?.setData(fc)),
+      )
+      map.setLayoutProperty(L.id, 'visibility', heat === L.id ? 'none' : 'visible')
+      if (map.getLayer(`${L.id}-heat`)) map.setLayoutProperty(`${L.id}-heat`, 'visibility', heat === L.id ? 'visible' : 'none')
     }
-    // Points always draw above lines; larger facilities above smaller ones
-    for (const L of [...INFRA_LAYERS].filter((l) => l.geom === 'point' && map.getLayer(l.id)).sort((a, b) => (a.size ?? 0) - (b.size ?? 0))) map.moveLayer(L.id)
-    // Regions outside the comparison set are veiled above the layers; the outlines stay on top
-    map.moveLayer('region-out')
-    map.moveLayer('region-line')
-    map.moveLayer('region-sel')
-  }, [visible, ready])
+    // Points draw above lines; larger facilities above smaller ones
+    for (const L of [...INFRA_LAYERS].filter((l) => l.geom === 'point' && map.getLayer(l.id)).sort((a, b) => (a.size ?? 0) - (b.size ?? 0)))
+      map.moveLayer(L.id, 'region-out')
+  }, [visible, heat, ready, track])
 
-  // Outline the selected region, grey out regions outside the comparison set, and frame the region
+  // Population grid, loaded the first time it is shown
+  const popLoaded = useRef(false)
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    map.setLayoutProperty('population', 'visibility', population ? 'visible' : 'none')
+    const src = map.getSource('population') as GeoJSONSource
+    if (population && !popLoaded.current) {
+      popLoaded.current = true
+      track(
+        'population',
+        loadPopulation()
+          .then(populationGeoJSON)
+          .then((fc) => src.setData(fc)),
+      )
+    }
+  }, [population, ready, track])
+
+  // Overlays from the planning tools
+  const shown = useRef(new Set<string>())
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const want = new Set(overlays.map((o) => `ov-${o.id}`))
+    for (const id of shown.current)
+      if (!want.has(id)) {
+        if (map.getLayer(id)) map.removeLayer(id)
+        if (map.getSource(id)) map.removeSource(id)
+        shown.current.delete(id)
+      }
+    for (const o of overlays) {
+      const id = `ov-${o.id}`
+      const src = map.getSource(id) as GeoJSONSource | undefined
+      if (src) src.setData(o.data)
+      else {
+        map.addSource(id, { type: 'geojson', data: o.data })
+        map.addLayer(
+          { id, type: o.type, source: id, paint: (o.paint ?? {}) as never, layout: (o.layout ?? {}) as never } as never,
+          o.place === 'under' ? 'anchor-infra' : 'picked',
+        )
+        shown.current.add(id)
+      }
+      if (o.paint) for (const [k, v] of Object.entries(o.paint)) map.setPaintProperty(id, k as never, v as never)
+    }
+  }, [overlays, ready])
+
+  // Outline the selected region, veil regions outside the comparison set, and frame the region
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
     map.setFilter('region-sel', ['==', ['get', 'code'], selected])
     map.setFilter('region-out', ['!', ['in', ['get', 'code'], ['literal', inSet]]])
-    const b = BOUNDS[selected]
-    if (b) map.fitBounds(b as [[number, number], [number, number]], { padding: 36, duration: 600, maxZoom: 10 })
+    const b = REGION_BOUNDS[selected]
+    if (b) map.fitBounds(b, { padding: 36, duration: 600, maxZoom: 10 })
   }, [selected, inSet, ready])
 
   useEffect(() => {
-    if (!ready) return
-    const map = mapRef.current!
-    const done = () => map.areTilesLoaded() && setLoading(0)
-    map.on('idle', done)
-    return () => {
-      map.off('idle', done)
-    }
-  }, [ready])
+    const map = mapRef.current
+    if (!map || !ready) return
+    ;(map.getSource('picked') as GeoJSONSource).setData({
+      type: 'FeatureCollection',
+      features: picked ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [picked.lon, picked.lat] } }] : [],
+    })
+  }, [picked, ready])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready || !focus) return
+    map.flyTo({ center: [focus.lon, focus.lat], zoom: focus.zoom, duration: 900 })
+  }, [focus, ready])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (map) map.getCanvas().style.cursor = clickMode ? 'crosshair' : ''
+  }, [clickMode])
 
   const reset = () => mapRef.current?.fitBounds(PH, { padding: 12, duration: 500 })
 
@@ -221,11 +389,12 @@ export function InfraMap({
       >
         Whole country
       </button>
-      {loading > 0 && (
-        <div data-export-ignore className="absolute top-2.5 left-2.5 z-10 rounded-md bg-card/90 px-2 py-1 text-[11.5px] text-ink-2 shadow-card">
-          Loading layers…
+      {loading.length > 0 && (
+        <div data-export-ignore className="absolute right-[10px] bottom-9 z-10 rounded-md bg-card/90 px-2 py-1 text-[11.5px] text-ink-2 shadow-card">
+          Loading {loading.length === 1 ? (INFRA_LAYERS.find((l) => l.id === loading[0])?.short ?? loading[0]) : `${loading.length} layers`}…
         </div>
       )}
+      {children}
       <TipLayer tip={tip} width={size.w} height={size.h} />
     </div>
   )

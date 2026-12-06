@@ -1,3 +1,4 @@
+import popSummary from '../data/population-summary.json'
 import defs from '../data/infra-layers.json'
 import summary from '../data/infra-summary.json'
 
@@ -53,3 +54,18 @@ export const densityFmt = (v: number) => (v >= 100 ? Math.round(v).toString() : 
 /** Human date of the extract, e.g. "5 December 2026" */
 export const extractLabel = () =>
   new Date(`${INFRA_EXTRACT}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+
+
+export const POP_YEAR = popSummary.year
+export const POP_SOURCE = popSummary.source
+export const POP_CELL_KM2 = popSummary.cellKm2
+export const NATIONAL_POP = popSummary.national
+export const NATIONAL_GROWTH = popSummary.nationalGrowth
+export const regionPop = (code: string) => (popSummary.regions as Record<string, { pop: number; growth: number }>)[code]?.pop ?? 0
+export const regionGrowth = (code: string) => (popSummary.regions as Record<string, { pop: number; growth: number }>)[code]?.growth ?? 0
+
+/** Count or length per 100,000 people */
+export const perCapita = (code: string, id: string) => {
+  const p = regionPop(code)
+  return p ? ((infraRegion(code)?.[id] ?? 0) / p) * 1e5 : 0
+}

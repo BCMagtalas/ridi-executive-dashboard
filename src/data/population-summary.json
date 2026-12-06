@@ -1,0 +1,81 @@
+{
+ "source": "Kontur Population, 1 November 2023 (CC BY 4.0); growth from OCHA subnational estimates 2022–2025 (CC BY-IGO)",
+ "year": 2023,
+ "cellKm2": 5.16,
+ "national": 117312627,
+ "nationalGrowth": 0.0112,
+ "regions": {
+  "R01": {
+   "pop": 6117188,
+   "growth": 0.0065
+  },
+  "R02": {
+   "pop": 4432617,
+   "growth": 0.0079
+  },
+  "R03": {
+   "pop": 13836822,
+   "growth": 0.0138
+  },
+  "R04A": {
+   "pop": 16647123,
+   "growth": 0.0162
+  },
+  "R05": {
+   "pop": 7412065,
+   "growth": 0.0079
+  },
+  "R06": {
+   "pop": 5730992,
+   "growth": 0.007
+  },
+  "R07": {
+   "pop": 6737102,
+   "growth": 0.0099
+  },
+  "R08": {
+   "pop": 5069645,
+   "growth": 0.0125
+  },
+  "R09": {
+   "pop": 5402073,
+   "growth": 0.0058
+  },
+  "R10": {
+   "pop": 5047913,
+   "growth": 0.0093
+  },
+  "R11": {
+   "pop": 6381788,
+   "growth": 0.0144
+  },
+  "R12": {
+   "pop": 5172089,
+   "growth": 0.0109
+  },
+  "NCR": {
+   "pop": 12798993,
+   "growth": 0.0094
+  },
+  "CAR": {
+   "pop": 1987310,
+   "growth": 0.0067
+  },
+  "R13": {
+   "pop": 3147921,
+   "growth": 0.0093
+  },
+  "MIM": {
+   "pop": 3205055,
+   "growth": 0.0097
+  },
+  "NIR": {
+   "pop": 4584645,
+   "growth": 0.0084
+  },
+  "BARMM": {
+   "pop": 3601286,
+   "growth": 0.0207
+  }
+ }
+}
