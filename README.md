@@ -24,7 +24,7 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 | Ranking | All 18 regions ordered by any metric, against the national average (Figure 6) |
 | Economic–social position | EIDI against SIDI, by quadrant (Figure 7) |
 | Sector matrix | All 18 regions and every sector as a sortable heat map (Figure 8) |
-| Island groups | Luzon, Visayas and Mindanao means, with each region shown (Figure 9) |
+| Island groups | Luzon, Visayas and Mindanao means, with all 18 regions as dots and in a table under their group, against the group mean (Figure 9) |
 | Index framework | Tree diagram of how the index is built, down to indicator level (Figure 10) |
 
 Filters (year, region, comparison set) and the open view live in the URL, so any view can be shared as a link, for example `?view=map&region=R07&set=visayas`. **Export CSV** downloads the rows behind the current year and comparison set. Ranking and the sector matrix always show all 18 regions, ranked nationally: with an island group chosen, its regions stay in full colour and the rest are drawn faintly, and selecting one of those switches the comparison back to National. Their CSV export also covers all 18 regions, with a column marking the island group's.

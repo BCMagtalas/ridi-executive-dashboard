@@ -231,7 +231,7 @@ export default function App() {
             {state.view === 'ranking' && <Ranking d={d} metric={metrics.ranking} setMetric={setMetric('ranking')} setRegion={setRegion} />}
             {state.view === 'positioning' && <Positioning d={d} setRegion={setRegion} />}
             {state.view === 'sectors' && <SectorMatrix d={d} setRegion={setRegion} />}
-            {state.view === 'island' && <IslandGroups d={d} />}
+            {state.view === 'island' && <IslandGroups d={d} setRegion={setRegion} />}
             {state.view === 'framework' && <Framework d={d} />}
           </div>
 
