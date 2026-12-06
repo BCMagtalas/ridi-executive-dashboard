@@ -16,6 +16,7 @@
     "build:geo": "node scripts/build-geo.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "d3-geo": "^3.1.2",

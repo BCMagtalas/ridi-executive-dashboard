@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import type { Dashboard } from '../lib/state'
 import { InfraMap, type Overlay, type Pick } from '../components/InfraMap'
@@ -9,6 +9,9 @@ import { AccessTab } from '../components/infra/AccessTab'
 import { ProjectsTab } from '../components/infra/ProjectsTab'
 import { OutlookTab } from '../components/infra/OutlookTab'
 import { CompareTab } from '../components/infra/CompareTab'
+import { EMPTY_CHAT, type Chat } from '../lib/chat'
+// The assistant brings the Anthropic SDK; load it only when its tab opens
+const AssistantTab = lazy(() => import('../components/infra/AssistantTab').then((m) => ({ default: m.AssistantTab })))
 import { PROJECT_KINDS, circle, loadPipeline, newId, pipelineServed, projectFeature, projectImpact, projectKind, savePipeline, type Impact, type Project } from '../lib/projects'
 import { Figure } from '../components/Figure'
 import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
@@ -21,13 +24,14 @@ import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../l
 import type { FeatureCollection } from 'geojson'
 
 const nf = new Intl.NumberFormat('en-US')
-type Tab = 'layers' | 'access' | 'projects' | 'outlook' | 'compare'
+type Tab = 'layers' | 'access' | 'projects' | 'outlook' | 'compare' | 'ask'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'layers', label: 'Layers' },
   { id: 'access', label: 'Access' },
   { id: 'projects', label: 'Projects' },
   { id: 'outlook', label: 'Outlook' },
   { id: 'compare', label: 'Compare' },
+  { id: 'ask', label: 'Ask' },
 ]
 const INK = '#121214'
 const ACCENT = '#1c4f8f'
@@ -52,6 +56,7 @@ function AccessLegend({ threshold }: { threshold: number }) {
 
 export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: string) => void }) {
   const [tab, setTab] = useState<Tab>('layers')
+  const [chat, setChat] = useState<Chat>(EMPTY_CHAT)
   const [visible, setVisible] = useState<Record<string, boolean>>(() => Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, l.on])))
   const [population, setPopulation] = useState(false)
   const [heat, setHeat] = useState<string | null>(null)
@@ -399,6 +404,19 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           />
         )}
         {tab === 'compare' && <CompareTab d={d} others={others} setOthers={setOthers} />}
+        {tab === 'ask' && (
+          <Suspense fallback={<p className="text-[12px] text-muted">Loading…</p>}>
+            <AssistantTab
+              d={d}
+              chat={chat}
+              setChat={setChat}
+              pipeline={pipeline}
+              impacts={pipeImpacts?.key === pipeKey ? pipeImpacts.impacts : EMPTY_IMPACTS}
+              setRegion={setRegion}
+              fly={fly}
+            />
+          </Suspense>
+        )}
         {tab === 'outlook' && (
           <OutlookTab
             d={d}

@@ -1,0 +1,377 @@
+import Anthropic from '@anthropic-ai/sdk'
+import { INDEXES, PANEL, REGIONS, YEARS, mean, regionByCode, seriesFor, type IndexKey } from './data'
+import { ACCESS_TARGETS, accessTarget, computeAccess, equity, gaps, suggestSites, summarise } from './access'
+import { INFRA_LAYERS, NATIONAL_POP, infraArea, infraRegion, infraTotal, perCapita, regionGrowth, regionPop } from './infra'
+import { facilitiesNeeded, popAt, trend } from './outlook'
+import { lengthKm, projectKind, type Impact, type Project } from './projects'
+
+/*
+ * The planning assistant: Claude, called straight from the browser with the
+ * user's own API key, answering from tools that read the same figures the
+ * dashboard computes. Nothing passes through a server of ours.
+ */
+
+const KEY = 'ridi-anthropic-key'
+export const loadKey = () => {
+  try {
+    return localStorage.getItem(KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+export const saveKey = (k: string) => {
+  try {
+    if (k) localStorage.setItem(KEY, k)
+    else localStorage.removeItem(KEY)
+  } catch {
+    /* storage blocked: the key lasts for this visit only */
+  }
+}
+
+export const MODELS = [
+  { id: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+  { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
+  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' },
+] as const
+export type ModelId = (typeof MODELS)[number]['id']
+
+/** What the tools can read and do in the dashboard */
+export interface AssistantContext {
+  year: number
+  set: string
+  selected: string
+  setCodes: string[]
+  pipeline: Project[]
+  impacts: Map<string, Impact | null>
+  selectRegion: (code: string) => void
+  flyTo: (lon: number, lat: number, zoom: number) => void
+}
+
+const SYSTEM = `You are the planning assistant inside the RIDI dashboard, a tool for infrastructure planning across the 18 regions of the Philippines. You help planners read the figures, find gaps, weigh options and draft short project briefs.
+
+Answer from the tools, not from memory: call them for every figure you state, and say which figure came from which measure when it matters. Region codes are R01, R02, R03, R04A (CALABARZON), R05 to R13, NCR, CAR, MIM (MIMAROPA), NIR (Negros Island Region) and BARMM.
+
+What the data is, and its limits, which you state when they bear on an answer:
+- Infrastructure is what OpenStreetMap volunteers have mapped (extract of 5 December 2026), not an official inventory; coverage varies by region, so a low count can mean unmapped as well as absent. Facility counts are not capacities (no beds, classrooms or megawatts).
+- Population is the Kontur 2023 grid (H3 cells of about 5 km²); growth is each region's 2022–2025 rate.
+- Distances are straight-line, which understates travel across water and mountains.
+- The RIDI, EIDI and SIDI index scores in this prototype are an illustrative panel, not official statistics; treat trends in them as illustrative.
+- Projections carry a stated assumption (growth rate held, ratio held, straight-line trend); say which.
+
+Write for a busy planner: lead with the answer, then the few numbers that support it. Use short paragraphs and, where it helps, a short bulleted list with "- ". No headings, no tables, no emoji. When you suggest an action, say what would confirm it on the ground. Use select_region or zoom_to when showing a place would help the user follow.`
+
+const str = { type: 'string' as const }
+const regionProp = { type: 'string' as const, description: 'Region code, e.g. R07, NCR, BARMM' }
+const targetProp = { type: 'string' as const, enum: ACCESS_TARGETS.map((t) => t.id), description: 'Kind of facility' }
+
+/** Tool definitions: read-only lookups over the dashboard's figures, plus two map actions */
+const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
+  {
+    name: 'region_profile',
+    description:
+      'Profile of one region: population, growth, land area, index scores and rank for the current year, and for every infrastructure layer the mapped count (or km), the rate per 100,000 people, and the rank among all 18 regions. Use first when asked about a region.',
+    input_schema: { type: 'object', properties: { region: regionProp }, required: ['region'] },
+  },
+  {
+    name: 'rank_regions',
+    description:
+      'All 18 regions ranked on one measure, highest first. Measures: an index (RIDI, EIDI, SIDI) for the current year; a layer id for its rate per 100,000 people (layer ids: ' +
+      INFRA_LAYERS.map((l) => l.id).join(', ') +
+      ').',
+    input_schema: { type: 'object', properties: { measure: { ...str, description: 'RIDI, EIDI, SIDI, or a layer id' } }, required: ['measure'] },
+  },
+  {
+    name: 'access',
+    description:
+      'Straight-line access to a kind of facility: for each region the share and number of people beyond the threshold and the average distance, the national share, and for one region the Gini of distance and the largest underserved clusters (with coordinates). Threshold defaults to the planning default for the facility.',
+    input_schema: {
+      type: 'object',
+      properties: { facility: targetProp, threshold_km: { type: 'number', description: 'Distance threshold in km' }, region: regionProp },
+      required: ['facility'],
+    },
+  },
+  {
+    name: 'suggest_sites',
+    description:
+      'Suggests where k new facilities in a region would bring the most people inside the threshold (greedy maximal coverage over the population grid). Returns each site with coordinates and the people it adds. Candidate points only: land, road access and ownership are not checked.',
+    input_schema: {
+      type: 'object',
+      properties: { facility: targetProp, region: regionProp, k: { type: 'integer', minimum: 1, maximum: 10 }, threshold_km: { type: 'number' } },
+      required: ['facility', 'region'],
+    },
+  },
+  {
+    name: 'outlook',
+    description:
+      "A region's outlook: population in 2030 and 2035 at its recent growth rate, extra hospitals, clinics, schools and universities needed to hold today's ratio or reach the national one, and a straight-line trend of an index to 2030 with a 90% band.",
+    input_schema: { type: 'object', properties: { region: regionProp, index: { type: 'string', enum: [...INDEXES] } }, required: ['region'] },
+  },
+  {
+    name: 'pipeline',
+    description: "The user's project pipeline: each project's name, type, status, opening year, cost (PHP million), region, length for lines, and people newly served. Use for briefs and for questions about planned projects.",
+    input_schema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'select_region',
+    description: 'Selects a region in the dashboard so the map frames it and the panels show it.',
+    input_schema: { type: 'object', properties: { region: regionProp }, required: ['region'] },
+  },
+  {
+    name: 'zoom_to',
+    description: 'Moves the map to a point, for example a gap or a suggested site.',
+    input_schema: {
+      type: 'object',
+      properties: { lon: { type: 'number' }, lat: { type: 'number' }, zoom: { type: 'number', minimum: 5, maximum: 15 } },
+      required: ['lon', 'lat'],
+    },
+  },
+]
+
+/** Inputs stream as they are written; runTool validates each one before use */
+export const TOOLS: Anthropic.Beta.BetaTool[] = TOOL_DEFS.map((t) => ({ ...t, eager_input_streaming: true }))
+
+class InputError extends Error {}
+const r2 = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d
+const asRegion = (v: unknown) => {
+  const code = String(v ?? '').toUpperCase()
+  if (!regionByCode[code]) throw new InputError(`Unknown region "${v}". Use one of ${REGIONS.map((r) => r.code).join(', ')}.`)
+  return code
+}
+const asTarget = (v: unknown) => {
+  if (!ACCESS_TARGETS.some((t) => t.id === v)) throw new InputError(`Unknown facility "${v}". Use one of ${ACCESS_TARGETS.map((t) => t.id).join(', ')}.`)
+  return String(v)
+}
+const asKm = (v: unknown, fallback: number) => {
+  if (v === undefined || v === null) return fallback
+  const n = Number(v)
+  if (!Number.isFinite(n) || n <= 0 || n > 500) throw new InputError('threshold_km must be a number between 0 and 500.')
+  return n
+}
+const rankAmong = (code: string, value: (c: string) => number) => 1 + REGIONS.filter((r) => value(r.code) > value(code)).length
+
+/** Runs one tool call; errors in the input come back as text for the model to correct */
+export async function runTool(name: string, input: Record<string, unknown>, ctx: AssistantContext): Promise<{ content: string; isError?: boolean; note: string }> {
+  try {
+    switch (name) {
+      case 'region_profile': {
+        const code = asRegion(input.region)
+        const row = PANEL.find((r) => r.code === code && r.year === ctx.year)!
+        const yr = PANEL.filter((r) => r.year === ctx.year)
+        return {
+          note: `Read the ${code} profile`,
+          content: JSON.stringify({
+            region: `${code} · ${regionByCode[code].name}`,
+            population_2023: Math.round(regionPop(code)),
+            growth_per_year: r2(regionGrowth(code), 4),
+            land_km2: Math.round(infraArea(code)),
+            index_year: ctx.year,
+            index: Object.fromEntries(INDEXES.map((k) => [k, { score: r2(row[k], 3), rank_of_18: 1 + yr.filter((r) => r[k] > row[k]).length, national_mean: r2(mean(yr.map((r) => r[k])), 3) }])),
+            infrastructure: INFRA_LAYERS.map((l) => ({
+              layer: l.id,
+              name: l.name,
+              mapped: r2(infraRegion(code)?.[l.id] ?? 0, 1),
+              unit: l.geom === 'line' ? 'km' : 'count',
+              per_100k_people: r2(perCapita(code, l.id)),
+              national_per_100k: r2((infraTotal(l.id) / NATIONAL_POP) * 1e5),
+              rank_of_18: perCapita(code, l.id) > 0 ? rankAmong(code, (c) => perCapita(c, l.id)) : null,
+            })),
+          }),
+        }
+      }
+      case 'rank_regions': {
+        const m = String(input.measure ?? '')
+        const yr = PANEL.filter((r) => r.year === ctx.year)
+        let value: (c: string) => number
+        if ((INDEXES as readonly string[]).includes(m.toUpperCase())) value = (c) => yr.find((r) => r.code === c)?.[m.toUpperCase() as IndexKey] ?? 0
+        else if (INFRA_LAYERS.some((l) => l.id === m)) value = (c) => perCapita(c, m)
+        else throw new InputError(`Unknown measure "${m}".`)
+        const rows = REGIONS.map((r) => ({ region: r.code, value: r2(value(r.code), 3) })).sort((a, b) => b.value - a.value)
+        return { note: `Ranked regions on ${m}`, content: JSON.stringify({ measure: m, unit: INFRA_LAYERS.some((l) => l.id === m) ? 'per 100,000 people' : `score, ${ctx.year}`, rows }) }
+      }
+      case 'access': {
+        const t = asTarget(input.facility)
+        const T = asKm(input.threshold_km, accessTarget(t).km)
+        const a = await computeAccess(t)
+        const s = summarise(a, T)
+        const out: Record<string, unknown> = {
+          facility: accessTarget(t).label,
+          threshold_km: T,
+          national: { share_beyond: r2(s.national.share, 4), people_beyond: Math.round(s.national.beyond), mean_km: r2(s.national.mean, 1) },
+          regions: s.regions.sort((x, y) => y.share - x.share).map((r) => ({ region: r.code, share_beyond: r2(r.share, 4), people_beyond: Math.round(r.beyond), mean_km: r2(r.mean, 1) })),
+        }
+        if (input.region) {
+          const code = asRegion(input.region)
+          const e = equity(a, code)
+          out.region_detail = {
+            region: code,
+            gini_of_distance: r2(e.gini, 3),
+            nearest_fifth_mean_km: r2(e.nearFifth, 1),
+            farthest_fifth_mean_km: r2(e.farFifth, 1),
+            largest_gaps: gaps(a, T, code, 5).map((g) => ({ people: Math.round(g.people), mean_km: r2(g.mean, 1), lon: r2(g.lon, 3), lat: r2(g.lat, 3) })),
+          }
+        }
+        return { note: `Measured access to ${accessTarget(t).short} within ${T} km`, content: JSON.stringify(out) }
+      }
+      case 'suggest_sites': {
+        const t = asTarget(input.facility)
+        const code = asRegion(input.region)
+        const T = asKm(input.threshold_km, accessTarget(t).km)
+        const k = Math.max(1, Math.min(10, Math.round(Number(input.k ?? 3)) || 3))
+        const res = suggestSites(await computeAccess(t), T, code, k)
+        const added = res.sites.reduce((s, x) => s + x.people, 0)
+        return {
+          note: `Found ${res.sites.length} candidate ${accessTarget(t).label.toLowerCase()} sites in ${code}`,
+          content: JSON.stringify({
+            facility: accessTarget(t).label,
+            region: code,
+            threshold_km: T,
+            people_beyond_now: Math.round(res.beyond),
+            people_added_by_all_sites: Math.round(added),
+            sites: res.sites.map((g, i) => ({ n: i + 1, lon: r2(g.lon, 4), lat: r2(g.lat, 4), people_added: Math.round(g.people) })),
+          }),
+        }
+      }
+      case 'outlook': {
+        const code = asRegion(input.region)
+        const idx = (INDEXES as readonly string[]).includes(String(input.index)) ? (input.index as IndexKey) : 'RIDI'
+        const tr = trend([...YEARS], seriesFor(code).map((r) => r[idx]), 2030).path.at(-1)!
+        return {
+          note: `Projected ${code} to 2035`,
+          content: JSON.stringify({
+            region: code,
+            assumption: 'population grows at its 2022–2025 rate; facility needs are counts, not capacities',
+            population: { 2023: Math.round(regionPop(code)), 2030: Math.round(popAt(code, 2030)), 2035: Math.round(popAt(code, 2035)) },
+            facilities_needed: ['hospitals', 'health_centres', 'schools', 'universities'].map((id) => ({
+              layer: id,
+              mapped_now: infraRegion(code)?.[id] ?? 0,
+              extra_by_2030_hold_ratio: facilitiesNeeded(code, id, 2030, 'hold').need,
+              extra_by_2035_hold_ratio: facilitiesNeeded(code, id, 2035, 'hold').need,
+              extra_by_2035_national_ratio: facilitiesNeeded(code, id, 2035, 'national').need,
+            })),
+            index_trend_2030: { index: idx, fit: r2(tr.fit, 3), band_90: [r2(tr.lo, 3), r2(tr.hi, 3)], note: 'straight-line trend through 2020–2025, illustrative panel' },
+          }),
+        }
+      }
+      case 'pipeline': {
+        return {
+          note: 'Read the pipeline',
+          content: JSON.stringify({
+            projects: ctx.pipeline.map((p) => {
+              const im = ctx.impacts.get(p.id)
+              return {
+                name: p.name,
+                type: projectKind(p.kind).label,
+                status: p.status,
+                opens: p.year,
+                cost_php_million: p.cost,
+                region: im?.region ?? null,
+                length_km: projectKind(p.kind).geom === 'line' ? r2(lengthKm(p.coords), 1) : undefined,
+                people_newly_served: im ? Math.round(im.servedPeople) : null,
+                threshold_km: im?.threshold,
+                coordinates: p.coords.slice(0, 1),
+              }
+            }),
+          }),
+        }
+      }
+      case 'select_region': {
+        const code = asRegion(input.region)
+        ctx.selectRegion(code)
+        return { note: `Selected ${code}`, content: `Selected ${code}; the map now frames it.` }
+      }
+      case 'zoom_to': {
+        const lon = Number(input.lon)
+        const lat = Number(input.lat)
+        if (!(lon > 114 && lon < 128 && lat > 4 && lat < 22)) throw new InputError('Coordinates must be inside the Philippines (lon 114–128, lat 4–22).')
+        const zoom = Math.max(5, Math.min(15, Number(input.zoom ?? 11) || 11))
+        ctx.flyTo(lon, lat, zoom)
+        return { note: `Moved the map to ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`, content: 'Done.' }
+      }
+      default:
+        return { note: `Unknown tool ${name}`, content: `Unknown tool ${name}`, isError: true }
+    }
+  } catch (e) {
+    if (e instanceof InputError) return { note: 'A lookup was rejected and will be retried', content: e.message, isError: true }
+    throw e
+  }
+}
+
+export type Step = { kind: 'text'; text: string } | { kind: 'tool'; note: string; error?: boolean }
+
+/**
+ * One user turn: stream Claude's reply, run the tools it asks for, and loop until it
+ * answers. onStep reports progress for the UI; the returned history is what to send next time.
+ */
+export async function ask({
+  apiKey,
+  model,
+  history,
+  question,
+  ctx,
+  onStep,
+  signal,
+}: {
+  apiKey: string
+  model: ModelId
+  history: Anthropic.Beta.BetaMessageParam[]
+  question: string
+  ctx: AssistantContext
+  onStep: (steps: Step[]) => void
+  signal: AbortSignal
+}): Promise<{ history: Anthropic.Beta.BetaMessageParam[]; stop: string }> {
+  // The key never leaves this browser except to Anthropic's API
+  const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true })
+  const where = `Dashboard state: selected region ${ctx.selected} (${regionByCode[ctx.selected]?.name}), comparison set ${ctx.set} (${ctx.setCodes.join(', ')}), index year ${ctx.year}.`
+  const messages: Anthropic.Beta.BetaMessageParam[] = [...history, { role: 'user', content: [{ type: 'text', text: where }, { type: 'text', text: question }] }]
+  const steps: Step[] = []
+  const push = (s: Step) => {
+    steps.push(s)
+    onStep([...steps])
+  }
+
+  for (let turn = 0; turn < 10; turn++) {
+    const stream = client.beta.messages.stream(
+      {
+        model,
+        max_tokens: 64000,
+        system: SYSTEM,
+        tools: TOOLS,
+        messages,
+        cache_control: { type: 'ephemeral' },
+        output_config: { effort: 'medium' },
+        // On a policy decline, let the API re-run the turn on a suitable fallback model
+        ...(model === 'claude-haiku-5-5' ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }),
+      },
+      { signal },
+    )
+    let text: Step | null = null
+    stream.on('text', (delta) => {
+      if (!text) {
+        text = { kind: 'text', text: '' }
+        steps.push(text)
+      }
+      ;(text as { text: string }).text += delta
+      onStep([...steps])
+    })
+    const msg = await stream.finalMessage()
+    messages.push({ role: 'assistant', content: msg.content })
+
+    if (msg.stop_reason === 'refusal') return { history: messages, stop: 'refusal' }
+    if (msg.stop_reason === 'pause_turn') continue
+    const calls = msg.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === 'tool_use')
+    if (!calls.length) return { history: messages, stop: msg.stop_reason ?? 'end_turn' }
+    if (msg.stop_reason === 'max_tokens') return { history: messages.slice(0, -1), stop: 'max_tokens' }
+
+    const results: Anthropic.Beta.BetaToolResultBlockParam[] = []
+    for (const c of calls) {
+      const input = c.input && typeof c.input === 'object' ? (c.input as Record<string, unknown>) : {}
+      const r = await runTool(c.name, input, ctx)
+      push({ kind: 'tool', note: r.note, error: r.isError })
+      results.push({ type: 'tool_result', tool_use_id: c.id, content: r.content, ...(r.isError ? { is_error: true } : {}) })
+    }
+    messages.push({ role: 'user', content: results })
+  }
+  return { history: messages, stop: 'turn_limit' }
+}
+
+export { Anthropic }

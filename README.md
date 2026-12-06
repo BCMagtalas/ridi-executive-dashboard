@@ -80,6 +80,12 @@ Facility counts are not capacities: the data has no beds, classrooms or megawatt
 
 The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
 
+The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites, the outlook to 2035, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
+
+- The key is kept in the browser's local storage and sent only to Anthropic's API, which the page calls directly; the site has no server. **Forget key** removes it. Questions, and the figures looked up to answer them, go to Anthropic and are billed to the key's account.
+- The default model is Claude Opus 5.5, with Sonnet 5.5 and Haiku 5.5 to choose from. On Opus and Sonnet, server-side fallback is on: if the model declines a question, the API can answer it with a fallback model.
+- The assistant's answers carry the same limits as the figures it reads (OpenStreetMap coverage, straight-line distance, the illustrative index panel), and it is told to say so where they matter.
+
 **Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
 
 OpenStreetMap is mapped by volunteers. It is not an official inventory, and coverage differs by region, so a low count can mean unmapped as well as absent.
