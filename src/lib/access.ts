@@ -1,0 +1,260 @@
+import type { FeatureCollection } from 'geojson'
+import { loadPoints, loadPopulation, type Population } from './infraData'
+
+/*
+ * Access analysis: straight-line distance from every populated grid cell to the
+ * nearest facility of a kind, and who lives beyond a planning threshold.
+ */
+
+export interface AccessTarget {
+  id: string
+  label: string
+  /** lower-case, for running text */
+  short: string
+  layers: string[]
+  /** default threshold in km */
+  km: number
+}
+
+export const ACCESS_TARGETS: AccessTarget[] = [
+  { id: 'hospitals', label: 'Hospital', short: 'a hospital', layers: ['hospitals'], km: 10 },
+  { id: 'health', label: 'Hospital or clinic', short: 'a hospital or clinic', layers: ['hospitals', 'health_centres'], km: 5 },
+  { id: 'schools', label: 'School', short: 'a school', layers: ['schools'], km: 3 },
+  { id: 'universities', label: 'University or college', short: 'a university or college', layers: ['universities'], km: 20 },
+  { id: 'ports', label: 'Port or ferry terminal', short: 'a port', layers: ['ports'], km: 20 },
+  { id: 'airports', label: 'Airport', short: 'an airport', layers: ['airports'], km: 50 },
+  { id: 'substations', label: 'Substation', short: 'a substation', layers: ['substations'], km: 20 },
+  { id: 'water_works', label: 'Water treatment', short: 'water treatment', layers: ['water_works'], km: 25 },
+  { id: 'telecom', label: 'Telecom tower', short: 'a telecom tower', layers: ['telecom'], km: 10 },
+]
+
+export const THRESHOLDS = [1, 2, 3, 5, 10, 15, 20, 30, 50, 100]
+
+export const accessTarget = (id: string) => ACCESS_TARGETS.find((t) => t.id === id) ?? ACCESS_TARGETS[0]
+
+/** Distance classes as multiples of the threshold, light (close) to dark (far) */
+export const ACCESS_CLASSES = [
+  { max: 0.5, color: '#f1eef4', label: (t: number) => `Under ${fmtKm(t / 2)}` },
+  { max: 1, color: '#d9cfe2', label: (t: number) => range(t / 2, t) },
+  { max: 2, color: '#b58fb8', label: (t: number) => range(t, t * 2) },
+  { max: 4, color: '#8c4f8a', label: (t: number) => range(t * 2, t * 4) },
+  { max: Infinity, color: '#5a2257', label: (t: number) => `Over ${fmtKm(t * 4)}` },
+]
+
+const range = (a: number, b: number) => `${fmtKm(a).replace(' km', '')}–${fmtKm(b)}`
+
+const nf = new Intl.NumberFormat('en-US')
+/** People, rounded to the hundred above 10,000 and to two decimals of a million above that */
+export const fmtPeople = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)} million` : n >= 1e4 ? nf.format(Math.round(n / 100) * 100) : nf.format(Math.round(n)))
+
+export function fmtKm(d: number) {
+  if (!Number.isFinite(d)) return '—'
+  if (d < 10) return `${Number(d.toFixed(1))} km`
+  return `${Math.round(d)} km`
+}
+
+export interface Access {
+  target: AccessTarget
+  pop: Population
+  /** km from each grid cell to the nearest facility */
+  dist: Float32Array
+  h3: typeof import('h3-js')
+}
+
+const distCache = new Map<string, Promise<Access>>()
+
+/** Distances for one target, computed once and cached */
+export function computeAccess(targetId: string): Promise<Access> {
+  let p = distCache.get(targetId)
+  if (!p) {
+    const target = accessTarget(targetId)
+    p = Promise.all([loadPopulation(), Promise.all(target.layers.map(loadPoints)), import('h3-js')]).then(([pop, layers, h3]) => {
+      const n = pop.pop.length
+      const dist = new Float32Array(n)
+      const { lon, lat } = pop.index
+      for (let i = 0; i < n; i++) {
+        let d = Infinity
+        for (const L of layers) {
+          if (!L.index.size) continue
+          const r = L.index.nearest(lon[i], lat[i], 600)
+          if (r.d < d) d = r.d
+        }
+        dist[i] = d
+      }
+      return { target, pop, dist, h3 }
+    })
+    distCache.set(targetId, p)
+  }
+  return p
+}
+
+export interface RegionAccess {
+  code: string
+  people: number
+  beyond: number
+  share: number
+  /** population-weighted mean distance */
+  mean: number
+}
+
+/** People beyond the threshold, per region and nationally */
+export function summarise(a: Access, threshold: number) {
+  const { pop, dist } = a
+  const k = pop.regions.length
+  const people = new Float64Array(k)
+  const beyond = new Float64Array(k)
+  const pd = new Float64Array(k)
+  for (let i = 0; i < dist.length; i++) {
+    const r = pop.region[i]
+    const p = pop.pop[i]
+    const d = Math.min(dist[i], 600)
+    people[r] += p
+    pd[r] += p * d
+    if (d > threshold) beyond[r] += p
+  }
+  const regions: RegionAccess[] = pop.regions.map((code, r) => ({
+    code,
+    people: people[r],
+    beyond: beyond[r],
+    share: people[r] ? beyond[r] / people[r] : 0,
+    mean: people[r] ? pd[r] / people[r] : 0,
+  }))
+  const P = people.reduce((s, v) => s + v, 0)
+  const B = beyond.reduce((s, v) => s + v, 0)
+  const national = { people: P, beyond: B, share: P ? B / P : 0, mean: P ? pd.reduce((s, v) => s + v, 0) / P : 0 }
+  return { regions, national }
+}
+
+/**
+ * Lorenz curve of distance over people in one region (or all when code is null):
+ * people sorted nearest first, against their cumulative share of total person-km.
+ * Gini 0 means everyone is equally far; near 1, a few people carry all the distance.
+ */
+export function equity(a: Access, code: string | null) {
+  const { pop, dist } = a
+  const r = code ? pop.regions.indexOf(code) : -1
+  const idx: number[] = []
+  for (let i = 0; i < dist.length; i++) if (r < 0 || pop.region[i] === r) idx.push(i)
+  idx.sort((x, y) => dist[x] - dist[y])
+  let P = 0
+  let D = 0
+  for (const i of idx) {
+    P += pop.pop[i]
+    D += pop.pop[i] * Math.min(dist[i], 600)
+  }
+  if (!P || !D) return { gini: 0, curve: [[0, 0], [1, 1]] as [number, number][], nearFifth: 0, farFifth: 0 }
+  const curve: [number, number][] = [[0, 0]]
+  let cp = 0
+  let cd = 0
+  let area = 0
+  let nearD = 0
+  let nearP = 0
+  let farD = 0
+  let farP = 0
+  let nextMark = 0.01
+  for (const i of idx) {
+    const p = pop.pop[i]
+    const d = Math.min(dist[i], 600)
+    const x0 = cp / P
+    const y0 = cd / D
+    cp += p
+    cd += p * d
+    const x1 = cp / P
+    const y1 = cd / D
+    area += (x1 - x0) * (y0 + y1)
+    if (x0 < 0.2) {
+      nearD += p * d
+      nearP += p
+    }
+    if (x1 > 0.8) {
+      farD += p * d
+      farP += p
+    }
+    if (x1 >= nextMark || x1 === 1) {
+      curve.push([x1, y1])
+      nextMark = x1 + 0.01
+    }
+  }
+  return { gini: Math.max(0, 1 - area), curve, nearFifth: nearP ? nearD / nearP : 0, farFifth: farP ? farD / farP : 0 }
+}
+
+export interface Gap {
+  key: string
+  people: number
+  lon: number
+  lat: number
+  /** farthest distance in the cluster */
+  far: number
+  /** population-weighted mean distance in the cluster */
+  mean: number
+  region: string
+}
+
+/** Underserved people grouped into H3 resolution-5 areas (about 250 km²), largest first */
+export function gaps(a: Access, threshold: number, code: string | null, limit = 5): Gap[] {
+  const { pop, dist, h3 } = a
+  const r = code ? pop.regions.indexOf(code) : -1
+  const groups = new Map<string, { people: number; lon: number; lat: number; far: number; pd: number; region: number }>()
+  for (let i = 0; i < dist.length; i++) {
+    if (dist[i] <= threshold || (r >= 0 && pop.region[i] !== r)) continue
+    const k = h3.cellToParent(pop.h3[i], 5)
+    let g = groups.get(k)
+    if (!g) groups.set(k, (g = { people: 0, lon: 0, lat: 0, far: 0, pd: 0, region: pop.region[i] }))
+    const p = pop.pop[i]
+    g.people += p
+    g.lon += p * pop.index.lon[i]
+    g.lat += p * pop.index.lat[i]
+    g.pd += p * Math.min(dist[i], 600)
+    g.far = Math.max(g.far, dist[i])
+  }
+  return [...groups.entries()]
+    .filter(([, g]) => g.people > 0)
+    .sort((x, y) => y[1].people - x[1].people)
+    .slice(0, limit)
+    .map(([key, g]) => ({
+      key,
+      people: g.people,
+      lon: g.lon / g.people,
+      lat: g.lat / g.people,
+      far: g.far,
+      mean: g.pd / g.people,
+      region: pop.regions[g.region],
+    }))
+}
+
+let hexCache: Promise<number[][][]> | null = null
+
+/** Hexagon rings of the population grid, built once */
+async function hexRings(pop: Population) {
+  hexCache ??= import('h3-js').then((h3) =>
+    pop.h3.map((h) => {
+      const ring = h3.cellToBoundary(h, true)
+      ring.push(ring[0])
+      return ring
+    }),
+  )
+  return hexCache
+}
+
+/** The grid as polygons carrying distance (km) and people, for the map */
+export async function accessGeoJSON(a: Access): Promise<FeatureCollection> {
+  const rings = await hexRings(a.pop)
+  return {
+    type: 'FeatureCollection',
+    features: rings.map((ring, i) => ({
+      type: 'Feature',
+      properties: { km: Math.round(Math.min(a.dist[i], 600) * 10) / 10, p: Math.round(a.pop.pop[i]), r: a.pop.regions[a.pop.region[i]] },
+      geometry: { type: 'Polygon', coordinates: [ring] },
+    })),
+  }
+}
+
+/** MapLibre fill colour: distance classes scaled to the threshold */
+export function accessPaint(threshold: number) {
+  const stops: unknown[] = []
+  ACCESS_CLASSES.slice(0, -1).forEach((c, i) => stops.push(c.max * threshold, ACCESS_CLASSES[i + 1].color))
+  return {
+    'fill-color': ['step', ['get', 'km'], ACCESS_CLASSES[0].color, ...stops],
+    'fill-opacity': 0.82,
+  }
+}

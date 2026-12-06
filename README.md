@@ -49,6 +49,14 @@ The side table gives each layer's count (or length in km) for the selected regio
 - **Click a feature** for its attributes and surroundings: people within 2, 5 and 10 km, and the straight-line distance to the nearest hospital, clinic, school, port and airport.
 - **Heatmap** redraws one point layer as a density surface.
 
+The **Access** tab measures the straight-line distance from every populated grid cell to the nearest hospital, clinic, school, university, port, airport, substation, water treatment plant or telecom tower, and shades the map by that distance against a threshold you choose (defaults: hospital 10 km, hospital or clinic 5 km, school 3 km). It reports:
+
+- people beyond the threshold in the selected region, against the national share, and every region in the comparison set ranked by that share;
+- how evenly distance falls within the region, as a Lorenz curve with its Gini coefficient and the average distance of the nearest and farthest fifths of residents;
+- the largest gaps: underserved people grouped into H3 areas of about 250 km², each with a button that zooms the map to it.
+
+Straight-line distance understates travel, most of all across water and mountains, so read the figures as a lower bound on what people actually face.
+
 **Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
 
 OpenStreetMap is mapped by volunteers. It is not an official inventory, and coverage differs by region, so a low count can mean unmapped as well as absent.
@@ -102,6 +110,7 @@ src/
   data/infra-summary.json  infrastructure counts per region (generated)
   data/population-summary.json  population and growth per region (generated)
   lib/infraData.ts     layer loading, spatial index, population grid
+  lib/access.ts        distance to the nearest facility, shares beyond a threshold, equity, gaps
 public/infra/          one GeoJSON file per infrastructure layer, the population grid, the search index and the GeoLibre project (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap

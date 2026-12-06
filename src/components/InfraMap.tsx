@@ -44,6 +44,8 @@ export interface Overlay {
   layout?: Record<string, unknown>
   /** under: below the infrastructure layers (area shading); over: above everything */
   place?: 'under' | 'over'
+  /** Hover content for a feature of this overlay */
+  tip?: (props: Record<string, unknown>) => ReactNode
 }
 
 function hoverTip(layer: InfraLayer, props: Record<string, unknown>) {
@@ -142,7 +144,8 @@ export function InfraMap({
           'fill-opacity': 0.72,
         },
       })
-      // Anchors that keep layer order stable as layers load: under < infra < veil < over
+      // Anchors that keep layer order stable as layers load: population < overlays under < lines < infra points < veil < over
+      map.addLayer({ id: 'anchor-lines', type: 'background', paint: { 'background-opacity': 0 } })
       map.addLayer({ id: 'anchor-infra', type: 'background', paint: { 'background-opacity': 0 } })
       map.addSource('regions', { type: 'geojson', data: regions })
       map.addLayer({ id: 'region-fill', type: 'fill', source: 'regions', paint: { 'fill-color': '#000', 'fill-opacity': 0 } })
@@ -320,9 +323,11 @@ export function InfraMap({
 
   // Overlays from the planning tools
   const shown = useRef(new Set<string>())
+  const overlayTips = useRef(new Map<string, Overlay['tip']>())
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
+    for (const o of overlays) overlayTips.current.set(`ov-${o.id}`, o.tip)
     const want = new Set(overlays.map((o) => `ov-${o.id}`))
     for (const id of shown.current)
       if (!want.has(id)) {
@@ -338,9 +343,19 @@ export function InfraMap({
         map.addSource(id, { type: 'geojson', data: o.data })
         map.addLayer(
           { id, type: o.type, source: id, paint: (o.paint ?? {}) as never, layout: (o.layout ?? {}) as never } as never,
-          o.place === 'under' ? 'anchor-infra' : 'picked',
+          o.place === 'under' ? 'anchor-lines' : 'picked',
         )
         shown.current.add(id)
+        map.on('mousemove', id, (e: MapLayerMouseEvent) => {
+          const tip = overlayTips.current.get(id)
+          if (!tip || handlers.current.clickMode) return
+          // Leave the tooltip to whatever is drawn above the overlay
+          const top = map.queryRenderedFeatures(e.point).find((f) => f.layer.id.startsWith('ov-') || INFRA_LAYERS.some((l) => l.id === f.layer.id))
+          if (top && top.layer.id !== id) return
+          const f = e.features?.[0]
+          if (f) setTip({ x: e.point.x, y: e.point.y, content: tip(f.properties ?? {}) })
+        })
+        map.on('mouseleave', id, () => setTip(null))
       }
       if (o.paint) for (const [k, v] of Object.entries(o.paint)) map.setPaintProperty(id, k as never, v as never)
     }
