@@ -836,16 +836,16 @@ const DEFAULT_OUTPUT = {
     file: 'default-travel',
     features: travelFeatures.filter((f) => inRegion(f.properties.region) && minutesTo(f.properties) > DEF.minutes).map((f) => ({ ...f, properties: { ...f.properties, minutes: minutesTo(f.properties) } })),
   },
-  'pl-sites-top': { features: sitesTop },
-  'pl-reach': { features: sitesTop.map((f) => ({ type: 'Feature', properties: f.properties, geometry: circle(f.geometry.coordinates, DEF.radius) })) },
-  'pl-exposed-pick': { features: exposedAll.filter((f) => (DEF.kind === 'All' || f.properties.kind === DEF.kind) && inRegion(f.properties.region) && (DEF.hazard === 'any' ? f.properties.count >= 1 : f.properties[DEF.hazard] === 1)) },
+  'pl-sites-top': { file: 'default-sites', features: sitesTop },
+  'pl-reach': { file: 'default-reach', features: sitesTop.map((f) => ({ type: 'Feature', properties: f.properties, geometry: circle(f.geometry.coordinates, DEF.radius) })) },
+  'pl-exposed-pick': { file: 'default-exposed', features: exposedAll.filter((f) => (DEF.kind === 'All' || f.properties.kind === DEF.kind) && inRegion(f.properties.region) && (DEF.hazard === 'any' ? f.properties.count >= 1 : f.properties[DEF.hazard] === 1)) },
 }
 for (const [id, { file, features }] of Object.entries(DEFAULT_OUTPUT)) {
   const L = planningLayers.find((l) => l.id === id)
   const fc = { type: 'FeatureCollection', features }
-  // Large outputs as files next to the others, small ones in the project itself
-  if (file) writeFileSync(`public/geolibre/${file}.geojson`, JSON.stringify(fc))
-  L.source = { type: 'geojson', data: file ? `${SITE}geolibre/${file}.geojson` : fc }
+  // As files: GeoLibre loads a derived layer's saved output from a URL, not from inline data
+  writeFileSync(`public/geolibre/${file}.geojson`, JSON.stringify(fc))
+  L.source = { type: 'geojson', data: `${SITE}geolibre/${file}.geojson` }
 }
 
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
@@ -959,11 +959,11 @@ const storymap = {
   ].map((c) => ({ image: '', hidden: false, rotateAnimation: false, onChapterExit: [], ...c })),
 }
 
-// Plugins switched on with the project: basemaps, historical imagery and Overture buildings and places.
-// Swipe, elevation profile, grids and the rest stay in the Plugins menu: they draw on the map as soon as they start.
+// Plugins switched on with the project: basemaps and historical imagery. Swipe, elevation profile, Overture,
+// grids and the rest stay in the Plugins menu: they draw on the map or add layers as soon as they start.
 const plugins = {
   manifestUrls: [],
-  activePluginIds: ['maplibre-layer-control', 'maplibre-gl-basemap-control', 'maplibre-gl-esri-wayback', 'maplibre-gl-overture-maps'],
+  activePluginIds: ['maplibre-layer-control', 'maplibre-gl-basemap-control', 'maplibre-gl-esri-wayback'],
   mapControlPositions: { 'maplibre-layer-control': 'top-right', 'maplibre-gl-basemap-control': 'top-right' },
   settings: {},
 }
