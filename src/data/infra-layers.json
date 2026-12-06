@@ -1,0 +1,170 @@
+{
+ "groups": [
+  {
+   "id": "transport",
+   "name": "Transport",
+   "color": "#2a62a8"
+  },
+  {
+   "id": "social",
+   "name": "Social",
+   "color": "#c0621a"
+  },
+  {
+   "id": "energy",
+   "name": "Energy",
+   "color": "#7d4fb5"
+  },
+  {
+   "id": "water",
+   "name": "Water and telecom",
+   "color": "#0f8f6f"
+  }
+ ],
+ "layers": [
+  {
+   "id": "roads",
+   "group": "transport",
+   "name": "Major roads",
+   "unit": "km",
+   "color": "#8aa9cf",
+   "width": 1.1,
+   "on": true,
+   "short": "major roads",
+   "desc": "Motorways, trunk and primary roads"
+  },
+  {
+   "id": "rail",
+   "group": "transport",
+   "name": "Railways",
+   "unit": "km",
+   "color": "#2a62a8",
+   "width": 1.6,
+   "dash": true,
+   "on": true,
+   "short": "railways",
+   "desc": "Heavy rail, light rail and metro"
+  },
+  {
+   "id": "airports",
+   "group": "transport",
+   "name": "Airports",
+   "color": "#2a62a8",
+   "size": 4,
+   "on": true,
+   "short": "airports",
+   "desc": "Airports and airstrips (aeroway=aerodrome)"
+  },
+  {
+   "id": "ports",
+   "group": "transport",
+   "name": "Ports",
+   "color": "#2a62a8",
+   "size": 3,
+   "on": true,
+   "short": "ports",
+   "desc": "Ports, harbours and ferry terminals"
+  },
+  {
+   "id": "hospitals",
+   "group": "social",
+   "name": "Hospitals",
+   "color": "#c0621a",
+   "size": 3,
+   "on": true,
+   "short": "hospitals",
+   "desc": "Hospitals"
+  },
+  {
+   "id": "health_centres",
+   "group": "social",
+   "name": "Clinics",
+   "color": "#dca981",
+   "size": 2,
+   "on": false,
+   "short": "clinics",
+   "desc": "Clinics, doctors and health centres"
+  },
+  {
+   "id": "schools",
+   "group": "social",
+   "name": "Schools",
+   "color": "#dca981",
+   "size": 1.75,
+   "on": false,
+   "short": "schools",
+   "desc": "Schools"
+  },
+  {
+   "id": "universities",
+   "group": "social",
+   "name": "Universities",
+   "color": "#c0621a",
+   "size": 2.5,
+   "on": false,
+   "short": "universities",
+   "desc": "Universities and colleges"
+  },
+  {
+   "id": "power_plants",
+   "group": "energy",
+   "name": "Power plants",
+   "color": "#7d4fb5",
+   "size": 4,
+   "on": true,
+   "short": "power plants",
+   "desc": "Power plants (power=plant)"
+  },
+  {
+   "id": "power_lines",
+   "group": "energy",
+   "name": "Transmission lines",
+   "unit": "km",
+   "color": "#b89ed6",
+   "width": 1,
+   "on": true,
+   "short": "transmission lines",
+   "desc": "High-voltage power lines (power=line)"
+  },
+  {
+   "id": "substations",
+   "group": "energy",
+   "name": "Substations",
+   "color": "#7d4fb5",
+   "size": 2,
+   "on": false,
+   "short": "substations",
+   "desc": "Substations"
+  },
+  {
+   "id": "dams",
+   "group": "water",
+   "name": "Dams",
+   "color": "#0f8f6f",
+   "size": 3.5,
+   "on": true,
+   "short": "dams",
+   "desc": "Dams and weirs (waterway=dam)"
+  },
+  {
+   "id": "water_works",
+   "group": "water",
+   "name": "Water treatment",
+   "color": "#0f8f6f",
+   "size": 2.5,
+   "on": false,
+   "short": "water treatment",
+   "desc": "Water and wastewater treatment plants"
+  },
+  {
+   "id": "telecom",
+   "group": "water",
+   "name": "Telecom towers",
+   "color": "#7bc1b0",
+   "size": 1.75,
+   "on": false,
+   "short": "telecom masts",
+   "desc": "Telecom masts and communication towers"
+  }
+ ]
+}

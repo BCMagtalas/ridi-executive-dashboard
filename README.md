@@ -8,7 +8,7 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 
 ![Regional map view: choropleth of RIDI by region with the ranked list of all 18 regions](docs/map.png)
 
-> **Data note.** Every figure comes from a synthetic regional panel generated for this prototype. None of it describes actual regional conditions.
+> **Data note.** The index scores come from a synthetic regional panel generated for this prototype; none of them describe actual regional conditions. The infrastructure map is the exception: it shows real features mapped in OpenStreetMap.
 
 ## Views
 
@@ -18,6 +18,7 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 | --- | --- |
 | Executive summary | Where the selected region sits (Figure 1) and its sector profile (Figure 2) |
 | Regional map | Choropleth of any index, sector or dimension score, with legend, scale bar and north arrow (Figure 3) |
+| Infrastructure map | Roads, rail, airports, ports, power, health, education, water and telecom from OpenStreetMap, with counts, density and rank for the selected region (Map 1) |
 | Trajectory | 2020–2025 trend against the island-group and national averages (Figure 4) |
 | Sector diagnostic | Dot plot of each sector or dimension against the average, with optional peer regions (Figure 5) |
 | Ranking | All regions ordered by any metric, against the average (Figure 6) |
@@ -28,12 +29,31 @@ It tracks the composite index, its two sub-indices — EIDI (economic infrastruc
 
 Filters (year, region, comparison set) and the open view live in the URL, so any view can be shared as a link, for example `?view=map&region=R07&set=visayas`. **Export CSV** downloads the rows behind the current year and comparison set.
 
+### Infrastructure map
+
+The infrastructure map draws 14 layers in four groups on a [MapLibre](https://maplibre.org/) map over the [OpenFreeMap](https://openfreemap.org/) Positron basemap:
+
+| Group | Layers |
+| --- | --- |
+| Transport | Major roads (motorway, trunk, primary), railways, airports and airstrips, ports and ferry terminals |
+| Social | Hospitals, clinics and health centres, schools, universities and colleges |
+| Energy | Power plants, transmission lines, substations |
+| Water and telecom | Dams, water and wastewater treatment, telecom masts and towers |
+
+The side table gives each layer's count (or length in km) for the selected region, its density per 1,000 km² of land, and its rank among the regions in the comparison set. **Export CSV** on this view downloads those figures for every region.
+
+**Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
+
+OpenStreetMap is mapped by volunteers. It is not an official inventory, and coverage differs by region, so a low count can mean unmapped as well as absent.
+
 ### Figures
 
 Every chart is a numbered figure, drawn as plain SVG in the style of a printed report: title, subtitle, plot with its own legend, then note and source. Bars start at zero, colours were checked for colour-blind separation, and hovering shows exact values. The download button on each figure saves it as:
 
 - **PNG**: four times screen size, for slides and print.
 - **SVG**: an editable vector file with the title and notes as text, for journals and reports.
+
+Map 1 is drawn with WebGL, so it downloads as PNG only.
 
 On a desktop screen (1440 × 900 or larger) each view fits on one screen without scrolling. On shorter screens the page scrolls, but each figure and panel still fits on screen.
 
@@ -71,7 +91,11 @@ src/
   lib/exportFigure.ts  PNG and SVG download
   sections/            one file per view
   data/regions.geo.json  region boundaries (generated, see below)
+  data/infra-layers.json   infrastructure layer names and colours
+  data/infra-summary.json  infrastructure counts per region (generated)
+public/infra/          one GeoJSON file per infrastructure layer, plus the GeoLibre project (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
+scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
 ```
 
 ### Using real data
@@ -85,6 +109,16 @@ Replace `PANEL` in `src/lib/data.ts` with rows of the same shape (`RegionYear`: 
 ```bash
 npm run build:geo -- path/to/folder
 ```
+
+### Infrastructure layers
+
+The infrastructure files are built from an OpenStreetMap extract of the Philippines with GDAL (`ogr2ogr` 3.8 or later). Download `philippines-latest.osm.pbf` from [openstreetmap.fr](https://download.openstreetmap.fr/extracts/asia/) or [Geofabrik](https://download.geofabrik.de/asia/philippines.html), then run:
+
+```bash
+OSM_DATE=2026-12-05 node scripts/build-infra.mjs path/to/philippines-latest.osm.pbf
+```
+
+Layer definitions (OSM tags) are in the script; names and colours are in `src/data/infra-layers.json`. Map data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright).
 
 ## Credits
 

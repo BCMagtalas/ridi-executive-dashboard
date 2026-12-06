@@ -1,0 +1,55 @@
+import defs from '../data/infra-layers.json'
+import summary from '../data/infra-summary.json'
+
+export interface InfraGroup {
+  id: string
+  name: string
+  color: string
+}
+
+export interface InfraLayer {
+  id: string
+  group: string
+  name: string
+  /** Lower-case name for running text */
+  short: string
+  /** What the layer holds, for tooltips */
+  desc: string
+  color: string
+  geom: 'point' | 'line'
+  unit?: string
+  width?: number
+  size?: number
+  dash?: boolean
+  on: boolean
+}
+
+export const INFRA_GROUPS: InfraGroup[] = defs.groups
+export const INFRA_LAYERS: InfraLayer[] = defs.layers.map((l) => ({
+  ...l,
+  geom: (summary.layers.find((m) => m.id === l.id)?.geom ?? 'point') as 'point' | 'line',
+}))
+
+export const INFRA_EXTRACT = summary.extract
+export const infraTotal = (id: string) => (summary.totals as Record<string, number>)[id] ?? 0
+export const infraRegion = (code: string) => (summary.regions as Record<string, Record<string, number>>)[code]
+export const infraArea = (code: string) => infraRegion(code)?.areaKm2 ?? 0
+
+/** Count or length per 1,000 km² of land */
+export const infraDensity = (code: string, id: string) => {
+  const r = infraRegion(code)
+  return r && r.areaKm2 ? ((r[id] ?? 0) / r.areaKm2) * 1000 : 0
+}
+
+export const infraUrl = (id: string) => `${import.meta.env.BASE_URL}infra/${id}.geojson`
+
+/** The same layers in the full GeoLibre app; the project file only resolves on the deployed site */
+export const GEOLIBRE_URL = `https://web.geolibre.app/?url=${encodeURIComponent('https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json')}`
+
+const nf = new Intl.NumberFormat('en-US')
+export const infraFmt = (layer: InfraLayer, v: number) => (layer.unit === 'km' ? `${nf.format(Math.round(v))} km` : nf.format(v))
+export const densityFmt = (v: number) => (v >= 100 ? Math.round(v).toString() : v >= 10 ? v.toFixed(1) : v.toFixed(2))
+
+/** Human date of the extract, e.g. "5 December 2026" */
+export const extractLabel = () =>
+  new Date(`${INFRA_EXTRACT}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })

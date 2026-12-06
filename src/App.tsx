@@ -1,7 +1,8 @@
-import { useEffect, useState, type ComponentType } from 'react'
+import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react'
 import {
   Download,
   Grid3x3,
+  Layers,
   LayoutList,
   ListOrdered,
   Map as MapIcon,
@@ -27,9 +28,13 @@ import { SectorMatrix } from './sections/SectorMatrix'
 import { IslandGroups } from './sections/IslandGroups'
 import { Framework } from './sections/Framework'
 
+// MapLibre is large; load it only when the infrastructure view opens
+const Infrastructure = lazy(() => import('./sections/Infrastructure').then((m) => ({ default: m.Infrastructure })))
+
 const ICONS: Record<View, ComponentType<LucideProps>> = {
   overview: LayoutList,
   map: MapIcon,
+  infrastructure: Layers,
   trajectory: TrendingUp,
   radar: RadarIcon,
   ranking: ListOrdered,
@@ -73,8 +78,21 @@ export default function App() {
   const setRegion = (region: string) => update({ region })
   const current = VIEWS.find((v) => v.id === state.view)!
 
-  const exportCsv = () =>
-    downloadCsv(
+  const exportCsv = async () => {
+    if (state.view === 'infrastructure') {
+      const { INFRA_LAYERS, infraRegion, infraDensity, INFRA_EXTRACT } = await import('./lib/infra')
+      return downloadCsv(
+        `ridi-infrastructure-osm-${INFRA_EXTRACT}.csv`,
+        d.rows.map((r) => ({
+          region_code: r.code,
+          region_name: r.name,
+          island_group: r.island,
+          land_area_km2: infraRegion(r.code).areaKm2,
+          ...Object.fromEntries(INFRA_LAYERS.flatMap((l) => [[`${l.id}${l.unit === 'km' ? '_km' : ''}`, infraRegion(r.code)[l.id] ?? 0], [`${l.id}_per_1000km2`, +infraDensity(r.code, l.id).toFixed(3)]])),
+        })),
+      )
+    }
+    return downloadCsv(
       `ridi-${state.year}-${state.set.toLowerCase()}.csv`,
       d.rows.map((r, i) => ({
         year: r.year,
@@ -89,6 +107,7 @@ export default function App() {
         ...Object.fromEntries(SECTORS.map((s) => [s.key, r[s.key]])),
       })),
     )
+  }
 
   return (
     <div className="min-h-screen lg:grid lg:h-dvh lg:grid-cols-[232px_minmax(0,1fr)] lg:overflow-hidden">
@@ -174,13 +193,19 @@ export default function App() {
           <header className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h1 className="text-[18px] leading-7 font-[600] tracking-[-0.02em] text-ink">{current.title}</h1>
             <p className="text-[12.5px] text-muted">
-              {d.year} · {state.set === 'National' ? 'All 18 regions' : `${state.set}, ${d.rows.length} regions`} · Synthetic data
+              {state.view === 'infrastructure' ? 'OpenStreetMap' : d.year} · {state.set === 'National' ? 'All 18 regions' : `${state.set}, ${d.rows.length} regions`} ·{' '}
+              {state.view === 'infrastructure' ? 'Mapped features, not an official inventory' : 'Synthetic data'}
             </p>
           </header>
 
           <div key={state.view} className="enter lg:min-h-0 lg:flex-1">
             {state.view === 'overview' && <Overview d={d} go={go} setRegion={setRegion} />}
             {state.view === 'map' && <MapSection d={d} metric={metrics.map} setMetric={setMetric('map')} setRegion={setRegion} />}
+            {state.view === 'infrastructure' && (
+              <Suspense fallback={<div className="grid h-[440px] place-items-center text-[12.5px] text-muted lg:h-full">Loading map…</div>}>
+                <Infrastructure d={d} setRegion={setRegion} />
+              </Suspense>
+            )}
             {state.view === 'trajectory' && <Trajectory d={d} metric={metrics.trajectory} setMetric={setMetric('trajectory')} />}
             {state.view === 'radar' && <Radar d={d} />}
             {state.view === 'ranking' && <Ranking d={d} metric={metrics.ranking} setMetric={setMetric('ranking')} setRegion={setRegion} />}
@@ -192,8 +217,9 @@ export default function App() {
 
           <footer className="mt-10 border-t border-line pt-4 text-[11.5px] leading-[18px] text-muted lg:hidden">
             <p>
-              Scores run from 0 to 1; higher means stronger relative infrastructure development. All figures come from a synthetic regional panel
-              built for this prototype and do not describe actual regional conditions. Region boundaries from{' '}
+              Scores run from 0 to 1; higher means stronger relative infrastructure development. Index scores come from a synthetic regional
+              panel built for this prototype and do not describe actual regional conditions; the infrastructure map shows features mapped in
+              OpenStreetMap. Region boundaries from{' '}
               <a href="https://github.com/faeldon/philippines-json-maps" className="underline decoration-line-strong underline-offset-2 hover:text-ink-2">
                 philippines-json-maps
               </a>{' '}

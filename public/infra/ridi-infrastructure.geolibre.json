@@ -1,0 +1,250 @@
+{
+ "version": "0.1.0",
+ "name": "Philippine infrastructure (OpenStreetMap)",
+ "mapView": {
+  "center": [
+   122.5,
+   12.3
+  ],
+  "zoom": 5.2,
+  "bearing": 0,
+  "pitch": 0
+ },
+ "basemapStyleUrl": "https://tiles.openfreemap.org/styles/positron",
+ "basemapVisible": true,
+ "basemapOpacity": 1,
+ "layers": [
+  {
+   "id": "roads",
+   "name": "Major roads",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/roads.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "strokeColor": "#8aa9cf",
+    "strokeWidth": 1.1
+   }
+  },
+  {
+   "id": "rail",
+   "name": "Railways",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/rail.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "strokeColor": "#2a62a8",
+    "strokeWidth": 1.6
+   }
+  },
+  {
+   "id": "airports",
+   "name": "Airports",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/airports.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#2a62a8",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "ports",
+   "name": "Ports",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ports.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#2a62a8",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "power_plants",
+   "name": "Power plants",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/power_plants.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#7d4fb5",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "power_lines",
+   "name": "Transmission lines",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/power_lines.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "strokeColor": "#b89ed6",
+    "strokeWidth": 1
+   }
+  },
+  {
+   "id": "substations",
+   "name": "Substations",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/substations.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#7d4fb5",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "hospitals",
+   "name": "Hospitals",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/hospitals.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#c0621a",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "health_centres",
+   "name": "Clinics",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/health_centres.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#dca981",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "schools",
+   "name": "Schools",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/schools.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#dca981",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "universities",
+   "name": "Universities",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/universities.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#c0621a",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "dams",
+   "name": "Dams",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/dams.geojson"
+   },
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#0f8f6f",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "water_works",
+   "name": "Water treatment",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/water_works.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#0f8f6f",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  },
+  {
+   "id": "telecom",
+   "name": "Telecom towers",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/telecom.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "style": {
+    "fillColor": "#7bc1b0",
+    "fillOpacity": 0.9,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75
+   }
+  }
+ ]
+}

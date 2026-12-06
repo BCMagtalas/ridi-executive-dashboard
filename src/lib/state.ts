@@ -19,6 +19,7 @@ import {
 export const VIEWS = [
   { id: 'overview', title: 'Executive summary', hint: 'Key figures and reading' },
   { id: 'map', title: 'Regional map', hint: 'Spatial distribution' },
+  { id: 'infrastructure', title: 'Infrastructure map', hint: 'OpenStreetMap layers' },
   { id: 'trajectory', title: 'Trajectory', hint: 'Trend against benchmarks' },
   { id: 'radar', title: 'Sector diagnostic', hint: 'Strengths and constraints' },
   { id: 'ranking', title: 'Ranking', hint: 'Regions by score' },
