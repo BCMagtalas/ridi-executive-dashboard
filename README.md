@@ -121,12 +121,12 @@ The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthr
 
 | Group | Layers |
 | --- | --- |
-| Regional analysis | One polygon per region carrying every regional figure, mapped as eleven choropleths in five classes at the quintiles: people beyond 10 km of a hospital, 5 km of a hospital or clinic and 3 km of a school; MW per 100,000 people and the renewable share; people exposed to river floods, coastal floods, landslides and faults; the 100-year typhoon wind where people live; and RIDI 2025, marked illustrative. Switch on one at a time. |
-| Access gaps | Populated H3 cells beyond each of the three distances, shaded by distance, with the people in each cell |
+| Regional analysis | One polygon per region carrying every regional figure, mapped as fifteen choropleths in five classes at the quintiles: people beyond 10 km of a hospital, 5 km of a hospital or clinic and 3 km of a school; people more than 30 minutes by road and ferry from a hospital or a town or city hall; the Rural Access Index; bridge person-hours at stake per 1,000 people; MW per 100,000 people and the renewable share; people exposed to river floods, coastal floods, landslides and faults; the 100-year typhoon wind where people live; and RIDI 2025, marked illustrative. Switch on one at a time. |
+| Access, travel time and bridges | Populated H3 cells beyond each of the three distances, shaded by distance; cells more than 30 minutes by road and ferry from a hospital or a town or city hall, shaded by minutes, with no route darkest; rural cells more than 2 km from an all-season road (the people the Rural Access Index leaves out); and the bridges on someone's fastest hospital route, coloured by the detour if closed, with the people crossing each. Each cell's popup gives its travel time to every kind of facility. |
 | Natural hazards | River and coastal flood depth, landslide susceptibility and typhoon wind zones by class, and the active faults |
 | Infrastructure | The 31 OpenStreetMap layers, with roads, transmission lines and hospitals on |
 
-The project also carries bar charts by region (the Dashboard panel), bookmarks for the three island groups and every region, and a print layout set up as an atlas: one A4 landscape page per region, worst hospital access first. Each page frames the region with its surroundings masked, shows its cells beyond 10 km of a hospital and its hospitals, names the region and its share beyond 10 km in the title, and carries a one-row table of its access figures, with legend, scale bar, north arrow, attribution and a footer on the data's limits. **Export PDF** saves all 18 pages as one file. Turn **Atlas** off for a single national page. The opening map shows the same three layers (regions by hospital access, gap cells and hospitals); switch layers to print another topic. Rebuild the project and its layers with `node scripts/build-geolibre.mjs` after the other build scripts; set `SITE_URL` to serve the layers from another address.
+The project also carries bar charts by region (the Dashboard panel), bookmarks for the three island groups and every region, and a print layout set up as an atlas: one A4 landscape page per region, worst hospital access first. Each page frames the region with its surroundings masked, shows its cells beyond 10 km of a hospital and its hospitals, names the region and its share beyond 10 km in the title, and carries a one-row table of its access figures, with legend, scale bar, north arrow, attribution and a footer on the data's limits. **Export PDF** saves all 18 pages as one file. Turn **Atlas** off for a single national page. The opening map shows the same three layers (regions by hospital access, gap cells and hospitals); switch layers to print another topic. Rebuild the project and its layers with `node scripts/build-geolibre.mjs` after the other build scripts (travel time and bridges included); set `SITE_URL` to serve the layers from another address.
 
 OpenStreetMap is mapped by volunteers. It is not an official inventory, and coverage differs by region, so a low count can mean unmapped as well as absent.
 
@@ -183,7 +183,7 @@ src/
   lib/projects.ts      proposed projects, their impact, and the pipeline
   lib/outlook.ts       population, facility needs, index trend and access by opening year
 public/infra/          one GeoJSON file per infrastructure layer, the population grid, the search index and the GeoLibre project (generated)
-public/geolibre/       the regional analysis, access gaps and hazard zones as GeoJSON for GeoLibre (generated)
+public/geolibre/       the regional analysis, access gaps, travel time, critical bridges and hazard zones as GeoJSON for GeoLibre (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
 scripts/build-search.mjs  rebuilds the search index from the layers
