@@ -24,14 +24,14 @@
   {
    "id": "g-access",
    "name": "Access gaps (population cells)",
-   "collapsed": false,
+   "collapsed": true,
    "visible": true,
    "opacity": 1
   },
   {
    "id": "g-hazards",
    "name": "Natural hazards",
-   "collapsed": false,
+   "collapsed": true,
    "visible": true,
    "opacity": 1
   },
@@ -44,6 +44,69 @@
   }
  ],
  "layers": [
+  {
+   "id": "report-table",
+   "name": "Regional figures for the printed table",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions-table.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#111827",
+    "fillOpacity": 1,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "descriptiveMetadata": {
+    "title": "Regional figures for the printed table",
+    "abstract": "The main regional figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); Department of Energy; Aqueduct Floods v2 (WRI), riverine, historical climate, 100-year return period, CC BY 4.0; NASA Global Landslide Susceptibility Map (Stanley and Kirschbaum 2017), public domain"
+   }
+  },
   {
    "id": "map-hosp-gap",
    "name": "People beyond 10 km of a hospital, %",
@@ -1727,7 +1790,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/hazard-river.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 0.75,
    "groupId": "g-hazards",
    "style": {
@@ -2210,7 +2273,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/access-gaps.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 1,
    "groupId": "g-access",
    "filterExpression": [
@@ -2678,7 +2741,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/roads.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 1,
    "groupId": "g-infra",
    "style": {
@@ -2881,7 +2944,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/power_lines.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 1,
    "groupId": "g-infra",
    "style": {
@@ -4323,23 +4386,31 @@
   "showFooter": true,
   "footerText": "Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
   "showDataTable": true,
-  "tableLayerId": "map-hosp-gap",
-  "tableTitle": "By region",
+  "tableLayerId": "report-table",
+  "tableTitle": "By region, worst hospital access first",
   "tableColumns": [
-   "code",
-   "pop_2023",
-   "hosp_gap_pct",
-   "school_gap_pct",
-   "mw_100k",
-   "river_pct",
-   "landslide_pct"
+   "Region",
+   "People, 2023",
+   "Beyond 10 km of a hospital, %",
+   "Beyond 5 km of a clinic, %",
+   "Beyond 3 km of a school, %",
+   "Hospitals per 100k",
+   "MW per 100k",
+   "River flood, %",
+   "Landslide, %"
   ],
-  "tableSortField": "hosp_gap_pct",
+  "tableSortField": "Beyond 10 km of a hospital, %",
   "tableSortDesc": true,
   "tableMaxRows": 18,
   "tableFitRows": true,
-  "tablePosition": "bottom-left",
+  "tablePosition": "top-left",
   "tablePageFilter": "all",
+  "mapFrameBox": {
+   "x": 0.43,
+   "y": 0.13,
+   "w": 0.54,
+   "h": 0.79
+  },
   "atlasEnabled": false,
   "atlasLayerId": "map-hosp-gap",
   "atlasNameField": "code",

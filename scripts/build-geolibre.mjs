@@ -166,6 +166,36 @@ const regionsFc = {
 }
 writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
 
+// The same figures under plain column names, for the printed table (GeoLibre prints raw field names)
+const TABLE = [
+  ['Region', 'code'],
+  ['People, 2023', 'pop_2023'],
+  ['Beyond 10 km of a hospital, %', 'hosp_gap_pct'],
+  ['Beyond 5 km of a clinic, %', 'health_gap_pct'],
+  ['Beyond 3 km of a school, %', 'school_gap_pct'],
+  ['Hospitals per 100k', 'hospitals_100k'],
+  ['MW per 100k', 'mw_100k'],
+  ['River flood, %', 'river_pct'],
+  ['Landslide, %', 'landslide_pct'],
+]
+const centre = (g) => {
+  let [a, b, c, d] = [180, 90, -180, -90]
+  const walk = (x) => (typeof x[0] === 'number' ? ((a = Math.min(a, x[0])), (b = Math.min(b, x[1])), (c = Math.max(c, x[0])), (d = Math.max(d, x[1]))) : x.forEach(walk))
+  walk(g.coordinates)
+  return [Math.round(((a + c) / 2) * 1e3) / 1e3, Math.round(((b + d) / 2) * 1e3) / 1e3]
+}
+writeFileSync(
+  'public/geolibre/regions-table.geojson',
+  JSON.stringify({
+    type: 'FeatureCollection',
+    features: regionsFc.features.map((f) => ({
+      type: 'Feature',
+      properties: Object.fromEntries(TABLE.map(([k, v]) => [k, f.properties[v]])),
+      geometry: { type: 'Point', coordinates: centre(f.geometry) },
+    })),
+  }),
+)
+
 // ---------------------------------------------------------------------------------------------
 // Hazard zones: the app's class images turned into polygons, one multipolygon per class
 
@@ -331,7 +361,7 @@ const gapLayer = (id, name, field, km, steps, on = false) => ({
   ...meta(name, `Populated H3 cells (about 5 km²) whose straight-line distance to the nearest mapped facility is more than ${km} km, with the people living in each. Kontur Population 2023; facilities from OpenStreetMap.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 })
 const accessLayers = [
-  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50], true),
+  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50]),
   gapLayer('gap-health', 'More than 5 km from a hospital or clinic', 'health_km', 5, [5, 10, 15, 25]),
   gapLayer('gap-school', 'More than 3 km from a school', 'school_km', 3, [3, 5, 10, 20]),
 ]
@@ -345,7 +375,7 @@ const hazardLayers = [
       name: h.what.replace(/ \(.*\)$/, ''),
       type: 'geojson',
       source: { type: 'geojson', data: `${SITE}geolibre/hazard-${h.id}.geojson` },
-      visible: h.id === 'river',
+      visible: false,
       opacity: 0.75,
       groupId: 'g-hazards',
       style: {
@@ -403,10 +433,24 @@ const infraLayers = [...LAYERS.layers]
     ...meta(l.name, `${l.desc}. Mapped in OpenStreetMap (extract of ${INFRA.extract}); not an official inventory, and coverage differs by region.`, 'ODbL-1.0', ATTR_OSM),
   }))
 // The main networks stay on for context
-for (const L of infraLayers) if (['roads', 'power_lines', 'hospitals'].includes(L.id)) L.visible = true
+// Hospitals stay on for context: the opening page reads as the hospital-access map
+for (const L of infraLayers) if (L.id === 'hospitals') L.visible = true
+
+// Feeds the printed table; kept hidden
+const tableLayer = {
+  id: 'report-table',
+  name: 'Regional figures for the printed table',
+  type: 'geojson',
+  source: { type: 'geojson', data: `${SITE}geolibre/regions-table.geojson` },
+  visible: false,
+  opacity: 1,
+  groupId: 'g-regions',
+  style: { ...base, fillColor: '#111827', fillOpacity: 1, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 3, labels: labels('') },
+  ...meta('Regional figures for the printed table', 'The main regional figures under plain column names, one point per region, for the Print Layout table. The same values as the regional analysis layers.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0); Department of Energy; ${HAZ.sources.river}; ${HAZ.sources.landslide}`),
+}
 
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
-const layers = [...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers]
+const layers = [tableLayer, ...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers]
 
 const ISLANDS = { Luzon: [121.3, 15.6, 6.2], Visayas: [123.4, 10.8, 7], Mindanao: [125, 7.6, 6.8] }
 const bbox = (geom) => {
@@ -446,8 +490,8 @@ const project = {
   basemapOpacity: 1,
   layerGroups: [
     { id: 'g-infra', name: 'Infrastructure (OpenStreetMap)', collapsed: true, visible: true, opacity: 1 },
-    { id: 'g-access', name: 'Access gaps (population cells)', collapsed: false, visible: true, opacity: 1 },
-    { id: 'g-hazards', name: 'Natural hazards', collapsed: false, visible: true, opacity: 1 },
+    { id: 'g-access', name: 'Access gaps (population cells)', collapsed: true, visible: true, opacity: 1 },
+    { id: 'g-hazards', name: 'Natural hazards', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-regions', name: 'Regional analysis (one at a time)', collapsed: false, visible: true, opacity: 1 },
   ],
   layers,
@@ -473,15 +517,16 @@ const project = {
     showFooter: true,
     footerText: 'Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
     showDataTable: true,
-    tableLayerId: 'map-hosp-gap',
-    tableTitle: 'By region',
-    tableColumns: ['code', 'pop_2023', 'hosp_gap_pct', 'school_gap_pct', 'mw_100k', 'river_pct', 'landslide_pct'],
-    tableSortField: 'hosp_gap_pct',
+    tableLayerId: 'report-table',
+    tableTitle: 'By region, worst hospital access first',
+    tableColumns: TABLE.map(([k]) => k),
+    tableSortField: 'Beyond 10 km of a hospital, %',
     tableSortDesc: true,
     tableMaxRows: 18,
     tableFitRows: true,
-    tablePosition: 'bottom-left',
+    tablePosition: 'top-left',
     tablePageFilter: 'all',
+    mapFrameBox: { x: 0.43, y: 0.13, w: 0.54, h: 0.79 },
     atlasEnabled: false,
     atlasLayerId: 'map-hosp-gap',
     atlasNameField: 'code',
