@@ -102,7 +102,7 @@
    },
    "descriptiveMetadata": {
     "title": "Region pages (atlas)",
-    "abstract": "One polygon per region with its access figures under plain column names. It drives the Print Layout atlas, one page per region, and each page's table. The same values as the regional analysis layers.",
+    "abstract": "One polygon per region with its hospital travel-time and access figures under plain column names. It drives the Print Layout atlas, one page per region, and each page's table. The same values as the regional analysis layers.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -115,7 +115,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 1,
    "groupId": "g-regions",
    "style": {
@@ -595,7 +595,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
    },
-   "visible": false,
+   "visible": true,
    "opacity": 1,
    "groupId": "g-regions",
    "style": {
@@ -2903,7 +2903,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/access-gaps.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 1,
    "groupId": "g-access",
    "filterExpression": [
@@ -3371,7 +3371,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/travel.geojson"
    },
-   "visible": false,
+   "visible": true,
    "opacity": 1,
    "groupId": "g-access",
    "filterExpression": [
@@ -7036,7 +7036,7 @@
    }
   }
  ],
- "selectedLayerId": "map-hosp-gap",
+ "selectedLayerId": "map-hosp-30",
  "bookmarkGroups": [
   {
    "id": "bg-islands",
@@ -7285,7 +7285,7 @@
  "widgets": [
   {
    "id": "w-hosp",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7295,7 +7295,7 @@
   },
   {
    "id": "w-school",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7305,7 +7305,7 @@
   },
   {
    "id": "w-hosp30",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7315,7 +7315,7 @@
   },
   {
    "id": "w-rai",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7325,7 +7325,7 @@
   },
   {
    "id": "w-bridges",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7335,7 +7335,7 @@
   },
   {
    "id": "w-mw",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7345,7 +7345,7 @@
   },
   {
    "id": "w-river",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7355,7 +7355,7 @@
   },
   {
    "id": "w-slide",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7365,7 +7365,7 @@
   },
   {
    "id": "w-wind",
-   "layerId": "map-hosp-gap",
+   "layerId": "map-hosp-30",
    "type": "bar",
    "category": "code",
    "aggregation": "sum",
@@ -7379,14 +7379,17 @@
   "title": "Legend",
   "groupByLayer": true,
   "overrides": {
-   "map-hosp-gap": {
-    "label": "People beyond 10 km of a hospital"
+   "map-hosp-30": {
+    "label": "People more than 30 min from a hospital"
+   },
+   "tt-hosp": {
+    "label": "Travel time to a hospital"
    }
   }
  },
  "printLayout": {
   "title": "{atlas.name}: access to hospitals",
-  "subtitle": "{atlas.attr:Hospital >10 km} of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap 2026-12-05",
+  "subtitle": "{atlas.attr:Hospital >30 min} of people live more than 30 minutes by road and ferry from a mapped hospital. Population 2023; OpenStreetMap 2026-12-05",
   "paperSize": "a4",
   "orientation": "landscape",
   "showLegend": true,
@@ -7395,17 +7398,17 @@
   "showDate": true,
   "showAttribution": true,
   "showFooter": true,
-  "footerText": "Page {atlas.pagenumber} of {atlas.total}. Table: share of people beyond each distance; rank 1 has the worst hospital access. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
+  "footerText": "Page {atlas.pagenumber} of {atlas.total}. Table: share of people more than 30 min by road and ferry from a hospital, with no road or ferry route to one, more than 30 min from a town or city hall, and more than 10 km in a straight line from a hospital; rank 1 has the worst hospital travel time. Typical road speeds, no traffic or schedules: real trips take longer. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.",
   "showDataTable": true,
   "tableLayerId": "report-table",
   "tableTitle": "",
   "tableColumns": [
    "Region",
    "People",
+   "Hospital >30 min",
+   "No route",
+   "Town >30 min",
    "Hospital >10 km",
-   "Clinic >5 km",
-   "School >3 km",
-   "Hospitals/100k",
    "Rank of 18"
   ],
   "tableFilterToAtlasFeature": true,
@@ -7435,7 +7438,7 @@
   }
  },
  "metadata": {
-  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.",
+  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)",

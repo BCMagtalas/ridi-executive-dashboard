@@ -259,18 +259,18 @@ const regionsFc = {
 }
 writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
 
-// The atlas layer: each region with its hospital-access figures under plain column names, because
+// The atlas layer: each region with its hospital travel-time figures under plain column names, because
 // GeoLibre prints raw field names. It drives one print page per region and that page's one-row table.
 const TABLE = [
   ['Region', 'code'],
   ['People', 'pop_2023', (v) => v.toLocaleString('en-US')],
+  ['Hospital >30 min', 'hosp_30min_pct', (v) => `${v}%`],
+  ['No route', 'no_route_pct', (v) => `${v}%`],
+  ['Town >30 min', 'town_30min_pct', (v) => `${v}%`],
   ['Hospital >10 km', 'hosp_gap_pct', (v) => `${v}%`],
-  ['Clinic >5 km', 'health_gap_pct', (v) => `${v}%`],
-  ['School >3 km', 'school_gap_pct', (v) => `${v}%`],
-  ['Hospitals/100k', 'hospitals_100k'],
   ['Rank of 18', 'hosp_rank'],
 ]
-const hospOrder = [...regionsFc.features].sort((x, y) => y.properties.hosp_gap_pct - x.properties.hosp_gap_pct).map((f) => f.properties.code)
+const hospOrder = [...regionsFc.features].sort((x, y) => y.properties.hosp_30min_pct - x.properties.hosp_30min_pct).map((f) => f.properties.code)
 writeFileSync(
   'public/geolibre/regions-table.geojson',
   JSON.stringify({
@@ -279,7 +279,7 @@ writeFileSync(
       const p = { ...f.properties, hosp_rank: hospOrder.indexOf(f.properties.code) + 1 }
       return {
         type: 'Feature',
-        properties: { name: p.name, sort: p.hosp_gap_pct, ...Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(p[v]) : p[v]])) },
+        properties: { name: p.name, sort: p.hosp_30min_pct, ...Object.fromEntries(TABLE.map(([k, v, fmt]) => [k, fmt ? fmt(p[v]) : p[v]])) },
         geometry: f.geometry,
       }
     }),
@@ -366,7 +366,7 @@ const num = (field, label, o = {}) => ({ field, label, kind: 'number', format: {
 const CORE_POPUP = [num('pop_2023', 'People, 2023'), num('growth_pct', 'Growth a year', { decimals: 1, suffix: '%' })]
 const CHOROPLETHS = [
   {
-    id: 'map-hosp-gap', name: 'People beyond 10 km of a hospital, %', field: 'hosp_gap_pct', ramp: 'Oranges', unit: '%', on: true,
+    id: 'map-hosp-gap', name: 'People beyond 10 km of a hospital, %', field: 'hosp_gap_pct', ramp: 'Oranges', unit: '%',
     popup: [num('hosp_gap_pct', 'Beyond 10 km of a hospital', { decimals: 1, suffix: '%' }), num('hosp_gap_people', 'People beyond 10 km'), num('hospitals_100k', 'Hospitals per 100k', { decimals: 1 }), num('extra_hospitals_2035', 'Extra hospitals by 2035 at today\'s ratio')],
     abstract: 'Share of residents whose straight-line distance to the nearest mapped hospital is more than 10 km. Kontur Population 2023 on H3 cells of about 5 km²; hospitals from OpenStreetMap. Straight-line distance understates travel.',
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
@@ -384,7 +384,7 @@ const CHOROPLETHS = [
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
-    id: 'map-hosp-30', name: 'People more than 30 min from a hospital by road and ferry, %', field: 'hosp_30min_pct', ramp: 'Oranges', unit: '%',
+    id: 'map-hosp-30', name: 'People more than 30 min from a hospital by road and ferry, %', field: 'hosp_30min_pct', ramp: 'Oranges', unit: '%', on: true,
     popup: [num('hosp_30min_pct', 'More than 30 min from a hospital', { decimals: 1, suffix: '%' }), num('hosp_30min_people', 'People more than 30 min away'), num('no_route_pct', 'No road or ferry route to one', { decimals: 1, suffix: '%' }), num('hosp_gap_pct', 'Beyond 10 km in a straight line', { decimals: 1, suffix: '%' })],
     abstract: `Share of residents whose quickest trip to the nearest mapped hospital by road and ferry takes more than ${TRAVEL_MIN} minutes. Each road class has a typical speed (motorway ${TRAVEL.speeds.motorway} km/h, tertiary ${TRAVEL.speeds.tertiary}, residential streets ${TRAVEL.speeds.residential}, tracks ${TRAVEL.speeds.track}); people walk to the road at ${TRAVEL.walk} km/h; ferries run at ${TRAVEL.ferry} km/h plus ${TRAVEL.ferryWait} minutes waiting. No traffic, no schedules: a lower bound on real trips.`,
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
@@ -475,7 +475,7 @@ const gapLayer = (id, name, field, km, steps, on = false) => ({
   ...meta(name, `Populated H3 cells (about 5 km²) whose straight-line distance to the nearest mapped facility is more than ${km} km, with the people living in each. Kontur Population 2023; facilities from OpenStreetMap.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 })
 const accessLayers = [
-  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50], true),
+  gapLayer('gap-hosp', 'More than 10 km from a hospital', 'hosp_km', 10, [10, 15, 25, 50]),
   gapLayer('gap-health', 'More than 5 km from a hospital or clinic', 'health_km', 5, [5, 10, 15, 25]),
   gapLayer('gap-school', 'More than 3 km from a school', 'school_km', 3, [3, 5, 10, 20]),
 ]
@@ -505,7 +505,7 @@ const travelLayer = (id, name, field, label, on = false) => ({
   ...meta(name, `${TRAVEL_ABSTRACT} Shown: cells more than ${TRAVEL_MIN} minutes away.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 })
 accessLayers.push(
-  travelLayer('tt-hosp', 'More than 30 min from a hospital by road', 'hosp_min', 'To a hospital, min'),
+  travelLayer('tt-hosp', 'More than 30 min from a hospital by road', 'hosp_min', 'To a hospital, min', true),
   travelLayer('tt-town', 'More than 30 min from a town or city hall by road', 'town_min', 'To a town or city hall, min'),
   {
     id: 'tt-rai', name: 'Rural, more than 2 km from an all-season road', type: 'geojson', source: travelSource, visible: false, opacity: 1, groupId: 'g-access',
@@ -640,10 +640,10 @@ const tableLayer = {
   opacity: 1,
   groupId: 'g-regions',
   style: { ...base, fillColor: '#111827', fillOpacity: 1, strokeColor: '#ffffff', strokeWidth: 1, circleRadius: 3, labels: labels('') },
-  ...meta('Region pages (atlas)', 'One polygon per region with its access figures under plain column names. It drives the Print Layout atlas, one page per region, and each page\'s table. The same values as the regional analysis layers.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
+  ...meta('Region pages (atlas)', 'One polygon per region with its hospital travel-time and access figures under plain column names. It drives the Print Layout atlas, one page per region, and each page\'s table. The same values as the regional analysis layers.', 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
 }
 
-// Hospitals on, so each region page shows them against the gap cells
+// Hospitals on, so each region page shows them against the travel-time cells
 for (const L of infraLayers) if (L.id === 'hospitals') L.visible = true
 
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
@@ -670,15 +670,15 @@ const bookmarks = [
 ]
 
 const widgets = [
-  { id: 'w-hosp', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#e6550d' },
-  { id: 'w-school', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#fd8d3c' },
-  { id: 'w-hosp30', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_30min_pct', title: 'People more than 30 min from a hospital by road, %', color: '#a63603' },
-  { id: 'w-rai', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'rai_pct', title: 'Rural Access Index, %', color: '#31a354' },
-  { id: 'w-bridges', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'bridge_hours_1000', title: 'Bridge closures: person-hours per 1,000 people', color: '#c75a3c' },
-  { id: 'w-mw', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'mw_100k', title: 'Installed MW per 100,000 people', color: '#756bb1' },
-  { id: 'w-river', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'river_pct', title: 'People in a 100-year river flood zone, %', color: '#3182bd' },
-  { id: 'w-slide', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'landslide_pct', title: 'People on high landslide susceptibility, %', color: '#d95f0e' },
-  { id: 'w-wind', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#c51b8a' },
+  { id: 'w-hosp', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#e6550d' },
+  { id: 'w-school', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#fd8d3c' },
+  { id: 'w-hosp30', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_30min_pct', title: 'People more than 30 min from a hospital by road, %', color: '#a63603' },
+  { id: 'w-rai', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'rai_pct', title: 'Rural Access Index, %', color: '#31a354' },
+  { id: 'w-bridges', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'bridge_hours_1000', title: 'Bridge closures: person-hours per 1,000 people', color: '#c75a3c' },
+  { id: 'w-mw', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'mw_100k', title: 'Installed MW per 100,000 people', color: '#756bb1' },
+  { id: 'w-river', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'river_pct', title: 'People in a 100-year river flood zone, %', color: '#3182bd' },
+  { id: 'w-slide', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'landslide_pct', title: 'People on high landslide susceptibility, %', color: '#d95f0e' },
+  { id: 'w-wind', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'wind_100yr_kmh', title: '100-year typhoon wind where people live, km/h', color: '#c51b8a' },
 ]
 
 const project = {
@@ -696,7 +696,7 @@ const project = {
     { id: 'g-regions', name: 'Regional analysis (one at a time)', collapsed: false, visible: true, opacity: 1 },
   ],
   layers,
-  selectedLayerId: 'map-hosp-gap',
+  selectedLayerId: 'map-hosp-30',
   bookmarkGroups: [
     { id: 'bg-islands', name: 'Island groups', collapsed: false },
     { id: 'bg-regions', name: 'Regions', collapsed: true },
@@ -704,12 +704,12 @@ const project = {
   bookmarks,
   widgets,
   dashboardColumns: 2,
-  legend: { title: 'Legend', groupByLayer: true, overrides: { 'map-hosp-gap': { label: 'People beyond 10 km of a hospital' } } },
-  // One page per region, worst hospital access first: the region masked in its surroundings, its
-  // gap cells and hospitals, and a one-row table of its figures. Turn Atlas off for a national page.
+  legend: { title: 'Legend', groupByLayer: true, overrides: { 'map-hosp-30': { label: 'People more than 30 min from a hospital' }, 'tt-hosp': { label: 'Travel time to a hospital' } } },
+  // One page per region, worst hospital travel time first: the region masked in its surroundings,
+  // its cells more than 30 minutes from a hospital and the hospitals, and a one-row table of its figures. Turn Atlas off for a national page.
   printLayout: {
     title: '{atlas.name}: access to hospitals',
-    subtitle: `{atlas.attr:Hospital >10 km} of people live more than 10 km in a straight line from a mapped hospital. Population 2023; OpenStreetMap ${INFRA.extract}`,
+    subtitle: `{atlas.attr:Hospital >30 min} of people live more than 30 minutes by road and ferry from a mapped hospital. Population 2023; OpenStreetMap ${INFRA.extract}`,
     paperSize: 'a4',
     orientation: 'landscape',
     showLegend: true,
@@ -718,7 +718,7 @@ const project = {
     showDate: true,
     showAttribution: true,
     showFooter: true,
-    footerText: 'Page {atlas.pagenumber} of {atlas.total}. Table: share of people beyond each distance; rank 1 has the worst hospital access. Straight-line distance understates travel. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
+    footerText: 'Page {atlas.pagenumber} of {atlas.total}. Table: share of people more than 30 min by road and ferry from a hospital, with no road or ferry route to one, more than 30 min from a town or city hall, and more than 10 km in a straight line from a hospital; rank 1 has the worst hospital travel time. Typical road speeds, no traffic or schedules: real trips take longer. OpenStreetMap is not an official inventory. Hazard layers are global models: check sites in HazardHunterPH.',
     showDataTable: true,
     tableLayerId: 'report-table',
     tableTitle: '',
@@ -741,7 +741,7 @@ const project = {
   interaction: { identify: 'all', controls: { search: true, scale: true, measure: { visible: true, collapsed: true } } },
   metadata: {
     description:
-      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.',
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region on travel time to a hospital, worst first; turn Atlas off for a single national page.',
     sources: [
       'OpenStreetMap contributors (ODbL)',
       'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',
