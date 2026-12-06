@@ -17,6 +17,18 @@ const FEATURES = GEO.features as RegionFeature[]
 
 const PAD = 12
 const ROW = 19
+const LINE = 14
+
+/** Greedy word wrap to a pixel width */
+function wrapText(text: string, maxW: number, size: number) {
+  const lines: string[] = []
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1]
+    if (last !== undefined && textWidth(`${last} ${word}`, size) <= maxW) lines[lines.length - 1] = `${last} ${word}`
+    else lines.push(word)
+  }
+  return lines
+}
 const LABEL_SIZE = 11
 const HATCH = 'map-outside-hatch'
 
@@ -145,10 +157,19 @@ export function ChoroplethMap({
     const b = lo + ((hi - lo) * (i + 1)) / RAMP.length
     return { c, label: `${fmt(a)}–${fmt(i === RAMP.length - 1 ? b : b - 0.001)}` }
   }).reverse()
-  const selLabel = `Selected: ${regionByCode[selected]?.name ?? selected}`
-  const extra = [selLabel, ...(outside ? ['Outside comparison set'] : [])]
-  const legendW = Math.max(textWidth(legendTitle, 12, 600), ...[...classes.map((c) => c.label), ...extra].map((s) => 26 + textWidth(s, 11.5)))
-  const legendH = 12 + (classes.length + extra.length) * ROW
+  // Long region names wrap so the legend stays narrow; the text column is as wide as the widest short label
+  const textW = Math.max(130, ...[...classes.map((c) => c.label), 'Outside comparison set'].map((s) => textWidth(s, 11.5)))
+  const extra = [
+    { key: 'sel', lines: wrapText(`Selected: ${regionByCode[selected]?.name ?? selected}`, textW, 11.5) },
+    ...(outside ? [{ key: 'out', lines: ['Outside comparison set'] }] : []),
+  ].reduce<{ key: string; lines: string[]; y: number }[]>((acc, e) => {
+    const prev = acc[acc.length - 1]
+    acc.push({ ...e, y: prev ? prev.y + ROW + (prev.lines.length - 1) * LINE : 10 + classes.length * ROW })
+    return acc
+  }, [])
+  const extraLines = extra.reduce((n, e) => n + e.lines.length, 0)
+  const legendW = Math.max(textWidth(legendTitle, 12, 600), 26 + Math.max(...extra.flatMap((e) => e.lines).concat(classes.map((c) => c.label)).map((s) => textWidth(s, 11.5))))
+  const legendH = 12 + (classes.length + extra.length) * ROW + (extraLines - extra.length) * LINE
 
   const { path, kmPx } = useMemo(() => {
     if (!w || !h) return { path: null, kmPx: 0 }
@@ -325,11 +346,15 @@ export function ChoroplethMap({
                 </text>
               </g>
             ))}
-            {extra.map((label, i) => (
-              <g key={label} transform={`translate(0 ${10 + (classes.length + i) * ROW})`}>
-                {i === 0 ? swatch('none', INK, 1.75) : swatch(`url(#${HATCH})`, AXIS, 0.75)}
+            {extra.map(({ key, lines, y }) => (
+              <g key={key} transform={`translate(0 ${y})`}>
+                {key === 'sel' ? swatch('none', INK, 1.75) : swatch(`url(#${HATCH})`, AXIS, 0.75)}
                 <text x={26} y={7} dominantBaseline="central" {...txt(11.5, INK_2)}>
-                  {label}
+                  {lines.map((line, j) => (
+                    <tspan key={j} x={26} dy={j ? LINE : 0}>
+                      {line}
+                    </tspan>
+                  ))}
                 </text>
               </g>
             ))}
