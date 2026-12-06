@@ -3,8 +3,8 @@
  "name": "RIDI: regional infrastructure, access and hazards, Philippines",
  "mapView": {
   "center": [
-   122.2,
-   12.2
+   119.4,
+   12.4
   ],
   "zoom": 5.3,
   "bearing": 0,
@@ -3681,7 +3681,7 @@
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/infra/hospitals.geojson"
    },
-   "visible": true,
+   "visible": false,
    "opacity": 1,
    "groupId": "g-infra",
    "style": {
@@ -4390,27 +4390,17 @@
   "tableTitle": "By region, worst hospital access first",
   "tableColumns": [
    "Region",
-   "People, 2023",
-   "Beyond 10 km of a hospital, %",
-   "Beyond 5 km of a clinic, %",
-   "Beyond 3 km of a school, %",
+   "People",
+   "Over 10 km to a hospital, %",
    "Hospitals per 100k",
-   "MW per 100k",
-   "River flood, %",
-   "Landslide, %"
+   "Over 3 km to a school, %"
   ],
-  "tableSortField": "Beyond 10 km of a hospital, %",
+  "tableSortField": "Over 10 km to a hospital, %",
   "tableSortDesc": true,
   "tableMaxRows": 18,
   "tableFitRows": true,
-  "tablePosition": "top-left",
+  "tablePosition": "bottom-left",
   "tablePageFilter": "all",
-  "mapFrameBox": {
-   "x": 0.43,
-   "y": 0.13,
-   "w": 0.54,
-   "h": 0.79
-  },
   "atlasEnabled": false,
   "atlasLayerId": "map-hosp-gap",
   "atlasNameField": "code",

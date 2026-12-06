@@ -169,14 +169,10 @@ writeFileSync('public/geolibre/regions.geojson', JSON.stringify(regionsFc))
 // The same figures under plain column names, for the printed table (GeoLibre prints raw field names)
 const TABLE = [
   ['Region', 'code'],
-  ['People, 2023', 'pop_2023'],
-  ['Beyond 10 km of a hospital, %', 'hosp_gap_pct'],
-  ['Beyond 5 km of a clinic, %', 'health_gap_pct'],
-  ['Beyond 3 km of a school, %', 'school_gap_pct'],
+  ['People', 'pop_2023'],
+  ['Over 10 km to a hospital, %', 'hosp_gap_pct'],
   ['Hospitals per 100k', 'hospitals_100k'],
-  ['MW per 100k', 'mw_100k'],
-  ['River flood, %', 'river_pct'],
-  ['Landslide, %', 'landslide_pct'],
+  ['Over 3 km to a school, %', 'school_gap_pct'],
 ]
 const centre = (g) => {
   let [a, b, c, d] = [180, 90, -180, -90]
@@ -433,8 +429,6 @@ const infraLayers = [...LAYERS.layers]
     ...meta(l.name, `${l.desc}. Mapped in OpenStreetMap (extract of ${INFRA.extract}); not an official inventory, and coverage differs by region.`, 'ODbL-1.0', ATTR_OSM),
   }))
 // The main networks stay on for context
-// Hospitals stay on for context: the opening page reads as the hospital-access map
-for (const L of infraLayers) if (L.id === 'hospitals') L.visible = true
 
 // Feeds the printed table; kept hidden
 const tableLayer = {
@@ -484,7 +478,8 @@ const widgets = [
 const project = {
   version: '0.2.0',
   name: 'RIDI: regional infrastructure, access and hazards, Philippines',
-  mapView: { center: [122.2, 12.2], zoom: 5.3, bearing: 0, pitch: 0 },
+  // West of centre, so the islands clear the layer panel and the printed table
+  mapView: { center: [119.4, 12.4], zoom: 5.3, bearing: 0, pitch: 0 },
   basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
   basemapVisible: true,
   basemapOpacity: 1,
@@ -520,13 +515,12 @@ const project = {
     tableLayerId: 'report-table',
     tableTitle: 'By region, worst hospital access first',
     tableColumns: TABLE.map(([k]) => k),
-    tableSortField: 'Beyond 10 km of a hospital, %',
+    tableSortField: 'Over 10 km to a hospital, %',
     tableSortDesc: true,
     tableMaxRows: 18,
     tableFitRows: true,
-    tablePosition: 'top-left',
+    tablePosition: 'bottom-left',
     tablePageFilter: 'all',
-    mapFrameBox: { x: 0.43, y: 0.13, w: 0.54, h: 0.79 },
     atlasEnabled: false,
     atlasLayerId: 'map-hosp-gap',
     atlasNameField: 'code',
