@@ -221,6 +221,7 @@ export function Button({
   type?: 'button' | 'submit'
   'aria-label'?: string
   title?: string
+  disabled?: boolean
 }) {
   const styles = {
     primary: 'bg-accent text-white hover:bg-accent-hover',
@@ -233,7 +234,7 @@ export function Button({
       onClick={onClick}
       {...rest}
       className={cx(
-        'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 text-[13px] font-[500] transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98]',
+        'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 text-[13px] font-[500] transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45',
         styles,
         className,
       )}

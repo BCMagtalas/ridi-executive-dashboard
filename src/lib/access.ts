@@ -236,6 +236,14 @@ async function hexRings(pop: Population) {
   return hexCache
 }
 
+/** Some grid cells as hexagons, for highlighting */
+export async function cellsGeoJSON(pop: Population, cells: Iterable<number>): Promise<FeatureCollection> {
+  const rings = await hexRings(pop)
+  const features: FeatureCollection['features'] = []
+  for (const i of cells) features.push({ type: 'Feature', properties: { p: Math.round(pop.pop[i]) }, geometry: { type: 'Polygon', coordinates: [rings[i]] } })
+  return { type: 'FeatureCollection', features }
+}
+
 /** The grid as polygons carrying distance (km) and people, for the map */
 export async function accessGeoJSON(a: Access): Promise<FeatureCollection> {
   const rings = await hexRings(a.pop)

@@ -170,3 +170,45 @@ export async function populationGeoJSON(p: Population): Promise<FeatureCollectio
     }),
   }
 }
+
+const lineCache = new Map<string, Promise<PointIndex>>()
+
+/** A line layer as points every half kilometre along its lines, for distance-to-network queries */
+export function loadLineIndex(id: string): Promise<PointIndex> {
+  let p = lineCache.get(id)
+  if (!p) {
+    p = loadLayer(id).then((fc) => {
+      const lon: number[] = []
+      const lat: number[] = []
+      const add = (line: number[][]) => {
+        for (let i = 0; i < line.length; i++) {
+          const [x, y] = line[i]
+          lon.push(x)
+          lat.push(y)
+          if (i + 1 < line.length) {
+            const [x2, y2] = line[i + 1]
+            const steps = Math.floor(km(x, y, x2, y2) / 0.5)
+            for (let s = 1; s <= steps; s++) {
+              lon.push(x + ((x2 - x) * s) / (steps + 1))
+              lat.push(y + ((y2 - y) * s) / (steps + 1))
+            }
+          }
+        }
+      }
+      for (const f of fc.features) {
+        const g = f.geometry
+        if (g.type === 'LineString') add(g.coordinates)
+        else if (g.type === 'MultiLineString') g.coordinates.forEach(add)
+      }
+      return new PointIndex(lon, lat)
+    })
+    lineCache.set(id, p)
+  }
+  return p
+}
+
+/** The region a point falls in, from the nearest populated grid cell (null far out at sea) */
+export function regionAt(p: Population, lon: number, lat: number): string | null {
+  const r = p.index.nearest(lon, lat, 15)
+  return r.i >= 0 ? p.regions[p.region[r.i]] : null
+}

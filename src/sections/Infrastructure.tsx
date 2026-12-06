@@ -6,20 +6,28 @@ import { MapSearch, type SearchHit } from '../components/infra/MapSearch'
 import { FeatureCard } from '../components/infra/FeatureCard'
 import { LayersTab, type Basis } from '../components/infra/LayersTab'
 import { AccessTab } from '../components/infra/AccessTab'
+import { ProjectsTab } from '../components/infra/ProjectsTab'
+import { circle, loadPipeline, pipelineServed, projectFeature, projectImpact, projectKind, savePipeline, type Impact, type Project } from '../lib/projects'
 import { Figure } from '../components/Figure'
 import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
 import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
 import { GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
-import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, computeAccess, fmtKm, fmtPeople as people, type Access } from '../lib/access'
+import { ACCESS_CLASSES, accessGeoJSON, accessPaint, accessTarget, cellsGeoJSON, computeAccess, fmtKm, fmtPeople as people, type Access } from '../lib/access'
+import { loadPopulation } from '../lib/infraData'
 import type { FeatureCollection } from 'geojson'
 
 const nf = new Intl.NumberFormat('en-US')
-type Tab = 'layers' | 'access'
+type Tab = 'layers' | 'access' | 'projects'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'layers', label: 'Layers' },
   { id: 'access', label: 'Access' },
+  { id: 'projects', label: 'Projects' },
 ]
+const INK = '#121214'
+const ACCENT = '#1c4f8f'
+const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] }
+const impactKey = (p: Project, t: number) => `${p.kind}|${t}|${p.coords.map((c) => c.join(',')).join(';')}`
 
 function AccessLegend({ threshold }: { threshold: number }) {
   return (
@@ -64,6 +72,58 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     }
   }, [tab, targetId])
 
+  // Projects: a pipeline kept in this browser, and the one being drawn or edited
+  const [pipeline, setPipeline] = useState<Project[]>(loadPipeline)
+  const [draft, setDraft] = useState<Project | null>(null)
+  const [placing, setPlacing] = useState(false)
+  useEffect(() => savePipeline(pipeline), [pipeline])
+  const thresholdFor = useCallback((t: string) => (t === targetId ? threshold : accessTarget(t).km), [targetId, threshold])
+  const tOf = (p: Project) => thresholdFor(projectKind(p.kind).target ?? '')
+
+  const [draftImpact, setDraftImpact] = useState<{ key: string; impact: Impact | null; cells: FeatureCollection } | null>(null)
+  const draftKey = draft ? impactKey(draft, tOf(draft)) : ''
+  useEffect(() => {
+    if (!draft || !draftKey) return
+    let live = true
+    projectImpact(draft, thresholdFor).then(async (impact) => {
+      const cells = impact?.served.size ? await cellsGeoJSON(await loadPopulation(), impact.served.keys()) : EMPTY
+      if (live) setDraftImpact({ key: draftKey, impact, cells })
+    })
+    return () => {
+      live = false
+    }
+    // draftKey captures every field of the draft that changes the impact
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey, thresholdFor])
+  const draftReady = draftImpact && draftImpact.key === draftKey ? draftImpact : null
+
+  const [pipeImpacts, setPipeImpacts] = useState<{ key: string; impacts: Map<string, Impact | null>; served: Map<string, number> } | null>(null)
+  const pipeKey = pipeline.map((p) => `${p.id}:${impactKey(p, tOf(p))}`).join('/')
+  useEffect(() => {
+    if (!pipeline.length) return
+    let live = true
+    Promise.all(pipeline.map(async (p) => ({ p, impact: await projectImpact(p, thresholdFor) }))).then(async (items) => {
+      const served = await pipelineServed(items)
+      if (live) setPipeImpacts({ key: pipeKey, impacts: new Map(items.map((x) => [x.p.id, x.impact])), served })
+    })
+    return () => {
+      live = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pipeKey])
+
+  const onMapClick = useCallback(
+    (lon: number, lat: number) => {
+      if (!draft) return
+      const r = (v: number) => Math.round(v * 1e5) / 1e5
+      if (projectKind(draft.kind).geom === 'point') {
+        setDraft({ ...draft, coords: [[r(lon), r(lat)]] })
+        setPlacing(false)
+      } else setDraft({ ...draft, coords: [...draft.coords, [r(lon), r(lat)]] })
+    },
+    [draft],
+  )
+
   const accessTip = useCallback(
     (p: Record<string, unknown>) => (
       <ChartTooltipBox
@@ -76,10 +136,62 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     ),
     [targetId],
   )
-  const overlays = useMemo<Overlay[]>(
-    () => (tab === 'access' && access && access.a.target.id === targetId ? [{ id: 'access', data: access.geo, type: 'fill', paint: accessPaint(threshold), place: 'under', tip: accessTip }] : []),
-    [tab, access, targetId, threshold, accessTip],
+  const projectTip = useCallback(
+    (p: Record<string, unknown>) => <ChartTooltipBox title={String(p.name)} rows={[{ label: String(p.kind), value: String(p.status) }]} />,
+    [],
   )
+  const overlays = useMemo<Overlay[]>(() => {
+    const out: Overlay[] = []
+    if (tab === 'access' && access && access.a.target.id === targetId) out.push({ id: 'access', data: access.geo, type: 'fill', paint: accessPaint(threshold), place: 'under', tip: accessTip })
+    const saved = pipeline.filter((p) => p.id !== draft?.id && p.coords.length)
+    const fc = (ps: Project[], geom: 'point' | 'line'): FeatureCollection => ({
+      type: 'FeatureCollection',
+      features: ps.filter((p) => projectKind(p.kind).geom === geom && p.coords.length >= (geom === 'point' ? 1 : 2)).map(projectFeature),
+    })
+    out.push({ id: 'pipe-lines', data: fc(saved, 'line'), type: 'line', paint: { 'line-color': INK, 'line-width': 3, 'line-dasharray': [2, 1] }, layout: { 'line-cap': 'round' }, tip: projectTip })
+    out.push({
+      id: 'pipe-points',
+      data: fc(saved, 'point'),
+      type: 'circle',
+      paint: { 'circle-radius': 6.5, 'circle-color': INK, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 },
+      tip: projectTip,
+    })
+    if (tab === 'projects' && draft) {
+      const kind = projectKind(draft.kind)
+      const T = tOf(draft)
+      out.push({ id: 'draft-served', data: draftReady?.cells ?? EMPTY, type: 'fill', paint: { 'fill-color': ACCENT, 'fill-opacity': 0.32 }, place: 'under' })
+      out.push({
+        id: 'draft-reach',
+        data: kind.geom === 'point' && kind.target && draft.coords.length ? { type: 'FeatureCollection', features: [circle(draft.coords[0][0], draft.coords[0][1], T)] } : EMPTY,
+        type: 'line',
+        paint: { 'line-color': ACCENT, 'line-width': 1.5, 'line-dasharray': [3, 2] },
+      })
+      out.push({
+        id: 'draft-line',
+        data: kind.geom === 'line' && draft.coords.length >= 2 ? { type: 'FeatureCollection', features: [projectFeature(draft)] } : EMPTY,
+        type: 'line',
+        paint: { 'line-color': ACCENT, 'line-width': 3.5 },
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+      })
+      out.push({
+        id: 'draft-points',
+        data: {
+          type: 'FeatureCollection',
+          features: draft.coords.map((c, i) => ({ type: 'Feature', properties: { end: kind.geom === 'point' || i === 0 || i === draft.coords.length - 1 ? 1 : 0 }, geometry: { type: 'Point', coordinates: c } })),
+        },
+        type: 'circle',
+        paint: {
+          'circle-radius': ['case', ['==', ['get', 'end'], 1], kind.geom === 'point' ? 7 : 4.5, 3],
+          'circle-color': ACCENT,
+          'circle-stroke-color': '#fff',
+          'circle-stroke-width': 2,
+        },
+      })
+    }
+    return out
+    // tOf reads thresholdFor
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, access, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor])
   // In access mode the map shows only the facilities being measured, over major roads for context
   const mapVisible = useMemo(
     () => (tab === 'access' ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, accessTarget(targetId).layers.includes(l.id) || (l.id === 'roads' && !!visible.roads)])) : visible),
@@ -104,7 +216,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
       <Figure
         label="Map 1"
         title={tab === 'access' ? `Distance to the nearest ${accessTarget(targetId).label.toLowerCase()}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${accessTarget(targetId).label.toLowerCase()}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        subtitle={tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'access' ? `${sel.name} outlined. Shading is straight-line distance to the nearest ${accessTarget(targetId).label.toLowerCase()}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <a
             href={GEOLIBRE_URL}
@@ -126,6 +238,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           population={population && tab === 'layers'}
           heat={tab === 'layers' ? heat : null}
           overlays={overlays}
+          clickMode={tab === 'projects' && placing}
+          onMapClick={onMapClick}
           selected={sel.code}
           inSet={codes}
           onSelect={setRegion}
@@ -198,6 +312,24 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             setThreshold={setThreshold}
             access={access?.a ?? null}
             onZoom={(lon, lat) => fly(lon, lat, 10)}
+          />
+        )}
+        {tab === 'projects' && (
+          <ProjectsTab
+            pipeline={pipeline}
+            setPipeline={setPipeline}
+            draft={draft}
+            setDraft={setDraft}
+            placing={placing}
+            setPlacing={setPlacing}
+            impact={draftReady?.impact ?? null}
+            impactPending={!!draft && !draftReady}
+            served={pipeImpacts?.key === pipeKey ? pipeImpacts.served : new Map()}
+            impacts={pipeImpacts?.key === pipeKey ? pipeImpacts.impacts : new Map()}
+            onZoom={(p) => {
+              const c = p.coords[Math.floor(p.coords.length / 2)]
+              if (c) fly(c[0], c[1], projectKind(p.kind).geom === 'point' ? 12 : 10)
+            }}
           />
         )}
       </Panel>

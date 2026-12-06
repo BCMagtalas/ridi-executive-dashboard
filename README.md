@@ -57,6 +57,15 @@ The **Access** tab measures the straight-line distance from every populated grid
 
 Straight-line distance understates travel, most of all across water and mountains, so read the figures as a lower bound on what people actually face.
 
+The **Projects** tab tests a proposal before it is built. Choose a type, click the map to place a facility or trace a road, railway or transmission line, and it reports:
+
+- for a facility, the people brought inside the planning threshold for the first time (the reach circle and the newly served grid cells are drawn on the map), and the people within 2, 5 and 10 km;
+- for a power plant, the distance to the nearest mapped transmission line and substation;
+- for a line, its length, the people within its corridor (2 km for roads, 5 km for rail and transmission), how many of them are now beyond that distance from the existing network, and the hospitals, schools and ports it passes;
+- with a cost entered, the cost per person newly served.
+
+Projects saved to the pipeline (with status, opening year and cost in ₱ million) stay in the browser's local storage and are drawn on the map in black. The pipeline total counts each newly served person once per kind of facility. **Export GeoJSON** writes the pipeline for GIS or for another browser; **Import** reads it back, or any GeoJSON of points and lines.
+
 **Open in GeoLibre** loads the same layers into [GeoLibre](https://geolibre.app/), a free browser GIS built on MapLibre, for filtering, measuring and further analysis. It reads the project file `public/infra/ridi-infrastructure.geolibre.json` from the deployed site, so the button works on the live site, not on a local dev server.
 
 OpenStreetMap is mapped by volunteers. It is not an official inventory, and coverage differs by region, so a low count can mean unmapped as well as absent.
@@ -111,6 +120,7 @@ src/
   data/population-summary.json  population and growth per region (generated)
   lib/infraData.ts     layer loading, spatial index, population grid
   lib/access.ts        distance to the nearest facility, shares beyond a threshold, equity, gaps
+  lib/projects.ts      proposed projects, their impact, and the pipeline
 public/infra/          one GeoJSON file per infrastructure layer, the population grid, the search index and the GeoLibre project (generated)
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
