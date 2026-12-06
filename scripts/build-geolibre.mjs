@@ -3,11 +3,13 @@
 //
 //   node scripts/build-geolibre.mjs
 //
-// Run after build-infra, build-population, build-power, build-resources and build-hazards: it reads
-// their outputs. Needs GDAL (gdal_translate, gdal raster polygonize, ogr2ogr) for the hazard zones.
+// Run after build-infra, build-population, build-power, build-resources, build-hazards, build-travel
+// and build-bridges: it reads their outputs. Needs GDAL (gdal_translate, gdal raster polygonize, ogr2ogr) for the hazard zones.
 // Writes:
 //   public/geolibre/regions.geojson          one polygon per region with every regional figure
 //   public/geolibre/access-gaps.geojson      populated H3 cells far from a hospital, clinic or school
+//   public/geolibre/travel.geojson           populated H3 cells far in travel time, or off the all-season roads
+//   public/geolibre/bridges-critical.geojson bridges on someone's fastest hospital route, with the detour
 //   public/geolibre/hazard-<id>.geojson      hazard zones by class, from public/hazards/<id>.png
 //   public/infra/ridi-infrastructure.geolibre.json   the project (the address the dashboard links to)
 import { execFileSync } from 'node:child_process'
@@ -95,6 +97,87 @@ CELLS.h3.forEach((h, i) => {
 writeFileSync('public/geolibre/access-gaps.geojson', JSON.stringify({ type: 'FeatureCollection', features: gapFeatures }))
 
 // ---------------------------------------------------------------------------------------------
+// Travel time by road and ferry (build-travel.mjs), and the Rural Access Index: the cells more than
+// 30 minutes from a hospital or town hall, or rural and more than 2 km from an all-season road
+
+const TRAVEL = json('public/infra/travel.json')
+const dec = (s) => {
+  const b = Buffer.from(s, 'base64')
+  return new Uint16Array(b.buffer, b.byteOffset, b.length / 2)
+}
+/** Minutes as stored; NO_ROUTE where no mapped road or ferry route reaches within the cap */
+const NO_ROUTE = 999
+const TT = { hosp: 'hospitals', health: 'health', school: 'schools', town: 'town_centres', port: 'ports', airport: 'airports' }
+const mins = Object.fromEntries(Object.entries(TT).map(([k, id]) => [k, dec(TRAVEL.targets[id])]))
+const roadKm = dec(TRAVEL.road)
+const CELL_KM2 = 5.16
+const RURAL_DENSITY = 300
+const TRAVEL_MIN = 30
+const RAI_KM = 2
+const tt = Object.fromEntries(REGIONS.map((r) => [r.code, { pop: 0, hosp: 0, town: 0, none: 0, rural: 0, near: 0 }]))
+const travelFeatures = []
+CELLS.h3.forEach((h, i) => {
+  const people = CELLS.pop[i]
+  const T = tt[CELLS.regions[CELLS.r[i]]]
+  const m = Object.fromEntries(Object.keys(TT).map((k) => [k, mins[k][i] === 65535 ? NO_ROUTE : Math.min(mins[k][i], NO_ROUTE - 1)]))
+  const road = roadKm[i] === 65535 ? 99 : Math.min(99, roadKm[i] / 10)
+  const rural = people / CELL_KM2 < RURAL_DENSITY
+  T.pop += people
+  if (m.hosp > TRAVEL_MIN) T.hosp += people
+  if (m.town > TRAVEL_MIN) T.town += people
+  if (m.hosp === NO_ROUTE) T.none += people
+  if (rural) {
+    T.rural += people
+    if (road <= RAI_KM) T.near += people
+  }
+  if (people > 0 && (m.hosp > TRAVEL_MIN || m.town > TRAVEL_MIN || (rural && road > RAI_KM))) {
+    const ring = cellToBoundary(h, true).map(([x, y]) => [Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4])
+    travelFeatures.push({
+      type: 'Feature',
+      properties: {
+        region: CELLS.regions[CELLS.r[i]], people: Math.round(people), rural: rural ? 'yes' : 'no',
+        hosp_min: m.hosp, health_min: m.health, school_min: m.school, town_min: m.town, port_min: m.port, airport_min: m.airport, road_km: r1(road),
+      },
+      geometry: { type: 'Polygon', coordinates: [ring] },
+    })
+  }
+})
+writeFileSync('public/geolibre/travel.geojson', JSON.stringify({ type: 'FeatureCollection', features: travelFeatures }))
+
+// ---------------------------------------------------------------------------------------------
+// Critical bridges (build-bridges.mjs): bridges on someone's fastest route, with the people
+// crossing and the detour if closed
+
+const BR = json('public/infra/bridges-critical.json')
+const bridgePts = json('public/infra/bridges.geojson').features
+const brRegion = Object.fromEntries(REGIONS.map((r) => [r.code, { cuts: 0, long: 0, ph: 0 }]))
+const bridgeFeatures = []
+bridgePts.forEach((f, i) => {
+  const d = BR.detour[i]
+  const p = BR.people.hospitals[i]
+  if (d === null || !p) return
+  const lost = d < 0 ? BR.detourCap : d
+  const ph = Math.round((p * lost) / 60)
+  const R = brRegion[f.properties.r]
+  if (R) {
+    if (d < 0) R.cuts++
+    else if (d >= 60) R.long++
+    R.ph += (p * lost) / 60
+  }
+  bridgeFeatures.push({
+    type: 'Feature',
+    properties: {
+      name: f.properties.name ?? 'Unnamed bridge', region: f.properties.r, length_m: f.properties.m, road: String(f.properties.kind ?? '').replace(/_/g, ' '),
+      hosp_people: p, town_people: BR.people.town_centres[i], detour_min: d < 0 ? NO_ROUTE : d, if_closed: d < 0 ? `No way round within ${BR.detourCap / 60} hours` : `${d} min detour`, person_hours: ph,
+    },
+    geometry: f.geometry,
+  })
+})
+// Most critical drawn last, on top
+bridgeFeatures.sort((a, b) => a.properties.person_hours - b.properties.person_hours)
+writeFileSync('public/geolibre/bridges-critical.geojson', JSON.stringify({ type: 'FeatureCollection', features: bridgeFeatures }))
+
+// ---------------------------------------------------------------------------------------------
 // One polygon per region, carrying every regional figure the dashboard shows
 
 const RENEWABLE = ['geothermal', 'hydro', 'solar', 'wind', 'bio']
@@ -138,6 +221,16 @@ function regionProps(code) {
     health_gap_pct: pct(beyond[code].health, beyond[code].pop),
     school_gap_pct: pct(beyond[code].school, beyond[code].pop),
     hosp_gap_people: Math.round(beyond[code].hosp),
+    hosp_30min_pct: pct(tt[code].hosp, tt[code].pop),
+    town_30min_pct: pct(tt[code].town, tt[code].pop),
+    hosp_30min_people: Math.round(tt[code].hosp),
+    no_route_pct: pct(tt[code].none, tt[code].pop),
+    rai_pct: pct(tt[code].near, tt[code].rural),
+    rural_pop: Math.round(tt[code].rural),
+    bridges_no_way_round: brRegion[code].cuts,
+    bridges_detour_1h: brRegion[code].long,
+    bridge_person_hours: Math.round(brRegion[code].ph),
+    bridge_hours_1000: r1((brRegion[code].ph / pop) * 1000),
     hospitals_100k: r1(per100k(code, 'hospitals')),
     clinics_100k: r1(per100k(code, 'health_centres')),
     schools_100k: r1(per100k(code, 'schools')),
@@ -291,6 +384,30 @@ const CHOROPLETHS = [
     license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
   },
   {
+    id: 'map-hosp-30', name: 'People more than 30 min from a hospital by road and ferry, %', field: 'hosp_30min_pct', ramp: 'Oranges', unit: '%',
+    popup: [num('hosp_30min_pct', 'More than 30 min from a hospital', { decimals: 1, suffix: '%' }), num('hosp_30min_people', 'People more than 30 min away'), num('no_route_pct', 'No road or ferry route to one', { decimals: 1, suffix: '%' }), num('hosp_gap_pct', 'Beyond 10 km in a straight line', { decimals: 1, suffix: '%' })],
+    abstract: `Share of residents whose quickest trip to the nearest mapped hospital by road and ferry takes more than ${TRAVEL_MIN} minutes. Each road class has a typical speed (motorway ${TRAVEL.speeds.motorway} km/h, tertiary ${TRAVEL.speeds.tertiary}, residential streets ${TRAVEL.speeds.residential}, tracks ${TRAVEL.speeds.track}); people walk to the road at ${TRAVEL.walk} km/h; ferries run at ${TRAVEL.ferry} km/h plus ${TRAVEL.ferryWait} minutes waiting. No traffic, no schedules: a lower bound on real trips.`,
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
+    id: 'map-town-30', name: 'People more than 30 min from a town or city hall by road and ferry, %', field: 'town_30min_pct', ramp: 'Oranges', unit: '%',
+    popup: [num('town_30min_pct', 'More than 30 min from a town or city hall', { decimals: 1, suffix: '%' })],
+    abstract: `Share of residents more than ${TRAVEL_MIN} minutes by road and ferry from the nearest municipal hall, city hall or provincial capitol mapped in OpenStreetMap: a proxy for reaching a town centre and its services. Same travel model as the hospital layer.`,
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
+    id: 'map-rai', name: 'Rural Access Index: rural people within 2 km of an all-season road, %', field: 'rai_pct', ramp: 'Greens', unit: '%',
+    popup: [num('rai_pct', 'Rural Access Index', { decimals: 1, suffix: '%' }), num('rural_pop', 'Rural people')],
+    abstract: `SDG indicator 9.1.1: share of rural people living within ${RAI_KM} km of an all-season road. Rural means a grid cell with fewer than ${RURAL_DENSITY} people per km². All-season roads are every mapped road class in OpenStreetMap except tracks; distance is straight-line from the cell centre. Higher is better.`,
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
+    id: 'map-bridges', name: 'Bridge closures: person-hours at stake per 1,000 people (hospital trips)', field: 'bridge_hours_1000', ramp: 'Reds', unit: ' h',
+    popup: [num('bridge_hours_1000', 'Person-hours per 1,000 people', { decimals: 1 }), num('bridge_person_hours', 'Person-hours at stake'), num('bridges_no_way_round', 'Bridges with no way round'), num('bridges_detour_1h', 'Bridges adding an hour or more')],
+    abstract: `For each bridge on someone's fastest road route to a hospital: the people crossing it times the detour if it closed, with no way round within ${BR.detourCap / 60} hours counted as ${BR.detourCap / 60} hours. Summed over the region's bridges and divided by its population. A measure of how much hospital access depends on single bridges; a missing road or ferry in OpenStreetMap makes bridges look more critical than they are.`,
+    license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  },
+  {
     id: 'map-mw', name: 'Installed generating capacity, MW per 100,000 people', field: 'mw_100k', ramp: 'Purples', unit: ' MW',
     popup: [num('mw_100k', 'MW per 100,000 people', { decimals: 1 }), num('mw_installed', 'Installed, MW'), num('renewable_pct', 'Renewable share', { decimals: 1, suffix: '%' }), num('committed_2030_mw', 'Committed by 2030, MW')],
     abstract: 'Installed capacity of grid-connected and off-grid plants per 100,000 people, from the Department of Energy lists of existing power plants (October 2026; off-grid March 2026). Committed projects: DOE private sector-initiated power projects with a target date by 2030.',
@@ -362,6 +479,87 @@ const accessLayers = [
   gapLayer('gap-health', 'More than 5 km from a hospital or clinic', 'health_km', 5, [5, 10, 15, 25]),
   gapLayer('gap-school', 'More than 3 km from a school', 'school_km', 3, [3, 5, 10, 20]),
 ]
+
+// Travel time: cells beyond 30 minutes, shaded by minutes, no route darkest
+const travelSource = { type: 'geojson', data: `${SITE}geolibre/travel.geojson` }
+const TRAVEL_ABSTRACT = `Populated H3 cells (about 5 km²) and the quickest trip by road and ferry from each to the nearest mapped facility, from scripts/build-travel.mjs. Road classes have typical speeds; people walk to the road at ${TRAVEL.walk} km/h; ferries ${TRAVEL.ferry} km/h plus ${TRAVEL.ferryWait} minutes waiting. ${NO_ROUTE} means no mapped road or ferry route within ${TRAVEL.cap / 60} hours. No traffic or schedules, so real trips take longer.`
+const minPopup = (field, label) => ({
+  click: true, hover: true, titleField: 'region',
+  fields: [num(field, label, { suffix: ' min', thousands: false }), num('people', 'People in the cell'), num('hosp_min', 'To a hospital, min'), num('health_min', 'To a hospital or clinic, min'), num('school_min', 'To a school, min'), num('town_min', 'To a town or city hall, min'), num('port_min', 'To a port, min'), num('airport_min', 'To an airport, min'), num('road_km', 'To an all-season road, km', { decimals: 1 })].map((f, i) => ({ ...f, hover: i < 2 })),
+})
+const travelLayer = (id, name, field, label, on = false) => ({
+  id, name, type: 'geojson', source: travelSource, visible: on, opacity: 1, groupId: 'g-access',
+  filterExpression: ['>', ['get', field], TRAVEL_MIN],
+  style: {
+    ...base, fillColor: '#fd8d3c', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+    vectorStyleMode: 'graduated', vectorStyleProperty: field, vectorStyleClassCount: 5, vectorStyleColorRamp: 'Oranges', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+    vectorStyleStops: [
+      { value: 30, color: RAMPS.Oranges[1], label: '30 min to 1 h' },
+      { value: 60, color: RAMPS.Oranges[2], label: '1 to 2 h' },
+      { value: 120, color: RAMPS.Oranges[3], label: '2 to 4 h' },
+      { value: 240, color: RAMPS.Oranges[4], label: '4 h or more' },
+      { value: NO_ROUTE, color: '#2b2b33', label: 'No road or ferry route' },
+    ],
+  },
+  popup: minPopup(field, label),
+  ...meta(name, `${TRAVEL_ABSTRACT} Shown: cells more than ${TRAVEL_MIN} minutes away.`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
+})
+accessLayers.push(
+  travelLayer('tt-hosp', 'More than 30 min from a hospital by road', 'hosp_min', 'To a hospital, min'),
+  travelLayer('tt-town', 'More than 30 min from a town or city hall by road', 'town_min', 'To a town or city hall, min'),
+  {
+    id: 'tt-rai', name: 'Rural, more than 2 km from an all-season road', type: 'geojson', source: travelSource, visible: false, opacity: 1, groupId: 'g-access',
+    filterExpression: ['all', ['==', ['get', 'rural'], 'yes'], ['>', ['get', 'road_km'], RAI_KM]],
+    style: {
+      ...base, fillColor: '#d95f0e', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0, circleRadius: 3, labels: labels(''),
+      vectorStyleMode: 'graduated', vectorStyleProperty: 'road_km', vectorStyleClassCount: 4, vectorStyleColorRamp: 'YlOrBr', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+      vectorStyleStops: [2, 5, 10, 20].map((v, i, a) => ({ value: v, color: RAMPS.YlOrBr[i + 1], label: i < a.length - 1 ? `${v} to ${a[i + 1]} km` : `${v} km or more` })),
+    },
+    popup: minPopup('road_km', 'To an all-season road, km'),
+    ...meta('Rural, more than 2 km from an all-season road', `The people left out of the Rural Access Index (SDG 9.1.1): rural cells (fewer than ${RURAL_DENSITY} people per km²) more than ${RAI_KM} km in a straight line from a mapped road other than a track. ${TRAVEL_ABSTRACT}`, 'ODbL-1.0', `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`),
+  },
+)
+
+// Critical bridges: sized by people crossing, coloured by the detour if closed
+const bridgeLayer = {
+  id: 'bridges-critical',
+  name: 'Critical bridges: detour if closed (hospital trips)',
+  type: 'geojson',
+  source: { type: 'geojson', data: `${SITE}geolibre/bridges-critical.geojson` },
+  visible: false,
+  opacity: 1,
+  groupId: 'g-access',
+  style: {
+    ...base, fillColor: '#c75a3c', fillOpacity: 0.92, strokeColor: '#ffffff', strokeWidth: 0.75, circleRadius: 3.5, labels: labels(''),
+    vectorStyleMode: 'graduated', vectorStyleProperty: 'detour_min', vectorStyleClassCount: 5, vectorStyleColorRamp: 'custom', vectorStyleClassificationScheme: 'manual', vectorStyleExpression: '',
+    vectorStyleStops: [
+      { value: 0, color: '#f2c9a9', label: 'Under 10 min' },
+      { value: 10, color: '#e3916a', label: '10 to 30 min' },
+      { value: 30, color: '#c75a3c', label: '30 min to 1 h' },
+      { value: 60, color: '#952f25', label: 'Over 1 h' },
+      { value: NO_ROUTE, color: '#2b2b33', label: `No way round within ${BR.detourCap / 60} h` },
+    ],
+  },
+  popup: {
+    click: true, hover: true, titleField: 'name',
+    fields: [
+      { field: 'if_closed', label: 'If closed', hover: true },
+      num('hosp_people', 'People whose fastest hospital trip crosses it'),
+      num('town_people', 'People whose fastest trip to a town hall crosses it'),
+      num('person_hours', 'Person-hours at stake'),
+      num('length_m', 'Length, m'),
+      { field: 'road', label: 'Road class' },
+      { field: 'region', label: 'Region' },
+    ].map((f, i) => ({ ...f, hover: i < 2 })),
+  },
+  ...meta(
+    'Critical bridges',
+    `Road bridges (tertiary and above) on someone's fastest route to a hospital, from scripts/build-bridges.mjs. People: residents whose fastest road and ferry trip to the nearest hospital crosses the bridge. Detour: the quickest way from one end of the bridge to the other by road or ferry with the bridge closed, searched up to ${BR.detourCap / 60} hours; it is the most a trip can lose, since some people would go to another hospital. Person-hours: people times detour, no way round counted as ${BR.detourCap / 60} hours. A road or ferry missing from OpenStreetMap makes a bridge look more critical than it is.`,
+    'ODbL-1.0',
+    `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+  ),
+}
+accessLayers.push(bridgeLayer)
 
 // Hazard zones by class, and the faults
 const hazardLayers = [
@@ -474,6 +672,9 @@ const bookmarks = [
 const widgets = [
   { id: 'w-hosp', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_gap_pct', title: 'People beyond 10 km of a hospital, %', color: '#e6550d' },
   { id: 'w-school', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'school_gap_pct', title: 'People beyond 3 km of a school, %', color: '#fd8d3c' },
+  { id: 'w-hosp30', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'hosp_30min_pct', title: 'People more than 30 min from a hospital by road, %', color: '#a63603' },
+  { id: 'w-rai', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'rai_pct', title: 'Rural Access Index, %', color: '#31a354' },
+  { id: 'w-bridges', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'bridge_hours_1000', title: 'Bridge closures: person-hours per 1,000 people', color: '#c75a3c' },
   { id: 'w-mw', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'mw_100k', title: 'Installed MW per 100,000 people', color: '#756bb1' },
   { id: 'w-river', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'river_pct', title: 'People in a 100-year river flood zone, %', color: '#3182bd' },
   { id: 'w-slide', layerId: 'map-hosp-gap', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'landslide_pct', title: 'People on high landslide susceptibility, %', color: '#d95f0e' },
@@ -490,7 +691,7 @@ const project = {
   basemapOpacity: 1,
   layerGroups: [
     { id: 'g-infra', name: 'Infrastructure (OpenStreetMap)', collapsed: true, visible: true, opacity: 1 },
-    { id: 'g-access', name: 'Access gaps (population cells)', collapsed: true, visible: true, opacity: 1 },
+    { id: 'g-access', name: 'Access, travel time and bridges', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-hazards', name: 'Natural hazards', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-regions', name: 'Regional analysis (one at a time)', collapsed: false, visible: true, opacity: 1 },
   ],
@@ -540,7 +741,7 @@ const project = {
   interaction: { identify: 'all', controls: { search: true, scale: true, measure: { visible: true, collapsed: true } } },
   metadata: {
     description:
-      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.',
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.',
     sources: [
       'OpenStreetMap contributors (ODbL)',
       'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',
@@ -553,8 +754,9 @@ const project = {
 }
 writeFileSync('public/infra/ridi-infrastructure.geolibre.json', JSON.stringify(project, null, 1))
 const size = (p) => `${(readFileSync(p).length / 1e6).toFixed(1)} MB`
+console.log(`${travelFeatures.length} travel cells (${size('public/geolibre/travel.geojson')}); ${bridgeFeatures.length} bridges (${size('public/geolibre/bridges-critical.geojson')})`)
 console.log(`${layers.length} layers; ${gapFeatures.length} gap cells (${size('public/geolibre/access-gaps.geojson')}); regions ${size('public/geolibre/regions.geojson')}`)
 for (const c of REGIONS) {
   const p = regionsFc.features.find((f) => f.properties.code === c.code).properties
-  console.log(c.code.padEnd(6), `hosp ${p.hosp_gap_pct}%  health ${p.health_gap_pct}%  school ${p.school_gap_pct}%  mw/100k ${p.mw_100k}  river ${p.river_pct}%`)
+  console.log(c.code.padEnd(6), `hosp ${p.hosp_gap_pct}%  health ${p.health_gap_pct}%  school ${p.school_gap_pct}%  30min ${p.hosp_30min_pct}%  rai ${p.rai_pct}%  bridge h/1000 ${p.bridge_hours_1000}  mw/100k ${p.mw_100k}`)
 }

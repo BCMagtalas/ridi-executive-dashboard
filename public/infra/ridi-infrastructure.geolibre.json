@@ -23,7 +23,7 @@
   },
   {
    "id": "g-access",
-   "name": "Access gaps (population cells)",
+   "name": "Access, travel time and bridges",
    "collapsed": true,
    "visible": true,
    "opacity": 1
@@ -578,6 +578,636 @@
    "descriptiveMetadata": {
     "title": "People beyond 3 km of a school, %",
     "abstract": "Share of residents more than 3 km in a straight line from the nearest mapped school.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-hosp-30",
+   "name": "People more than 30 min from a hospital by road and ferry, %",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "hosp_30min_pct",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#feedde",
+      "label": "0 to 6.6%"
+     },
+     {
+      "value": 6.6,
+      "color": "#fdbe85",
+      "label": "6.6 to 17%"
+     },
+     {
+      "value": 17,
+      "color": "#fd8d3c",
+      "label": "17 to 21%"
+     },
+     {
+      "value": 21,
+      "color": "#e6550d",
+      "label": "21 to 27%"
+     },
+     {
+      "value": 27,
+      "color": "#a63603",
+      "label": "27% or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "hosp_30min_pct",
+      "label": "More than 30 min from a hospital",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": true
+     },
+     {
+      "field": "hosp_30min_people",
+      "label": "People more than 30 min away",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "no_route_pct",
+      "label": "No road or ferry route to one",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": false
+     },
+     {
+      "field": "hosp_gap_pct",
+      "label": "Beyond 10 km in a straight line",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "People more than 30 min from a hospital by road and ferry, %",
+    "abstract": "Share of residents whose quickest trip to the nearest mapped hospital by road and ferry takes more than 30 minutes. Each road class has a typical speed (motorway 80 km/h, tertiary 30, residential streets 20, tracks 12); people walk to the road at 5 km/h; ferries run at 20 km/h plus 60 minutes waiting. No traffic, no schedules: a lower bound on real trips.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-town-30",
+   "name": "People more than 30 min from a town or city hall by road and ferry, %",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "town_30min_pct",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#feedde",
+      "label": "0 to 5.6%"
+     },
+     {
+      "value": 5.6,
+      "color": "#fdbe85",
+      "label": "5.6 to 17%"
+     },
+     {
+      "value": 17,
+      "color": "#fd8d3c",
+      "label": "17 to 19%"
+     },
+     {
+      "value": 19,
+      "color": "#e6550d",
+      "label": "19 to 22%"
+     },
+     {
+      "value": 22,
+      "color": "#a63603",
+      "label": "22% or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "town_30min_pct",
+      "label": "More than 30 min from a town or city hall",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": true
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "People more than 30 min from a town or city hall by road and ferry, %",
+    "abstract": "Share of residents more than 30 minutes by road and ferry from the nearest municipal hall, city hall or provincial capitol mapped in OpenStreetMap: a proxy for reaching a town centre and its services. Same travel model as the hospital layer.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-rai",
+   "name": "Rural Access Index: rural people within 2 km of an all-season road, %",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "rai_pct",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "Greens",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 88,
+      "color": "#edf8e9",
+      "label": "88 to 90%"
+     },
+     {
+      "value": 90,
+      "color": "#bae4b3",
+      "label": "90 to 93%"
+     },
+     {
+      "value": 93,
+      "color": "#74c476",
+      "label": "93 to 95%"
+     },
+     {
+      "value": 95,
+      "color": "#31a354",
+      "label": "95 to 98%"
+     },
+     {
+      "value": 98,
+      "color": "#006d2c",
+      "label": "98% or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "rai_pct",
+      "label": "Rural Access Index",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": true
+     },
+     {
+      "field": "rural_pop",
+      "label": "Rural people",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Rural Access Index: rural people within 2 km of an all-season road, %",
+    "abstract": "SDG indicator 9.1.1: share of rural people living within 2 km of an all-season road. Rural means a grid cell with fewer than 300 people per km². All-season roads are every mapped road class in OpenStreetMap except tracks; distance is straight-line from the cell centre. Higher is better.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-bridges",
+   "name": "Bridge closures: person-hours at stake per 1,000 people (hospital trips)",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "bridge_hours_1000",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "Reds",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 47,
+      "color": "#fee5d9",
+      "label": "47 to 770 h"
+     },
+     {
+      "value": 770,
+      "color": "#fcae91",
+      "label": "770 to 1,400 h"
+     },
+     {
+      "value": 1400,
+      "color": "#fb6a4a",
+      "label": "1,400 to 1,800 h"
+     },
+     {
+      "value": 1800,
+      "color": "#de2d26",
+      "label": "1,800 to 2,700 h"
+     },
+     {
+      "value": 2700,
+      "color": "#a50f15",
+      "label": "2,700 h or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "bridge_hours_1000",
+      "label": "Person-hours per 1,000 people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "bridge_person_hours",
+      "label": "Person-hours at stake",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "bridges_no_way_round",
+      "label": "Bridges with no way round",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "bridges_detour_1h",
+      "label": "Bridges adding an hour or more",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Bridge closures: person-hours at stake per 1,000 people (hospital trips)",
+    "abstract": "For each bridge on someone's fastest road route to a hospital: the people crossing it times the detour if it closed, with no way round within 4 hours counted as 4 hours. Summed over the region's bridges and divided by its population. A measure of how much hospital access depends on single bridges; a missing road or ferry in OpenStreetMap makes bridges look more critical than they are.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
     "keywords": [
@@ -2729,6 +3359,748 @@
    "descriptiveMetadata": {
     "title": "More than 3 km from a school",
     "abstract": "Populated H3 cells (about 5 km²) whose straight-line distance to the nearest mapped facility is more than 3 km, with the people living in each. Kontur Population 2023; facilities from OpenStreetMap.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "id": "tt-hosp",
+   "name": "More than 30 min from a hospital by road",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/travel.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-access",
+   "filterExpression": [
+    ">",
+    [
+     "get",
+     "hosp_min"
+    ],
+    30
+   ],
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#fd8d3c",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "hosp_min",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 30,
+      "color": "#fdbe85",
+      "label": "30 min to 1 h"
+     },
+     {
+      "value": 60,
+      "color": "#fd8d3c",
+      "label": "1 to 2 h"
+     },
+     {
+      "value": 120,
+      "color": "#e6550d",
+      "label": "2 to 4 h"
+     },
+     {
+      "value": 240,
+      "color": "#a63603",
+      "label": "4 h or more"
+     },
+     {
+      "value": 999,
+      "color": "#2b2b33",
+      "label": "No road or ferry route"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "suffix": " min"
+      },
+      "hover": true
+     },
+     {
+      "field": "people",
+      "label": "People in the cell",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "health_min",
+      "label": "To a hospital or clinic, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "school_min",
+      "label": "To a school, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "town_min",
+      "label": "To a town or city hall, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "port_min",
+      "label": "To a port, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "airport_min",
+      "label": "To an airport, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "road_km",
+      "label": "To an all-season road, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "More than 30 min from a hospital by road",
+    "abstract": "Populated H3 cells (about 5 km²) and the quickest trip by road and ferry from each to the nearest mapped facility, from scripts/build-travel.mjs. Road classes have typical speeds; people walk to the road at 5 km/h; ferries 20 km/h plus 60 minutes waiting. 999 means no mapped road or ferry route within 12 hours. No traffic or schedules, so real trips take longer. Shown: cells more than 30 minutes away.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "id": "tt-town",
+   "name": "More than 30 min from a town or city hall by road",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/travel.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-access",
+   "filterExpression": [
+    ">",
+    [
+     "get",
+     "town_min"
+    ],
+    30
+   ],
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#fd8d3c",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "town_min",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "Oranges",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 30,
+      "color": "#fdbe85",
+      "label": "30 min to 1 h"
+     },
+     {
+      "value": 60,
+      "color": "#fd8d3c",
+      "label": "1 to 2 h"
+     },
+     {
+      "value": 120,
+      "color": "#e6550d",
+      "label": "2 to 4 h"
+     },
+     {
+      "value": 240,
+      "color": "#a63603",
+      "label": "4 h or more"
+     },
+     {
+      "value": 999,
+      "color": "#2b2b33",
+      "label": "No road or ferry route"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "town_min",
+      "label": "To a town or city hall, min",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "suffix": " min"
+      },
+      "hover": true
+     },
+     {
+      "field": "people",
+      "label": "People in the cell",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "health_min",
+      "label": "To a hospital or clinic, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "school_min",
+      "label": "To a school, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "town_min",
+      "label": "To a town or city hall, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "port_min",
+      "label": "To a port, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "airport_min",
+      "label": "To an airport, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "road_km",
+      "label": "To an all-season road, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "More than 30 min from a town or city hall by road",
+    "abstract": "Populated H3 cells (about 5 km²) and the quickest trip by road and ferry from each to the nearest mapped facility, from scripts/build-travel.mjs. Road classes have typical speeds; people walk to the road at 5 km/h; ferries 20 km/h plus 60 minutes waiting. 999 means no mapped road or ferry route within 12 hours. No traffic or schedules, so real trips take longer. Shown: cells more than 30 minutes away.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "id": "tt-rai",
+   "name": "Rural, more than 2 km from an all-season road",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/travel.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-access",
+   "filterExpression": [
+    "all",
+    [
+     "==",
+     [
+      "get",
+      "rural"
+     ],
+     "yes"
+    ],
+    [
+     ">",
+     [
+      "get",
+      "road_km"
+     ],
+     2
+    ]
+   ],
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#d95f0e",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "road_km",
+    "vectorStyleClassCount": 4,
+    "vectorStyleColorRamp": "YlOrBr",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 2,
+      "color": "#fed98e",
+      "label": "2 to 5 km"
+     },
+     {
+      "value": 5,
+      "color": "#fe9929",
+      "label": "5 to 10 km"
+     },
+     {
+      "value": 10,
+      "color": "#d95f0e",
+      "label": "10 to 20 km"
+     },
+     {
+      "value": 20,
+      "color": "#993404",
+      "label": "20 km or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "road_km",
+      "label": "To an all-season road, km",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "suffix": " min"
+      },
+      "hover": true
+     },
+     {
+      "field": "people",
+      "label": "People in the cell",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "hosp_min",
+      "label": "To a hospital, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "health_min",
+      "label": "To a hospital or clinic, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "school_min",
+      "label": "To a school, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "town_min",
+      "label": "To a town or city hall, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "port_min",
+      "label": "To a port, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "airport_min",
+      "label": "To an airport, min",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "road_km",
+      "label": "To an all-season road, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Rural, more than 2 km from an all-season road",
+    "abstract": "The people left out of the Rural Access Index (SDG 9.1.1): rural cells (fewer than 300 people per km²) more than 2 km in a straight line from a mapped road other than a track. Populated H3 cells (about 5 km²) and the quickest trip by road and ferry from each to the nearest mapped facility, from scripts/build-travel.mjs. Road classes have typical speeds; people walk to the road at 5 km/h; ferries 20 km/h plus 60 minutes waiting. 999 means no mapped road or ferry route within 12 hours. No traffic or schedules, so real trips take longer.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "id": "bridges-critical",
+   "name": "Critical bridges: detour if closed (hospital trips)",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/bridges-critical.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-access",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#c75a3c",
+    "fillOpacity": 0.92,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.75,
+    "circleRadius": 3.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#111827",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "detour_min",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#f2c9a9",
+      "label": "Under 10 min"
+     },
+     {
+      "value": 10,
+      "color": "#e3916a",
+      "label": "10 to 30 min"
+     },
+     {
+      "value": 30,
+      "color": "#c75a3c",
+      "label": "30 min to 1 h"
+     },
+     {
+      "value": 60,
+      "color": "#952f25",
+      "label": "Over 1 h"
+     },
+     {
+      "value": 999,
+      "color": "#2b2b33",
+      "label": "No way round within 4 h"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "if_closed",
+      "label": "If closed",
+      "hover": true
+     },
+     {
+      "field": "hosp_people",
+      "label": "People whose fastest hospital trip crosses it",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "town_people",
+      "label": "People whose fastest trip to a town hall crosses it",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "person_hours",
+      "label": "Person-hours at stake",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "length_m",
+      "label": "Length, m",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "road",
+      "label": "Road class",
+      "hover": false
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Critical bridges",
+    "abstract": "Road bridges (tertiary and above) on someone's fastest route to a hospital, from scripts/build-bridges.mjs. People: residents whose fastest road and ferry trip to the nearest hospital crosses the bridge. Detour: the quickest way from one end of the bridge to the other by road or ferry with the bridge closed, searched up to 4 hours; it is the most a trip can lose, since some people would go to another hospital. Person-hours: people times detour, no way round counted as 4 hours. A road or ferry missing from OpenStreetMap makes a bridge look more critical than it is.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -5932,6 +7304,36 @@
    "color": "#fd8d3c"
   },
   {
+   "id": "w-hosp30",
+   "layerId": "map-hosp-gap",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "hosp_30min_pct",
+   "title": "People more than 30 min from a hospital by road, %",
+   "color": "#a63603"
+  },
+  {
+   "id": "w-rai",
+   "layerId": "map-hosp-gap",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "rai_pct",
+   "title": "Rural Access Index, %",
+   "color": "#31a354"
+  },
+  {
+   "id": "w-bridges",
+   "layerId": "map-hosp-gap",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "bridge_hours_1000",
+   "title": "Bridge closures: person-hours per 1,000 people",
+   "color": "#c75a3c"
+  },
+  {
    "id": "w-mw",
    "layerId": "map-hosp-gap",
    "type": "bar",
@@ -6033,7 +7435,7 @@
   }
  },
  "metadata": {
-  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access gaps: populated cells beyond the planning distances. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.",
+  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Regional analysis: one polygon per region with population, access, power and hazard figures, each mapped as its own layer; switch one on at a time. Access, travel time and bridges: populated cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network (Rural Access Index), and the bridges whose closure would cost hospital trips the most. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one hospital-access page per region, worst access first; turn Atlas off for a single national page.",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)",
