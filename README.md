@@ -85,6 +85,8 @@ The **Risk** tab shows five natural hazards from open global datasets and counts
 
 It reports the share and number of people exposed, the count or length of each kind of infrastructure exposed (29 of the 31 layers; ferry routes and lighthouses are left out), and every region ranked by the share of people exposed; for typhoon wind, also the average 100-year wind where people live. The map shades the hazard's classes, or draws the faults. Compare carries the same shares, and the assistant can read them, or the hazards at any point.
 
+**Critical bridges**, the Risk tab's second view, ranks the road bridges (tertiary roads and above) by what their closure would cost. For each bridge it counts the people whose fastest route to the nearest hospital, or town or city hall, crosses it (from the travel-time model below), and the detour a trip across it takes if it closes: the quickest way from one end to the other by road or ferry without it, up to 4 hours. Bridges with no way round within 4 hours are drawn dark. The list gives the region's most critical bridges by person-hours at stake (people crossing times the detour, a bridge with no way round counted at 4 hours), and the regions are ranked by the same total. The detour is the most a trip can lose, since some people would turn to another hospital instead, and a road or ferry missing from OpenStreetMap makes a bridge look more critical than it is. Clicking a bridge anywhere on the map gives the same figures on its card, and the assistant can rank them.
+
 These are global models on a grid of about 1 km, and fault traces are mapped at regional scale: they show where hazard is likely, not what will happen at a given site. The official hazard maps of PHIVOLCS, MGB and PAGASA are in [HazardHunterPH](https://hazardhunter.georisk.gov.ph/map); its data is served through token-protected services, so the dashboard links to it rather than reading from it. Feature cards and project sites give the longitude and latitude to enter in its Long-Lat tool.
 
 The **Projects** tab tests a proposal before it is built. Choose a type, click the map to place a facility or trace a road, railway or transmission line, and it reports:
@@ -109,7 +111,7 @@ Facility counts are not capacities: the data has no beds or classrooms. Power is
 
 The **Compare** tab sets the selected region beside two others (by default the two nearest to it on RIDI) and the country: population, growth and density; the three index scores; the share of people beyond 10 km of a hospital, 5 km of any health facility and 3 km of a school; installed and committed generating capacity per 100,000 people, the renewable share (DOE), solar PV output and the share of land with strong wind; the share of people exposed to each hazard and the 100-year typhoon wind; and every layer per 100,000 people. The strongest of the three regions on each row is in bold, and the two comparison regions are outlined with dashes on the map.
 
-The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites (with their hazards), the outlook to 2035, power supply, hazard exposure for a region or a point, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
+The **Ask** tab puts questions to Claude, Anthropic's model, with your own Anthropic API key. Claude answers by calling the dashboard's own figures as tools rather than from memory: a region's profile, regions ranked on any index or layer, access to a facility with its largest gaps, suggested sites (with their hazards), the outlook to 2035, power supply, hazard exposure for a region or a point, the most critical bridges, and your pipeline. It can also select a region or move the map to a place it names. Ask, for example, where hospital access is weakest in a region and where three new hospitals would help most, or for a short brief on the pipeline.
 
 - The key is kept in the browser's local storage and sent only to Anthropic's API, which the page calls directly; the site has no server. **Forget key** removes it. Questions, and the figures looked up to answer them, go to Anthropic and are billed to the key's account.
 - The default model is Claude Opus 5.5, with Sonnet 5.5 and Haiku 5.5 to choose from. On Opus and Sonnet, server-side fallback is on: if the model declines a question, the API can answer it with a fallback model.
@@ -185,7 +187,9 @@ public/geolibre/       the regional analysis, access gaps and hazard zones as Ge
 scripts/build-geo.mjs  rebuilds the boundary file
 scripts/build-infra.mjs  rebuilds the infrastructure layers from OpenStreetMap
 scripts/build-search.mjs  rebuilds the search index from the layers
+scripts/road-graph.mjs  the road and ferry network shared by the travel and bridge builds
 scripts/build-travel.mjs  travel times by road and ferry, and distance to an all-season road
+scripts/build-bridges.mjs  bridge criticality: people crossing each bridge and the detour if it closes
 scripts/build-population.mjs  rebuilds the population grid
 scripts/build-hazards.mjs  rebuilds the hazard maps and exposure counts
 scripts/build-geolibre.mjs  rebuilds the GeoLibre project and its analysis layers
@@ -223,7 +227,15 @@ Each line feature carries its main region (`r`), total length in km measured bef
 node --max-old-space-size=12000 scripts/build-travel.mjs path/to/roads.geojsonl
 ```
 
-Run it after `build-infra.mjs` and `build-population.mjs`.
+Run it after `build-infra.mjs` and `build-population.mjs`. The network itself is built in `scripts/road-graph.mjs`, which the bridge build shares.
+
+### Bridge criticality
+
+`scripts/build-bridges.mjs` builds `public/infra/bridges-critical.json` from the same roads export and the bridges layer as lines (the raw `bridges.geojson` that `build-infra.mjs` leaves in its work folder). It matches each bridge's segments to the network, grows the shortest-path tree from every hospital and from every town or city hall, loads each grid cell's people where it joins the network and sums them up the tree, so each bridge gets the people whose fastest route crosses it. It then closes each bridge in turn and searches from both ends at once for the quickest way round, up to 4 hours. About 8 GB of memory:
+
+```bash
+node --max-old-space-size=16000 scripts/build-bridges.mjs path/to/roads.geojsonl path/to/work/bridges.geojson
+```
 
 ### Power plants and projects (DOE)
 

@@ -5,6 +5,7 @@ import { INFRA_LAYERS } from '../../lib/infra'
 import { km, loadPoints, loadPopulation, peopleWithin } from '../../lib/infraData'
 import { regionByCode } from '../../lib/data'
 import { HazardCheck } from './HazardCheck'
+import { bridgeAt, fmtDetour, loadBridges, type Bridge } from '../../lib/bridges'
 
 const nf = new Intl.NumberFormat('en-US')
 const CONTEXT = ['hospitals', 'health_centres', 'schools', 'ports', 'airports']
@@ -46,6 +47,17 @@ export function FeatureCard({ pick, onClose, onZoom }: { pick: Pick; onClose: ()
     }
   }, [pick])
 
+  // A bridge also shows how critical it is (scripts/build-bridges.mjs)
+  const [bridge, setBridge] = useState<{ b: Bridge | null; cap: number } | null>(null)
+  useEffect(() => {
+    if (pick.layer.id !== 'bridges') return
+    let live = true
+    loadBridges().then((data) => live && setBridge({ b: bridgeAt(data, pick.lon, pick.lat), cap: data.detourCap }))
+    return () => {
+      live = false
+    }
+  }, [pick])
+
   const p = pick.props
   const rows: [string, string][] = []
   if (p.kind) rows.push(['Type', String(p.kind).replace(/_/g, ' ')])
@@ -58,6 +70,10 @@ export function FeatureCard({ pick, onClose, onZoom }: { pick: Pick; onClose: ()
   if (p.operator) rows.push(['Operator', String(p.operator)])
   const region = p.r ? regionByCode[String(p.r)] : null
   if (region) rows.push(['Region', `${region.code} · ${region.name}`])
+  if (bridge?.b) {
+    rows.push(['Hospital trips', `${nf.format(bridge.b.people.hospitals)} people cross it`])
+    rows.push(['If closed', bridge.b.detour === null ? 'Not on the road network' : bridge.b.detour < 0 ? 'No way round' : `${fmtDetour(bridge.b.detour, bridge.cap)} detour`])
+  }
   rows.push(['Location', `${pick.lat.toFixed(4)}°N, ${pick.lon.toFixed(4)}°E`])
 
   return (

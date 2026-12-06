@@ -5,6 +5,7 @@ import { INFRA_LAYERS, NATIONAL_POP, infraArea, infraRegion, infraTotal, perCapi
 import { facilitiesNeeded, popAt, trend } from './outlook'
 import { lengthKm, projectKind, type Impact, type Project } from './projects'
 import { HAZARDS, HAZARDHUNTER_URL, HAZARD_LAYERS, describeHazards, exposedShare, hazardsAt, isExposed, regionHazards } from './hazards'
+import { fmtDetour, loadBridges, rankBridges, summariseBridges, type BridgeTarget } from './bridges'
 import { FUEL_LABEL, POWER, RESOURCE, installed, mwPer100k, regionPower, renewableShare } from './power'
 
 /*
@@ -58,6 +59,7 @@ What the data is, and its limits, which you state when they bear on an answer:
 - Infrastructure is what OpenStreetMap volunteers have mapped (extract of 5 December 2026), not an official inventory; coverage varies by region, so a low count can mean unmapped as well as absent. Facility counts are not capacities (no beds or classrooms); for power, use the DOE capacity from the power tool.
 - Population is the Kontur 2023 grid (H3 cells of about 5 km²); growth is each region's 2022–2025 rate.
 - Hazards (the hazards tool) come from open global models on a 1 km grid: Aqueduct river and coastal floods (100-year), NASA landslide susceptibility, STORM typhoon wind (100-year, 10-minute sustained) and GEM active faults. They show likely exposure, not what will happen at a site; for a site decision, point to HazardHunterPH, the government's tool with the PHIVOLCS, MGB and PAGASA maps.
+- Bridge criticality (the bridges tool) uses the same travel-time model: the people whose fastest route to a hospital or town centre crosses each bridge, and the detour if it closes. A road or ferry missing from OpenStreetMap makes a bridge look more critical than it is.
 - Distances are straight-line, which understates travel across water and mountains; the access tool can also give travel time by road and ferry (measure min), modelled at set speeds by road class with no traffic or road condition.
 - The RIDI, EIDI and SIDI index scores in this prototype are an illustrative panel, not official statistics; treat trends in them as illustrative.
 - Projections carry a stated assumption (growth rate held, ratio held, straight-line trend); say which.
@@ -127,6 +129,15 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
     description:
       "Natural hazard exposure. With a region: for river flood, coastal flood, landslide, typhoon wind and active faults, the share and number of people exposed and the share of each kind of infrastructure, against the national shares, plus the average 100-year typhoon wind where people live. With lon and lat instead: the hazards at that point (flood depth class, landslide class, wind class, distance to the nearest active fault).",
     input_schema: { type: 'object', properties: { region: regionProp, lon: { type: 'number' }, lat: { type: 'number' } } },
+  },
+  {
+    name: 'bridges',
+    description:
+      "Bridge criticality, for a region or the whole country (region omitted): road bridges on tertiary roads and above, how many carry someone's fastest route to the nearest hospital (or town centre with trips town_centres), how many have no other road or ferry route within 4 hours or a detour of an hour or more if closed, person-hours at stake, and the most critical bridges with the people crossing, the detour and coordinates. People are those whose modelled fastest route crosses the bridge; the detour is the most a trip can lose.",
+    input_schema: {
+      type: 'object',
+      properties: { region: regionProp, trips: { type: 'string', enum: ['hospitals', 'town_centres'] }, limit: { type: 'number', description: 'How many bridges to list, up to 25 (default 10)' } },
+    },
   },
   {
     name: 'pipeline',
@@ -344,6 +355,35 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
               infrastructure_share_exposed: Object.fromEntries(HAZARD_LAYERS.map((l) => [l.id, r2(exposedShare(code, d.id, l.id), 3)])),
             })),
             typhoon_wind_100yr_kmh_where_people_live: { region: Math.round(regionHazards(code).windMean * 3.6), national: Math.round(regionHazards('PH').windMean * 3.6) },
+          }),
+        }
+      }
+      case 'bridges': {
+        const code = input.region === undefined || input.region === null || input.region === '' ? null : asRegion(input.region)
+        const t: BridgeTarget = input.trips === 'town_centres' ? 'town_centres' : 'hospitals'
+        const limit = Math.max(1, Math.min(25, Math.round(Number(input.limit ?? 10)) || 10))
+        const data = await loadBridges()
+        const s = summariseBridges(data, t, code)
+        return {
+          note: `Ranked ${code ?? 'national'} bridges by criticality`,
+          content: JSON.stringify({
+            area: code ?? 'Philippines',
+            trips_to: t,
+            bridges_mapped: s.bridges,
+            bridges_on_a_fastest_route: s.used,
+            no_way_round_within_4h: s.cuts,
+            detour_1h_or_more: s.long,
+            person_hours_at_stake: Math.round(s.personHours),
+            most_critical: rankBridges(data, t, code, limit).map(({ b }) => ({
+              name: b.name ?? 'unnamed',
+              region: b.r,
+              road: b.kind,
+              length_m: b.m,
+              people_crossing: b.people[t],
+              if_closed: fmtDetour(b.detour, data.detourCap),
+              lon: b.lon,
+              lat: b.lat,
+            })),
           }),
         }
       }

@@ -20,7 +20,7 @@ export function RiskTab({ d, hazardId, setHazardId, setRegion }: { d: Dashboard;
   const top = ranked[0]?.v || 1
 
   return (
-    <div className="-mx-1 min-h-0 flex-1 space-y-3 overflow-y-auto px-1">
+    <div className="space-y-3">
       <Select<HazardId> label="Hazard" value={hazardId} onChange={setHazardId} options={HAZARDS.map((x) => ({ value: x.id, label: x.label }))} className="w-full" />
       <Reading>
         <b>{pct(share)}</b> of {code}’s people, <b>{fmtPeople(R[hazardId].pop)}</b>, live {h.exposed}; across the country, {pct(nat)}.

@@ -10,6 +10,8 @@ import { ProjectsTab } from '../components/infra/ProjectsTab'
 import { OutlookTab } from '../components/infra/OutlookTab'
 import { CompareTab } from '../components/infra/CompareTab'
 import { RiskTab } from '../components/infra/RiskTab'
+import { BridgesView } from '../components/infra/BridgesView'
+import { CUT_COLOR, DETOUR_CLASSES, bridgesGeoJSON, bridgesPaint, fmtDetour, loadBridges, type Bridge, type BridgeData, type BridgeTarget } from '../lib/bridges'
 import { HAZARD_CORNERS, hazard, hazardUrl, loadFaults, type HazardId } from '../lib/hazards'
 import { EMPTY_CHAT, type Chat } from '../lib/chat'
 // The assistant brings the Anthropic SDK; load it only when its tab opens
@@ -63,6 +65,25 @@ function AccessLegend({ threshold, measure }: { threshold: number; measure: Meas
   )
 }
 
+function BridgeLegend() {
+  return (
+    <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
+      <p className="mb-1 font-[550] text-ink">Detour if the bridge closes</p>
+      <p className="flex items-center gap-1.5 leading-4">
+        <span className="inline-block size-2.5 rounded-full" style={{ background: CUT_COLOR }} />
+        No way round
+      </p>
+      {[...DETOUR_CLASSES].reverse().map((c) => (
+        <p key={c.label} className="flex items-center gap-1.5 leading-4">
+          <span className="inline-block size-2.5 rounded-full" style={{ background: c.color }} />
+          {c.label}
+        </p>
+      ))}
+      <p className="mt-1 text-muted">Size: people crossing</p>
+    </div>
+  )
+}
+
 function HazardLegend({ id }: { id: HazardId }) {
   const h = hazard(id)
   return (
@@ -89,7 +110,17 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     if (tab !== 'risk' || hazardId !== 'fault' || faults) return
     loadFaults().then((f) => setFaults(f.fc))
   }, [tab, hazardId, faults])
-  const raster = useMemo(() => (tab === 'risk' && hazardId !== 'fault' ? { url: hazardUrl(hazardId), corners: HAZARD_CORNERS, opacity: 0.72 } : null), [tab, hazardId])
+  // The Risk tab shows hazard exposure or bridge criticality
+  const [riskMode, setRiskMode] = useState<'hazard' | 'bridges'>('hazard')
+  const [bridgeTarget, setBridgeTarget] = useState<BridgeTarget>('hospitals')
+  const [bridges, setBridges] = useState<BridgeData | null>(null)
+  const showBridges = tab === 'risk' && riskMode === 'bridges'
+  useEffect(() => {
+    if (!showBridges || bridges) return
+    loadBridges().then(setBridges)
+  }, [showBridges, bridges])
+  const bridgeGeo = useMemo(() => (bridges ? bridgesGeoJSON(bridges, bridgeTarget) : null), [bridges, bridgeTarget])
+  const raster = useMemo(() => (tab === 'risk' && riskMode === 'hazard' && hazardId !== 'fault' ? { url: hazardUrl(hazardId), corners: HAZARD_CORNERS, opacity: 0.72 } : null), [tab, riskMode, hazardId])
   const [visible, setVisible] = useState<Record<string, boolean>>(() => Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, l.on])))
   const [population, setPopulation] = useState(false)
   const [heat, setHeat] = useState<string | null>(null)
@@ -271,7 +302,24 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         paint: { 'text-color': '#fff' },
       })
     }
-    if (tab === 'risk' && hazardId === 'fault' && faults)
+    if (showBridges && bridgeGeo && bridges)
+      out.push({
+        id: 'bridges-critical',
+        data: bridgeGeo,
+        type: 'circle',
+        paint: bridgesPaint(),
+        tip: (p) => (
+          <ChartTooltipBox
+            title={String(p.name || 'Unnamed bridge')}
+            rows={[
+              { label: 'People crossing', value: people(Number(p.p)) },
+              { label: 'If closed', value: Number(p.d) < 0 ? 'No way round' : fmtDetour(Number(p.d), bridges.detourCap) },
+              { label: 'Length', value: `${nf.format(Number(p.m))} m` },
+            ]}
+          />
+        ),
+      })
+    if (tab === 'risk' && riskMode === 'hazard' && hazardId === 'fault' && faults)
       out.push({
         id: 'faults',
         data: faults,
@@ -327,14 +375,25 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     return out
     // tOf reads thresholdFor
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, accessReady, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults])
+  }, [tab, accessReady, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults, showBridges, bridgeGeo, bridges, riskMode])
   // In access mode the map shows only the facilities being measured, over major roads for context
   const mapVisible = useMemo(
-    () => (tab === 'access' ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, accessTarget(targetId).layers.includes(l.id) || (l.id === 'roads' && !!visible.roads)])) : visible),
-    [tab, targetId, visible],
+    () =>
+      tab === 'access'
+        ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, accessTarget(targetId).layers.includes(l.id) || (l.id === 'roads' && !!visible.roads)]))
+        : showBridges
+          ? Object.fromEntries(INFRA_LAYERS.map((l) => [l.id, l.id === 'bridges' || l.id === 'roads']))
+          : visible,
+    [tab, targetId, visible, showBridges],
   )
 
   const fly = useCallback((lon: number, lat: number, zoom: number) => setFocus({ lon, lat, zoom, key: Math.random() }), [])
+  const pickBridge = (b: Bridge) => {
+    const layer = INFRA_LAYERS.find((l) => l.id === 'bridges')!
+    setPicked({ layer, props: { name: b.name ?? undefined, kind: b.kind, m: b.m, r: b.r }, lon: b.lon, lat: b.lat })
+    if (b.r !== d.selected.code) setRegion(b.r)
+    fly(b.lon, b.lat, 13)
+  }
   const onSearch = (h: SearchHit) => {
     if (!visible[h.layer.id]) toggle([h.layer.id], true)
     setPicked({ layer: h.layer, props: { name: h.name, r: h.region }, lon: h.lon, lat: h.lat })
@@ -371,8 +430,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_380px]">
       <Figure
         label="Map 1"
-        title={tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        title={showBridges ? `Road bridges by the detour if closed, sized by the people whose fastest route to a ${bridgeTarget === 'hospitals' ? 'hospital' : 'town centre'} crosses them` : tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
+        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : showBridges ? `${sel.name} outlined. Hover a bridge for its people and detour; click one, or a row in the list, for its card.` : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <a
             href={GEOLIBRE_URL}
@@ -409,7 +468,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           <MapSearch onFacility={onSearch} onRegion={setRegion} />
           {picked && <FeatureCard key={`${picked.layer.id}${picked.lon}${picked.lat}`} pick={picked} onClose={() => setPicked(null)} onZoom={() => fly(picked.lon, picked.lat, 15)} />}
           {tab === 'access' && <AccessLegend threshold={threshold} measure={measure} />}
-          {tab === 'risk' && <HazardLegend id={hazardId} />}
+          {tab === 'risk' && (showBridges ? <BridgeLegend /> : <HazardLegend id={hazardId} />)}
           {population && tab === 'layers' && (
             <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
               <p className="mb-1 font-[550] text-ink">People per km², {POP_YEAR}</p>
@@ -479,7 +538,24 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             onAdopt={onAdopt}
           />
         )}
-        {tab === 'risk' && <RiskTab d={d} hazardId={hazardId} setHazardId={setHazardId} setRegion={setRegion} />}
+        {tab === 'risk' && (
+          <div className="-mx-1 min-h-0 flex-1 space-y-3 overflow-y-auto px-1">
+            <Segmented<'hazard' | 'bridges'>
+              label="Risk view"
+              value={riskMode}
+              onChange={setRiskMode}
+              options={[
+                { value: 'hazard', label: 'Hazard exposure' },
+                { value: 'bridges', label: 'Critical bridges' },
+              ]}
+            />
+            {riskMode === 'hazard' ? (
+              <RiskTab d={d} hazardId={hazardId} setHazardId={setHazardId} setRegion={setRegion} />
+            ) : (
+              <BridgesView d={d} setRegion={setRegion} data={bridges} target={bridgeTarget} setTarget={setBridgeTarget} onPick={pickBridge} />
+            )}
+          </div>
+        )}
         {tab === 'compare' && <CompareTab d={d} others={others} setOthers={setOthers} />}
         {tab === 'ask' && (
           <Suspense fallback={<p className="text-[12px] text-muted">Loading…</p>}>
