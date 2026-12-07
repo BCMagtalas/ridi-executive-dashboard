@@ -158,7 +158,29 @@ const roads = {
     }
   }),
 }
-const mainRoads = { type: 'FeatureCollection', features: roads.features.filter((f) => f.properties.main) }
+// Main roads for centrality, which is slow: only junctions between main roads kept, simplified harder
+// and not cut, so the graph has a few thousand nodes and the model runs in seconds in a browser
+const mainUses = new Map()
+for (const { kind, c } of ways) if (MAIN.has(kind)) for (const p of c) mainUses.set(key(p), (mainUses.get(key(p)) ?? 0) + 1)
+const mainRoads = {
+  type: 'FeatureCollection',
+  features: ways
+    .filter((w) => MAIN.has(w.kind))
+    .map(({ kind, c }) => {
+      let run = [c[0]]
+      const simple = [c[0]]
+      for (let i = 1; i < c.length; i++) {
+        run.push(c[i])
+        if (i === c.length - 1 || mainUses.get(key(c[i])) > 1) {
+          simple.push(...dp(run, 0.0005).slice(1))
+          run = [c[i]]
+        }
+      }
+      let len = 0
+      for (let i = 1; i < c.length; i++) len += km(c[i - 1][0], c[i - 1][1], c[i][0], c[i][1])
+      return { type: 'Feature', properties: { kind, km: Math.round(len * 1000) / 1000, minutes: Math.round((len / SPEED[kind]) * 6000) / 100, cost: Number((60 / (SPEED[kind] * 1000)).toPrecision(4)) }, geometry: { type: 'LineString', coordinates: simple } }
+    }),
+}
 const roadKm = (fs) => r1(fs.reduce((s, f) => s + f.properties.km, 0))
 console.log(`${ways.length} roads -> ${roads.features.length} pieces, ${roadKm(roads.features)} km; main ${mainRoads.features.length}; flood ${roadKm(roads.features.filter((f) => f.properties.flood))} km, landslide ${roadKm(roads.features.filter((f) => f.properties.landslide))} km`)
 
@@ -287,7 +309,7 @@ for (const f of sites) if (!firstK.has(f.properties.name)) firstK.set(f.properti
 for (const f of sites) f.properties.first_k = firstK.get(f.properties.name)
 
 // 5. Junctions that carry the most shortest paths (betweenness centrality), main roads only: the
-//    full network has about 20,000 nodes, too slow in a browser
+//    full network has about 15,000 nodes, minutes in a browser
 const { output: cen } = await wb('network_centrality_metrics', { input: mainRoads, edge_cost_field: 'cost' })
 const maxB = Math.max(...cen.features.map((f) => f.properties.BETWEENNESS))
 const central = {

@@ -9160,7 +9160,7 @@
    },
    "descriptiveMetadata": {
     "title": "Masbate main roads",
-    "abstract": "The roads above without residential streets and tracks, 1,632 km: the input to the centrality model, which is too slow on every street in a browser. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "The roads above without residential streets and tracks, 1,648 km: the input to the centrality model, which is too slow on every street in a browser. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10066,7 +10066,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads within 30 minutes of a hospital",
-    "abstract": "Network service area from the 10 hospitals, no closures. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Network service area from the 10 hospitals, no closures. Not saved as a model: GeoLibre Web reads the tool’s output_mode option as a file to write, so the tool fails there; open Processing > Whitebox toolbox > Network Service Area to try it once that is fixed. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -11974,142 +11974,6 @@
       "fromPort": "out",
       "to": "tool",
       "toPort": "facilities"
-     },
-     {
-      "id": "e-out",
-      "from": "tool",
-      "fromPort": "output",
-      "to": "out",
-      "toPort": "in"
-     }
-    ]
-   }
-  },
-  {
-   "id": "m-net-reach",
-   "name": "Masbate (Whitebox): roads within 30 min of a hospital",
-   "steps": [],
-   "graph": {
-    "nodes": [
-     {
-      "id": "in-input",
-      "kind": "input",
-      "x": 40,
-      "y": 40,
-      "layerId": "net-roads"
-     },
-     {
-      "id": "in-origins",
-      "kind": "input",
-      "x": 40,
-      "y": 160,
-      "layerId": "net-hospitals"
-     },
-     {
-      "id": "tool",
-      "kind": "tool",
-      "x": 320,
-      "y": 100,
-      "provider": "whitebox",
-      "toolId": "network_service_area",
-      "parameters": {
-       "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
-       "max_cost": 30,
-       "output_mode": "edges",
-       "blocked_field": "none"
-      }
-     },
-     {
-      "id": "out",
-      "kind": "output",
-      "x": 600,
-      "y": 100,
-      "name": "Roads within 30 min of a hospital"
-     }
-    ],
-    "edges": [
-     {
-      "id": "e-input",
-      "from": "in-input",
-      "fromPort": "out",
-      "to": "tool",
-      "toPort": "input"
-     },
-     {
-      "id": "e-origins",
-      "from": "in-origins",
-      "fromPort": "out",
-      "to": "tool",
-      "toPort": "origins"
-     },
-     {
-      "id": "e-out",
-      "from": "tool",
-      "fromPort": "output",
-      "to": "out",
-      "toPort": "in"
-     }
-    ]
-   }
-  },
-  {
-   "id": "m-net-reach-slide",
-   "name": "Masbate (Whitebox): roads within 30 min of a hospital, landslide roads closed",
-   "steps": [],
-   "graph": {
-    "nodes": [
-     {
-      "id": "in-input",
-      "kind": "input",
-      "x": 40,
-      "y": 40,
-      "layerId": "net-roads"
-     },
-     {
-      "id": "in-origins",
-      "kind": "input",
-      "x": 40,
-      "y": 160,
-      "layerId": "net-hospitals"
-     },
-     {
-      "id": "tool",
-      "kind": "tool",
-      "x": 320,
-      "y": 100,
-      "provider": "whitebox",
-      "toolId": "network_service_area",
-      "parameters": {
-       "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
-       "max_cost": 30,
-       "output_mode": "edges",
-       "blocked_field": "landslide"
-      }
-     },
-     {
-      "id": "out",
-      "kind": "output",
-      "x": 600,
-      "y": 100,
-      "name": "Roads within 30 min, landslide roads closed"
-     }
-    ],
-    "edges": [
-     {
-      "id": "e-input",
-      "from": "in-input",
-      "fromPort": "out",
-      "to": "tool",
-      "toPort": "input"
-     },
-     {
-      "id": "e-origins",
-      "from": "in-origins",
-      "fromPort": "out",
-      "to": "tool",
-      "toPort": "origins"
      },
      {
       "id": "e-out",
