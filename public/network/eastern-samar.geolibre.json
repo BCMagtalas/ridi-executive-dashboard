@@ -3,8 +3,8 @@
  "name": "Eastern Samar: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   125.55,
-   11.52
+   125.547,
+   11.519
   ],
   "zoom": 7.8,
   "bearing": 0,
@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "1,673 pieces of road, 1,293 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "1,695 pieces of road, 1,312 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 496.1 km: the input to the centrality model. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 498.3 km: the input to the centrality model. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 711 populated H3 cells, 541,556 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 713 populated H3 cells, 543,073 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "163.2 km of road in 15 pieces with no mapped link to the largest network (which holds 87.7% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "173.8 km of road in 15 pieces with no mapped link to the largest network (which holds 87% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1615,8 +1615,8 @@
   {
    "id": "bm-prov",
    "name": "Eastern Samar",
-   "lng": 125.55,
-   "lat": 11.52,
+   "lng": 125.547,
+   "lat": 11.519,
    "zoom": 7.8,
    "pitch": 0,
    "bearing": 0,
@@ -1700,11 +1700,11 @@
     },
     {
      "value": "flood",
-     "label": "Roads in flood zones closed (185.2 km)"
+     "label": "Roads in flood zones closed (185.7 km)"
     },
     {
      "value": "landslide",
-     "label": "Roads on high landslide susceptibility closed (92.7 km)"
+     "label": "Roads on high landslide susceptibility closed (94.3 km)"
     }
    ],
    "defaultValue": "flood",
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Eastern Samar (R08) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 452,015 of 541,556 people (83.5%) are within 30 minutes of a hospital; closing the 185.2 km of road in flood zones leaves 331,091 (120,924 fewer), and closing roads on high landslide susceptibility leaves 367,421. 3 new hospitals at the town halls location-allocation picks would bring 490,887 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Eastern Samar (R08) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 453,537 of 543,073 people (83.5%) are within 30 minutes of a hospital; closing the 185.7 km of road in flood zones leaves 332,608 (120,929 fewer), and closing roads on high landslide susceptibility leaves 368,938. 3 new hospitals at the town halls location-allocation picks would bring 492,409 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Eastern Samar: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

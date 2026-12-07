@@ -1,6 +1,6 @@
 // Natural hazards over the infrastructure and the people of each region.
 //
-//   node scripts/build-hazards.mjs <river.tif> <coast.tif> <landslide.tif> <wind.tif> <faults.geojson>
+//   node scripts/build-hazards.mjs <river.tif> <coast.tif> <landslide.tif> <wind.tif> <faults.geojson> [--engine=js] [--out=dir]
 //
 // Sources (all open):
 //   river.tif      Aqueduct Floods v2, riverine, historical (WATCH 1980), 100-year return period
@@ -17,7 +17,11 @@
 //                  https://github.com/GEMScienceTools/gem-global-active-faults
 //
 // Each raster is resampled with GDAL to one Web Mercator grid of 1 km cells and sorted into the
-// classes in src/data/hazard-defs.json. Writes:
+// classes in src/data/hazard-defs.json. The classes, the class under each person and piece of
+// infrastructure, and the distance to the faults are worked out by Whitebox tools
+// (hazards-whitebox.mjs), the engine GeoLibre runs; --engine=js does the same in this script, for a
+// check (write it with --out=<dir> and compare the summaries with scripts/compare-hazards.mjs).
+// Writes:
 //   public/hazards/<id>.png          the classes as a palette image, drawn on the map and read by the app
 //   public/hazards/faults.geojson    active faults in and near the Philippines
 //   src/data/hazard-summary.json     people and infrastructure exposed, per region and nationally
@@ -28,9 +32,14 @@ import { join } from 'node:path'
 import { deflateSync } from 'node:zlib'
 import { cellToChildren, cellToLatLng } from 'h3-js'
 import { regions } from './regions.mjs'
+import { classesOf, nearFaults, sample } from './hazards-whitebox.mjs'
 
-const paths = process.argv.slice(2)
-if (paths.length < 5) throw new Error('usage: node scripts/build-hazards.mjs river.tif coast.tif landslide.tif wind.tif faults.geojson')
+const args = process.argv.slice(2)
+const paths = args.filter((a) => !a.startsWith('--'))
+const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d
+const engine = opt('engine', 'whitebox')
+const outDir = opt('out', null)
+if (paths.length < 5 || !['whitebox', 'js'].includes(engine)) throw new Error('usage: node scripts/build-hazards.mjs river.tif coast.tif landslide.tif wind.tif faults.geojson [--engine=whitebox|js] [--out=dir]')
 const [riverPath, coastPath, slidePath, windPath, faultPath] = paths
 const DEFS = JSON.parse(readFileSync('src/data/hazard-defs.json', 'utf8'))
 const { x0, y0, x1, y1, res } = DEFS.grid
@@ -110,15 +119,22 @@ function png(classes, colors) {
 }
 
 const def = (id) => DEFS.hazards.find((h) => h.id === id)
-const windRaw = warp(windPath, 'wind', 'bilinear')
-const grids = {
-  river: classify(warp(riverPath, 'river', 'average', -9999), def('river').breaks),
-  coast: classify(warp(coastPath, 'coast', 'average', -9999), def('coast').breaks),
-  landslide: classify(warp(slidePath, 'landslide', 'mode', 127), def('landslide').breaks),
-  wind: classify(windRaw, def('wind').breaks),
+const raw = {
+  river: warp(riverPath, 'river', 'average', -9999),
+  coast: warp(coastPath, 'coast', 'average', -9999),
+  landslide: warp(slidePath, 'landslide', 'mode', 127),
+  wind: warp(windPath, 'wind', 'bilinear'),
 }
-mkdirSync('public/hazards', { recursive: true })
-for (const [id, g] of Object.entries(grids)) writeFileSync(`public/hazards/${id}.png`, png(g, def(id).colors))
+const windRaw = raw.wind
+const grids = {}
+const ascs = {}
+for (const id of Object.keys(raw)) {
+  if (engine === 'js') grids[id] = classify(raw[id], def(id).breaks)
+  else ({ classes: grids[id], asc: ascs[id] } = await classesOf(readFileSync(join(tmp, `${id}.tif`)), def(id).breaks, W, H))
+}
+const HZ_DIR = outDir ?? 'public/hazards'
+mkdirSync(HZ_DIR, { recursive: true })
+for (const [id, g] of Object.entries(grids)) writeFileSync(`${HZ_DIR}/${id}.png`, png(g, def(id).colors))
 
 // Web Mercator metres to a grid cell
 const MR = 6378137
@@ -148,7 +164,8 @@ for (const f of gem.features) {
     geometry: { type: 'MultiLineString', coordinates: keep.map((l) => l.map(([x, y]) => [r5(x), r5(y)])) },
   })
 }
-writeFileSync('public/hazards/faults.geojson', JSON.stringify({ type: 'FeatureCollection', features: faults }))
+const faultFc = { type: 'FeatureCollection', features: faults }
+writeFileSync(`${HZ_DIR}/faults.geojson`, JSON.stringify(faultFc))
 
 const KM = 111.32
 const B = 0.02 // bucket size in degrees, about 2.2 km
@@ -195,19 +212,15 @@ function hits(lon, lat) {
 // Tallies per region: totals and the exposed share of each, people and each infrastructure layer
 const blank = () => Object.fromEntries(['pop', ...DEFS.layers].map((k) => [k, 0]))
 const tally = Object.fromEntries([...CODES, 'PH'].map((c) => [c, { total: blank(), ...Object.fromEntries(IDS.map((id) => [id, blank()])), windSum: 0 }]))
+// Every sample point first (region, what, how much, where), then the hazards at all of them at once
+const smp = { code: [], key: [], amount: [], lon: [], lat: [] }
 function add(code, key, amount, lon, lat) {
   if (!tally[code]) return
-  const h = hits(lon, lat)
-  for (const t of [tally[code], tally.PH]) {
-    t.total[key] += amount
-    IDS.forEach((id, i) => {
-      if (h[i]) t[id][key] += amount
-    })
-    if (key === 'pop') {
-      const c = cellOf(lon, lat)
-      t.windSum += amount * (c >= 0 && windRaw[c] > 0 ? windRaw[c] : 0)
-    }
-  }
+  smp.code.push(code)
+  smp.key.push(key)
+  smp.amount.push(amount)
+  smp.lon.push(lon)
+  smp.lat.push(lat)
 }
 
 // People: each resolution-7 cell split evenly over its seven resolution-8 children (about 0.7 km²)
@@ -241,9 +254,49 @@ for (const id of DEFS.layers) {
   }
 }
 
+// The hazards at every point: flags per hazard, and the raw typhoon wind for the mean
+const S = smp.lon.length
+const flags = IDS.map(() => new Uint8Array(S))
+const windAt = new Float32Array(S)
+console.log(`${S} sample points (${engine})`)
+if (engine === 'js') {
+  for (let i = 0; i < S; i++) {
+    const h = hits(smp.lon[i], smp.lat[i])
+    IDS.forEach((_, k) => (flags[k][i] = h[k] ? 1 : 0))
+    const c = cellOf(smp.lon[i], smp.lat[i])
+    windAt[i] = c >= 0 ? windRaw[c] : 0
+  }
+} else {
+  const mx = Float64Array.from(smp.lon, (lon) => (lon * Math.PI * MR) / 180)
+  const my = Float64Array.from(smp.lat, (lat) => MR * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)))
+  const rasterIds = IDS.filter((id) => id !== 'fault')
+  const rasters = Object.fromEntries(rasterIds.map((id) => [`${id}.asc`, ascs[id]]))
+  rasters['wind_raw.tif'] = readFileSync(join(tmp, 'wind.tif'))
+  const vals = await sample(rasters, mx, my)
+  rasterIds.forEach((id, k) => {
+    const f = flags[IDS.indexOf(id)]
+    const from = def(id).from
+    for (let i = 0; i < S; i++) f[i] = vals[k][i] >= from ? 1 : 0
+  })
+  windAt.set(vals[rasterIds.length])
+  if (IDS.includes('fault')) flags[IDS.indexOf('fault')] = await nearFaults(faultFc, Float64Array.from(smp.lon), Float64Array.from(smp.lat), FAULT_KM)
+}
+for (let i = 0; i < S; i++) {
+  const key = smp.key[i]
+  const amount = smp.amount[i]
+  for (const t of [tally[smp.code[i]], tally.PH]) {
+    t.total[key] += amount
+    IDS.forEach((id, k) => {
+      if (flags[k][i]) t[id][key] += amount
+    })
+    if (key === 'pop') t.windSum += amount * (windAt[i] > 0 ? windAt[i] : 0)
+  }
+}
+
 const round = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'pop' || !['roads', 'rail', 'power_lines'].includes(k) ? Math.round(v) : Math.round(v * 10) / 10]))
 const toLonLat = (mx, my) => [(mx / MR) * (180 / Math.PI), (Math.atan(Math.sinh(my / MR)) * 180) / Math.PI].map((v) => Math.round(v * 1e6) / 1e6)
 const summary = {
+  engine: engine === 'js' ? 'build-hazards.mjs' : 'Whitebox reclass, extract_raster_values_at_points, near (geolibre-wasm)',
   sources: {
     river: 'Aqueduct Floods v2 (WRI), riverine, historical climate, 100-year return period, CC BY 4.0',
     coast: 'Aqueduct Floods v2 (WRI), coastal, historical, no subsidence, 100-year return period, CC BY 4.0',
@@ -265,7 +318,7 @@ const summary = {
     ]),
   ),
 }
-writeFileSync('src/data/hazard-summary.json', JSON.stringify(summary, null, 1))
+writeFileSync(outDir ? `${outDir}/hazard-summary.json` : 'src/data/hazard-summary.json', JSON.stringify(summary, null, 1))
 console.log(`grid ${W} x ${H}; ${faults.length} faults`)
 const pct = (a, b) => (b ? `${((a / b) * 100).toFixed(1)}%` : '-')
 for (const code of [...CODES, 'PH']) {

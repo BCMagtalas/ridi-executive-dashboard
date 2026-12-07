@@ -6,92 +6,92 @@
   1208000000
  ],
  "bbox": [
-  124.36,
-  5.64,
-  125.54,
-  6.5
+  124.364,
+  5.6341,
+  125.5386,
+  6.5035
  ],
  "roads": {
-  "pieces": 3846,
-  "km": 3525.7,
-  "droppedKm": 24.3,
-  "droppedPieces": 53,
+  "pieces": 3968,
+  "km": 3611.7,
+  "droppedKm": 22.6,
+  "droppedPieces": 52,
   "floodKm": 21.9,
-  "landslideKm": 1590.6,
-  "mainKm": 816.6
+  "landslideKm": 1620.2,
+  "mainKm": 830.5
  },
- "hospitals": 18,
+ "hospitals": 21,
  "hospitalsInside": 7,
  "towns": 8,
  "cells": 657,
- "people": 672056,
+ "people": 671649,
  "within": {
-  "open": 474197,
-  "flood": 458930,
-  "slide": 362126
+  "open": 484026,
+  "flood": 461847,
+  "slide": 361770
  },
  "noRouteBy": {
   "open": 3064,
   "flood": 32358,
-  "slide": 238211
+  "slide": 238160
  },
  "lost": {
-  "flood": 15267,
-  "slide": 118983
+  "flood": 22179,
+  "slide": 122256
  },
  "curve": [
   {
    "k": 1,
-   "within": 496313,
-   "mean": 23.7
+   "within": 505095,
+   "mean": 23.2
   },
   {
    "k": 2,
-   "within": 497796,
-   "mean": 22.4
+   "within": 506578,
+   "mean": 21.9
   },
   {
    "k": 3,
-   "within": 500451,
-   "mean": 22.1
+   "within": 509233,
+   "mean": 21.6
   },
   {
    "k": 4,
-   "within": 502114,
-   "mean": 22
+   "within": 509299,
+   "mean": 21.5
   },
   {
    "k": 5,
-   "within": 502544,
-   "mean": 22
+   "within": 509729,
+   "mean": 21.5
   },
   {
    "k": 6,
-   "within": 502544,
-   "mean": 22
+   "within": 509729,
+   "mean": 21.5
   },
   {
    "k": 7,
-   "within": 502544,
-   "mean": 22
+   "within": 509729,
+   "mean": 21.5
   },
   {
    "k": 8,
-   "within": 502544,
-   "mean": 22
+   "within": 509729,
+   "mean": 21.5
   }
  ],
  "maxNew": 8,
  "topology": {
   "components": 18,
-  "deadEnds": 594,
-  "largestShare": 74.7,
-  "nodes": 9807,
-  "cutOffKm": 909.1
+  "deadEnds": 613,
+  "largestShare": 74.5,
+  "nodes": 10019,
+  "cutOffKm": 934.6
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 32,
- "seconds": 3
+ "seconds": 4
 }

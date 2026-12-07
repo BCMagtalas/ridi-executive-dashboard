@@ -3,8 +3,8 @@
  "name": "Aurora: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   121.76,
-   15.76
+   121.758,
+   15.753
   ],
   "zoom": 7.9,
   "bearing": 0,
@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "1,368 pieces of road, 1,057 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "1,382 pieces of road, 1,066 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 370.1 km: the input to the centrality model. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 373 km: the input to the centrality model. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 459 populated H3 cells, 271,383 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 458 populated H3 cells, 271,339 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "170.6 km of road in 10 pieces with no mapped link to the largest network (which holds 82.8% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "170.7 km of road in 9 pieces with no mapped link to the largest network (which holds 83% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1615,8 +1615,8 @@
   {
    "id": "bm-prov",
    "name": "Aurora",
-   "lng": 121.76,
-   "lat": 15.76,
+   "lng": 121.758,
+   "lat": 15.753,
    "zoom": 7.9,
    "pitch": 0,
    "bearing": 0,
@@ -1704,7 +1704,7 @@
     },
     {
      "value": "landslide",
-     "label": "Roads on high landslide susceptibility closed (515.3 km)"
+     "label": "Roads on high landslide susceptibility closed (524.7 km)"
     }
    ],
    "defaultValue": "flood",
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Aurora (R03) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 210,794 of 271,383 people (77.7%) are within 30 minutes of a hospital; closing the 584.5 km of road in flood zones leaves 103,424 (107,370 fewer), and closing roads on high landslide susceptibility leaves 133,453. 3 new hospitals at the town halls location-allocation picks would bring 234,978 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Aurora (R03) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 213,227 of 271,339 people (78.6%) are within 30 minutes of a hospital; closing the 584.5 km of road in flood zones leaves 103,415 (109,812 fewer), and closing roads on high landslide susceptibility leaves 133,451. 3 new hospitals at the town halls location-allocation picks would bring 237,411 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Aurora: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

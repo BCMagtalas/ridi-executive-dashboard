@@ -3,8 +3,8 @@
  "name": "Davao del Sur: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   125.365,
-   7.005
+   125.364,
+   6.998
   ],
   "zoom": 8.3,
   "bearing": 0,
@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "10,359 pieces of road, 6,891 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "10,573 pieces of road, 7,070 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 1,657 km: the input to the centrality model. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 1,679 km: the input to the centrality model. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 754 populated H3 cells, 2,698,890 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 756 populated H3 cells, 2,700,544 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "550.2 km of road in 26 pieces with no mapped link to the largest network (which holds 91.9% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "570.4 km of road in 24 pieces with no mapped link to the largest network (which holds 91.7% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1615,8 +1615,8 @@
   {
    "id": "bm-prov",
    "name": "Davao del Sur",
-   "lng": 125.365,
-   "lat": 7.005,
+   "lng": 125.364,
+   "lat": 6.998,
    "zoom": 8.3,
    "pitch": 0,
    "bearing": 0,
@@ -1700,11 +1700,11 @@
     },
     {
      "value": "flood",
-     "label": "Roads in flood zones closed (340.6 km)"
+     "label": "Roads in flood zones closed (346 km)"
     },
     {
      "value": "landslide",
-     "label": "Roads on high landslide susceptibility closed (2,554 km)"
+     "label": "Roads on high landslide susceptibility closed (2,623 km)"
     }
    ],
    "defaultValue": "flood",
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Davao del Sur (R11) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 2,634,177 of 2,698,890 people (97.6%) are within 30 minutes of a hospital; closing the 340.6 km of road in flood zones leaves 2,526,163 (108,014 fewer), and closing roads on high landslide susceptibility leaves 2,364,420. 3 new hospitals at the town halls location-allocation picks would bring 2,634,976 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Davao del Sur (R11) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 2,648,840 of 2,700,544 people (98.1%) are within 30 minutes of a hospital; closing the 346 km of road in flood zones leaves 2,528,035 (120,805 fewer), and closing roads on high landslide susceptibility leaves 2,365,397. 3 new hospitals at the town halls location-allocation picks would bring 2,649,576 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Davao del Sur: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

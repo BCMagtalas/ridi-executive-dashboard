@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "4,835 pieces of road, 4,133 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "4,947 pieces of road, 4,236 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 782 km: the input to the centrality model. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 797.6 km: the input to the centrality model. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -356,7 +356,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals",
-    "abstract": "15 hospitals mapped in OpenStreetMap, 11 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
+    "abstract": "15 hospitals mapped in OpenStreetMap, 10 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 774 populated H3 cells, 582,765 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 773 populated H3 cells, 581,099 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "572.4 km of road in 22 pieces with no mapped link to the largest network (which holds 86.2% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "618.4 km of road in 28 pieces with no mapped link to the largest network (which holds 85.3% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1208,7 +1208,7 @@
    },
    "descriptiveMetadata": {
     "title": "Fastest route from each town hall to a hospital",
-    "abstract": "Closest facility on the road network, no closures; the longest takes 21 minutes. Town halls with no route are on another island or a road the map leaves unconnected. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Closest facility on the road network, no closures; the longest takes 46 minutes. Town halls with no route are on another island or a road the map leaves unconnected. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1319,7 +1319,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals within an hour of each town hall",
-    "abstract": "Network accessibility metrics: how many of the 15 hospitals each town hall reaches in 60 minutes by road. 1 reach none. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Network accessibility metrics: how many of the 15 hospitals each town hall reaches in 60 minutes by road. 0 reach none. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1700,11 +1700,11 @@
     },
     {
      "value": "flood",
-     "label": "Roads in flood zones closed (335.3 km)"
+     "label": "Roads in flood zones closed (341.1 km)"
     },
     {
      "value": "landslide",
-     "label": "Roads on high landslide susceptibility closed (2,281 km)"
+     "label": "Roads on high landslide susceptibility closed (2,326 km)"
     }
    ],
    "defaultValue": "flood",
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Nueva Vizcaya (R02) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 462,706 of 582,765 people (79.4%) are within 30 minutes of a hospital; closing the 335.3 km of road in flood zones leaves 383,185 (79,521 fewer), and closing roads on high landslide susceptibility leaves 262,019. 3 new hospitals at the town halls location-allocation picks would bring 474,090 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Nueva Vizcaya (R02) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 468,997 of 581,099 people (80.7%) are within 30 minutes of a hospital; closing the 341.1 km of road in flood zones leaves 383,666 (85,331 fewer), and closing roads on high landslide susceptibility leaves 262,455. 3 new hospitals at the town halls location-allocation picks would bring 478,543 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Nueva Vizcaya: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

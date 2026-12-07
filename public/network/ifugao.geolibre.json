@@ -6,7 +6,7 @@
    121.23,
    16.84
   ],
-  "zoom": 9.4,
+  "zoom": 9.5,
   "bearing": 0,
   "pitch": 0
  },
@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "2,597 pieces of road, 2,532 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "2,747 pieces of road, 2,655 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 499.2 km: the input to the centrality model. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 518 km: the input to the centrality model. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -356,7 +356,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals",
-    "abstract": "18 hospitals mapped in OpenStreetMap, 1 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
+    "abstract": "19 hospitals mapped in OpenStreetMap, 2 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 348 populated H3 cells, 167,246 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 346 populated H3 cells, 166,938 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "221.2 km of road in 19 pieces with no mapped link to the largest network (which holds 89.4% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "198.9 km of road in 16 pieces with no mapped link to the largest network (which holds 90.8% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1319,7 +1319,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals within an hour of each town hall",
-    "abstract": "Network accessibility metrics: how many of the 18 hospitals each town hall reaches in 60 minutes by road. 0 reach none. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Network accessibility metrics: how many of the 19 hospitals each town hall reaches in 60 minutes by road. 0 reach none. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1617,7 +1617,7 @@
    "name": "Ifugao",
    "lng": 121.23,
    "lat": 16.84,
-   "zoom": 9.4,
+   "zoom": 9.5,
    "pitch": 0,
    "bearing": 0,
    "createdAt": 0,
@@ -1704,7 +1704,7 @@
     },
     {
      "value": "landslide",
-     "label": "Roads on high landslide susceptibility closed (1,069 km)"
+     "label": "Roads on high landslide susceptibility closed (1,070 km)"
     }
    ],
    "defaultValue": "flood",
@@ -1944,7 +1944,7 @@
       "parameters": {
        "edge_cost_field": "cost",
        "max_snap_distance": 5000,
-       "facility_count": 21,
+       "facility_count": 22,
        "demand_weight_field": "people",
        "required_facility_field": "existing",
        "solver_mode": "greedy"
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Ifugao (CAR) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 93,864 of 167,246 people (56.1%) are within 30 minutes of a hospital; closing the 20.1 km of road in flood zones leaves 93,864 (no change), and closing roads on high landslide susceptibility leaves 37,716. 3 new hospitals at the town halls location-allocation picks would bring 132,559 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Ifugao (CAR) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 93,748 of 166,938 people (56.2%) are within 30 minutes of a hospital; closing the 20.1 km of road in flood zones leaves 91,811 (1,937 fewer), and closing roads on high landslide susceptibility leaves 35,663. 3 new hospitals at the town halls location-allocation picks would bring 131,890 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Ifugao: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

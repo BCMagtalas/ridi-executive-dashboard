@@ -3,8 +3,8 @@
  "name": "Ilocos Norte: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   120.705,
-   18.215
+   120.703,
+   18.217
   ],
   "zoom": 8.7,
   "bearing": 0,
@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "3,094 pieces of road, 2,199 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "3,139 pieces of road, 2,226 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 611.5 km: the input to the centrality model. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 633.8 km: the input to the centrality model. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -356,7 +356,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals",
-    "abstract": "27 hospitals mapped in OpenStreetMap, 24 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
+    "abstract": "29 hospitals mapped in OpenStreetMap, 24 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 567 populated H3 cells, 703,589 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 564 populated H3 cells, 703,586 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "87.7 km of road in 15 pieces with no mapped link to the largest network (which holds 96.2% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "71.9 km of road in 14 pieces with no mapped link to the largest network (which holds 96.5% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1319,7 +1319,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals within an hour of each town hall",
-    "abstract": "Network accessibility metrics: how many of the 27 hospitals each town hall reaches in 60 minutes by road. 2 reach none. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Network accessibility metrics: how many of the 29 hospitals each town hall reaches in 60 minutes by road. 2 reach none. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1615,8 +1615,8 @@
   {
    "id": "bm-prov",
    "name": "Ilocos Norte",
-   "lng": 120.705,
-   "lat": 18.215,
+   "lng": 120.703,
+   "lat": 18.217,
    "zoom": 8.7,
    "pitch": 0,
    "bearing": 0,
@@ -1700,11 +1700,11 @@
     },
     {
      "value": "flood",
-     "label": "Roads in flood zones closed (214.2 km)"
+     "label": "Roads in flood zones closed (218.6 km)"
     },
     {
      "value": "landslide",
-     "label": "Roads on high landslide susceptibility closed (576.7 km)"
+     "label": "Roads on high landslide susceptibility closed (587.2 km)"
     }
    ],
    "defaultValue": "flood",
@@ -1944,7 +1944,7 @@
       "parameters": {
        "edge_cost_field": "cost",
        "max_snap_distance": 5000,
-       "facility_count": 30,
+       "facility_count": 32,
        "demand_weight_field": "people",
        "required_facility_field": "existing",
        "solver_mode": "greedy"
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Ilocos Norte (R01) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 638,578 of 703,589 people (90.8%) are within 30 minutes of a hospital; closing the 214.2 km of road in flood zones leaves 543,900 (94,678 fewer), and closing roads on high landslide susceptibility leaves 570,650. 3 new hospitals at the town halls location-allocation picks would bring 674,658 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Ilocos Norte (R01) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 647,573 of 703,586 people (92%) are within 30 minutes of a hospital; closing the 218.6 km of road in flood zones leaves 543,900 (103,673 fewer), and closing roads on high landslide susceptibility leaves 570,649. 3 new hospitals at the town halls location-allocation picks would bring 678,375 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Ilocos Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

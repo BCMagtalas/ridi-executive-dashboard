@@ -230,6 +230,10 @@ for (const [s, field] of Object.entries(SCEN)) {
   for (const f of output.features) m[f.properties.INCIDENT_FID] = Math.min(m[f.properties.INCIDENT_FID], f.properties.COST)
   minutes[s] = m
 }
+// Whitebox joins each cell to the single nearest open road. With roads closed it can join a farther
+// one that leads to a hospital sooner, a route that was there all along with every road open. So the
+// open time is the best of the three runs, and closing roads never makes a trip shorter.
+for (let i = 0; i < cells.length; i++) minutes.open[i] = Math.min(minutes.open[i], minutes.flood[i], minutes.slide[i])
 const cellFc = {
   type: 'FeatureCollection',
   features: cells.map((c, i) => {
@@ -287,10 +291,12 @@ const alloc = []
 const curve = []
 for (let k = 1; k <= MAX_NEW; k++) {
   const { output } = await wb('location_allocation_network', { input: roads, demand_points: demand, facilities: candidates, facility_count: H + k, demand_weight_field: 'people', required_facility_field: 'existing', ...route })
-  const best = new Float64Array(cells.length).fill(NO_ROUTE)
+  // The existing hospitals stay, so a cell's best open time (above) is there in every solution
+  const best = Float64Array.from(minutes.open)
   const servedBy = new Map()
   for (const f of output.features) {
     const { DEMAND_FID: d, FACILITY_FID: fac, COST } = f.properties
+    if (COST >= best[d]) continue
     best[d] = COST
     if (fac >= H) servedBy.set(fac, (servedBy.get(fac) ?? 0) + cells[d].people)
     if (fac >= H && k === MAX_NEW) alloc.push(f)

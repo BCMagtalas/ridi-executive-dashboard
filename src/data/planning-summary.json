@@ -1,5 +1,6 @@
 {
  "limit": 30,
+ "engine": "Whitebox network_service_area (geolibre-wasm)",
  "peopleFar": 16177520,
  "noRoute": 441102,
  "hospitals": 2117,
@@ -16,8 +17,8 @@
    "coast": 22,
    "landslide": 94,
    "wind": 1071,
-   "fault": 126,
-   "any": 390
+   "fault": 128,
+   "any": 392
   },
   "Health centre": {
    "total": 4767,
@@ -25,8 +26,8 @@
    "coast": 55,
    "landslide": 174,
    "wind": 2795,
-   "fault": 421,
-   "any": 1019
+   "fault": 422,
+   "any": 1020
   },
   "School": {
    "total": 50991,
@@ -34,8 +35,8 @@
    "coast": 781,
    "landslide": 6666,
    "wind": 20216,
-   "fault": 4084,
-   "any": 13279
+   "fault": 4091,
+   "any": 13285
   },
   "Evacuation centre": {
    "total": 460,
@@ -70,7 +71,7 @@
    "coast": 39,
    "landslide": 141,
    "wind": 776,
-   "fault": 122,
+   "fault": 121,
    "any": 422
   }
  },

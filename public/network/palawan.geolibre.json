@@ -4,7 +4,7 @@
  "mapView": {
   "center": [
    119.08,
-   10.065
+   10.067
   ],
   "zoom": 6.3,
   "bearing": 0,
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 3,363 populated H3 cells, 1,315,229 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 3,370 populated H3 cells, 1,316,429 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -1616,7 +1616,7 @@
    "id": "bm-prov",
    "name": "Palawan",
    "lng": 119.08,
-   "lat": 10.065,
+   "lat": 10.067,
    "zoom": 6.3,
    "pitch": 0,
    "bearing": 0,
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Palawan (MIM) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 781,313 of 1,315,229 people (59.4%) are within 30 minutes of a hospital; closing the 99.2 km of road in flood zones leaves 767,343 (13,970 fewer), and closing roads on high landslide susceptibility leaves 660,463. 3 new hospitals at the town halls location-allocation picks would bring 813,318 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Palawan: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Palawan (MIM) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 783,653 of 1,316,429 people (59.5%) are within 30 minutes of a hospital; closing the 99.2 km of road in flood zones leaves 768,515 (15,138 fewer), and closing roads on high landslide susceptibility leaves 661,635. 3 new hospitals at the town halls location-allocation picks would bring 815,658 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Palawan: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

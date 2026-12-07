@@ -6,92 +6,92 @@
   205000000
  ],
  "bbox": [
-  120.77,
-  15.77,
-  121.52,
-  16.75
+  120.769,
+  15.7671,
+  121.5208,
+  16.7535
  ],
  "roads": {
-  "pieces": 4835,
-  "km": 4132.5,
-  "droppedKm": 55.1,
-  "droppedPieces": 119,
-  "floodKm": 335.3,
-  "landslideKm": 2280.5,
-  "mainKm": 782
+  "pieces": 4947,
+  "km": 4235.8,
+  "droppedKm": 57,
+  "droppedPieces": 126,
+  "floodKm": 341.1,
+  "landslideKm": 2325.9,
+  "mainKm": 797.6
  },
  "hospitals": 15,
- "hospitalsInside": 11,
+ "hospitalsInside": 10,
  "towns": 18,
- "cells": 774,
- "people": 582765,
+ "cells": 773,
+ "people": 581099,
  "within": {
-  "open": 462706,
-  "flood": 383185,
-  "slide": 262019
+  "open": 468997,
+  "flood": 383666,
+  "slide": 262455
  },
  "noRouteBy": {
-  "open": 26361,
-  "flood": 73137,
-  "slide": 266870
+  "open": 17389,
+  "flood": 71772,
+  "slide": 264768
  },
  "lost": {
-  "flood": 79847,
-  "slide": 206259
+  "flood": 85331,
+  "slide": 206542
  },
  "curve": [
   {
    "k": 1,
-   "within": 468128,
-   "mean": 16.2
+   "within": 474419,
+   "mean": 15.3
   },
   {
    "k": 2,
-   "within": 471503,
-   "mean": 15.7
-  },
-  {
-   "k": 3,
-   "within": 474090,
-   "mean": 15.2
-  },
-  {
-   "k": 4,
-   "within": 476427,
+   "within": 477798,
    "mean": 14.8
   },
   {
-   "k": 5,
-   "within": 476546,
-   "mean": 14.5
-  },
-  {
-   "k": 6,
-   "within": 477567,
+   "k": 3,
+   "within": 478543,
    "mean": 14.3
   },
   {
+   "k": 4,
+   "within": 480028,
+   "mean": 13.9
+  },
+  {
+   "k": 5,
+   "within": 480147,
+   "mean": 13.6
+  },
+  {
+   "k": 6,
+   "within": 481168,
+   "mean": 13.4
+  },
+  {
    "k": 7,
-   "within": 480554,
-   "mean": 14.1
+   "within": 484155,
+   "mean": 13.3
   },
   {
    "k": 8,
-   "within": 480554,
-   "mean": 13.9
+   "within": 484155,
+   "mean": 13.1
   }
  ],
  "maxNew": 8,
  "topology": {
-  "components": 23,
-  "deadEnds": 1005,
-  "largestShare": 86.2,
-  "nodes": 14313,
-  "cutOffKm": 572.4
+  "components": 29,
+  "deadEnds": 1030,
+  "largestShare": 85.3,
+  "nodes": 14645,
+  "cutOffKm": 618.4
  },
  "towns60": {
-  "none": 1
+  "none": 0
  },
- "routeMinutes": 21,
- "seconds": 7
+ "routeMinutes": 46,
+ "seconds": 10
 }

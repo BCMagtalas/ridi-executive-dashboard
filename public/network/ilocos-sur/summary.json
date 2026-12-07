@@ -6,92 +6,92 @@
   102900000
  ],
  "bbox": [
-  120.35,
-  16.67,
-  120.8,
-  17.9
+  120.3444,
+  16.6698,
+  120.8124,
+  17.9027
  ],
  "roads": {
-  "pieces": 3723,
-  "km": 2743.4,
-  "droppedKm": 67.7,
+  "pieces": 3841,
+  "km": 2844.4,
+  "droppedKm": 70.6,
   "droppedPieces": 137,
-  "floodKm": 415.8,
-  "landslideKm": 1450.4,
-  "mainKm": 619.9
+  "floodKm": 423.4,
+  "landslideKm": 1509.7,
+  "mainKm": 646.2
  },
  "hospitals": 30,
  "hospitalsInside": 24,
- "towns": 28,
- "cells": 569,
- "people": 847116,
+ "towns": 27,
+ "cells": 563,
+ "people": 844398,
  "within": {
-  "open": 761889,
-  "flood": 619213,
+  "open": 769747,
+  "flood": 617863,
   "slide": 685364
  },
  "noRouteBy": {
-  "open": 20862,
-  "flood": 144866,
-  "slide": 154304
+  "open": 18459,
+  "flood": 144864,
+  "slide": 151586
  },
  "lost": {
-  "flood": 142676,
-  "slide": 85884
+  "flood": 151884,
+  "slide": 84383
  },
  "curve": [
   {
    "k": 1,
-   "within": 775763,
-   "mean": 10.7
+   "within": 783621,
+   "mean": 10
   },
   {
    "k": 2,
-   "within": 786735,
-   "mean": 10.1
+   "within": 792571,
+   "mean": 9.4
   },
   {
    "k": 3,
-   "within": 786791,
-   "mean": 9.7
+   "within": 792583,
+   "mean": 9.1
   },
   {
    "k": 4,
-   "within": 795481,
-   "mean": 9.3
-  },
-  {
-   "k": 5,
-   "within": 802259,
-   "mean": 9
-  },
-  {
-   "k": 6,
-   "within": 808139,
+   "within": 801273,
    "mean": 8.8
   },
   {
+   "k": 5,
+   "within": 808051,
+   "mean": 8.4
+  },
+  {
+   "k": 6,
+   "within": 812193,
+   "mean": 8.2
+  },
+  {
    "k": 7,
-   "within": 808304,
-   "mean": 8.5
+   "within": 812358,
+   "mean": 8
   },
   {
    "k": 8,
-   "within": 808304,
-   "mean": 8.3
+   "within": 812358,
+   "mean": 7.8
   }
  ],
  "maxNew": 8,
  "topology": {
-  "components": 32,
-  "deadEnds": 461,
-  "largestShare": 87.9,
-  "nodes": 9393,
-  "cutOffKm": 286.5
+  "components": 30,
+  "deadEnds": 470,
+  "largestShare": 88.2,
+  "nodes": 9753,
+  "cutOffKm": 291.7
  },
  "towns60": {
   "none": 1
  },
  "routeMinutes": 61,
- "seconds": 3
+ "seconds": 7
 }

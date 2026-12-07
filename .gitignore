@@ -25,3 +25,8 @@ dist-ssr
 
 # Local tooling
 .claude/
+
+# Check builds of travel times (scripts/compare-travel.mjs)
+public/infra/travel-dijkstra.json
+public/infra/travel-wbx.json
+public/infra/bridges-dijkstra.json

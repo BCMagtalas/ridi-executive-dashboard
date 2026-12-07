@@ -3,10 +3,10 @@
  "name": "Tawi-Tawi: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   119.515,
-   5.85
+   119.511,
+   5.845
   ],
-  "zoom": 7.3,
+  "zoom": 7.2,
   "bearing": 0,
   "pitch": 0
  },
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 467 populated H3 cells, 369,002 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 468 populated H3 cells, 369,082 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -1615,9 +1615,9 @@
   {
    "id": "bm-prov",
    "name": "Tawi-Tawi",
-   "lng": 119.515,
-   "lat": 5.85,
-   "zoom": 7.3,
+   "lng": 119.511,
+   "lat": 5.845,
+   "zoom": 7.2,
    "pitch": 0,
    "bearing": 0,
    "createdAt": 0,
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Tawi-Tawi (BARMM) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 119,314 of 369,002 people (32.3%) are within 30 minutes of a hospital; closing the 59.5 km of road in flood zones leaves 113,453 (5,861 fewer), and closing roads on high landslide susceptibility leaves 104,826. 3 new hospitals at the town halls location-allocation picks would bring 185,388 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Tawi-Tawi: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Tawi-Tawi (BARMM) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 119,314 of 369,082 people (32.3%) are within 30 minutes of a hospital; closing the 59.5 km of road in flood zones leaves 113,453 (5,861 fewer), and closing roads on high landslide susceptibility leaves 104,826. 3 new hospitals at the town halls location-allocation picks would bring 185,468 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Tawi-Tawi: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

@@ -6,92 +6,92 @@
   1402700000
  ],
  "bbox": [
-  120.89,
-  16.6,
-  121.57,
-  17.08
+  120.893,
+  16.6001,
+  121.5675,
+  17.0791
  ],
  "roads": {
-  "pieces": 2597,
-  "km": 2531.5,
-  "droppedKm": 35.7,
-  "droppedPieces": 53,
+  "pieces": 2747,
+  "km": 2654.9,
+  "droppedKm": 29.6,
+  "droppedPieces": 48,
   "floodKm": 20.1,
-  "landslideKm": 1069.1,
-  "mainKm": 499.2
+  "landslideKm": 1070.3,
+  "mainKm": 518
  },
- "hospitals": 18,
- "hospitalsInside": 1,
+ "hospitals": 19,
+ "hospitalsInside": 2,
  "towns": 8,
- "cells": 348,
- "people": 167246,
+ "cells": 346,
+ "people": 166938,
  "within": {
-  "open": 93864,
-  "flood": 93864,
-  "slide": 37716
+  "open": 93748,
+  "flood": 91811,
+  "slide": 35663
  },
  "noRouteBy": {
-  "open": 11314,
-  "flood": 12123,
-  "slide": 100755
+  "open": 12795,
+  "flood": 12795,
+  "slide": 102873
  },
  "lost": {
-  "flood": 0,
+  "flood": 1937,
   "slide": 58085
  },
  "curve": [
   {
    "k": 1,
-   "within": 113285,
-   "mean": 22
+   "within": 112953,
+   "mean": 21.2
   },
   {
    "k": 2,
-   "within": 124519,
-   "mean": 19.5
+   "within": 123850,
+   "mean": 18.7
   },
   {
    "k": 3,
-   "within": 132559,
-   "mean": 17.5
+   "within": 131890,
+   "mean": 16.4
   },
   {
    "k": 4,
-   "within": 136239,
-   "mean": 16.7
-  },
-  {
-   "k": 5,
-   "within": 136239,
+   "within": 133633,
    "mean": 16.1
   },
   {
-   "k": 6,
-   "within": 136751,
-   "mean": 15.8
-  },
-  {
-   "k": 7,
-   "within": 136751,
+   "k": 5,
+   "within": 133633,
    "mean": 15.6
   },
   {
+   "k": 6,
+   "within": 134145,
+   "mean": 15.3
+  },
+  {
+   "k": 7,
+   "within": 134145,
+   "mean": 15.1
+  },
+  {
    "k": 8,
-   "within": 137277,
-   "mean": 15.5
+   "within": 134671,
+   "mean": 15
   }
  ],
  "maxNew": 8,
  "topology": {
-  "components": 20,
-  "deadEnds": 538,
-  "largestShare": 89.4,
-  "nodes": 7893,
-  "cutOffKm": 221.2
+  "components": 17,
+  "deadEnds": 559,
+  "largestShare": 90.8,
+  "nodes": 8142,
+  "cutOffKm": 198.9
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 37,
- "seconds": 2
+ "seconds": 3
 }

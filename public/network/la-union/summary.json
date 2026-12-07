@@ -6,92 +6,92 @@
   103300000
  ],
  "bbox": [
-  120.3,
-  16.2,
-  120.56,
-  16.92
+  120.2973,
+  16.2047,
+  120.5651,
+  16.9209
  ],
  "roads": {
-  "pieces": 3925,
-  "km": 2341.1,
-  "droppedKm": 26.7,
-  "droppedPieces": 83,
-  "floodKm": 118.9,
-  "landslideKm": 1228.7,
-  "mainKm": 564.4
+  "pieces": 4086,
+  "km": 2430.4,
+  "droppedKm": 26,
+  "droppedPieces": 81,
+  "floodKm": 124.5,
+  "landslideKm": 1282,
+  "mainKm": 603.7
  },
  "hospitals": 20,
  "hospitalsInside": 15,
  "towns": 16,
- "cells": 335,
- "people": 913361,
+ "cells": 334,
+ "people": 914365,
  "within": {
-  "open": 877342,
-  "flood": 846059,
-  "slide": 681788
+  "open": 881350,
+  "flood": 847251,
+  "slide": 682980
  },
  "noRouteBy": {
   "open": 3116,
   "flood": 34399,
-  "slide": 225417
+  "slide": 225229
  },
  "lost": {
-  "flood": 31283,
+  "flood": 34099,
   "slide": 198370
  },
  "curve": [
   {
    "k": 1,
-   "within": 880649,
-   "mean": 9.5
-  },
-  {
-   "k": 2,
-   "within": 880649,
+   "within": 884635,
    "mean": 9.1
   },
   {
-   "k": 3,
-   "within": 880649,
+   "k": 2,
+   "within": 884635,
    "mean": 8.8
   },
   {
-   "k": 4,
-   "within": 885504,
-   "mean": 8.5
+   "k": 3,
+   "within": 884635,
+   "mean": 8.4
   },
   {
-   "k": 5,
-   "within": 885504,
+   "k": 4,
+   "within": 888790,
    "mean": 8.2
   },
   {
-   "k": 6,
-   "within": 887162,
-   "mean": 8
-  },
-  {
-   "k": 7,
-   "within": 887162,
+   "k": 5,
+   "within": 888790,
    "mean": 7.9
   },
   {
+   "k": 6,
+   "within": 890448,
+   "mean": 7.7
+  },
+  {
+   "k": 7,
+   "within": 890448,
+   "mean": 7.6
+  },
+  {
    "k": 8,
-   "within": 887162,
-   "mean": 7.8
+   "within": 890448,
+   "mean": 7.4
   }
  ],
  "maxNew": 8,
  "topology": {
-  "components": 15,
-  "deadEnds": 536,
-  "largestShare": 95.5,
-  "nodes": 8272,
-  "cutOffKm": 82.6
+  "components": 11,
+  "deadEnds": 540,
+  "largestShare": 97.1,
+  "nodes": 8602,
+  "cutOffKm": 56.6
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 17,
- "seconds": 3
+ "seconds": 4
 }

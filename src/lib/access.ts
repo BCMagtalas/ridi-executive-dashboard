@@ -1,10 +1,12 @@
 import type { FeatureCollection } from 'geojson'
-import { PointIndex, loadLineIndex, loadPoints, loadPopulation, type Population } from './infraData'
+import { loadPopulation, type Population } from './infraData'
 
 /*
  * Access analysis: straight-line distance, or travel time by road and ferry, from every
  * populated grid cell to the nearest facility of a kind, and who lives beyond a threshold.
- * Travel times are computed ahead by scripts/build-travel.mjs.
+ * Both are computed ahead with Whitebox tools (geolibre-wasm, the engine GeoLibre runs): the
+ * distances by scripts/build-access.mjs (access.json), the travel times by scripts/build-travel.mjs
+ * (travel.json).
  */
 
 /** How access is measured: straight-line km, or minutes by road and ferry */
@@ -24,7 +26,7 @@ export interface AccessTarget {
   line?: { layer: string; minKv: number }
   /** only features of these kinds count */
   kinds?: string[]
-  /** distance to the nearest all-season road, from the travel build */
+  /** the nearest all-season road (the Rural Access Index) */
   road?: boolean
 }
 
@@ -123,6 +125,21 @@ export function loadTravel(): Promise<Travel> {
   })
   return travelPromise
 }
+interface AccessKm {
+  maxKm: number
+  engine: string
+  targets: Record<string, string>
+  counts: Record<string, number>
+}
+let accessPromise: Promise<AccessKm> | null = null
+/** The straight-line distances from scripts/build-access.mjs, fetched once */
+export function loadAccessKm(): Promise<AccessKm> {
+  accessPromise ??= fetch(`${import.meta.env.BASE_URL}infra/access.json`).then((r) => {
+    if (!r.ok) throw new Error(`access: ${r.status}`)
+    return r.json()
+  })
+  return accessPromise
+}
 const decode = (b64: string) => {
   const bin = atob(b64)
   const bytes = new Uint8Array(bin.length)
@@ -138,37 +155,15 @@ export function computeAccess(targetId: string, measure: Measure = 'km'): Promis
   if (measure === 'min' && !target.min) measure = 'km'
   const key = `${targetId}|${measure}`
   let p = distCache.get(key)
-  if (!p && (measure === 'min' || target.road)) {
-    p = Promise.all([loadPopulation(), loadTravel(), import('h3-js')]).then(([pop, travel, h3]) => {
-      const raw = decode(measure === 'min' ? travel.targets[target.id] : travel.road)
-      const dist = new Float32Array(raw.length)
-      // Minutes as stored; road distance in tenths of a km; 65535 for none reached
-      for (let i = 0; i < raw.length; i++) dist[i] = raw[i] === 65535 ? NO_ROUTE : measure === 'min' ? raw[i] : raw[i] / 10
-      return { target, measure, pop, dist, cap: measure === 'min' ? travel.cap : 600, h3 }
-    })
-    distCache.set(key, p)
-  }
   if (!p) {
-    const points = (id: string) =>
-      loadPoints(id).then((L) => {
-        if (!target.kinds) return L
-        const keep = L.features.map((f, i) => (target.kinds!.includes(String(f.properties?.kind)) ? i : -1)).filter((i) => i >= 0)
-        return { ...L, index: new PointIndex(keep.map((i) => L.index.lon[i]), keep.map((i) => L.index.lat[i])) }
-      })
-    p = Promise.all([loadPopulation(), target.line ? loadLineIndex(target.line.layer, target.line.minKv).then((index) => [{ index }]) : Promise.all(target.layers.map(points)), import('h3-js')]).then(([pop, layers, h3]) => {
-      const n = pop.pop.length
-      const dist = new Float32Array(n)
-      const { lon, lat } = pop.index
-      for (let i = 0; i < n; i++) {
-        let d = Infinity
-        for (const L of layers) {
-          if (!L.index.size) continue
-          const r = L.index.nearest(lon[i], lat[i], 600)
-          if (r.d < d) d = r.d
-        }
-        dist[i] = d
-      }
-      return { target, measure: 'km' as Measure, pop, dist, cap: 600, h3 }
+    const source = measure === 'min' ? loadTravel().then((t) => ({ raw: t.targets[target.id], cap: t.cap, scale: 1 })) : loadAccessKm().then((a) => ({ raw: a.targets[target.id], cap: a.maxKm, scale: 100 }))
+    p = Promise.all([loadPopulation(), source, import('h3-js')]).then(([pop, src, h3]) => {
+      if (!src.raw) throw new Error(`no ${measure === 'min' ? 'travel times' : 'distances'} for ${target.id}`)
+      const raw = decode(src.raw)
+      const dist = new Float32Array(raw.length)
+      // Minutes, or hundredths of a km; 65535 for none within reach
+      for (let i = 0; i < raw.length; i++) dist[i] = raw[i] === 65535 ? (measure === 'min' ? NO_ROUTE : Infinity) : raw[i] / src.scale
+      return { target, measure, pop, dist, cap: src.cap, h3 }
     })
     distCache.set(key, p)
   }

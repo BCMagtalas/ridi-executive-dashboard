@@ -15,59 +15,59 @@
  "cells": 815,
  "people": 1076928,
  "within": {
-  "open": 459480,
+  "open": 470050,
   "flood": 384007,
   "slide": 281767
  },
  "noRouteBy": {
-  "open": 104573,
+  "open": 94457,
   "flood": 143395,
   "slide": 616840
  },
  "lost": {
-  "flood": 84961,
+  "flood": 86043,
   "slide": 188283
  },
  "curve": [
   {
    "k": 1,
-   "within": 461513,
-   "mean": 36.6
+   "within": 472083,
+   "mean": 36.2
   },
   {
    "k": 2,
-   "within": 575794,
-   "mean": 30.7
+   "within": 586364,
+   "mean": 30.4
   },
   {
    "k": 3,
-   "within": 605604,
-   "mean": 26.5
+   "within": 616174,
+   "mean": 26.2
   },
   {
    "k": 4,
-   "within": 633050,
-   "mean": 24
+   "within": 643620,
+   "mean": 23.8
   },
   {
    "k": 5,
-   "within": 683914,
-   "mean": 22.5
+   "within": 694484,
+   "mean": 22.3
   },
   {
    "k": 6,
-   "within": 725056,
-   "mean": 21.2
+   "within": 735626,
+   "mean": 21
   },
   {
    "k": 7,
-   "within": 750622,
-   "mean": 20.3
+   "within": 761192,
+   "mean": 20.1
   },
   {
    "k": 8,
-   "within": 756289,
-   "mean": 19.8
+   "within": 766859,
+   "mean": 19.6
   }
  ],
  "maxNew": 8,

@@ -3,8 +3,8 @@
  "name": "Sulu: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   120.93,
-   5.945
+   120.932,
+   5.946
   ],
   "zoom": 7.9,
   "bearing": 0,
@@ -508,7 +508,7 @@
    },
    "descriptiveMetadata": {
     "title": "Population points",
-    "abstract": "The centre of each of 502 populated H3 cells, 848,942 people: demand for location-allocation, weighted by people.",
+    "abstract": "The centre of each of 503 populated H3 cells, 848,988 people: demand for location-allocation, weighted by people.",
     "license": "CC-BY-4.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -1615,8 +1615,8 @@
   {
    "id": "bm-prov",
    "name": "Sulu",
-   "lng": 120.93,
-   "lat": 5.945,
+   "lng": 120.932,
+   "lat": 5.946,
    "zoom": 7.9,
    "pitch": 0,
    "bearing": 0,
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Sulu (R09) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 587,868 of 848,942 people (69.2%) are within 30 minutes of a hospital; closing the 32.9 km of road in flood zones leaves 582,261 (5,607 fewer), and closing roads on high landslide susceptibility leaves 484,677. 3 new hospitals at the town halls location-allocation picks would bring 656,105 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Sulu: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Sulu (R09) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 587,868 of 848,988 people (69.2%) are within 30 minutes of a hospital; closing the 32.9 km of road in flood zones leaves 582,261 (5,607 fewer), and closing roads on high landslide susceptibility leaves 484,677. 3 new hospitals at the town halls location-allocation picks would bring 656,151 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Sulu: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

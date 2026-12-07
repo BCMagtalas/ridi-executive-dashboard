@@ -3,7 +3,7 @@
 // if it closes (the detour around it by road and ferry).
 //
 // Usage:
-//   node --max-old-space-size=16000 scripts/build-bridges.mjs <roads.geojsonl> <bridge-lines.geojson>
+//   node --max-old-space-size=16000 scripts/build-bridges.mjs <roads.geojsonl> <bridge-lines.geojson> [--engine=dijkstra] [--out=path]
 //
 // roads.geojsonl is the network export described in build-travel.mjs. bridge-lines.geojson is
 // the bridges layer as lines, before build-infra.mjs turns each into its middle point: the raw
@@ -18,10 +18,16 @@
 //
 // The detour is the bridge's own crossing replaced by the quickest way round, so it is the most a
 // trip can lose: some people would turn to another facility instead.
+//
+// The routing is Whitebox's network service area tool (whitebox-network.mjs), the engine GeoLibre
+// runs. --engine=dijkstra uses road-graph.mjs's own searches instead, which give the same figures:
+// write it with --out=public/infra/bridges-dijkstra.json and run scripts/compare-bridges.mjs.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { cellToLatLng } from 'h3-js'
 import { CAP, Grid, Grow, WALK, km, loadGraph, makeDijkstra } from './road-graph.mjs'
+import { bridgeDetours, bridgePeople, wbNetwork } from './whitebox-network.mjs'
+import { ENGINE } from './travel-whitebox.mjs'
 
 const DETOUR_CAP = 240
 const TARGETS = [
@@ -29,8 +35,13 @@ const TARGETS = [
   { id: 'town_centres', layers: ['town_halls'], kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
 ]
 
-const [path, linesPath] = process.argv.slice(2)
-if (!path || !linesPath) throw new Error('usage: node scripts/build-bridges.mjs roads.geojsonl bridge-lines.geojson')
+const args = process.argv.slice(2)
+const [path, linesPath] = args.filter((a) => !a.startsWith('--'))
+const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d
+const engine = opt('engine', 'whitebox')
+const outPath = opt('out', 'public/infra/bridges-critical.json')
+if (!path || !linesPath || !['whitebox', 'dijkstra'].includes(engine))
+  throw new Error('usage: node scripts/build-bridges.mjs roads.geojsonl bridge-lines.geojson [--engine=whitebox|dijkstra] [--out=path]')
 
 const g = await loadGraph(path, { keepIds: true })
 const { N, deg, adj, adjW, snaps } = g
@@ -104,21 +115,48 @@ POP.h3.forEach((h, i) => {
   cSnap.push(snaps(lo, la))
 })
 
-// 3. People routed over each bridge: the shortest-path tree from every facility, loaded with
-// each cell's people at the node it enters by, summed from the leaves up
-const D = makeDijkstra(g, { track: true })
-const out = { detourCap: DETOUR_CAP, people: {}, detour: null }
-const load = new Float64Array(N)
-for (const T of TARGETS) {
-  console.time(T.id)
-  const fx = []
-  const fy = []
+// The facilities of each kind
+const facs = TARGETS.map((T) => {
+  const pts = []
   for (const id of T.layers)
     for (const f of JSON.parse(readFileSync(`public/infra/${id}.geojson`, 'utf8')).features) {
       if (T.kinds && !T.kinds.includes(f.properties.kind)) continue
-      fx.push(f.geometry.coordinates[0])
-      fy.push(f.geometry.coordinates[1])
+      pts.push(f.geometry.coordinates)
     }
+  return pts
+})
+
+if (engine === 'whitebox') {
+  const out = { detourCap: DETOUR_CAP, engine: ENGINE, people: {}, detour: null }
+  const fac = facs.map((pts) => pts.map(([x, y]) => ({ x, y, s: snaps(x, y) })))
+  const net = wbNetwork(g, adjF, [cSnap, ...fac.map((F_) => F_.map((f) => f.s))])
+  const cells = { lon: cLon, lat: cLat, pop: POP.pop, snap: cSnap }
+  for (let j = 0; j < TARGETS.length; j++) {
+    console.time(TARGETS[j].id)
+    const walk = new Grid(Float64Array.from(facs[j], (p) => p[0]), Float64Array.from(facs[j], (p) => p[1]))
+    const people = await bridgePeople(net, F, cells, fac[j], walk, WALK, CAP)
+    out.people[TARGETS[j].id] = Array.from(people, Math.round)
+    console.timeEnd(TARGETS[j].id)
+    console.log(`  ${people.filter((x) => x > 0).length} bridges carry someone's fastest route`)
+  }
+  console.time('detours')
+  out.detour = await bridgeDetours(net, F, spans, DETOUR_CAP)
+  console.timeEnd('detours')
+  writeFileSync(outPath, JSON.stringify(out))
+  console.log(`Wrote ${outPath} (${(JSON.stringify(out).length / 1e3).toFixed(0)} kB)`)
+  process.exit(0)
+}
+
+// 3. People routed over each bridge: the shortest-path tree from every facility, loaded with
+// each cell's people at the node it enters by, summed from the leaves up
+const D = makeDijkstra(g, { track: true })
+const out = { detourCap: DETOUR_CAP, engine: 'Dijkstra (road-graph.mjs)', people: {}, detour: null }
+const load = new Float64Array(N)
+for (const T of TARGETS) {
+  console.time(T.id)
+  const pts = facs[TARGETS.indexOf(T)]
+  const fx = pts.map((p) => p[0])
+  const fy = pts.map((p) => p[1])
   const sources = []
   for (let j = 0; j < fx.length; j++) sources.push(...snaps(fx[j], fy[j]))
   D.run(sources)
@@ -262,5 +300,5 @@ for (let b = 0; b < F; b++) {
 console.timeEnd('detours')
 console.log(`${cut} bridges with no other route within ${DETOUR_CAP} min`)
 out.detour = detour
-writeFileSync('public/infra/bridges-critical.json', JSON.stringify(out))
-console.log(`Wrote public/infra/bridges-critical.json (${(JSON.stringify(out).length / 1e3).toFixed(0)} kB)`)
+writeFileSync(outPath, JSON.stringify(out))
+console.log(`Wrote ${outPath} (${(JSON.stringify(out).length / 1e3).toFixed(0)} kB)`)

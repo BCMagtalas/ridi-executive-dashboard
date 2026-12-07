@@ -6,17 +6,17 @@
   1704000000
  ],
  "bbox": [
-  121.81,
-  13.2,
-  122.19,
-  13.57
+  121.811,
+  13.199,
+  122.1879,
+  13.5707
  ],
  "roads": {
-  "pieces": 714,
-  "km": 599.2,
+  "pieces": 716,
+  "km": 601.5,
   "droppedKm": 1.8,
   "droppedPieces": 9,
-  "floodKm": 50.8,
+  "floodKm": 52.1,
   "landslideKm": 346.8,
   "mainKm": 156.6
  },
@@ -26,7 +26,7 @@
  "cells": 215,
  "people": 203783,
  "within": {
-  "open": 143168,
+  "open": 144776,
   "flood": 74959,
   "slide": 95823
  },
@@ -36,47 +36,47 @@
   "slide": 96666
  },
  "lost": {
-  "flood": 68209,
+  "flood": 69817,
   "slide": 48953
  },
  "curve": [
   {
    "k": 1,
-   "within": 168245,
-   "mean": 16.2
+   "within": 169634,
+   "mean": 15.9
   },
   {
    "k": 2,
-   "within": 193196,
-   "mean": 12.2
+   "within": 194585,
+   "mean": 11.8
   },
   {
    "k": 3,
-   "within": 194310,
-   "mean": 10.9
+   "within": 194746,
+   "mean": 10.5
   },
   {
    "k": 4,
-   "within": 194952,
-   "mean": 9.9
+   "within": 195388,
+   "mean": 9.7
   },
   {
    "k": 5,
-   "within": 194952,
-   "mean": 9.9
+   "within": 195388,
+   "mean": 9.6
   }
  ],
  "maxNew": 5,
  "topology": {
-  "components": 2,
-  "deadEnds": 88,
-  "largestShare": 97.9,
-  "nodes": 1963,
-  "cutOffKm": 9.7
+  "components": 3,
+  "deadEnds": 90,
+  "largestShare": 97.6,
+  "nodes": 1968,
+  "cutOffKm": 12
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 35,
- "seconds": 0
+ "seconds": 1
 }

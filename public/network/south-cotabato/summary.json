@@ -6,92 +6,92 @@
   1206300000
  ],
  "bbox": [
-  124.41,
-  5.96,
-  125.25,
-  6.59
+  124.4065,
+  5.9553,
+  125.2467,
+  6.5916
  ],
  "roads": {
-  "pieces": 7032,
-  "km": 5421.3,
-  "droppedKm": 43.4,
-  "droppedPieces": 121,
+  "pieces": 7088,
+  "km": 5465.6,
+  "droppedKm": 40.2,
+  "droppedPieces": 115,
   "floodKm": 3.7,
-  "landslideKm": 1242.9,
-  "mainKm": 1220.3
+  "landslideKm": 1254.6,
+  "mainKm": 1227.9
  },
  "hospitals": 39,
  "hospitalsInside": 34,
  "towns": 11,
- "cells": 697,
- "people": 1801006,
+ "cells": 696,
+ "people": 1804529,
  "within": {
-  "open": 1691902,
-  "flood": 1691902,
-  "slide": 1637990
+  "open": 1705126,
+  "flood": 1692425,
+  "slide": 1638610
  },
  "noRouteBy": {
-  "open": 13172,
+  "open": 9755,
   "flood": 13172,
-  "slide": 154218
+  "slide": 157121
  },
  "lost": {
-  "flood": 0,
-  "slide": 66613
+  "flood": 12701,
+  "slide": 66516
  },
  "curve": [
   {
    "k": 1,
-   "within": 1692514,
-   "mean": 11.9
+   "within": 1705738,
+   "mean": 11.6
   },
   {
    "k": 2,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   },
   {
    "k": 3,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   },
   {
    "k": 4,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   },
   {
    "k": 5,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   },
   {
    "k": 6,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   },
   {
    "k": 7,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   },
   {
    "k": 8,
-   "within": 1693245,
-   "mean": 11.8
+   "within": 1706469,
+   "mean": 11.5
   }
  ],
  "maxNew": 8,
  "topology": {
-  "components": 37,
-  "deadEnds": 828,
-  "largestShare": 95.2,
-  "nodes": 13208,
-  "cutOffKm": 211.4
+  "components": 35,
+  "deadEnds": 832,
+  "largestShare": 95.4,
+  "nodes": 13321,
+  "cutOffKm": 206.9
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 5,
- "seconds": 8
+ "seconds": 10
 }

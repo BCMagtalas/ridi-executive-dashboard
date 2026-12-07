@@ -7,92 +7,92 @@
   1999900000
  ],
  "bbox": [
-  124.34,
-  6.74,
-  125.29,
-  7.64
+  124.3391,
+  6.7341,
+  125.2916,
+  7.6383
  ],
  "roads": {
-  "pieces": 8799,
-  "km": 8218.3,
-  "droppedKm": 20.7,
-  "droppedPieces": 42,
-  "floodKm": 282.2,
-  "landslideKm": 2048.2,
-  "mainKm": 1370.5
+  "pieces": 8872,
+  "km": 8271.2,
+  "droppedKm": 24.9,
+  "droppedPieces": 49,
+  "floodKm": 284.7,
+  "landslideKm": 2064.2,
+  "mainKm": 1364.9
  },
- "hospitals": 39,
+ "hospitals": 40,
  "hospitalsInside": 33,
  "towns": 18,
- "cells": 1005,
- "people": 1790451,
+ "cells": 999,
+ "people": 1794587,
  "within": {
-  "open": 1509870,
-  "flood": 1490700,
-  "slide": 1410119
+  "open": 1532925,
+  "flood": 1497847,
+  "slide": 1417926
  },
  "noRouteBy": {
-  "open": 2283,
-  "flood": 32071,
-  "slide": 294792
+  "open": 2230,
+  "flood": 32018,
+  "slide": 295607
  },
  "lost": {
-  "flood": 20879,
-  "slide": 113950
+  "flood": 35078,
+  "slide": 114999
  },
  "curve": [
   {
    "k": 1,
-   "within": 1541031,
-   "mean": 15.8
+   "within": 1564086,
+   "mean": 15.4
   },
   {
    "k": 2,
-   "within": 1571938,
-   "mean": 15.2
+   "within": 1594735,
+   "mean": 14.8
   },
   {
    "k": 3,
-   "within": 1594555,
-   "mean": 14.7
-  },
-  {
-   "k": 4,
-   "within": 1599898,
+   "within": 1615930,
    "mean": 14.3
   },
   {
+   "k": 4,
+   "within": 1616500,
+   "mean": 14
+  },
+  {
    "k": 5,
-   "within": 1612168,
-   "mean": 13.9
+   "within": 1628770,
+   "mean": 13.6
   },
   {
    "k": 6,
-   "within": 1623466,
-   "mean": 13.7
+   "within": 1639590,
+   "mean": 13.4
   },
   {
    "k": 7,
-   "within": 1623466,
-   "mean": 13.6
+   "within": 1639590,
+   "mean": 13.3
   },
   {
    "k": 8,
-   "within": 1623466,
-   "mean": 13.6
+   "within": 1639590,
+   "mean": 13.3
   }
  ],
  "maxNew": 8,
  "topology": {
   "components": 26,
-  "deadEnds": 1207,
-  "largestShare": 96.6,
-  "nodes": 19280,
-  "cutOffKm": 234.4
+  "deadEnds": 1217,
+  "largestShare": 96.9,
+  "nodes": 19427,
+  "cutOffKm": 226.5
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 27,
- "seconds": 17
+ "seconds": 23
 }

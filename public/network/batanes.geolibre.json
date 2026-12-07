@@ -3,8 +3,8 @@
  "name": "Batanes: road network lab (Whitebox network tools)",
  "mapView": {
   "center": [
-   121.905,
-   20.55
+   121.909,
+   20.548
   ],
   "zoom": 9.3,
   "bearing": 0,
@@ -1615,8 +1615,8 @@
   {
    "id": "bm-prov",
    "name": "Batanes",
-   "lng": 121.905,
-   "lat": 20.55,
+   "lng": 121.909,
+   "lat": 20.548,
    "zoom": 9.3,
    "pitch": 0,
    "bearing": 0,

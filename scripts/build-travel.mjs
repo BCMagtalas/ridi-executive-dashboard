@@ -2,7 +2,7 @@
 // each kind, and the distance from each cell to an all-season road (Rural Access Index).
 //
 // Usage:
-//   node --max-old-space-size=12000 scripts/build-travel.mjs <roads.geojsonl>
+//   node --max-old-space-size=16000 scripts/build-travel.mjs <roads.geojsonl> [--engine=dijkstra] [--out=path]
 //
 // roads.geojsonl is the drivable network and ferry routes from the same OpenStreetMap extract
 // as build-infra.mjs, one feature per line with the road class in h ('ferry' for ferry routes):
@@ -19,10 +19,17 @@
 //
 // The network model is in road-graph.mjs. Cells and facilities walk to it in a straight line, and
 // walking straight to a facility counts when it is quicker.
+//
+// The routing is Whitebox's network service area tool (travel-whitebox.mjs), the engine GeoLibre
+// runs, so the times are the ones a GeoLibre model gives; about 50 minutes. --engine=dijkstra uses
+// road-graph.mjs's own multi-source Dijkstra instead, the same times to the minute in about three
+// minutes: write it with --out=public/infra/travel-dijkstra.json and run scripts/compare-travel.mjs
+// to check the two still agree.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { cellToLatLng } from 'h3-js'
 import { CAP, FERRY, FERRY_WAIT, Grid, SPEED, WALK, loadGraph, makeDijkstra } from './road-graph.mjs'
+import { ENGINE, routeWhitebox } from './travel-whitebox.mjs'
 
 const TARGETS = [
   { id: 'hospitals', layers: ['hospitals'] },
@@ -35,8 +42,12 @@ const TARGETS = [
   { id: 'town_centres', layers: ['town_halls'], kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
 ]
 
-const path = process.argv[2]
-if (!path) throw new Error('usage: node scripts/build-travel.mjs roads.geojsonl')
+const args = process.argv.slice(2)
+const path = args.find((a) => !a.startsWith('--'))
+const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d
+const engine = opt('engine', 'whitebox')
+const outPath = opt('out', 'public/infra/travel.json')
+if (!path || !['whitebox', 'dijkstra'].includes(engine)) throw new Error('usage: node scripts/build-travel.mjs roads.geojsonl [--engine=whitebox|dijkstra] [--out=path]')
 
 // 1. The road graph (road-graph.mjs)
 const g = await loadGraph(path, { allSeason: true })
@@ -61,45 +72,62 @@ for (let i = 0; i < M; i++) {
   road[i] = r.i < 0 ? 65535 : Math.min(65534, Math.round(r.d * 10))
 }
 
-// 3. Multi-source Dijkstra from every facility of a kind
-const { dist, run: dijkstra } = makeDijkstra(g)
-
-const out = { cap: CAP, walk: WALK, ferry: FERRY, ferryWait: FERRY_WAIT, speeds: SPEED, targets: {}, counts: {} }
-for (const T of TARGETS) {
-  console.time(T.id)
-  const fx = []
-  const fy = []
+// 3. Minutes over the network from every cell to the nearest facility of each kind
+const targets = TARGETS.map((T) => {
+  const pts = []
   for (const id of T.layers)
     for (const f of JSON.parse(readFileSync(`public/infra/${id}.geojson`, 'utf8')).features) {
       if (T.kinds && !T.kinds.includes(f.properties.kind)) continue
-      fx.push(f.geometry.coordinates[0])
-      fy.push(f.geometry.coordinates[1])
+      pts.push(f.geometry.coordinates)
     }
-  const sources = []
-  let onNet = 0
-  for (let j = 0; j < fx.length; j++) {
-    const s = snaps(fx[j], fy[j])
-    if (s.length) onNet++
-    sources.push(...s)
-  }
-  dijkstra(sources)
-  const fac = new Grid(Float64Array.from(fx), Float64Array.from(fy))
+  return { id: T.id, pts }
+})
+const out = { cap: CAP, walk: WALK, ferry: FERRY, ferryWait: FERRY_WAIT, speeds: SPEED, engine: engine === 'whitebox' ? ENGINE : 'Dijkstra (road-graph.mjs)', targets: {}, counts: {} }
+
+// 4. Walking straight there counts when it is quicker, within an hour's walk
+const finish = (id, t, origins) => {
+  const T = targets.find((x) => x.id === id)
+  const fac = new Grid(Float64Array.from(T.pts, (p) => p[0]), Float64Array.from(T.pts, (p) => p[1]))
   const minutes = new Uint16Array(M)
   let reached = 0
   for (let i = 0; i < M; i++) {
-    let t = Infinity
-    for (const [n, w] of cSnap[i]) t = Math.min(t, w + dist[n])
-    // Walking straight there, if a facility is within an hour's walk
+    let v = t[i]
     const w = fac.nearest(cLon[i], cLat[i], WALK)
-    if (w.i >= 0) t = Math.min(t, (w.d / WALK) * 60)
-    minutes[i] = t <= CAP ? Math.round(t) : 65535
-    if (t <= CAP) reached++
+    if (w.i >= 0) v = Math.min(v, (w.d / WALK) * 60)
+    minutes[i] = v <= CAP ? Math.round(v) : 65535
+    if (v <= CAP) reached++
   }
-  out.targets[T.id] = Buffer.from(minutes.buffer).toString('base64')
-  out.counts[T.id] = fx.length
-  console.timeEnd(T.id)
-  console.log(`  ${fx.length} facilities, ${onNet} on the network; ${reached} of ${M} cells within ${CAP} min`)
+  out.targets[id] = Buffer.from(minutes.buffer).toString('base64')
+  out.counts[id] = T.pts.length
+  console.log(`${id}: ${((Date.now() - t0) / 60000).toFixed(1)} min`)
+  t0 = Date.now()
+  console.log(`  ${T.pts.length} facilities, ${origins} on the network; ${reached} of ${M} cells within ${CAP} min`)
+}
+
+let t0 = Date.now()
+if (engine === 'whitebox') {
+  const cells = Array.from(cLon, (x, i) => [x, cLat[i]])
+  await routeWhitebox(g, cells, cSnap, targets, finish)
+} else {
+  const { dist, run: dijkstra } = makeDijkstra(g)
+  for (const T of targets) {
+    const sources = []
+    let onNet = 0
+    for (const [x, y] of T.pts) {
+      const s = snaps(x, y)
+      if (s.length) onNet++
+      sources.push(...s)
+    }
+    dijkstra(sources)
+    const t = new Float64Array(M)
+    for (let i = 0; i < M; i++) {
+      let v = Infinity
+      for (const [n, w] of cSnap[i]) v = Math.min(v, w + dist[n])
+      t[i] = v
+    }
+    finish(T.id, t, onNet)
+  }
 }
 out.road = Buffer.from(road.buffer).toString('base64')
-writeFileSync('public/infra/travel.json', JSON.stringify(out))
-console.log(`Wrote public/infra/travel.json (${(JSON.stringify(out).length / 1e6).toFixed(1)} MB)`)
+writeFileSync(outPath, JSON.stringify(out))
+console.log(`Wrote ${outPath} (${(JSON.stringify(out).length / 1e6).toFixed(1)} MB)`)

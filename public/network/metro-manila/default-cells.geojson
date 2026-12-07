@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"people":38408,"min_open":4,"min_flood":9999,"min_slide":4,"flood_extra":9999,"slide_extra":0,"lost_flood":1,"lost_slide":0,"minutes":9999},"geometry":{"type":"Polygon","coordinates":[[[120.9657,14.7385],[120.9681,14.7259],[120.9803,14.7222],[120.9902,14.7312],[120.9878,14.7437],[120.9755,14.7474],[120.9657,14.7385],[120.9657,14.7385]]]}}]}

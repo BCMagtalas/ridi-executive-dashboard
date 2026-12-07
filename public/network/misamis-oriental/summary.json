@@ -6,92 +6,92 @@
   1004300000
  ],
  "bbox": [
-  124.25,
-  8.16,
-  125.25,
-  9.09
+  124.2475,
+  8.1601,
+  125.2509,
+  9.0937
  ],
  "roads": {
-  "pieces": 5869,
-  "km": 4337.7,
-  "droppedKm": 9.4,
-  "droppedPieces": 42,
-  "floodKm": 382.7,
-  "landslideKm": 1700,
-  "mainKm": 969.9
+  "pieces": 5917,
+  "km": 4378.1,
+  "droppedKm": 11.4,
+  "droppedPieces": 45,
+  "floodKm": 384.5,
+  "landslideKm": 1713.3,
+  "mainKm": 976.4
  },
- "hospitals": 30,
+ "hospitals": 32,
  "hospitalsInside": 26,
  "towns": 23,
  "cells": 634,
- "people": 1657591,
+ "people": 1656824,
  "within": {
-  "open": 1581443,
-  "flood": 1101387,
-  "slide": 1363272
+  "open": 1583899,
+  "flood": 1104710,
+  "slide": 1368719
  },
  "noRouteBy": {
-  "open": 5582,
-  "flood": 415947,
-  "slide": 224208
+  "open": 2444,
+  "flood": 414258,
+  "slide": 217994
  },
  "lost": {
-  "flood": 480056,
-  "slide": 220102
+  "flood": 479189,
+  "slide": 215180
  },
  "curve": [
   {
    "k": 1,
-   "within": 1602562,
-   "mean": 8.2
+   "within": 1605018,
+   "mean": 7.9
   },
   {
    "k": 2,
-   "within": 1603954,
-   "mean": 7.8
+   "within": 1606410,
+   "mean": 7.6
   },
   {
    "k": 3,
-   "within": 1605798,
-   "mean": 7.5
-  },
-  {
-   "k": 4,
-   "within": 1611052,
+   "within": 1608254,
    "mean": 7.3
   },
   {
-   "k": 5,
-   "within": 1611052,
+   "k": 4,
+   "within": 1613712,
    "mean": 7.1
   },
   {
+   "k": 5,
+   "within": 1613712,
+   "mean": 6.9
+  },
+  {
    "k": 6,
-   "within": 1611052,
-   "mean": 7
+   "within": 1613712,
+   "mean": 6.8
   },
   {
    "k": 7,
-   "within": 1611052,
-   "mean": 6.9
+   "within": 1613712,
+   "mean": 6.7
   },
   {
    "k": 8,
-   "within": 1611052,
-   "mean": 6.9
+   "within": 1613712,
+   "mean": 6.7
   }
  ],
  "maxNew": 8,
  "topology": {
   "components": 7,
-  "deadEnds": 658,
-  "largestShare": 98.7,
-  "nodes": 13150,
-  "cutOffKm": 69.4
+  "deadEnds": 663,
+  "largestShare": 99.4,
+  "nodes": 13271,
+  "cutOffKm": 26.8
  },
  "towns60": {
   "none": 0
  },
  "routeMinutes": 31,
- "seconds": 8
+ "seconds": 10
 }

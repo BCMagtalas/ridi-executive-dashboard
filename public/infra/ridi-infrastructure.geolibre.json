@@ -189,12 +189,12 @@
      {
       "value": 0,
       "color": "#e8eefa",
-      "label": "0 to 7.1%"
+      "label": "0 to 7%"
      },
      {
-      "value": 7.1,
+      "value": 7,
       "color": "#b3c7ee",
-      "label": "7.1 to 21%"
+      "label": "7 to 21%"
      },
      {
       "value": 21,
@@ -204,12 +204,12 @@
      {
       "value": 24,
       "color": "#1d5bc6",
-      "label": "24 to 34%"
+      "label": "24 to 33%"
      },
      {
-      "value": 34,
+      "value": 33,
       "color": "#002b82",
-      "label": "34% or more"
+      "label": "33% or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -980,9 +980,9 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 88,
+      "value": 87,
       "color": "#e8eefa",
-      "label": "88 to 90%"
+      "label": "87 to 90%"
      },
      {
       "value": 90,

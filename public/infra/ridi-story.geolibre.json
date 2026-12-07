@@ -189,12 +189,12 @@
      {
       "value": 0,
       "color": "#e8eefa",
-      "label": "0 to 7.1%"
+      "label": "0 to 7%"
      },
      {
-      "value": 7.1,
+      "value": 7,
       "color": "#b3c7ee",
-      "label": "7.1 to 21%"
+      "label": "7 to 21%"
      },
      {
       "value": 21,
@@ -204,12 +204,12 @@
      {
       "value": 24,
       "color": "#1d5bc6",
-      "label": "24 to 34%"
+      "label": "24 to 33%"
      },
      {
-      "value": 34,
+      "value": 33,
       "color": "#002b82",
-      "label": "34% or more"
+      "label": "33% or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -980,9 +980,9 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 88,
+      "value": 87,
       "color": "#e8eefa",
-      "label": "88 to 90%"
+      "label": "87 to 90%"
      },
      {
       "value": 90,
@@ -13247,7 +13247,7 @@
     "id": "ch-exposed",
     "title": "Facilities built in harm’s way",
     "alignment": "right",
-    "description": "<p>390 of 2,117 mapped hospitals sit in a flood zone, on high landslide susceptibility or within 2 km of an active fault, and 13,279 schools. Pick a hazard and facility type under App Controls.</p>",
+    "description": "<p>392 of 2,117 mapped hospitals sit in a flood zone, on high landslide susceptibility or within 2 km of an active fault, and 13,285 schools. Pick a hazard and facility type under App Controls.</p>",
     "location": {
      "center": [
       121.03,
@@ -13338,9 +13338,9 @@
     "rotateAnimation": false,
     "onChapterExit": [],
     "id": "ch-masbate",
-    "title": "Masbate: a flood puts 75,473 more people beyond 30 minutes",
+    "title": "Masbate: a flood puts 86,043 more people beyond 30 minutes",
     "alignment": "left",
-    "description": "<p>On the roads alone, 459,480 of Masbate’s 1,076,928 people are within 30 minutes of one of its 10 hospitals (blue). Close the 100.7 km of road in flood zones and that falls to 384,007 (red).</p><p>Three new hospitals at the town halls location-allocation picks (black) would bring 605,604 within 30 minutes. Worked out with GeoLibre’s Whitebox network tools; rerun them from Processing > Model builder.</p>",
+    "description": "<p>On the roads alone, 470,050 of Masbate’s 1,076,928 people are within 30 minutes of one of its 10 hospitals (blue). Close the 100.7 km of road in flood zones and that falls to 384,007 (red).</p><p>Three new hospitals at the town halls location-allocation picks (black) would bring 616,174 within 30 minutes. Worked out with GeoLibre’s Whitebox network tools; rerun them from Processing > Model builder.</p>",
     "location": {
      "center": [
       123.45,

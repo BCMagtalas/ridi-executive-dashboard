@@ -11,20 +11,33 @@
 //      to river or coastal flooding or high landslide susceptibility.
 //
 // Usage:
-//   node --max-old-space-size=12000 scripts/build-planning.mjs <roads.geojsonl>
+//   node --max-old-space-size=16000 scripts/build-planning.mjs <roads.geojsonl> [--engine=dijkstra] [--out=dir]
 //
 // roads.geojsonl as for build-travel.mjs. Reads public/infra/ (population, travel, facilities),
 // public/hazards/*.png and faults.geojson (from build-hazards.mjs). Writes public/geolibre/:
 // catchments.geojson, hospital-load.geojson, new-hospital-sites.geojson,
 // facilities-exposed.geojson, double-burden.geojson and src/data/planning-summary.json.
+//
+// The routing (catchments and coverage) is Whitebox's network service area tool
+// (whitebox-network.mjs), the engine GeoLibre runs, and so are the hazard flags
+// (hazards-whitebox.mjs: the class under each point, and the distance to the faults). --engine=dijkstra uses this script's own
+// search instead; with --out=<dir> both write there (planning-summary.json too) for
+// scripts/compare-planning.mjs.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { inflateSync } from 'node:zlib'
 import { cellToBoundary, cellToLatLng, cellsToMultiPolygon } from 'h3-js'
 import { CAP, Grid, WALK, loadGraph } from './road-graph.mjs'
+import { ENGINE, keyOf } from './travel-whitebox.mjs'
+import { facilityTree, fromOne, wbNetwork } from './whitebox-network.mjs'
+import { classAsc, nearFaults, sample } from './hazards-whitebox.mjs'
 
-const path = process.argv[2]
-if (!path) throw new Error('usage: node scripts/build-planning.mjs roads.geojsonl')
+const args = process.argv.slice(2)
+const path = args.find((a) => !a.startsWith('--'))
+const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d
+const engine = opt('engine', 'whitebox')
+const outDir = opt('out', null)
+if (!path || !['whitebox', 'dijkstra'].includes(engine)) throw new Error('usage: node scripts/build-planning.mjs roads.geojsonl [--engine=whitebox|dijkstra] [--out=dir]')
 const LIMIT = 30 // minutes: the planning threshold used throughout the dashboard
 const SITES = 40 // new hospital sites to pick
 const r4 = (v) => Math.round(v * 1e4) / 1e4
@@ -106,7 +119,7 @@ for (const f of json('public/hazards/faults.geojson').features) {
 }
 const faultGrid = new Grid(Float64Array.from(fx), Float64Array.from(fy))
 /** Exposure flags at a point, by the same rules as the dashboard's hazard figures */
-const hazardsAt = (lon, lat) => {
+const hazardsHere = (lon, lat) => {
   const out = {}
   for (const id of HZ) {
     const g = grids[id]
@@ -116,11 +129,59 @@ const hazardsAt = (lon, lat) => {
   out.fault = faultGrid.nearest(lon, lat, DEFS.faultKm).i >= 0 ? 1 : 0
   return out
 }
+// With Whitebox, the flags of every point the analyses ask about, worked out at once beforehand
+const flagCache = new Map()
+const hazardsAt = (lon, lat) => {
+  if (engine !== 'whitebox') return hazardsHere(lon, lat)
+  const h = flagCache.get(`${lon},${lat}`)
+  if (!h) throw new Error(`no hazard flags for ${lon},${lat}`)
+  return h
+}
+async function prepareHazards(pts) {
+  const uniq = [...new Map(pts.map(([x, y]) => [`${x},${y}`, [x, y]])).values()]
+  const lon = Float64Array.from(uniq, (p) => p[0])
+  const lat = Float64Array.from(uniq, (p) => p[1])
+  // The class grids as ASCII grids on the hazard grid, for Whitebox to read
+  const rasters = {}
+  for (const id of HZ) rasters[`${id}.asc`] = classAsc(grids[id].cls, grids[id].w, grids[id].h, x0, y1, res)
+  const mx = Float64Array.from(lon, (v) => (v * Math.PI * MR) / 180)
+  const my = Float64Array.from(lat, (v) => MR * Math.log(Math.tan(Math.PI / 4 + (v * Math.PI) / 360)))
+  const vals = await sample(rasters, mx, my)
+  const fault = await nearFaults(json('public/hazards/faults.geojson'), lon, lat, DEFS.faultKm)
+  uniq.forEach(([x, y], i) => {
+    const out = {}
+    HZ.forEach((id, k) => (out[id] = vals[k][i] >= from[id] ? 1 : 0))
+    out.fault = fault[i]
+    flagCache.set(`${x},${y}`, out)
+  })
+  console.log(`hazard flags for ${uniq.length} points (Whitebox)`)
+}
 
 // ---- The network
 const g = await loadGraph(path)
 const { snaps, N, deg, adj, adjW } = g
 const cSnap = Array.from({ length: M }, (_, i) => snaps(cLon[i], cLat[i]))
+const hospitals = points('hospitals')
+const halls = points('town_halls').filter((f) => ['Municipal hall', 'City hall'].includes(f.properties.kind))
+const asFac = (f) => ({ x: f.geometry.coordinates[0], y: f.geometry.coordinates[1], s: snaps(...f.geometry.coordinates) })
+const hospFac = hospitals.map(asFac)
+const hallFac = halls.map(asFac)
+const net = engine === 'whitebox' ? wbNetwork(g, null, [cSnap, hospFac.map((f) => f.s), hallFac.map((f) => f.s)]) : null
+const KINDS = [
+  ['hospitals', 'Hospital'],
+  ['health_centres', 'Health centre'],
+  ['schools', 'School'],
+  ['evacuation', 'Evacuation centre'],
+  ['fire_stations', 'Fire station'],
+  ['police', 'Police station'],
+  ['town_halls', 'Town or city hall'],
+]
+if (engine === 'whitebox') {
+  const pts = [...hospitals, ...halls].map((f) => f.geometry.coordinates)
+  for (const [id] of KINDS) for (const f of points(id)) pts.push(f.geometry.coordinates)
+  for (let i = 0; i < M; i++) if (far(i) && POP.pop[i] > 0) pts.push([cLon[i], cLat[i]])
+  await prepareHazards(pts)
+}
 
 /** Multi-source Dijkstra up to cap minutes; each node also gets the label of the source it came from */
 const dist = new Float32Array(N)
@@ -189,21 +250,28 @@ function dijkstra(sources, cap = CAP, labels = false) {
 dist.fill(Infinity)
 
 // ---- 1. Hospital catchments
-const hospitals = points('hospitals')
-const hSources = []
-hospitals.forEach((f, j) => {
-  for (const [n, d] of snaps(...f.geometry.coordinates)) hSources.push([n, d, j])
-})
 console.time('catchments')
-dijkstra(hSources, CAP, true)
+let nodeDist = dist
+let nodeLab = lab
+if (net) {
+  const tree = await facilityTree(net, hospFac, CAP)
+  nodeDist = tree.dist
+  nodeLab = tree.label
+} else {
+  const hSources = []
+  hospFac.forEach((f, j) => {
+    for (const [n, d] of f.s) hSources.push([n, d, j])
+  })
+  dijkstra(hSources, CAP, true)
+}
 const hGrid = new Grid(Float64Array.from(hospitals, (f) => f.geometry.coordinates[0]), Float64Array.from(hospitals, (f) => f.geometry.coordinates[1]))
 const cellHosp = new Int32Array(M).fill(-1)
 const cellMin = new Float32Array(M).fill(Infinity)
 for (let i = 0; i < M; i++) {
   for (const [n, w] of cSnap[i])
-    if (w + dist[n] < cellMin[i]) {
-      cellMin[i] = w + dist[n]
-      cellHosp[i] = lab[n]
+    if (w + nodeDist[n] < cellMin[i]) {
+      cellMin[i] = w + nodeDist[n]
+      cellHosp[i] = nodeLab[n]
     }
   const walk = hGrid.nearest(cLon[i], cLat[i], WALK)
   if (walk.i >= 0 && (walk.d / WALK) * 60 < cellMin[i]) {
@@ -245,7 +313,6 @@ const noRoute = POP.pop.reduce((s, p, i) => s + (cellHosp[i] < 0 ? p : 0), 0)
 console.log(`${catchments.length} catchments; ${Math.round(noRoute).toLocaleString()} people with no road or ferry route to a hospital`)
 
 // ---- 2. Sites for new hospitals: greedy maximal coverage from municipal and city halls
-const halls = points('town_halls').filter((f) => ['Municipal hall', 'City hall'].includes(f.properties.kind))
 const farCells = []
 for (let i = 0; i < M; i++) if (far(i) && POP.pop[i] > 0) farCells.push(i)
 // Each far cell's road entry points, inverted: node -> [cell, walk minutes]
@@ -256,18 +323,29 @@ for (const i of farCells)
     if (!a) entry.set(n, (a = []))
     a.push(i, w)
   }
+// The same by point, for Whitebox's minutes (which come by point)
+const entryAt = new Map()
+if (net)
+  for (const [n, a] of entry) {
+    const k = keyOf(...net.pt(n))
+    entryAt.set(k, (entryAt.get(k) ?? []).concat(a))
+  }
 const candidates = []
 console.time('coverage')
-for (const f of halls) {
+for (let h = 0; h < halls.length; h++) {
+  const f = halls[h]
   const [lon, lat] = f.geometry.coordinates
-  const s = snaps(lon, lat)
+  const s = hallFac[h].s
   if (!s.length) continue
-  dijkstra(s.map(([n, d]) => [n, d, 0]), LIMIT)
   const covered = new Set()
-  for (const n of touched) {
-    const a = entry.get(n)
-    if (!a || dist[n] > LIMIT) continue
-    for (let k = 0; k < a.length; k += 2) if (dist[n] + a[k + 1] <= LIMIT) covered.add(a[k])
+  const cover = (a, d) => {
+    if (!a || d > LIMIT) return
+    for (let k = 0; k < a.length; k += 2) if (d + a[k + 1] <= LIMIT) covered.add(a[k])
+  }
+  if (net) for (const [k, d] of await fromOne(net, hallFac[h], LIMIT)) cover(entryAt.get(k), d)
+  else {
+    dijkstra(s.map(([n, d]) => [n, d, 0]), LIMIT)
+    for (const n of touched) cover(entry.get(n), dist[n])
   }
   if (covered.size) candidates.push({ f, lon, lat, covered: [...covered] })
 }
@@ -307,16 +385,7 @@ const sites = picked.map(({ best, gain, cumulative: cum }, k) => ({
 }))
 console.log(`${candidates.length} candidate halls; ${sites.length} sites bring ${Math.round(cumulative).toLocaleString()} people (${((cumulative / totalFar) * 100).toFixed(1)}%) within ${LIMIT} min`)
 
-// ---- 3. Facilities in hazard zones
-const KINDS = [
-  ['hospitals', 'Hospital'],
-  ['health_centres', 'Health centre'],
-  ['schools', 'School'],
-  ['evacuation', 'Evacuation centre'],
-  ['fire_stations', 'Fire station'],
-  ['police', 'Police station'],
-  ['town_halls', 'Town or city hall'],
-]
+// ---- 3. Facilities in hazard zones (KINDS above)
 const exposed = []
 const facilityTally = {}
 for (const [id, label] of KINDS) {
@@ -363,16 +432,18 @@ const burdenPeople = burden.reduce((s, f) => s + f.properties.people, 0)
 console.log(`${burden.length} cells, ${burdenPeople.toLocaleString()} people both far from a hospital and exposed`)
 
 const fc = (features) => JSON.stringify({ type: 'FeatureCollection', features })
-writeFileSync('public/geolibre/catchments.geojson', fc(catchments))
-writeFileSync('public/geolibre/hospital-load.geojson', fc(hospitalLoad))
-writeFileSync('public/geolibre/new-hospital-sites.geojson', fc(sites))
-writeFileSync('public/geolibre/facilities-exposed.geojson', fc(exposed))
-writeFileSync('public/geolibre/double-burden.geojson', fc(burden))
+const dir = outDir ?? 'public/geolibre'
+writeFileSync(`${dir}/catchments.geojson`, fc(catchments))
+writeFileSync(`${dir}/hospital-load.geojson`, fc(hospitalLoad))
+writeFileSync(`${dir}/new-hospital-sites.geojson`, fc(sites))
+writeFileSync(`${dir}/facilities-exposed.geojson`, fc(exposed))
+writeFileSync(`${dir}/double-burden.geojson`, fc(burden))
 writeFileSync(
-  'src/data/planning-summary.json',
+  outDir ? `${outDir}/planning-summary.json` : 'src/data/planning-summary.json',
   JSON.stringify(
     {
       limit: LIMIT,
+      engine: net ? ENGINE : 'Dijkstra (build-planning.mjs)',
       peopleFar: Math.round(totalFar),
       noRoute: Math.round(noRoute),
       hospitals: hospitals.length,
@@ -384,4 +455,4 @@ writeFileSync(
     1,
   ),
 )
-console.log('Wrote public/geolibre/{catchments,hospital-load,new-hospital-sites,facilities-exposed,double-burden}.geojson')
+console.log(`Wrote ${dir}/{catchments,hospital-load,new-hospital-sites,facilities-exposed,double-burden}.geojson`)

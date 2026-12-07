@@ -28,6 +28,7 @@ import { inflateSync } from 'node:zlib'
 import { cellToBoundary, cellToLatLng } from 'h3-js'
 import { SPEED, km } from './road-graph.mjs'
 import { initTools, runTool } from '../node_modules/geolibre-wasm/tools.mjs'
+import { classAsc, sample } from './hazards-whitebox.mjs'
 
 const args = process.argv.slice(2)
 const force = args.includes('--force')
@@ -67,109 +68,51 @@ for (const file of readdirSync(provDir).filter((f) => f.endsWith('.json')).sort(
 const units = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name))
 console.log(`${units.length} provinces`)
 
-// ---- A 0.01-degree grid: the province each cell's centre is in (scanline fill), and per province
-//      the cells within 10 km of it
-const G = 0.01
-const LON0 = 116
-const LAT0 = 4.4
-const W = 1120
-const H = 1690
-const R = 9 // cells, about 10 km
-const core = new Int16Array(W * H).fill(-1)
-units.forEach((u, ui) => {
-  const rows = new Map()
-  for (const poly of u.polys)
-    for (const ring of poly)
-      for (let i = 1; i < ring.length; i++) {
-        const [ax, ay] = ring[i - 1]
-        const [bx, by] = ring[i]
-        if (ay === by) continue
-        const y0 = Math.ceil((Math.min(ay, by) - LAT0) / G - 0.5)
-        const y1 = Math.floor((Math.max(ay, by) - LAT0) / G - 0.5)
-        for (let y = y0; y <= y1; y++) {
-          const lat = LAT0 + (y + 0.5) * G
-          if (lat < Math.min(ay, by) || lat >= Math.max(ay, by)) continue
-          const x = ax + ((lat - ay) / (by - ay)) * (bx - ax)
-          if (!rows.has(y)) rows.set(y, [])
-          rows.get(y).push(x)
-        }
-      }
-  for (const [y, xs] of rows) {
-    if (y < 0 || y >= H) continue
-    xs.sort((a, b) => a - b)
-    for (let i = 0; i + 1 < xs.length; i += 2) {
-      const x0 = Math.max(0, Math.ceil((xs[i] - LON0) / G - 0.5))
-      const x1 = Math.min(W - 1, Math.floor((xs[i + 1] - LON0) / G - 0.5))
-      for (let x = x0; x <= x1; x++) core[y * W + x] = ui
-    }
-  }
-})
-const disc = []
-for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= R * R) disc.push([dx, dy])
-const BIN = 10
-const BW = Math.ceil(W / BIN)
-const bins = new Map()
-units.forEach((u, ui) => {
-  let x0 = W
-  let y0 = H
-  let x1 = -1
-  let y1 = -1
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++)
-      if (core[y * W + x] === ui) {
-        if (x < x0) x0 = x
-        if (x > x1) x1 = x
-        if (y < y0) y0 = y
-        if (y > y1) y1 = y
-      }
-  if (x1 < 0) throw new Error(`${u.name}: no grid cells`)
-  const m = { x0: x0 - R, y0: y0 - R, w: x1 - x0 + 1 + 2 * R, h: y1 - y0 + 1 + 2 * R }
-  m.mask = new Uint8Array(m.w * m.h)
-  for (let y = y0; y <= y1; y++)
-    for (let x = x0; x <= x1; x++) {
-      if (core[y * W + x] !== ui) continue
-      const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => core[(y + dy) * W + x + dx] !== ui)
-      for (const [dx, dy] of edge ? disc : [[0, 0]]) m.mask[(y + dy - m.y0) * m.w + x + dx - m.x0] = 1
-    }
-  u.m = m
-  u.bbox = [r4(LON0 + x0 * G), r4(LAT0 + y0 * G), r4(LON0 + (x1 + 1) * G), r4(LAT0 + (y1 + 1) * G)]
-  for (let by = Math.floor(m.y0 / BIN); by <= Math.floor((m.y0 + m.h) / BIN); by++)
-    for (let bx = Math.floor(m.x0 / BIN); bx <= Math.floor((m.x0 + m.w) / BIN); bx++) {
-      const k = by * BW + bx
-      if (!bins.has(k)) bins.set(k, [])
-      bins.get(k).push(ui)
-    }
-})
-const cellOf = (lon, lat) => [Math.floor((lon - LON0) / G), Math.floor((lat - LAT0) / G)]
-const near = (lon, lat) => {
-  const [x, y] = cellOf(lon, lat)
-  const out = []
-  for (const ui of bins.get(Math.floor(y / BIN) * BW + Math.floor(x / BIN)) ?? []) {
-    const m = units[ui].m
-    const lx = x - m.x0
-    const ly = y - m.y0
-    if (lx >= 0 && ly >= 0 && lx < m.w && ly < m.h && m.mask[ly * m.w + lx]) out.push(ui)
+for (const u of units) {
+  const xs = u.polys.flatMap((p) => p[0].map((q) => q[0]))
+  const ys = u.polys.flatMap((p) => p[0].map((q) => q[1]))
+  u.bbox = [r4(Math.min(...xs)), r4(Math.min(...ys)), r4(Math.max(...xs)), r4(Math.max(...ys))]
+}
+
+// ---- Whitebox
+await initTools(readFileSync('node_modules/geolibre-wasm/geolibre-cli.wasm'))
+const enc = (s) => new TextEncoder().encode(s)
+const dec = (b) => new TextDecoder().decode(b)
+async function wbRaw(tool, a, input) {
+  const r = await runTool(tool, { args: a, input })
+  if (r.exitCode !== 0) throw new Error(`${tool}: ${r.stdout.slice(-3).join(' ').slice(0, 500)}`)
+  return r.files
+}
+// Which province a point or road belongs to, by Whitebox in UTM zone 51N (EPSG:32651; layers go in
+// as shapefiles, since Whitebox writes GeoJSON back in WGS 84). Within 10 km of a province counts,
+// as the boundaries are simplified and a hospital just over the border is still reached.
+const NEAR_M = 10000
+const UTM = 32651
+const fcText = (feats) => `{"type":"FeatureCollection","features":[${feats.join(',')}]}`
+const shp = (feats, n) => wbRaw('reproject_vector', ['--input=/work/i.geojson', `--epsg=${UTM}`, `--output=/work/${n}.shp`], { 'i.geojson': enc(fcText(feats)) })
+const ptText = (k, [x, y]) => `{"type":"Feature","properties":{"k":${k}},"geometry":{"type":"Point","coordinates":[${x},${y}]}}`
+const provText = (u) => JSON.stringify({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: u.polys } })
+/** The province each point ([lon, lat]) is in, or the nearest within 10 km; -1 if none */
+async function homes(pts) {
+  const A = await shp(units.map(provText), 'a')
+  const P = await shp(pts.map((p, k) => ptText(k, p)), 'p')
+  const files = await wbRaw('near', ['--input=/work/p.shp', '--near=/work/a.shp', `--max_distance=${NEAR_M}`, '--output=/work/o.geojson'], { ...A, ...P })
+  const out = new Int16Array(pts.length).fill(-1)
+  const res = JSON.parse(dec(files['o.geojson'])).features
+  if (res.length !== pts.length) throw new Error(`near returned ${res.length} of ${pts.length}`)
+  for (const f of res) {
+    const { k, NEAR_FID, NEAR_DIST } = f.properties
+    if (NEAR_FID >= 1 && typeof NEAR_DIST === 'number' && NEAR_DIST <= NEAR_M) out[k] = NEAR_FID - 1
   }
   return out
 }
-// The province a point is in, or the nearest within 10 km (the boundaries are simplified)
-const home = (lon, lat) => {
-  const [x, y] = cellOf(lon, lat)
-  if (x < 0 || y < 0 || x >= W || y >= H) return -1
-  if (core[y * W + x] >= 0) return core[y * W + x]
-  let best = -1
-  let bd = Infinity
-  for (const [dx, dy] of disc) {
-    const xx = x + dx
-    const yy = y + dy
-    if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue
-    const ui = core[yy * W + xx]
-    if (ui >= 0 && dx * dx + dy * dy < bd) {
-      bd = dx * dx + dy * dy
-      best = ui
-    }
-  }
-  return best
+/** Of the features (GeoJSON text, each with property k), the k of those within 10 km of province ui */
+async function within10(ui, feats) {
+  if (!feats.length) return []
+  const A = await shp([provText(units[ui])], 'a')
+  const T = await shp(feats, 't')
+  const files = await wbRaw('select_by_location', ['--target=/work/t.shp', '--query=/work/a.shp', '--predicate=within_distance', `--distance=${NEAR_M}`, '--output=/work/o.geojson'], { ...A, ...T })
+  return JSON.parse(dec(files['o.geojson'])).features.map((f) => f.properties.k).sort((a, b) => a - b)
 }
 
 // ---- Hazards, as in build-network.mjs
@@ -200,43 +143,58 @@ const HZ = ['river', 'coast', 'landslide']
 const grids = Object.fromEntries(HZ.map((id) => [id, readPng(`public/hazards/${id}.png`)]))
 const from = Object.fromEntries(DEFS.hazards.map((h) => [h.id, h.from]))
 const MR = 6378137
-const exposed = (id, lon, lat) => {
-  const g = grids[id]
-  const cx = Math.floor(((lon * Math.PI * MR) / 180 - x0) / res)
-  const cy = Math.floor((y1 - MR * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))) / res)
-  return cx >= 0 && cy >= 0 && cx < g.w && cy < g.h && g.cls[cy * g.w + cx] >= from[id]
-}
-const flags = (c) => {
-  const hit = { river: 0, coast: 0, landslide: 0 }
-  for (let i = 1; i < c.length; i++) {
-    const [ax, ay] = c[i - 1]
-    const [bx, by] = c[i]
-    const n = Math.max(1, Math.ceil(km(ax, ay, bx, by) / 0.1))
-    for (let s = 0; s <= n; s++) for (const id of HZ) if (!hit[id] && exposed(id, ax + ((bx - ax) * s) / n, ay + ((by - ay) * s) / n)) hit[id] = 1
-  }
+const HZ_ASC = Object.fromEntries(HZ.map((id) => [`${id}.asc`, classAsc(grids[id].cls, grids[id].w, grids[id].h, x0, y1, res)]))
+// Whether each road piece crosses a hazard zone: the classes under points every 100 m along it, by
+// Whitebox (extract_raster_values_at_points on the class grids)
+async function flagPieces(pieces) {
+  const mx = []
+  const my = []
+  const owner = []
+  pieces.forEach(({ c }, j) => {
+    for (let i = 1; i < c.length; i++) {
+      const [ax, ay] = c[i - 1]
+      const [bx, by] = c[i]
+      const n = Math.max(1, Math.ceil(km(ax, ay, bx, by) / 0.1))
+      for (let s = 0; s <= n; s++) {
+        const lon = ax + ((bx - ax) * s) / n
+        const lat = ay + ((by - ay) * s) / n
+        mx.push((lon * Math.PI * MR) / 180)
+        my.push(MR * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)))
+        owner.push(j)
+      }
+    }
+  })
+  const vals = await sample(HZ_ASC, Float64Array.from(mx), Float64Array.from(my))
+  const hit = pieces.map(() => ({ river: 0, coast: 0, landslide: 0 }))
+  for (let i = 0; i < owner.length; i++) HZ.forEach((id, k) => vals[k][i] >= from[id] && (hit[owner[i]][id] = 1))
   return hit
 }
 
-// ---- Roads, read once and binned by province (coordinates as integers of 1e-5 degree)
+// ---- Roads, read once (coordinates as integers of 1e-5 degree); each province picks its own
 const ways = []
-for (const u of units) u.ways = []
 for await (const line of createInterface({ input: createReadStream(roadsPath) })) {
   if (!line.startsWith('{')) continue
   const f = JSON.parse(line.replace(/,$/, ''))
   const kind = f.properties.h
   if (!KEEP.has(kind) || f.geometry?.type !== 'LineString' || f.geometry.coordinates.length < 2) continue
   const c = new Int32Array(f.geometry.coordinates.length * 2)
-  const at = new Set()
+  const bb = [Infinity, Infinity, -Infinity, -Infinity]
   f.geometry.coordinates.forEach(([x, y], i) => {
     c[2 * i] = Math.round(x * 1e5)
     c[2 * i + 1] = Math.round(y * 1e5)
-    for (const ui of near(x, y)) at.add(ui)
+    bb[0] = Math.min(bb[0], x)
+    bb[1] = Math.min(bb[1], y)
+    bb[2] = Math.max(bb[2], x)
+    bb[3] = Math.max(bb[3], y)
   })
-  if (!at.size) continue
-  const wi = ways.push({ kind, c }) - 1
-  for (const ui of at) units[ui].ways.push(wi)
+  ways.push({ kind, c, bb })
 }
 console.log(`${ways.length} roads`)
+const wayText = (k, c) => {
+  const pts = []
+  for (let i = 0; i < c.length; i += 2) pts.push(`[${c[i] / 1e5},${c[i + 1] / 1e5}]`)
+  return `{"type":"Feature","properties":{"k":${k}},"geometry":{"type":"LineString","coordinates":[${pts.join(',')}]}}`
+}
 
 function dp(pts, eps) {
   if (pts.length < 3) return pts
@@ -302,15 +260,21 @@ const ALL_CELLS = []
 POP.h3.forEach((h3, i) => {
   if (!(POP.pop[i] > 0)) return
   const [lat, lon] = cellToLatLng(h3)
-  ALL_CELLS.push({ h3, lon: r4(lon), lat: r4(lat), people: POP.pop[i], ui: home(lon, lat) })
+  ALL_CELLS.push({ h3, lon: r4(lon), lat: r4(lat), people: POP.pop[i], ui: -1 })
 })
-const townHome = ALL_TOWNS.map((f) => home(...f.geometry.coordinates))
-const hospNear = ALL_HOSP.map((f) => near(...f.geometry.coordinates))
-const hospHome = ALL_HOSP.map((f) => home(...f.geometry.coordinates))
+{
+  const t0 = Date.now()
+  const pts = [...ALL_CELLS.map((c) => [c.lon, c.lat]), ...ALL_TOWNS.map((f) => f.geometry.coordinates), ...ALL_HOSP.map((f) => f.geometry.coordinates)]
+  const h = await homes(pts)
+  ALL_CELLS.forEach((c, i) => (c.ui = h[i]))
+  var townHome = Array.from(h.subarray(ALL_CELLS.length, ALL_CELLS.length + ALL_TOWNS.length))
+  var hospHome = Array.from(h.subarray(ALL_CELLS.length + ALL_TOWNS.length))
+  console.log(`provinces of ${pts.length} points (Whitebox near), ${((Date.now() - t0) / 1000).toFixed(1)} s`)
+}
+const HOSP_TEXT = ALL_HOSP.map((f, i) => ptText(i, f.geometry.coordinates))
 console.log(`${ALL_HOSP.length} hospitals, ${ALL_TOWNS.length} town halls, ${ALL_CELLS.length} cells; ${ALL_CELLS.filter((c) => c.ui < 0).length} cells in no province`)
 
-// ---- Whitebox
-await initTools(readFileSync('node_modules/geolibre-wasm/geolibre-cli.wasm'))
+// ---- Whitebox tools on GeoJSON
 const bytes = (v) => new TextEncoder().encode(JSON.stringify(v))
 async function wb(tool, params, outputs = ['output']) {
   const input = {}
@@ -331,39 +295,39 @@ const route = { edge_cost_field: 'cost', max_snap_distance: SNAP_M }
 async function analyse(ui) {
   const u = units[ui]
   const t0 = Date.now()
-  const list = u.ways.map((i) => ways[i])
+  const [bx0, by0, bx1, by1] = u.bbox
+  const MARGIN = 0.11 // degrees, a little over 10 km
+  const cand = []
+  ways.forEach((w, i) => w.bb[2] >= bx0 - MARGIN && w.bb[0] <= bx1 + MARGIN && w.bb[3] >= by0 - MARGIN && w.bb[1] <= by1 + MARGIN && cand.push(i))
+  const list = (await within10(ui, cand.map((i, k) => wayText(k, ways[i].c)))).map((k) => ways[cand[k]])
+  const hospHere = new Set(await within10(ui, HOSP_TEXT))
+  const pieces = network(list, EPS, PIECE_KM)
+  const hz = await flagPieces(pieces)
   const roads = fc(
-    network(list, EPS, PIECE_KM).map((p) => {
-      const h = flags(p.c)
+    pieces.map((p, j) => {
+      const h = hz[j]
       return { type: 'Feature', properties: { kind: p.kind, km: Math.round(p.km * 1000) / 1000, cost: cost(p.kind), none: 0, flood: h.river || h.coast ? 1 : 0, landslide: h.landslide }, geometry: line(p.c) }
     }),
   )
   // Drop fragments joined to nothing under MIN_COMP_KM: stubs whose links are residential streets,
-  // which would otherwise catch the nearest-node snap of a whole town and leave it with no route
-  const parent = new Map()
-  const find = (k) => {
-    while (parent.get(k) !== k) {
-      parent.set(k, parent.get(parent.get(k)))
-      k = parent.get(k)
-    }
-    return k
+  // which would otherwise catch the nearest-node snap of a whole town and leave it with no route.
+  // The pieces are joined as Whitebox joins them for routing (network_connected_components).
+  let dropped
+  {
+    const { output } = await wb('network_connected_components', { input: roads })
+    if (output.features.length !== roads.features.length) throw new Error(`${u.name}: components returned ${output.features.length} of ${roads.features.length} pieces`)
+    const compLen = new Map()
+    for (const f of output.features) compLen.set(f.properties.COMP_ID, (compLen.get(f.properties.COMP_ID) ?? 0) + f.properties.km)
+    const keep = output.features.map((f) => compLen.get(f.properties.COMP_ID) >= MIN_COMP_KM)
+    dropped = roads.features.filter((_, i) => !keep[i])
+    roads.features = roads.features.filter((_, i) => keep[i])
   }
-  for (const f of roads.features) {
-    const ks = f.geometry.coordinates.map(([x, y]) => `${x},${y}`)
-    for (const k of ks) if (!parent.has(k)) parent.set(k, k)
-    for (const k of ks.slice(1)) parent.set(find(k), find(ks[0]))
-  }
-  const compLen = new Map()
-  const rootOf = (f) => find(`${f.geometry.coordinates[0][0]},${f.geometry.coordinates[0][1]}`)
-  for (const f of roads.features) compLen.set(rootOf(f), (compLen.get(rootOf(f)) ?? 0) + f.properties.km)
-  const dropped = roads.features.filter((f) => compLen.get(rootOf(f)) < MIN_COMP_KM)
-  roads.features = roads.features.filter((f) => compLen.get(rootOf(f)) >= MIN_COMP_KM)
   let mainList = list.filter((w) => MAIN.has(w.kind))
   if (mainList.length < 40) mainList = list.filter((w) => MAIN_WIDE.has(w.kind))
   const mainRoads = fc(network(mainList, EPS * 2, Infinity).map((p) => ({ type: 'Feature', properties: { kind: p.kind, km: Math.round(p.km * 1000) / 1000, cost: cost(p.kind) }, geometry: line(p.c) })))
 
   const hospitals = fc(
-    ALL_HOSP.flatMap((f, i) => (hospNear[i].includes(ui) ? [{ type: 'Feature', properties: { name: f.properties.name || 'Hospital', existing: true, inside: hospHome[i] === ui ? 1 : 0 }, geometry: { type: 'Point', coordinates: f.geometry.coordinates.map(r4) } }] : [])),
+    ALL_HOSP.flatMap((f, i) => (hospHere.has(i) ? [{ type: 'Feature', properties: { name: f.properties.name || 'Hospital', existing: true, inside: hospHome[i] === ui ? 1 : 0 }, geometry: { type: 'Point', coordinates: f.geometry.coordinates.map(r4) } }] : [])),
   )
   hospitals.features.forEach((f, i) => (f.properties = { fid: i, ...f.properties }))
   const towns = fc(ALL_TOWNS.flatMap((f, i) => (townHome[i] === ui ? [{ type: 'Feature', properties: { name: f.properties.name || 'Town hall', kind: f.properties.kind }, geometry: { type: 'Point', coordinates: f.geometry.coordinates.map(r4) } }] : [])))
@@ -404,6 +368,10 @@ async function analyse(ui) {
     for (const f of output.features) m[f.properties.INCIDENT_FID] = Math.min(m[f.properties.INCIDENT_FID], f.properties.COST)
     minutes[s] = m
   }
+  // Whitebox joins each cell to the single nearest open road. With roads closed it can join a farther
+  // one that leads to a hospital sooner, a route that was there all along with every road open. So
+  // the open time is the best of the three runs, and closing roads never makes a trip shorter.
+  for (let i = 0; i < cells.length; i++) minutes.open[i] = Math.min(minutes.open[i], minutes.flood[i], minutes.slide[i])
   const cellFc = fc(
     cells.map((c, i) => {
       const v = (s) => (minutes[s][i] >= NO_ROUTE ? NO_ROUTE : Math.round(minutes[s][i]))
@@ -439,10 +407,12 @@ async function analyse(ui) {
   const maxNew = Math.min(MAX_NEW, towns.features.length)
   for (let k = 1; k <= maxNew; k++) {
     const { output } = await wb('location_allocation_network', { input: roads, demand_points: demand, facilities: candidates, facility_count: H + k, demand_weight_field: 'people', required_facility_field: 'existing', ...route })
-    const best = new Float64Array(cells.length).fill(NO_ROUTE)
+    // The existing hospitals stay, so a cell's best open time (above) is there in every solution
+    const best = Float64Array.from(minutes.open)
     const servedBy = new Map()
     for (const f of output.features) {
       const { DEMAND_FID: d, FACILITY_FID: fac, COST } = f.properties
+      if (COST >= best[d]) continue
       best[d] = COST
       if (fac >= H) servedBy.set(fac, (servedBy.get(fac) ?? 0) + cells[d].people)
     }

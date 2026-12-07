@@ -4,7 +4,7 @@
  "mapView": {
   "center": [
    124.72,
-   9.17
+   9.168
   ],
   "zoom": 11,
   "bearing": 0,
@@ -1616,7 +1616,7 @@
    "id": "bm-prov",
    "name": "Camiguin",
    "lng": 124.72,
-   "lat": 9.17,
+   "lat": 9.168,
    "zoom": 11,
    "pitch": 0,
    "bearing": 0,

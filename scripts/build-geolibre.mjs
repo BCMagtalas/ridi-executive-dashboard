@@ -35,53 +35,31 @@ const r1 = (v) => Math.round(v * 10) / 10
 const pct = (a, b) => (b ? r1((a / b) * 100) : 0)
 
 // ---------------------------------------------------------------------------------------------
-// Access: straight-line distance from each populated cell to the nearest facility, as in the app
+// Access: straight-line distance from each populated cell to the nearest facility, as in the app:
+// Whitebox's near, from scripts/build-access.mjs (hundredths of a km; 65535 for none within reach)
 
-const KM = 6371.0088
 const RAD = Math.PI / 180
-const dist = (lon1, lat1, lon2, lat2) => {
-  const a = Math.sin(((lat2 - lat1) * RAD) / 2) ** 2 + Math.cos(lat1 * RAD) * Math.cos(lat2 * RAD) * Math.sin(((lon2 - lon1) * RAD) / 2) ** 2
-  return 2 * KM * Math.asin(Math.min(1, Math.sqrt(a)))
+const ACCESS = json('public/infra/access.json')
+const decU16 = (s) => {
+  const b = Buffer.from(s, 'base64')
+  return new Uint16Array(b.buffer, b.byteOffset, b.length / 2)
 }
-function pointIndex(ids) {
-  const C = 0.1
-  const buckets = new Map()
-  for (const id of ids)
-    for (const f of json(`public/infra/${id}.geojson`).features) {
-      const [x, y] = f.geometry.coordinates
-      const k = `${Math.floor(x / C)},${Math.floor(y / C)}`
-      if (!buckets.has(k)) buckets.set(k, [])
-      buckets.get(k).push(x, y)
-    }
-  return (lon, lat) => {
-    const cx = Math.floor(lon / C)
-    const cy = Math.floor(lat / C)
-    let best = Infinity
-    for (let ring = 0; ring < 60; ring++) {
-      for (let x = cx - ring; x <= cx + ring; x++)
-        for (let y = cy - ring; y <= cy + ring; y++) {
-          if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) !== ring) continue
-          const b = buckets.get(`${x},${y}`)
-          if (b) for (let i = 0; i < b.length; i += 2) best = Math.min(best, dist(lon, lat, b[i], b[i + 1]))
-        }
-      if (best < ring * C * 111 * Math.cos(lat * RAD)) break
-    }
-    return best
-  }
+const accessKm = (id) => {
+  const a = decU16(ACCESS.targets[id])
+  return (i) => (a[i] === 65535 ? Infinity : a[i] / 100)
 }
 const TARGETS = [
-  { id: 'hosp', layers: ['hospitals'], km: 10 },
-  { id: 'health', layers: ['hospitals', 'health_centres'], km: 5 },
-  { id: 'school', layers: ['schools'], km: 3 },
+  { id: 'hosp', access: 'hospitals', km: 10 },
+  { id: 'health', access: 'health', km: 5 },
+  { id: 'school', access: 'schools', km: 3 },
 ]
-const nearest = Object.fromEntries(TARGETS.map((t) => [t.id, pointIndex(t.layers)]))
+const nearest = Object.fromEntries(TARGETS.map((t) => [t.id, accessKm(t.access)]))
 const beyond = Object.fromEntries(REGIONS.map((r) => [r.code, { pop: 0, hosp: 0, health: 0, school: 0 }]))
 const gapFeatures = []
 CELLS.h3.forEach((h, i) => {
-  const [lat, lon] = cellToLatLng(h)
   const code = CELLS.regions[CELLS.r[i]]
   const people = CELLS.pop[i]
-  const d = Object.fromEntries(TARGETS.map((t) => [t.id, nearest[t.id](lon, lat)]))
+  const d = Object.fromEntries(TARGETS.map((t) => [t.id, nearest[t.id](i)]))
   const B = beyond[code]
   B.pop += people
   for (const t of TARGETS) if (d[t.id] > t.km) B[t.id] += people
@@ -109,7 +87,7 @@ const dec = (s) => {
 const NO_ROUTE = 999
 const TT = { hosp: 'hospitals', health: 'health', school: 'schools', town: 'town_centres', port: 'ports', airport: 'airports' }
 const mins = Object.fromEntries(Object.entries(TT).map(([k, id]) => [k, dec(TRAVEL.targets[id])]))
-const roadKm = dec(TRAVEL.road)
+const roadKm = accessKm('road')
 const CELL_KM2 = 5.16
 const RURAL_DENSITY = 300
 const TRAVEL_MIN = 30
@@ -120,7 +98,7 @@ CELLS.h3.forEach((h, i) => {
   const people = CELLS.pop[i]
   const T = tt[CELLS.regions[CELLS.r[i]]]
   const m = Object.fromEntries(Object.keys(TT).map((k) => [k, mins[k][i] === 65535 ? NO_ROUTE : Math.min(mins[k][i], NO_ROUTE - 1)]))
-  const road = roadKm[i] === 65535 ? 99 : Math.min(99, roadKm[i] / 10)
+  const road = Math.min(99, roadKm(i))
   const rural = people / CELL_KM2 < RURAL_DENSITY
   T.pop += people
   if (m.hosp > TRAVEL_MIN) T.hosp += people

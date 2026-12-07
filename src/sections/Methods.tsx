@@ -105,8 +105,9 @@ export function Methods() {
 
           <Section n={4} title="The search">
             <p>
-              For each kind of facility, one shortest-path search (Dijkstra’s algorithm) starts from all of those facilities at once and spreads out over the network. It
-              gives every road node its minutes to the nearest facility of that kind.
+              For each kind of facility, one shortest-path search starts from all of those facilities at once and spreads out over the network. It gives every road node
+              its minutes to the nearest facility of that kind. The search is Whitebox’s network service area tool, the engine GeoLibre runs, so a GeoLibre model on the
+              same network gives the same times; a separate Dijkstra search checks it and agrees to the minute on every cell.
             </p>
             <p>
               A cell’s time is its walk to the network plus that node’s time. If a facility is within an hour’s walk and walking straight there is quicker, the walk
