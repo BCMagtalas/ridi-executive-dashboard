@@ -5,10 +5,12 @@ import { fmt, lc } from '../lib/format'
 import { MiniTable, Panel, Reading, Segmented, Select, Stat, StatStrip } from '../components/ui'
 import { Figure } from '../components/Figure'
 import { DotPlot, type DotSeries } from '../charts/DotPlot'
+import { RadarPlot } from '../charts/RadarPlot'
 import { C } from '../charts/theme'
 
 type ViewMode = 'sector' | 'dimension'
 type Compare = 'none' | 'similar' | 'manual'
+type ChartKind = 'radar' | 'dots'
 
 
 export function Radar({ d }: { d: Dashboard }) {
@@ -18,6 +20,7 @@ export function Radar({ d }: { d: Dashboard }) {
   const [compare, setCompare] = useState<Compare>('none')
   const [manualA, setManualA] = useState('')
   const [manualB, setManualB] = useState('')
+  const [chart, setChart] = useState<ChartKind>('radar')
 
   const sel = d.selected
   const sectorKeys = SECTORS.filter((s) => index === 'RIDI' || s.pillar === (index === 'EIDI' ? 'Economic' : 'Social')).map((s) => s.key)
@@ -86,9 +89,14 @@ export function Radar({ d }: { d: Dashboard }) {
             ? `${index} sectors against the average of ${d.setLabel}${peers.length ? ' and chosen peers' : ''}`
             : `Five dimensions, mean across ${scopeName}, against the average of ${d.setLabel}`
         }
-        notes="The grey bar joins the region to the comparison average, so its length is the gap. The axis does not start at zero."
+        notes={
+          chart === 'radar'
+            ? 'Scores run from zero at the centre. The shaded shape is the region and the dashed line the comparison average; under each label is the score and its gap to the average, in red where below it.'
+            : 'The grey bar joins the region to the comparison average, so its length is the gap. The axis does not start at zero.'
+        }
         controls={
           <>
+            <Segmented label="Chart" value={chart} onChange={setChart} options={[{ value: 'radar', label: 'Radar' }, { value: 'dots', label: 'Dot plot' }]} />
             <Select label="Index" value={index} onChange={(v) => { setIndex(v); setScope('All') }} options={INDEXES.map((i) => ({ value: i, label: i }))} />
             <Segmented label="Rows" value={view} onChange={(v) => { setView(v); setScope('All') }} options={[{ value: 'sector', label: 'Sectors' }, { value: 'dimension', label: 'Dimensions' }]} />
             {view === 'dimension' && (
@@ -115,7 +123,11 @@ export function Radar({ d }: { d: Dashboard }) {
         }
         bodyClassName="h-[380px] lg:h-auto"
       >
-        <DotPlot rows={dotRows} series={dotSeries} axisTitle={`${view === 'sector' ? 'Sector' : 'Dimension'} score`} />
+        {chart === 'radar' ? (
+          <RadarPlot rows={dotRows} series={dotSeries} axisTitle={`${view === 'sector' ? 'Sector' : 'Dimension'} score`} />
+        ) : (
+          <DotPlot rows={dotRows} series={dotSeries} axisTitle={`${view === 'sector' ? 'Sector' : 'Dimension'} score`} />
+        )}
       </Figure>
 
       <Panel title="Reading" description={peers.length ? `Against ${peers.map((p) => p.code).join(' and ')}` : `Against ${d.setLabel}`} className="lg:min-h-0 lg:overflow-y-auto">
