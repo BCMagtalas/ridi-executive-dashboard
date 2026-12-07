@@ -1,0 +1,97 @@
+{
+ "name": "Maguindanao del Sur",
+ "slug": "maguindanao-del-sur",
+ "region": "BARMM",
+ "psgc": [
+  1908800000
+ ],
+ "bbox": [
+  124.12,
+  6.61,
+  124.99,
+  7.18
+ ],
+ "roads": {
+  "pieces": 5031,
+  "km": 4887.8,
+  "droppedKm": 22.3,
+  "droppedPieces": 49,
+  "floodKm": 190.7,
+  "landslideKm": 714.6,
+  "mainKm": 904.3
+ },
+ "hospitals": 23,
+ "hospitalsInside": 5,
+ "towns": 15,
+ "cells": 423,
+ "people": 813567,
+ "within": {
+  "open": 652179,
+  "flood": 605830,
+  "slide": 628883
+ },
+ "noRouteBy": {
+  "open": 7151,
+  "flood": 79109,
+  "slide": 100727
+ },
+ "lost": {
+  "flood": 50122,
+  "slide": 23866
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 688109,
+   "mean": 15.3
+  },
+  {
+   "k": 2,
+   "within": 715380,
+   "mean": 14.1
+  },
+  {
+   "k": 3,
+   "within": 715380,
+   "mean": 13.7
+  },
+  {
+   "k": 4,
+   "within": 715380,
+   "mean": 13.3
+  },
+  {
+   "k": 5,
+   "within": 715380,
+   "mean": 13.1
+  },
+  {
+   "k": 6,
+   "within": 716026,
+   "mean": 13
+  },
+  {
+   "k": 7,
+   "within": 716026,
+   "mean": 12.9
+  },
+  {
+   "k": 8,
+   "within": 716026,
+   "mean": 12.8
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 15,
+  "deadEnds": 736,
+  "largestShare": 98,
+  "nodes": 10062,
+  "cutOffKm": 74.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 24,
+ "seconds": 4
+}

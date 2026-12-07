@@ -16,7 +16,7 @@
  "layerGroups": [
   {
    "id": "g-network",
-   "name": "Network lab: Masbate (Whitebox network tools)",
+   "name": "Network lab (Whitebox network tools): every province, Masbate in full",
    "collapsed": true,
    "visible": true,
    "opacity": 1
@@ -8952,6 +8952,185 @@
   {
    "type": "geojson",
    "visible": false,
+   "opacity": 0.85,
+   "groupId": "g-network",
+   "id": "net-provinces",
+   "name": "Network lab: every province (open each one from its popup)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/net-provinces.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#ce1126",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.6,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "beyond_pct",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#fdecee",
+      "label": "0 to 10%"
+     },
+     {
+      "value": 10,
+      "color": "#f5b0b8",
+      "label": "10 to 20%"
+     },
+     {
+      "value": 20,
+      "color": "#e5677a",
+      "label": "20 to 35%"
+     },
+     {
+      "value": 35,
+      "color": "#ce1126",
+      "label": "35 to 50%"
+     },
+     {
+      "value": 50,
+      "color": "#850a18",
+      "label": "50% or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "beyond_pct",
+      "label": "People more than 30 min by road from a hospital",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": true
+     },
+     {
+      "field": "flood_drop",
+      "label": "Lose 30-min access when flood roads close",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "slide_drop",
+      "label": "When landslide roads close",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "new3_gain",
+      "label": "Brought within 30 min by 3 new hospitals",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "hospitals",
+      "label": "Hospitals in the province",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "cut_off_km",
+      "label": "Km of road not joined to the main network",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "project",
+      "label": "Province network lab",
+      "kind": "link",
+      "format": {
+       "linkLabel": "Open in GeoLibre"
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Network lab: every province",
+    "abstract": "83 provinces, shaded by the share of people more than 30 minutes by road from a hospital. The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. Each province opens as its own GeoLibre project, with the layers, models, controls and charts of the Masbate lab: the link is in the popup.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "lineage": "PSA 2023 boundaries via philippines-json-maps (MIT), simplified; Metro Manila is the four NCR districts, Basilan includes the City of Isabela and Cotabato the BARMM Special Geographic Area."
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
    "opacity": 1,
    "groupId": "g-network",
    "id": "net-roads",
@@ -11386,6 +11565,36 @@
    "color": "#1d5bc6"
   },
   {
+   "id": "w-prov-flood",
+   "layerId": "net-provinces",
+   "type": "list",
+   "listFields": [
+    "name",
+    "flood_drop",
+    "flood_pct"
+   ],
+   "sortBy": "flood_drop",
+   "sortDir": "desc",
+   "limit": 15,
+   "title": "Provinces: people who lose 30-min access to a hospital when flood roads close",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-prov-beyond",
+   "layerId": "net-provinces",
+   "type": "list",
+   "listFields": [
+    "name",
+    "beyond_pct",
+    "new3_gain"
+   ],
+   "sortBy": "beyond_pct",
+   "sortDir": "desc",
+   "limit": 15,
+   "title": "Provinces: share more than 30 min from a hospital by road, and people 3 new hospitals would bring within",
+   "color": "#1d5bc6"
+  },
+  {
    "id": "w-hosp",
    "layerId": "map-hosp-30",
    "type": "bar",
@@ -12447,7 +12656,7 @@
   }
  },
  "metadata": {
-  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time, with the new hospitals worth building as numbered black points. App Controls, at the top of the Layers panel, drive the Planning layers: travel time to any kind of facility beyond a chosen number of minutes, in one region or all; how many new hospitals to build and a radius around them; which facilities sit in which hazard zone; and the RIDI year. A story version, which opens as a presentation of the findings chapter by chapter: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-story.geolibre.json. Charts that follow the controls: Analyst workspace, Processing > Dashboard. Saved models: Processing > Model builder. Regional analysis: one polygon per region with population, access, power and hazard figures, one layer each. Access, travel time and bridges: cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network, and the bridges whose closure costs hospital trips the most. Planning: hospital catchments and load, new hospital sites (greedy maximal coverage from town halls), facilities in hazard zones, and people both far from a hospital and in a hazard zone. Network lab: Masbate province worked through with the Whitebox network tools (closest facility, service area, location-allocation, centrality, connected components, topology audit, accessibility, OD routes), each saved as a model under Processing > Model builder; the Masbate controls switch road closures and the number of new hospitals. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region; turn Atlas off for a national page.",
+  "description": "Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time, with the new hospitals worth building as numbered black points. App Controls, at the top of the Layers panel, drive the Planning layers: travel time to any kind of facility beyond a chosen number of minutes, in one region or all; how many new hospitals to build and a radius around them; which facilities sit in which hazard zone; and the RIDI year. A story version, which opens as a presentation of the findings chapter by chapter: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-story.geolibre.json. Charts that follow the controls: Analyst workspace, Processing > Dashboard. Saved models: Processing > Model builder. Regional analysis: one polygon per region with population, access, power and hazard figures, one layer each. Access, travel time and bridges: cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network, and the bridges whose closure costs hospital trips the most. Planning: hospital catchments and load, new hospital sites (greedy maximal coverage from town halls), facilities in hazard zones, and people both far from a hospital and in a hazard zone. Network lab: Masbate province worked through with the Whitebox network tools (closest facility, service area, location-allocation, centrality, connected components, topology audit, accessibility, OD routes), each saved as a model under Processing > Model builder; the Masbate controls switch road closures and the number of new hospitals. The same lab for every province: the Network lab: every province layer shades each by the share of people more than 30 minutes by road from a hospital, and its popup opens that province’s own project, with the same layers, models, controls and charts. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region; turn Atlas off for a national page.",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)",

@@ -1,0 +1,97 @@
+{
+ "name": "Antique",
+ "slug": "antique",
+ "region": "R06",
+ "psgc": [
+  600600000
+ ],
+ "bbox": [
+  121.35,
+  10.42,
+  122.32,
+  12.12
+ ],
+ "roads": {
+  "pieces": 2843,
+  "km": 1997.3,
+  "droppedKm": 23.2,
+  "droppedPieces": 78,
+  "floodKm": 117.4,
+  "landslideKm": 517.3,
+  "mainKm": 413.9
+ },
+ "hospitals": 20,
+ "hospitalsInside": 16,
+ "towns": 17,
+ "cells": 547,
+ "people": 719815,
+ "within": {
+  "open": 650020,
+  "flood": 496879,
+  "slide": 521942
+ },
+ "noRouteBy": {
+  "open": 42598,
+  "flood": 167105,
+  "slide": 185939
+ },
+ "lost": {
+  "flood": 153141,
+  "slide": 129859
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 670766,
+   "mean": 11.2
+  },
+  {
+   "k": 2,
+   "within": 675962,
+   "mean": 11.3
+  },
+  {
+   "k": 3,
+   "within": 693178,
+   "mean": 10.4
+  },
+  {
+   "k": 4,
+   "within": 693343,
+   "mean": 9.8
+  },
+  {
+   "k": 5,
+   "within": 693343,
+   "mean": 9.4
+  },
+  {
+   "k": 6,
+   "within": 693343,
+   "mean": 9
+  },
+  {
+   "k": 7,
+   "within": 693975,
+   "mean": 8.8
+  },
+  {
+   "k": 8,
+   "within": 693975,
+   "mean": 8.7
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 31,
+  "deadEnds": 439,
+  "largestShare": 78.6,
+  "nodes": 6192,
+  "cutOffKm": 392.8
+ },
+ "towns60": {
+  "none": 2
+ },
+ "routeMinutes": 19,
+ "seconds": 2
+}

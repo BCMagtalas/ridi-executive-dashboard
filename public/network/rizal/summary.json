@@ -1,0 +1,97 @@
+{
+ "name": "Rizal",
+ "slug": "rizal",
+ "region": "R04A",
+ "psgc": [
+  405800000
+ ],
+ "bbox": [
+  121.1,
+  14.29,
+  121.45,
+  14.83
+ ],
+ "roads": {
+  "pieces": 16307,
+  "km": 3115.2,
+  "droppedKm": 37,
+  "droppedPieces": 196,
+  "floodKm": 125.5,
+  "landslideKm": 645.5,
+  "mainKm": 1314.3
+ },
+ "hospitals": 200,
+ "hospitalsInside": 51,
+ "towns": 14,
+ "cells": 281,
+ "people": 3543980,
+ "within": {
+  "open": 3351255,
+  "flood": 3351255,
+  "slide": 2628695
+ },
+ "noRouteBy": {
+  "open": 14043,
+  "flood": 14043,
+  "slide": 915285
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 722560
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 3363130,
+   "mean": 6.7
+  },
+  {
+   "k": 2,
+   "within": 3363130,
+   "mean": 6.7
+  },
+  {
+   "k": 3,
+   "within": 3363130,
+   "mean": 6.6
+  },
+  {
+   "k": 4,
+   "within": 3363130,
+   "mean": 6.5
+  },
+  {
+   "k": 5,
+   "within": 3363130,
+   "mean": 6.5
+  },
+  {
+   "k": 6,
+   "within": 3363130,
+   "mean": 6.5
+  },
+  {
+   "k": 7,
+   "within": 3363130,
+   "mean": 6.5
+  },
+  {
+   "k": 8,
+   "within": 3363130,
+   "mean": 6.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 17,
+  "deadEnds": 687,
+  "largestShare": 97,
+  "nodes": 16925,
+  "cutOffKm": 153.9
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 23,
+ "seconds": 28
+}

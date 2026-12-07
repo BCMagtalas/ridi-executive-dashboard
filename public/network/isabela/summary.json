@@ -1,0 +1,97 @@
+{
+ "name": "Isabela",
+ "slug": "isabela",
+ "region": "R02",
+ "psgc": [
+  203100000
+ ],
+ "bbox": [
+  121.34,
+  16.39,
+  122.52,
+  17.58
+ ],
+ "roads": {
+  "pieces": 9512,
+  "km": 8080.9,
+  "droppedKm": 105.1,
+  "droppedPieces": 229,
+  "floodKm": 896.4,
+  "landslideKm": 468.9,
+  "mainKm": 1158.2
+ },
+ "hospitals": 42,
+ "hospitalsInside": 41,
+ "towns": 29,
+ "cells": 1824,
+ "people": 1999831,
+ "within": {
+  "open": 1726314,
+  "flood": 1204019,
+  "slide": 1718899
+ },
+ "noRouteBy": {
+  "open": 48259,
+  "flood": 477783,
+  "slide": 71202
+ },
+ "lost": {
+  "flood": 525692,
+  "slide": 8143
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1732504,
+   "mean": 15.1
+  },
+  {
+   "k": 2,
+   "within": 1753007,
+   "mean": 14.6
+  },
+  {
+   "k": 3,
+   "within": 1754645,
+   "mean": 14.2
+  },
+  {
+   "k": 4,
+   "within": 1755063,
+   "mean": 13.9
+  },
+  {
+   "k": 5,
+   "within": 1755248,
+   "mean": 13.7
+  },
+  {
+   "k": 6,
+   "within": 1755907,
+   "mean": 13.5
+  },
+  {
+   "k": 7,
+   "within": 1759625,
+   "mean": 13.3
+  },
+  {
+   "k": 8,
+   "within": 1759625,
+   "mean": 13.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 33,
+  "deadEnds": 1735,
+  "largestShare": 94,
+  "nodes": 20814,
+  "cutOffKm": 385.4
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 200,
+ "seconds": 29
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Tarlac",
+ "slug": "tarlac",
+ "region": "R03",
+ "psgc": [
+  306900000
+ ],
+ "bbox": [
+  120.17,
+  15.17,
+  120.76,
+  15.86
+ ],
+ "roads": {
+  "pieces": 9328,
+  "km": 5335.8,
+  "droppedKm": 40.5,
+  "droppedPieces": 115,
+  "floodKm": 492.9,
+  "landslideKm": 179.5,
+  "mainKm": 1449
+ },
+ "hospitals": 58,
+ "hospitalsInside": 30,
+ "towns": 20,
+ "cells": 541,
+ "people": 1461460,
+ "within": {
+  "open": 1427066,
+  "flood": 1422091,
+  "slide": 1422066
+ },
+ "noRouteBy": {
+  "open": 6325,
+  "flood": 11300,
+  "slide": 16000
+ },
+ "lost": {
+  "flood": 4975,
+  "slide": 5075
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1428065,
+   "mean": 8.7
+  },
+  {
+   "k": 2,
+   "within": 1448217,
+   "mean": 8.2
+  },
+  {
+   "k": 3,
+   "within": 1448217,
+   "mean": 8
+  },
+  {
+   "k": 4,
+   "within": 1448217,
+   "mean": 7.9
+  },
+  {
+   "k": 5,
+   "within": 1448217,
+   "mean": 7.8
+  },
+  {
+   "k": 6,
+   "within": 1448217,
+   "mean": 7.7
+  },
+  {
+   "k": 7,
+   "within": 1448217,
+   "mean": 7.6
+  },
+  {
+   "k": 8,
+   "within": 1448217,
+   "mean": 7.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 21,
+  "deadEnds": 881,
+  "largestShare": 97.8,
+  "nodes": 14204,
+  "cutOffKm": 110.3
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 31,
+ "seconds": 11
+}

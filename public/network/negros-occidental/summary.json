@@ -1,0 +1,97 @@
+{
+ "name": "Negros Occidental",
+ "slug": "negros-occidental",
+ "region": "NIR",
+ "psgc": [
+  1804500000
+ ],
+ "bbox": [
+  122.38,
+  9.45,
+  123.57,
+  11
+ ],
+ "roads": {
+  "pieces": 8961,
+  "km": 6725.1,
+  "droppedKm": 54.7,
+  "droppedPieces": 137,
+  "floodKm": 236.6,
+  "landslideKm": 547.4,
+  "mainKm": 1415.9
+ },
+ "hospitals": 41,
+ "hospitalsInside": 37,
+ "towns": 29,
+ "cells": 1515,
+ "people": 3336784,
+ "within": {
+  "open": 3033351,
+  "flood": 2825254,
+  "slide": 2949135
+ },
+ "noRouteBy": {
+  "open": 46814,
+  "flood": 141142,
+  "slide": 158870
+ },
+ "lost": {
+  "flood": 208097,
+  "slide": 88094
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 3040417,
+   "mean": 12.2
+  },
+  {
+   "k": 2,
+   "within": 3082628,
+   "mean": 11.8
+  },
+  {
+   "k": 3,
+   "within": 3102749,
+   "mean": 11.5
+  },
+  {
+   "k": 4,
+   "within": 3113377,
+   "mean": 11.2
+  },
+  {
+   "k": 5,
+   "within": 3129345,
+   "mean": 11
+  },
+  {
+   "k": 6,
+   "within": 3152511,
+   "mean": 10.8
+  },
+  {
+   "k": 7,
+   "within": 3166287,
+   "mean": 10.7
+  },
+  {
+   "k": 8,
+   "within": 3166287,
+   "mean": 10.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 40,
+  "deadEnds": 1167,
+  "largestShare": 96.2,
+  "nodes": 18669,
+  "cutOffKm": 216.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 45,
+ "seconds": 27
+}

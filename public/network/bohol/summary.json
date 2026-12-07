@@ -1,0 +1,97 @@
+{
+ "name": "Bohol",
+ "slug": "bohol",
+ "region": "R07",
+ "psgc": [
+  701200000
+ ],
+ "bbox": [
+  123.73,
+  9.49,
+  124.62,
+  10.21
+ ],
+ "roads": {
+  "pieces": 5099,
+  "km": 4061.3,
+  "droppedKm": 22,
+  "droppedPieces": 62,
+  "floodKm": 325.1,
+  "landslideKm": 192,
+  "mainKm": 948.4
+ },
+ "hospitals": 31,
+ "hospitalsInside": 31,
+ "towns": 41,
+ "cells": 893,
+ "people": 1279048,
+ "within": {
+  "open": 1189078,
+  "flood": 974781,
+  "slide": 1124503
+ },
+ "noRouteBy": {
+  "open": 26637,
+  "flood": 137737,
+  "slide": 74910
+ },
+ "lost": {
+  "flood": 214297,
+  "slide": 64678
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1201924,
+   "mean": 12.2
+  },
+  {
+   "k": 2,
+   "within": 1211378,
+   "mean": 11.6
+  },
+  {
+   "k": 3,
+   "within": 1229369,
+   "mean": 11.2
+  },
+  {
+   "k": 4,
+   "within": 1238875,
+   "mean": 10.9
+  },
+  {
+   "k": 5,
+   "within": 1238875,
+   "mean": 10.6
+  },
+  {
+   "k": 6,
+   "within": 1239496,
+   "mean": 10.3
+  },
+  {
+   "k": 7,
+   "within": 1239496,
+   "mean": 10.1
+  },
+  {
+   "k": 8,
+   "within": 1239977,
+   "mean": 9.9
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 7,
+  "deadEnds": 461,
+  "largestShare": 98.4,
+  "nodes": 10979,
+  "cutOffKm": 72.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 36,
+ "seconds": 8
+}

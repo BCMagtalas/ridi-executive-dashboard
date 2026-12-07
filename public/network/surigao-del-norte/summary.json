@@ -1,0 +1,97 @@
+{
+ "name": "Surigao del Norte",
+ "slug": "surigao-del-norte",
+ "region": "R13",
+ "psgc": [
+  1606700000
+ ],
+ "bbox": [
+  125.39,
+  9.33,
+  126.16,
+  10.06
+ ],
+ "roads": {
+  "pieces": 2067,
+  "km": 1395.1,
+  "droppedKm": 4.3,
+  "droppedPieces": 15,
+  "floodKm": 219.6,
+  "landslideKm": 577.7,
+  "mainKm": 442.3
+ },
+ "hospitals": 16,
+ "hospitalsInside": 14,
+ "towns": 15,
+ "cells": 485,
+ "people": 602703,
+ "within": {
+  "open": 530970,
+  "flood": 402446,
+  "slide": 279259
+ },
+ "noRouteBy": {
+  "open": 54156,
+  "flood": 181657,
+  "slide": 311147
+ },
+ "lost": {
+  "flood": 132230,
+  "slide": 251712
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 536551,
+   "mean": 10.1
+  },
+  {
+   "k": 2,
+   "within": 539175,
+   "mean": 9.5
+  },
+  {
+   "k": 3,
+   "within": 540129,
+   "mean": 8.9
+  },
+  {
+   "k": 4,
+   "within": 540129,
+   "mean": 8.7
+  },
+  {
+   "k": 5,
+   "within": 540129,
+   "mean": 8.5
+  },
+  {
+   "k": 6,
+   "within": 540129,
+   "mean": 8.3
+  },
+  {
+   "k": 7,
+   "within": 540129,
+   "mean": 8.2
+  },
+  {
+   "k": 8,
+   "within": 540129,
+   "mean": 8.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 13,
+  "deadEnds": 274,
+  "largestShare": 67.5,
+  "nodes": 4369,
+  "cutOffKm": 510.8
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 21,
+ "seconds": 1
+}

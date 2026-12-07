@@ -1,0 +1,97 @@
+{
+ "name": "Cavite",
+ "slug": "cavite",
+ "region": "R04A",
+ "psgc": [
+  402100000
+ ],
+ "bbox": [
+  120.57,
+  14.08,
+  121.06,
+  14.49
+ ],
+ "roads": {
+  "pieces": 19831,
+  "km": 4456.5,
+  "droppedKm": 39.8,
+  "droppedPieces": 165,
+  "floodKm": 39,
+  "landslideKm": 379,
+  "mainKm": 1886.3
+ },
+ "hospitals": 174,
+ "hospitalsInside": 96,
+ "towns": 30,
+ "cells": 265,
+ "people": 3842026,
+ "within": {
+  "open": 3801815,
+  "flood": 3801815,
+  "slide": 3775611
+ },
+ "noRouteBy": {
+  "open": 32997,
+  "flood": 32997,
+  "slide": 51292
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 26204
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 3809029,
+   "mean": 3.3
+  },
+  {
+   "k": 2,
+   "within": 3809029,
+   "mean": 3.3
+  },
+  {
+   "k": 3,
+   "within": 3809029,
+   "mean": 3.2
+  },
+  {
+   "k": 4,
+   "within": 3809029,
+   "mean": 3.2
+  },
+  {
+   "k": 5,
+   "within": 3809029,
+   "mean": 3.2
+  },
+  {
+   "k": 6,
+   "within": 3809029,
+   "mean": 3.2
+  },
+  {
+   "k": 7,
+   "within": 3809029,
+   "mean": 3.2
+  },
+  {
+   "k": 8,
+   "within": 3809029,
+   "mean": 3.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 18,
+  "deadEnds": 913,
+  "largestShare": 98,
+  "nodes": 21269,
+  "cutOffKm": 126.6
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 25,
+ "seconds": 40
+}

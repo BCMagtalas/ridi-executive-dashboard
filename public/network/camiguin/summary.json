@@ -1,0 +1,87 @@
+{
+ "name": "Camiguin",
+ "slug": "camiguin",
+ "region": "R10",
+ "psgc": [
+  1001800000
+ ],
+ "bbox": [
+  124.63,
+  9.08,
+  124.81,
+  9.26
+ ],
+ "roads": {
+  "pieces": 360,
+  "km": 249.6,
+  "droppedKm": 0.1,
+  "droppedPieces": 1,
+  "floodKm": 17.9,
+  "landslideKm": 79.2,
+  "mainKm": 79.8
+ },
+ "hospitals": 1,
+ "hospitalsInside": 1,
+ "towns": 6,
+ "cells": 63,
+ "people": 83718,
+ "within": {
+  "open": 65726,
+  "flood": 34658,
+  "slide": 44234
+ },
+ "noRouteBy": {
+  "open": 0,
+  "flood": 9873,
+  "slide": 39484
+ },
+ "lost": {
+  "flood": 31068,
+  "slide": 21492
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 83718,
+   "mean": 9.3
+  },
+  {
+   "k": 2,
+   "within": 83718,
+   "mean": 7
+  },
+  {
+   "k": 3,
+   "within": 83718,
+   "mean": 5.6
+  },
+  {
+   "k": 4,
+   "within": 83718,
+   "mean": 5.3
+  },
+  {
+   "k": 5,
+   "within": 83718,
+   "mean": 5.2
+  },
+  {
+   "k": 6,
+   "within": 83718,
+   "mean": 5.2
+  }
+ ],
+ "maxNew": 6,
+ "topology": {
+  "components": 1,
+  "deadEnds": 34,
+  "largestShare": 100,
+  "nodes": 726,
+  "cutOffKm": 0
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 37,
+ "seconds": 0
+}

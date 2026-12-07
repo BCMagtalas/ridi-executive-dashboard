@@ -1,0 +1,97 @@
+{
+ "name": "Davao de Oro",
+ "slug": "davao-de-oro",
+ "region": "R11",
+ "psgc": [
+  1108200000
+ ],
+ "bbox": [
+  125.66,
+  7.08,
+  126.3,
+  8
+ ],
+ "roads": {
+  "pieces": 5969,
+  "km": 5379.7,
+  "droppedKm": 16.8,
+  "droppedPieces": 40,
+  "floodKm": 112.7,
+  "landslideKm": 2141.2,
+  "mainKm": 1193.4
+ },
+ "hospitals": 22,
+ "hospitalsInside": 8,
+ "towns": 12,
+ "cells": 733,
+ "people": 987234,
+ "within": {
+  "open": 792693,
+  "flood": 792693,
+  "slide": 673879
+ },
+ "noRouteBy": {
+  "open": 1369,
+  "flood": 1369,
+  "slide": 221644
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 147583
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 878530,
+   "mean": 15.3
+  },
+  {
+   "k": 2,
+   "within": 882392,
+   "mean": 14.1
+  },
+  {
+   "k": 3,
+   "within": 896510,
+   "mean": 13.2
+  },
+  {
+   "k": 4,
+   "within": 897416,
+   "mean": 12.5
+  },
+  {
+   "k": 5,
+   "within": 898259,
+   "mean": 12.3
+  },
+  {
+   "k": 6,
+   "within": 898259,
+   "mean": 12.2
+  },
+  {
+   "k": 7,
+   "within": 898259,
+   "mean": 12.1
+  },
+  {
+   "k": 8,
+   "within": 898387,
+   "mean": 12
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 19,
+  "deadEnds": 692,
+  "largestShare": 95,
+  "nodes": 15668,
+  "cutOffKm": 232.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 58,
+ "seconds": 10
+}

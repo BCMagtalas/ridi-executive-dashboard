@@ -1,0 +1,97 @@
+{
+ "name": "Sorsogon",
+ "slug": "sorsogon",
+ "region": "R05",
+ "psgc": [
+  506200000
+ ],
+ "bbox": [
+  123.49,
+  12.53,
+  124.2,
+  13.12
+ ],
+ "roads": {
+  "pieces": 2518,
+  "km": 1869.1,
+  "droppedKm": 14.4,
+  "droppedPieces": 31,
+  "floodKm": 137.9,
+  "landslideKm": 260.3,
+  "mainKm": 537.9
+ },
+ "hospitals": 22,
+ "hospitalsInside": 19,
+ "towns": 11,
+ "cells": 442,
+ "people": 961497,
+ "within": {
+  "open": 910567,
+  "flood": 740515,
+  "slide": 806717
+ },
+ "noRouteBy": {
+  "open": 0,
+  "flood": 74522,
+  "slide": 122610
+ },
+ "lost": {
+  "flood": 170052,
+  "slide": 106679
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 914226,
+   "mean": 11.6
+  },
+  {
+   "k": 2,
+   "within": 914226,
+   "mean": 11.3
+  },
+  {
+   "k": 3,
+   "within": 914226,
+   "mean": 11.3
+  },
+  {
+   "k": 4,
+   "within": 914226,
+   "mean": 11.2
+  },
+  {
+   "k": 5,
+   "within": 914226,
+   "mean": 11.2
+  },
+  {
+   "k": 6,
+   "within": 917697,
+   "mean": 11.2
+  },
+  {
+   "k": 7,
+   "within": 917697,
+   "mean": 11.2
+  },
+  {
+   "k": 8,
+   "within": 917697,
+   "mean": 11.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 2,
+  "deadEnds": 269,
+  "largestShare": 99.5,
+  "nodes": 5527,
+  "cutOffKm": 10.2
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 18,
+ "seconds": 2
+}

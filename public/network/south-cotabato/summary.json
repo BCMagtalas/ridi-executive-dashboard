@@ -1,0 +1,97 @@
+{
+ "name": "South Cotabato",
+ "slug": "south-cotabato",
+ "region": "R12",
+ "psgc": [
+  1206300000
+ ],
+ "bbox": [
+  124.41,
+  5.96,
+  125.25,
+  6.59
+ ],
+ "roads": {
+  "pieces": 7032,
+  "km": 5421.3,
+  "droppedKm": 43.4,
+  "droppedPieces": 121,
+  "floodKm": 3.7,
+  "landslideKm": 1242.9,
+  "mainKm": 1220.3
+ },
+ "hospitals": 39,
+ "hospitalsInside": 34,
+ "towns": 11,
+ "cells": 697,
+ "people": 1801006,
+ "within": {
+  "open": 1691902,
+  "flood": 1691902,
+  "slide": 1637990
+ },
+ "noRouteBy": {
+  "open": 13172,
+  "flood": 13172,
+  "slide": 154218
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 66613
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1692514,
+   "mean": 11.9
+  },
+  {
+   "k": 2,
+   "within": 1693245,
+   "mean": 11.8
+  },
+  {
+   "k": 3,
+   "within": 1693245,
+   "mean": 11.8
+  },
+  {
+   "k": 4,
+   "within": 1693245,
+   "mean": 11.8
+  },
+  {
+   "k": 5,
+   "within": 1693245,
+   "mean": 11.8
+  },
+  {
+   "k": 6,
+   "within": 1693245,
+   "mean": 11.8
+  },
+  {
+   "k": 7,
+   "within": 1693245,
+   "mean": 11.8
+  },
+  {
+   "k": 8,
+   "within": 1693245,
+   "mean": 11.8
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 37,
+  "deadEnds": 828,
+  "largestShare": 95.2,
+  "nodes": 13208,
+  "cutOffKm": 211.4
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 5,
+ "seconds": 8
+}

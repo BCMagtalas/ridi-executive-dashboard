@@ -1,0 +1,87 @@
+{
+ "name": "Guimaras",
+ "slug": "guimaras",
+ "region": "R06",
+ "psgc": [
+  607900000
+ ],
+ "bbox": [
+  122.48,
+  10.41,
+  122.72,
+  10.75
+ ],
+ "roads": {
+  "pieces": 2316,
+  "km": 1158.4,
+  "droppedKm": 6,
+  "droppedPieces": 27,
+  "floodKm": 156.5,
+  "landslideKm": 0,
+  "mainKm": 370
+ },
+ "hospitals": 18,
+ "hospitalsInside": 3,
+ "towns": 6,
+ "cells": 161,
+ "people": 232591,
+ "within": {
+  "open": 231292,
+  "flood": 231292,
+  "slide": 231292
+ },
+ "noRouteBy": {
+  "open": 0,
+  "flood": 0,
+  "slide": 0
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 0
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 232591,
+   "mean": 11
+  },
+  {
+   "k": 2,
+   "within": 232591,
+   "mean": 10.3
+  },
+  {
+   "k": 3,
+   "within": 232591,
+   "mean": 9.6
+  },
+  {
+   "k": 4,
+   "within": 232591,
+   "mean": 9.1
+  },
+  {
+   "k": 5,
+   "within": 232591,
+   "mean": 8.7
+  },
+  {
+   "k": 6,
+   "within": 232591,
+   "mean": 8.7
+  }
+ ],
+ "maxNew": 6,
+ "topology": {
+  "components": 3,
+  "deadEnds": 200,
+  "largestShare": 51.1,
+  "nodes": 3531,
+  "cutOffKm": 451.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 23,
+ "seconds": 1
+}

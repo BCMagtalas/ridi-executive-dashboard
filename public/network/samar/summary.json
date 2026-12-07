@@ -1,0 +1,97 @@
+{
+ "name": "Samar",
+ "slug": "samar",
+ "region": "R08",
+ "psgc": [
+  806000000
+ ],
+ "bbox": [
+  124.15,
+  11.09,
+  125.31,
+  12.34
+ ],
+ "roads": {
+  "pieces": 2945,
+  "km": 1932.1,
+  "droppedKm": 21.4,
+  "droppedPieces": 76,
+  "floodKm": 194.4,
+  "landslideKm": 360.1,
+  "mainKm": 783.9
+ },
+ "hospitals": 27,
+ "hospitalsInside": 12,
+ "towns": 25,
+ "cells": 928,
+ "people": 953479,
+ "within": {
+  "open": 727541,
+  "flood": 576831,
+  "slide": 562548
+ },
+ "noRouteBy": {
+  "open": 54176,
+  "flood": 247545,
+  "slide": 309980
+ },
+ "lost": {
+  "flood": 150710,
+  "slide": 165325
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 757933,
+   "mean": 17.8
+  },
+  {
+   "k": 2,
+   "within": 776333,
+   "mean": 17.6
+  },
+  {
+   "k": 3,
+   "within": 797640,
+   "mean": 16.3
+  },
+  {
+   "k": 4,
+   "within": 819215,
+   "mean": 15.6
+  },
+  {
+   "k": 5,
+   "within": 832910,
+   "mean": 15
+  },
+  {
+   "k": 6,
+   "within": 847900,
+   "mean": 14.4
+  },
+  {
+   "k": 7,
+   "within": 853027,
+   "mean": 14
+  },
+  {
+   "k": 8,
+   "within": 860863,
+   "mean": 13.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 15,
+  "deadEnds": 375,
+  "largestShare": 87.2,
+  "nodes": 6073,
+  "cutOffKm": 246.2
+ },
+ "towns60": {
+  "none": 3
+ },
+ "routeMinutes": 79,
+ "seconds": 4
+}

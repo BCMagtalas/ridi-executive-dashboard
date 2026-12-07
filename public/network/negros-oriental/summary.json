@@ -1,0 +1,97 @@
+{
+ "name": "Negros Oriental",
+ "slug": "negros-oriental",
+ "region": "NIR",
+ "psgc": [
+  1804600000
+ ],
+ "bbox": [
+  122.59,
+  9.04,
+  123.33,
+  10.44
+ ],
+ "roads": {
+  "pieces": 5130,
+  "km": 4498.6,
+  "droppedKm": 34.8,
+  "droppedPieces": 76,
+  "floodKm": 3.5,
+  "landslideKm": 925.3,
+  "mainKm": 918.7
+ },
+ "hospitals": 20,
+ "hospitalsInside": 19,
+ "towns": 22,
+ "cells": 1000,
+ "people": 1442667,
+ "within": {
+  "open": 1266794,
+  "flood": 1266794,
+  "slide": 1102675
+ },
+ "noRouteBy": {
+  "open": 17544,
+  "flood": 17544,
+  "slide": 236027
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 168157
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1284423,
+   "mean": 14.7
+  },
+  {
+   "k": 2,
+   "within": 1289106,
+   "mean": 14.2
+  },
+  {
+   "k": 3,
+   "within": 1295673,
+   "mean": 13.7
+  },
+  {
+   "k": 4,
+   "within": 1302635,
+   "mean": 13.2
+  },
+  {
+   "k": 5,
+   "within": 1309046,
+   "mean": 12.9
+  },
+  {
+   "k": 6,
+   "within": 1313940,
+   "mean": 12.5
+  },
+  {
+   "k": 7,
+   "within": 1313941,
+   "mean": 12.3
+  },
+  {
+   "k": 8,
+   "within": 1317234,
+   "mean": 12.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 40,
+  "deadEnds": 736,
+  "largestShare": 92.2,
+  "nodes": 13370,
+  "cutOffKm": 343.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 27,
+ "seconds": 11
+}

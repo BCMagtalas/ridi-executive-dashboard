@@ -1,0 +1,97 @@
+{
+ "name": "Albay",
+ "slug": "albay",
+ "region": "R05",
+ "psgc": [
+  500500000
+ ],
+ "bbox": [
+  123.28,
+  12.99,
+  124.22,
+  13.52
+ ],
+ "roads": {
+  "pieces": 3920,
+  "km": 2849.2,
+  "droppedKm": 12.9,
+  "droppedPieces": 34,
+  "floodKm": 74.9,
+  "landslideKm": 324.5,
+  "mainKm": 735.5
+ },
+ "hospitals": 41,
+ "hospitalsInside": 33,
+ "towns": 17,
+ "cells": 529,
+ "people": 1528122,
+ "within": {
+  "open": 1426799,
+  "flood": 1386040,
+  "slide": 1330994
+ },
+ "noRouteBy": {
+  "open": 58333,
+  "flood": 91601,
+  "slide": 153586
+ },
+ "lost": {
+  "flood": 40759,
+  "slide": 98886
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1432685,
+   "mean": 8.3
+  },
+  {
+   "k": 2,
+   "within": 1433315,
+   "mean": 8
+  },
+  {
+   "k": 3,
+   "within": 1433315,
+   "mean": 7.8
+  },
+  {
+   "k": 4,
+   "within": 1433315,
+   "mean": 7.7
+  },
+  {
+   "k": 5,
+   "within": 1433315,
+   "mean": 7.7
+  },
+  {
+   "k": 6,
+   "within": 1434334,
+   "mean": 7.6
+  },
+  {
+   "k": 7,
+   "within": 1434334,
+   "mean": 7.6
+  },
+  {
+   "k": 8,
+   "within": 1434334,
+   "mean": 7.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 13,
+  "deadEnds": 387,
+  "largestShare": 95.9,
+  "nodes": 8377,
+  "cutOffKm": 123.2
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 14,
+ "seconds": 4
+}

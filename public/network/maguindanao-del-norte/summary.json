@@ -1,0 +1,97 @@
+{
+ "name": "Maguindanao del Norte",
+ "slug": "maguindanao-del-norte",
+ "region": "BARMM",
+ "psgc": [
+  1908700000
+ ],
+ "bbox": [
+  123.96,
+  6.74,
+  124.53,
+  7.64
+ ],
+ "roads": {
+  "pieces": 2957,
+  "km": 2773.5,
+  "droppedKm": 12.9,
+  "droppedPieces": 20,
+  "floodKm": 167.8,
+  "landslideKm": 841.5,
+  "mainKm": 619.7
+ },
+ "hospitals": 18,
+ "hospitalsInside": 11,
+ "towns": 9,
+ "cells": 468,
+ "people": 973807,
+ "within": {
+  "open": 821229,
+  "flood": 796117,
+  "slide": 709744
+ },
+ "noRouteBy": {
+  "open": 22239,
+  "flood": 53453,
+  "slide": 238163
+ },
+ "lost": {
+  "flood": 27004,
+  "slide": 111821
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 876227,
+   "mean": 10.8
+  },
+  {
+   "k": 2,
+   "within": 886608,
+   "mean": 9.8
+  },
+  {
+   "k": 3,
+   "within": 903086,
+   "mean": 9.1
+  },
+  {
+   "k": 4,
+   "within": 904255,
+   "mean": 8.7
+  },
+  {
+   "k": 5,
+   "within": 911527,
+   "mean": 8.4
+  },
+  {
+   "k": 6,
+   "within": 911621,
+   "mean": 8.3
+  },
+  {
+   "k": 7,
+   "within": 911621,
+   "mean": 8.2
+  },
+  {
+   "k": 8,
+   "within": 911621,
+   "mean": 8.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 10,
+  "deadEnds": 477,
+  "largestShare": 96.9,
+  "nodes": 6852,
+  "cutOffKm": 88.4
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 63,
+ "seconds": 2
+}

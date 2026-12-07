@@ -1,0 +1,93 @@
+{
+ "name": "Basilan",
+ "slug": "basilan",
+ "region": "BARMM",
+ "psgc": [
+  1900700000,
+  990100000
+ ],
+ "bbox": [
+  121.45,
+  6.29,
+  122.38,
+  6.83
+ ],
+ "roads": {
+  "pieces": 967,
+  "km": 839.1,
+  "droppedKm": 15.1,
+  "droppedPieces": 34,
+  "floodKm": 33.3,
+  "landslideKm": 84.4,
+  "mainKm": 153.9
+ },
+ "hospitals": 7,
+ "hospitalsInside": 7,
+ "towns": 7,
+ "cells": 351,
+ "people": 348750,
+ "within": {
+  "open": 253332,
+  "flood": 249310,
+  "slide": 237559
+ },
+ "noRouteBy": {
+  "open": 40977,
+  "flood": 42419,
+  "slide": 60954
+ },
+ "lost": {
+  "flood": 4022,
+  "slide": 15884
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 272808,
+   "mean": 13.5
+  },
+  {
+   "k": 2,
+   "within": 288388,
+   "mean": 11.7
+  },
+  {
+   "k": 3,
+   "within": 288388,
+   "mean": 11.4
+  },
+  {
+   "k": 4,
+   "within": 288388,
+   "mean": 11.3
+  },
+  {
+   "k": 5,
+   "within": 289253,
+   "mean": 11.3
+  },
+  {
+   "k": 6,
+   "within": 289253,
+   "mean": 11.3
+  },
+  {
+   "k": 7,
+   "within": 289253,
+   "mean": 11.3
+  }
+ ],
+ "maxNew": 7,
+ "topology": {
+  "components": 6,
+  "deadEnds": 142,
+  "largestShare": 96,
+  "nodes": 2247,
+  "cutOffKm": 36.5
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 36,
+ "seconds": 0
+}

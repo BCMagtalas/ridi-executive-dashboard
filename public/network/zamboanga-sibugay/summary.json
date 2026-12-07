@@ -1,0 +1,97 @@
+{
+ "name": "Zamboanga Sibugay",
+ "slug": "zamboanga-sibugay",
+ "region": "R09",
+ "psgc": [
+  908300000
+ ],
+ "bbox": [
+  122.26,
+  7.27,
+  123.11,
+  7.95
+ ],
+ "roads": {
+  "pieces": 2616,
+  "km": 2633.5,
+  "droppedKm": 15.2,
+  "droppedPieces": 39,
+  "floodKm": 161.8,
+  "landslideKm": 608.1,
+  "mainKm": 525.2
+ },
+ "hospitals": 12,
+ "hospitalsInside": 11,
+ "towns": 10,
+ "cells": 595,
+ "people": 817475,
+ "within": {
+  "open": 685061,
+  "flood": 454015,
+  "slide": 598827
+ },
+ "noRouteBy": {
+  "open": 2070,
+  "flood": 97271,
+  "slide": 86260
+ },
+ "lost": {
+  "flood": 231519,
+  "slide": 86236
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 690923,
+   "mean": 15.7
+  },
+  {
+   "k": 2,
+   "within": 713496,
+   "mean": 14.9
+  },
+  {
+   "k": 3,
+   "within": 728629,
+   "mean": 14.4
+  },
+  {
+   "k": 4,
+   "within": 729439,
+   "mean": 14.2
+  },
+  {
+   "k": 5,
+   "within": 729439,
+   "mean": 14.1
+  },
+  {
+   "k": 6,
+   "within": 729439,
+   "mean": 14.1
+  },
+  {
+   "k": 7,
+   "within": 729439,
+   "mean": 14.1
+  },
+  {
+   "k": 8,
+   "within": 729439,
+   "mean": 14.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 13,
+  "deadEnds": 434,
+  "largestShare": 96.8,
+  "nodes": 7637,
+  "cutOffKm": 75.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 37,
+ "seconds": 3
+}

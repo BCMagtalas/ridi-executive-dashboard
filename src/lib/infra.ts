@@ -1,6 +1,7 @@
 import popSummary from '../data/population-summary.json'
 import defs from '../data/infra-layers.json'
 import summary from '../data/infra-summary.json'
+import PROVINCE_LABS from '../data/network-province-index.json'
 
 export interface InfraGroup {
   id: string
@@ -48,6 +49,9 @@ export const infraUrl = (id: string) => `${import.meta.env.BASE_URL}infra/${id}.
 export const GEOLIBRE_URL = `https://web.geolibre.app/?url=${encodeURIComponent('https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json')}`
 /** The same project with a story map, which GeoLibre opens as a presentation */
 export const GEOLIBRE_STORY_URL = `https://web.geolibre.app/?url=${encodeURIComponent('https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-story.geolibre.json')}`
+/** One GeoLibre project per province: the Whitebox network lab (scripts/build-network-provinces.mjs) */
+export const provinceLabUrl = (slug: string) => `https://web.geolibre.app/?url=${encodeURIComponent(`https://bcmagtalas.github.io/ridi-executive-dashboard/network/${slug}.geolibre.json`)}`
+export const provinceLabs = (region: string) => PROVINCE_LABS.filter((p) => p.region === region)
 
 const nf = new Intl.NumberFormat('en-US')
 export const infraFmt = (layer: InfraLayer, v: number) => (layer.unit === 'km' ? `${nf.format(Math.round(v))} km` : nf.format(v))

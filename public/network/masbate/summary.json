@@ -1,0 +1,97 @@
+{
+ "name": "Masbate",
+ "slug": "masbate",
+ "region": "R05",
+ "psgc": [
+  504100000
+ ],
+ "bbox": [
+  122.87,
+  11.72,
+  124.09,
+  13.16
+ ],
+ "roads": {
+  "pieces": 2044,
+  "km": 1888.1,
+  "droppedKm": 12.4,
+  "droppedPieces": 30,
+  "floodKm": 80.3,
+  "landslideKm": 343.9,
+  "mainKm": 455.3
+ },
+ "hospitals": 12,
+ "hospitalsInside": 12,
+ "towns": 15,
+ "cells": 971,
+ "people": 1237024,
+ "within": {
+  "open": 630492,
+  "flood": 496291,
+  "slide": 391486
+ },
+ "noRouteBy": {
+  "open": 40614,
+  "flood": 88812,
+  "slide": 605176
+ },
+ "lost": {
+  "flood": 134201,
+  "slide": 240684
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 749565,
+   "mean": 26.2
+  },
+  {
+   "k": 2,
+   "within": 798424,
+   "mean": 25
+  },
+  {
+   "k": 3,
+   "within": 828584,
+   "mean": 24
+  },
+  {
+   "k": 4,
+   "within": 851851,
+   "mean": 23.3
+  },
+  {
+   "k": 5,
+   "within": 873271,
+   "mean": 22.7
+  },
+  {
+   "k": 6,
+   "within": 873952,
+   "mean": 22.4
+  },
+  {
+   "k": 7,
+   "within": 879171,
+   "mean": 22.2
+  },
+  {
+   "k": 8,
+   "within": 881113,
+   "mean": 22
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 10,
+  "deadEnds": 283,
+  "largestShare": 76.5,
+  "nodes": 4579,
+  "cutOffKm": 396.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 59,
+ "seconds": 2
+}

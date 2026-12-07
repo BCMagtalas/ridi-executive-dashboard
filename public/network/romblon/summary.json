@@ -1,0 +1,97 @@
+{
+ "name": "Romblon",
+ "slug": "romblon",
+ "region": "MIM",
+ "psgc": [
+  1705900000
+ ],
+ "bbox": [
+  121.69,
+  12.03,
+  122.7,
+  12.96
+ ],
+ "roads": {
+  "pieces": 1038,
+  "km": 883,
+  "droppedKm": 2.6,
+  "droppedPieces": 10,
+  "floodKm": 80.3,
+  "landslideKm": 351.3,
+  "mainKm": 328.4
+ },
+ "hospitals": 10,
+ "hospitalsInside": 8,
+ "towns": 10,
+ "cells": 333,
+ "people": 280899,
+ "within": {
+  "open": 198204,
+  "flood": 187691,
+  "slide": 138742
+ },
+ "noRouteBy": {
+  "open": 20109,
+  "flood": 55657,
+  "slide": 128420
+ },
+ "lost": {
+  "flood": 10513,
+  "slide": 59462
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 205155,
+   "mean": 18.2
+  },
+  {
+   "k": 2,
+   "within": 210258,
+   "mean": 18
+  },
+  {
+   "k": 3,
+   "within": 213807,
+   "mean": 17.9
+  },
+  {
+   "k": 4,
+   "within": 236210,
+   "mean": 15.8
+  },
+  {
+   "k": 5,
+   "within": 245892,
+   "mean": 14.7
+  },
+  {
+   "k": 6,
+   "within": 246799,
+   "mean": 14.7
+  },
+  {
+   "k": 7,
+   "within": 247177,
+   "mean": 14.6
+  },
+  {
+   "k": 8,
+   "within": 247177,
+   "mean": 14.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 10,
+  "deadEnds": 131,
+  "largestShare": 57.4,
+  "nodes": 2692,
+  "cutOffKm": 383.6
+ },
+ "towns60": {
+  "none": 3
+ },
+ "routeMinutes": 39,
+ "seconds": 0
+}

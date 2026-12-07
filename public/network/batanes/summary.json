@@ -1,0 +1,72 @@
+{
+ "name": "Batanes",
+ "slug": "batanes",
+ "region": "R02",
+ "psgc": [
+  200900000
+ ],
+ "bbox": [
+  121.78,
+  20.27,
+  122.03,
+  20.83
+ ],
+ "roads": {
+  "pieces": 290,
+  "km": 157.7,
+  "droppedKm": 3.7,
+  "droppedPieces": 12,
+  "floodKm": 10.8,
+  "landslideKm": 29.4,
+  "mainKm": 31.3
+ },
+ "hospitals": 2,
+ "hospitalsInside": 2,
+ "towns": 3,
+ "cells": 49,
+ "people": 20885,
+ "within": {
+  "open": 18399,
+  "flood": 15197,
+  "slide": 13313
+ },
+ "noRouteBy": {
+  "open": 2382,
+  "flood": 5688,
+  "slide": 7572
+ },
+ "lost": {
+  "flood": 3202,
+  "slide": 5086
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 20781,
+   "mean": 7.9
+  },
+  {
+   "k": 2,
+   "within": 20781,
+   "mean": 7.7
+  },
+  {
+   "k": 3,
+   "within": 20781,
+   "mean": 7.7
+  }
+ ],
+ "maxNew": 3,
+ "topology": {
+  "components": 3,
+  "deadEnds": 45,
+  "largestShare": 51,
+  "nodes": 577,
+  "cutOffKm": 83.2
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 0,
+ "seconds": 0
+}

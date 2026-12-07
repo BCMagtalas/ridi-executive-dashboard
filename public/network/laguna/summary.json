@@ -1,0 +1,97 @@
+{
+ "name": "Laguna",
+ "slug": "laguna",
+ "region": "R04A",
+ "psgc": [
+  403400000
+ ],
+ "bbox": [
+  121.01,
+  13.96,
+  121.63,
+  14.59
+ ],
+ "roads": {
+  "pieces": 15699,
+  "km": 4657.7,
+  "droppedKm": 43.6,
+  "droppedPieces": 163,
+  "floodKm": 27.9,
+  "landslideKm": 734.9,
+  "mainKm": 1777.7
+ },
+ "hospitals": 143,
+ "hospitalsInside": 73,
+ "towns": 34,
+ "cells": 384,
+ "people": 3805062,
+ "within": {
+  "open": 3800191,
+  "flood": 3800171,
+  "slide": 3629009
+ },
+ "noRouteBy": {
+  "open": 921,
+  "flood": 941,
+  "slide": 173262
+ },
+ "lost": {
+  "flood": 20,
+  "slide": 171183
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 3800191,
+   "mean": 4.8
+  },
+  {
+   "k": 2,
+   "within": 3800191,
+   "mean": 4.7
+  },
+  {
+   "k": 3,
+   "within": 3800191,
+   "mean": 4.5
+  },
+  {
+   "k": 4,
+   "within": 3800191,
+   "mean": 4.5
+  },
+  {
+   "k": 5,
+   "within": 3800191,
+   "mean": 4.4
+  },
+  {
+   "k": 6,
+   "within": 3801192,
+   "mean": 4.3
+  },
+  {
+   "k": 7,
+   "within": 3801192,
+   "mean": 4.3
+  },
+  {
+   "k": 8,
+   "within": 3801192,
+   "mean": 4.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 19,
+  "deadEnds": 930,
+  "largestShare": 98.9,
+  "nodes": 18950,
+  "cutOffKm": 67.3
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 16,
+ "seconds": 33
+}

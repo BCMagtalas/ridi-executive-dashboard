@@ -1,0 +1,97 @@
+{
+ "name": "Cebu",
+ "slug": "cebu",
+ "region": "R07",
+ "psgc": [
+  702200000
+ ],
+ "bbox": [
+  123.3,
+  9.41,
+  124.57,
+  11.52
+ ],
+ "roads": {
+  "pieces": 11754,
+  "km": 5878.1,
+  "droppedKm": 52.8,
+  "droppedPieces": 212,
+  "floodKm": 270.6,
+  "landslideKm": 1192.6,
+  "mainKm": 1630.8
+ },
+ "hospitals": 77,
+ "hospitalsInside": 76,
+ "towns": 43,
+ "cells": 1155,
+ "people": 5249814,
+ "within": {
+  "open": 5095469,
+  "flood": 4805644,
+  "slide": 4603803
+ },
+ "noRouteBy": {
+  "open": 49127,
+  "flood": 261961,
+  "slide": 480538
+ },
+ "lost": {
+  "flood": 292152,
+  "slide": 494037
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 5107383,
+   "mean": 7.4
+  },
+  {
+   "k": 2,
+   "within": 5136509,
+   "mean": 7
+  },
+  {
+   "k": 3,
+   "within": 5136509,
+   "mean": 6.9
+  },
+  {
+   "k": 4,
+   "within": 5151770,
+   "mean": 6.7
+  },
+  {
+   "k": 5,
+   "within": 5157522,
+   "mean": 6.5
+  },
+  {
+   "k": 6,
+   "within": 5157522,
+   "mean": 6.5
+  },
+  {
+   "k": 7,
+   "within": 5159675,
+   "mean": 6.4
+  },
+  {
+   "k": 8,
+   "within": 5159675,
+   "mean": 6.3
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 19,
+  "deadEnds": 752,
+  "largestShare": 92.2,
+  "nodes": 20593,
+  "cutOffKm": 641.6
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 25,
+ "seconds": 25
+}

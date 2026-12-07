@@ -1,0 +1,97 @@
+{
+ "name": "Oriental Mindoro",
+ "slug": "oriental-mindoro",
+ "region": "MIM",
+ "psgc": [
+  1705200000
+ ],
+ "bbox": [
+  120.8,
+  12.21,
+  121.56,
+  13.53
+ ],
+ "roads": {
+  "pieces": 2744,
+  "km": 2410.3,
+  "droppedKm": 22.2,
+  "droppedPieces": 49,
+  "floodKm": 40.6,
+  "landslideKm": 585.8,
+  "mainKm": 422.3
+ },
+ "hospitals": 15,
+ "hospitalsInside": 15,
+ "towns": 12,
+ "cells": 822,
+ "people": 870349,
+ "within": {
+  "open": 747209,
+  "flood": 708753,
+  "slide": 696105
+ },
+ "noRouteBy": {
+  "open": 23709,
+  "flood": 34080,
+  "slide": 138248
+ },
+ "lost": {
+  "flood": 38456,
+  "slide": 65264
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 749968,
+   "mean": 15.6
+  },
+  {
+   "k": 2,
+   "within": 752568,
+   "mean": 15.1
+  },
+  {
+   "k": 3,
+   "within": 754590,
+   "mean": 14.8
+  },
+  {
+   "k": 4,
+   "within": 754590,
+   "mean": 14.6
+  },
+  {
+   "k": 5,
+   "within": 755738,
+   "mean": 14.5
+  },
+  {
+   "k": 6,
+   "within": 755738,
+   "mean": 14.4
+  },
+  {
+   "k": 7,
+   "within": 755738,
+   "mean": 14.4
+  },
+  {
+   "k": 8,
+   "within": 755738,
+   "mean": 14.4
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 20,
+  "deadEnds": 366,
+  "largestShare": 92.6,
+  "nodes": 6156,
+  "cutOffKm": 133.9
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 21,
+ "seconds": 3
+}

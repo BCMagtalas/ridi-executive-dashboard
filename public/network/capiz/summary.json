@@ -1,0 +1,97 @@
+{
+ "name": "Capiz",
+ "slug": "capiz",
+ "region": "R06",
+ "psgc": [
+  601900000
+ ],
+ "bbox": [
+  122.2,
+  11.14,
+  123.09,
+  11.61
+ ],
+ "roads": {
+  "pieces": 4597,
+  "km": 3563.9,
+  "droppedKm": 15.9,
+  "droppedPieces": 31,
+  "floodKm": 240.6,
+  "landslideKm": 247.1,
+  "mainKm": 671.2
+ },
+ "hospitals": 24,
+ "hospitalsInside": 20,
+ "towns": 11,
+ "cells": 499,
+ "people": 865003,
+ "within": {
+  "open": 792625,
+  "flood": 593003,
+  "slide": 775216
+ },
+ "noRouteBy": {
+  "open": 0,
+  "flood": 145452,
+  "slide": 27012
+ },
+ "lost": {
+  "flood": 199622,
+  "slide": 18161
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 797506,
+   "mean": 13.4
+  },
+  {
+   "k": 2,
+   "within": 812945,
+   "mean": 12.5
+  },
+  {
+   "k": 3,
+   "within": 813483,
+   "mean": 12.2
+  },
+  {
+   "k": 4,
+   "within": 813483,
+   "mean": 11.9
+  },
+  {
+   "k": 5,
+   "within": 813483,
+   "mean": 11.6
+  },
+  {
+   "k": 6,
+   "within": 813483,
+   "mean": 11.6
+  },
+  {
+   "k": 7,
+   "within": 813483,
+   "mean": 11.5
+  },
+  {
+   "k": 8,
+   "within": 813483,
+   "mean": 11.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 14,
+  "deadEnds": 686,
+  "largestShare": 97,
+  "nodes": 10699,
+  "cutOffKm": 92.3
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 17,
+ "seconds": 4
+}

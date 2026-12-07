@@ -1,0 +1,97 @@
+{
+ "name": "Bukidnon",
+ "slug": "bukidnon",
+ "region": "R10",
+ "psgc": [
+  1001300000
+ ],
+ "bbox": [
+  124.51,
+  7.41,
+  125.44,
+  8.61
+ ],
+ "roads": {
+  "pieces": 10466,
+  "km": 8839.1,
+  "droppedKm": 33.4,
+  "droppedPieces": 99,
+  "floodKm": 303.7,
+  "landslideKm": 2720.6,
+  "mainKm": 2031.7
+ },
+ "hospitals": 47,
+ "hospitalsInside": 30,
+ "towns": 23,
+ "cells": 1488,
+ "people": 1574949,
+ "within": {
+  "open": 1284159,
+  "flood": 1208763,
+  "slide": 1060481
+ },
+ "noRouteBy": {
+  "open": 5224,
+  "flood": 23096,
+  "slide": 333471
+ },
+ "lost": {
+  "flood": 77694,
+  "slide": 236308
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1310227,
+   "mean": 17.5
+  },
+  {
+   "k": 2,
+   "within": 1335895,
+   "mean": 16.9
+  },
+  {
+   "k": 3,
+   "within": 1350914,
+   "mean": 16.5
+  },
+  {
+   "k": 4,
+   "within": 1371166,
+   "mean": 16
+  },
+  {
+   "k": 5,
+   "within": 1381250,
+   "mean": 15.7
+  },
+  {
+   "k": 6,
+   "within": 1388862,
+   "mean": 15.4
+  },
+  {
+   "k": 7,
+   "within": 1389457,
+   "mean": 15.4
+  },
+  {
+   "k": 8,
+   "within": 1392182,
+   "mean": 15.3
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 19,
+  "deadEnds": 1479,
+  "largestShare": 98.6,
+  "nodes": 25132,
+  "cutOffKm": 123
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 31,
+ "seconds": 36
+}

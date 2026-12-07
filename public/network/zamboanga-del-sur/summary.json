@@ -1,0 +1,97 @@
+{
+ "name": "Zamboanga del Sur",
+ "slug": "zamboanga-del-sur",
+ "region": "R09",
+ "psgc": [
+  907300000
+ ],
+ "bbox": [
+  121.9,
+  6.86,
+  123.66,
+  8.27
+ ],
+ "roads": {
+  "pieces": 5581,
+  "km": 4965.6,
+  "droppedKm": 26.7,
+  "droppedPieces": 56,
+  "floodKm": 138.5,
+  "landslideKm": 1826.3,
+  "mainKm": 1151.5
+ },
+ "hospitals": 29,
+ "hospitalsInside": 26,
+ "towns": 18,
+ "cells": 1069,
+ "people": 2284612,
+ "within": {
+  "open": 1813103,
+  "flood": 1684798,
+  "slide": 1413654
+ },
+ "noRouteBy": {
+  "open": 30938,
+  "flood": 35623,
+  "slide": 633329
+ },
+ "lost": {
+  "flood": 128305,
+  "slide": 401928
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1906267,
+   "mean": 14.8
+  },
+  {
+   "k": 2,
+   "within": 1959767,
+   "mean": 13.8
+  },
+  {
+   "k": 3,
+   "within": 1997947,
+   "mean": 13.3
+  },
+  {
+   "k": 4,
+   "within": 2024008,
+   "mean": 12.8
+  },
+  {
+   "k": 5,
+   "within": 2050103,
+   "mean": 12.3
+  },
+  {
+   "k": 6,
+   "within": 2061613,
+   "mean": 11.8
+  },
+  {
+   "k": 7,
+   "within": 2091620,
+   "mean": 11.4
+  },
+  {
+   "k": 8,
+   "within": 2108426,
+   "mean": 11.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 23,
+  "deadEnds": 728,
+  "largestShare": 63.4,
+  "nodes": 14045,
+  "cutOffKm": 1562.4
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 61,
+ "seconds": 8
+}

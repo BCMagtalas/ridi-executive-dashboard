@@ -1,0 +1,97 @@
+{
+ "name": "Surigao del Sur",
+ "slug": "surigao-del-sur",
+ "region": "R13",
+ "psgc": [
+  1606800000
+ ],
+ "bbox": [
+  125.74,
+  7.92,
+  126.45,
+  9.5
+ ],
+ "roads": {
+  "pieces": 3813,
+  "km": 3457.3,
+  "droppedKm": 8.3,
+  "droppedPieces": 28,
+  "floodKm": 339.3,
+  "landslideKm": 1009,
+  "mainKm": 710.2
+ },
+ "hospitals": 11,
+ "hospitalsInside": 8,
+ "towns": 13,
+ "cells": 858,
+ "people": 700527,
+ "within": {
+  "open": 557369,
+  "flood": 372548,
+  "slide": 363784
+ },
+ "noRouteBy": {
+  "open": 261,
+  "flood": 146249,
+  "slide": 176135
+ },
+ "lost": {
+  "flood": 185561,
+  "slide": 195158
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 564231,
+   "mean": 18.3
+  },
+  {
+   "k": 2,
+   "within": 577399,
+   "mean": 17.3
+  },
+  {
+   "k": 3,
+   "within": 584837,
+   "mean": 16.6
+  },
+  {
+   "k": 4,
+   "within": 585974,
+   "mean": 15.9
+  },
+  {
+   "k": 5,
+   "within": 592743,
+   "mean": 15.5
+  },
+  {
+   "k": 6,
+   "within": 592840,
+   "mean": 15.3
+  },
+  {
+   "k": 7,
+   "within": 594188,
+   "mean": 15.2
+  },
+  {
+   "k": 8,
+   "within": 594340,
+   "mean": 15.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 11,
+  "deadEnds": 589,
+  "largestShare": 96.2,
+  "nodes": 9726,
+  "cutOffKm": 120.8
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 24,
+ "seconds": 6
+}

@@ -1,0 +1,100 @@
+{
+ "name": "Metro Manila",
+ "slug": "metro-manila",
+ "region": "NCR",
+ "psgc": [
+  1303900000,
+  1307400000,
+  1307500000,
+  1307600000
+ ],
+ "bbox": [
+  120.93,
+  14.36,
+  121.13,
+  14.78
+ ],
+ "roads": {
+  "pieces": 32737,
+  "km": 4921.5,
+  "droppedKm": 40.5,
+  "droppedPieces": 261,
+  "floodKm": 225.9,
+  "landslideKm": 149.1,
+  "mainKm": 2492.1
+ },
+ "hospitals": 378,
+ "hospitalsInside": 246,
+ "towns": 17,
+ "cells": 141,
+ "people": 13661341,
+ "within": {
+  "open": 13661341,
+  "flood": 13661341,
+  "slide": 13657241
+ },
+ "noRouteBy": {
+  "open": 0,
+  "flood": 0,
+  "slide": 4100
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 4100
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 2,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 3,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 4,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 5,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 6,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 7,
+   "within": 13661341,
+   "mean": 2.1
+  },
+  {
+   "k": 8,
+   "within": 13661341,
+   "mean": 2.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 3,
+  "deadEnds": 815,
+  "largestShare": 99.1,
+  "nodes": 30567,
+  "cutOffKm": 41.4
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 6,
+ "seconds": 117
+}

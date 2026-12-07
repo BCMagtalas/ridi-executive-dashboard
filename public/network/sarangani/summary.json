@@ -1,0 +1,97 @@
+{
+ "name": "Sarangani",
+ "slug": "sarangani",
+ "region": "R12",
+ "psgc": [
+  1208000000
+ ],
+ "bbox": [
+  124.36,
+  5.64,
+  125.54,
+  6.5
+ ],
+ "roads": {
+  "pieces": 3846,
+  "km": 3525.7,
+  "droppedKm": 24.3,
+  "droppedPieces": 53,
+  "floodKm": 21.9,
+  "landslideKm": 1590.6,
+  "mainKm": 816.6
+ },
+ "hospitals": 18,
+ "hospitalsInside": 7,
+ "towns": 8,
+ "cells": 657,
+ "people": 672056,
+ "within": {
+  "open": 474197,
+  "flood": 458930,
+  "slide": 362126
+ },
+ "noRouteBy": {
+  "open": 3064,
+  "flood": 32358,
+  "slide": 238211
+ },
+ "lost": {
+  "flood": 15267,
+  "slide": 118983
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 496313,
+   "mean": 23.7
+  },
+  {
+   "k": 2,
+   "within": 497796,
+   "mean": 22.4
+  },
+  {
+   "k": 3,
+   "within": 500451,
+   "mean": 22.1
+  },
+  {
+   "k": 4,
+   "within": 502114,
+   "mean": 22
+  },
+  {
+   "k": 5,
+   "within": 502544,
+   "mean": 22
+  },
+  {
+   "k": 6,
+   "within": 502544,
+   "mean": 22
+  },
+  {
+   "k": 7,
+   "within": 502544,
+   "mean": 22
+  },
+  {
+   "k": 8,
+   "within": 502544,
+   "mean": 22
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 18,
+  "deadEnds": 594,
+  "largestShare": 74.7,
+  "nodes": 9807,
+  "cutOffKm": 909.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 32,
+ "seconds": 3
+}

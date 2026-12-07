@@ -1,0 +1,97 @@
+{
+ "name": "Mountain Province",
+ "slug": "mountain-province",
+ "region": "CAR",
+ "psgc": [
+  1404400000
+ ],
+ "bbox": [
+  120.79,
+  16.82,
+  121.57,
+  17.27
+ ],
+ "roads": {
+  "pieces": 2431,
+  "km": 2316.7,
+  "droppedKm": 16.2,
+  "droppedPieces": 32,
+  "floodKm": 0,
+  "landslideKm": 1274.1,
+  "mainKm": 726.2
+ },
+ "hospitals": 24,
+ "hospitalsInside": 15,
+ "towns": 13,
+ "cells": 469,
+ "people": 247332,
+ "within": {
+  "open": 226361,
+  "flood": 226361,
+  "slide": 126584
+ },
+ "noRouteBy": {
+  "open": 606,
+  "flood": 606,
+  "slide": 109996
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 102095
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 230860,
+   "mean": 13.7
+  },
+  {
+   "k": 2,
+   "within": 230860,
+   "mean": 13
+  },
+  {
+   "k": 3,
+   "within": 231554,
+   "mean": 12.3
+  },
+  {
+   "k": 4,
+   "within": 235693,
+   "mean": 11.8
+  },
+  {
+   "k": 5,
+   "within": 235693,
+   "mean": 11.7
+  },
+  {
+   "k": 6,
+   "within": 235693,
+   "mean": 11.6
+  },
+  {
+   "k": 7,
+   "within": 235693,
+   "mean": 11.6
+  },
+  {
+   "k": 8,
+   "within": 235693,
+   "mean": 11.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 16,
+  "deadEnds": 413,
+  "largestShare": 95.1,
+  "nodes": 8035,
+  "cutOffKm": 105.9
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 36,
+ "seconds": 4
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Sultan Kudarat",
+ "slug": "sultan-kudarat",
+ "region": "R12",
+ "psgc": [
+  1206500000
+ ],
+ "bbox": [
+  124.02,
+  6.11,
+  125.1,
+  6.89
+ ],
+ "roads": {
+  "pieces": 5497,
+  "km": 5022.2,
+  "droppedKm": 33.9,
+  "droppedPieces": 64,
+  "floodKm": 112.1,
+  "landslideKm": 1235,
+  "mainKm": 1196.5
+ },
+ "hospitals": 23,
+ "hospitalsInside": 14,
+ "towns": 11,
+ "cells": 712,
+ "people": 1169322,
+ "within": {
+  "open": 890238,
+  "flood": 784371,
+  "slide": 835244
+ },
+ "noRouteBy": {
+  "open": 1281,
+  "flood": 132741,
+  "slide": 258491
+ },
+ "lost": {
+  "flood": 105867,
+  "slide": 65060
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 901865,
+   "mean": 22.2
+  },
+  {
+   "k": 2,
+   "within": 909556,
+   "mean": 21.4
+  },
+  {
+   "k": 3,
+   "within": 918370,
+   "mean": 20.9
+  },
+  {
+   "k": 4,
+   "within": 919696,
+   "mean": 20.5
+  },
+  {
+   "k": 5,
+   "within": 919696,
+   "mean": 20.4
+  },
+  {
+   "k": 6,
+   "within": 920370,
+   "mean": 20.3
+  },
+  {
+   "k": 7,
+   "within": 920370,
+   "mean": 20.3
+  },
+  {
+   "k": 8,
+   "within": 920370,
+   "mean": 20.3
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 27,
+  "deadEnds": 715,
+  "largestShare": 92.5,
+  "nodes": 11641,
+  "cutOffKm": 301.9
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 15,
+ "seconds": 7
+}

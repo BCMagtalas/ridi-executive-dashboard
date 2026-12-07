@@ -1,0 +1,97 @@
+{
+ "name": "La Union",
+ "slug": "la-union",
+ "region": "R01",
+ "psgc": [
+  103300000
+ ],
+ "bbox": [
+  120.3,
+  16.2,
+  120.56,
+  16.92
+ ],
+ "roads": {
+  "pieces": 3925,
+  "km": 2341.1,
+  "droppedKm": 26.7,
+  "droppedPieces": 83,
+  "floodKm": 118.9,
+  "landslideKm": 1228.7,
+  "mainKm": 564.4
+ },
+ "hospitals": 20,
+ "hospitalsInside": 15,
+ "towns": 16,
+ "cells": 335,
+ "people": 913361,
+ "within": {
+  "open": 877342,
+  "flood": 846059,
+  "slide": 681788
+ },
+ "noRouteBy": {
+  "open": 3116,
+  "flood": 34399,
+  "slide": 225417
+ },
+ "lost": {
+  "flood": 31283,
+  "slide": 198370
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 880649,
+   "mean": 9.5
+  },
+  {
+   "k": 2,
+   "within": 880649,
+   "mean": 9.1
+  },
+  {
+   "k": 3,
+   "within": 880649,
+   "mean": 8.8
+  },
+  {
+   "k": 4,
+   "within": 885504,
+   "mean": 8.5
+  },
+  {
+   "k": 5,
+   "within": 885504,
+   "mean": 8.2
+  },
+  {
+   "k": 6,
+   "within": 887162,
+   "mean": 8
+  },
+  {
+   "k": 7,
+   "within": 887162,
+   "mean": 7.9
+  },
+  {
+   "k": 8,
+   "within": 887162,
+   "mean": 7.8
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 15,
+  "deadEnds": 536,
+  "largestShare": 95.5,
+  "nodes": 8272,
+  "cutOffKm": 82.6
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 17,
+ "seconds": 3
+}

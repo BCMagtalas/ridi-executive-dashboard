@@ -1,0 +1,97 @@
+{
+ "name": "Aklan",
+ "slug": "aklan",
+ "region": "R06",
+ "psgc": [
+  600400000
+ ],
+ "bbox": [
+  121.84,
+  11.31,
+  122.58,
+  11.99
+ ],
+ "roads": {
+  "pieces": 2643,
+  "km": 1752.2,
+  "droppedKm": 11.9,
+  "droppedPieces": 44,
+  "floodKm": 115.2,
+  "landslideKm": 176.8,
+  "mainKm": 382.2
+ },
+ "hospitals": 24,
+ "hospitalsInside": 14,
+ "towns": 11,
+ "cells": 316,
+ "people": 791344,
+ "within": {
+  "open": 753449,
+  "flood": 695088,
+  "slide": 711934
+ },
+ "noRouteBy": {
+  "open": 14836,
+  "flood": 65246,
+  "slide": 66314
+ },
+ "lost": {
+  "flood": 60759,
+  "slide": 42693
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 757069,
+   "mean": 10.1
+  },
+  {
+   "k": 2,
+   "within": 757442,
+   "mean": 9.5
+  },
+  {
+   "k": 3,
+   "within": 759840,
+   "mean": 8.9
+  },
+  {
+   "k": 4,
+   "within": 760290,
+   "mean": 8.7
+  },
+  {
+   "k": 5,
+   "within": 760290,
+   "mean": 8.5
+  },
+  {
+   "k": 6,
+   "within": 760290,
+   "mean": 8.4
+  },
+  {
+   "k": 7,
+   "within": 760290,
+   "mean": 8.3
+  },
+  {
+   "k": 8,
+   "within": 760290,
+   "mean": 8.3
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 8,
+  "deadEnds": 336,
+  "largestShare": 94.6,
+  "nodes": 5513,
+  "cutOffKm": 94.2
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 22,
+ "seconds": 1
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Cagayan",
+ "slug": "cagayan",
+ "region": "R02",
+ "psgc": [
+  201500000
+ ],
+ "bbox": [
+  120.96,
+  17.5,
+  122.34,
+  19.57
+ ],
+ "roads": {
+  "pieces": 5664,
+  "km": 4770.1,
+  "droppedKm": 36.8,
+  "droppedPieces": 71,
+  "floodKm": 859.4,
+  "landslideKm": 424.3,
+  "mainKm": 1233.7
+ },
+ "hospitals": 36,
+ "hospitalsInside": 35,
+ "towns": 24,
+ "cells": 1696,
+ "people": 1501681,
+ "within": {
+  "open": 1230205,
+  "flood": 813097,
+  "slide": 1166240
+ },
+ "noRouteBy": {
+  "open": 46570,
+  "flood": 487483,
+  "slide": 131111
+ },
+ "lost": {
+  "flood": 417995,
+  "slide": 63966
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1238098,
+   "mean": 16.9
+  },
+  {
+   "k": 2,
+   "within": 1265276,
+   "mean": 16.3
+  },
+  {
+   "k": 3,
+   "within": 1285355,
+   "mean": 15.9
+  },
+  {
+   "k": 4,
+   "within": 1292583,
+   "mean": 15.6
+  },
+  {
+   "k": 5,
+   "within": 1302986,
+   "mean": 15.3
+  },
+  {
+   "k": 6,
+   "within": 1307589,
+   "mean": 15.1
+  },
+  {
+   "k": 7,
+   "within": 1311689,
+   "mean": 14.8
+  },
+  {
+   "k": 8,
+   "within": 1316928,
+   "mean": 14.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 18,
+  "deadEnds": 712,
+  "largestShare": 94.5,
+  "nodes": 12216,
+  "cutOffKm": 248.8
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 33,
+ "seconds": 15
+}

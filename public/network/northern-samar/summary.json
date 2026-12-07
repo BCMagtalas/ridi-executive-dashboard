@@ -1,0 +1,97 @@
+{
+ "name": "Northern Samar",
+ "slug": "northern-samar",
+ "region": "R08",
+ "psgc": [
+  804800000
+ ],
+ "bbox": [
+  124,
+  12.14,
+  125.34,
+  12.7
+ ],
+ "roads": {
+  "pieces": 1777,
+  "km": 1276.9,
+  "droppedKm": 15.5,
+  "droppedPieces": 38,
+  "floodKm": 75.8,
+  "landslideKm": 86.2,
+  "mainKm": 483.4
+ },
+ "hospitals": 10,
+ "hospitalsInside": 9,
+ "towns": 12,
+ "cells": 698,
+ "people": 805220,
+ "within": {
+  "open": 494630,
+  "flood": 381420,
+  "slide": 441122
+ },
+ "noRouteBy": {
+  "open": 92119,
+  "flood": 143646,
+  "slide": 128203
+ },
+ "lost": {
+  "flood": 113210,
+  "slide": 53508
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 503885,
+   "mean": 22
+  },
+  {
+   "k": 2,
+   "within": 570598,
+   "mean": 19.1
+  },
+  {
+   "k": 3,
+   "within": 574688,
+   "mean": 18.1
+  },
+  {
+   "k": 4,
+   "within": 578040,
+   "mean": 17.6
+  },
+  {
+   "k": 5,
+   "within": 578040,
+   "mean": 17.2
+  },
+  {
+   "k": 6,
+   "within": 579027,
+   "mean": 16.9
+  },
+  {
+   "k": 7,
+   "within": 579186,
+   "mean": 16.7
+  },
+  {
+   "k": 8,
+   "within": 583425,
+   "mean": 16.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 19,
+  "deadEnds": 242,
+  "largestShare": 81.8,
+  "nodes": 3712,
+  "cutOffKm": 248
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 36,
+ "seconds": 1
+}

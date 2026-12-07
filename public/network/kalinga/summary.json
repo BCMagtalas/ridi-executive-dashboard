@@ -1,0 +1,92 @@
+{
+ "name": "Kalinga",
+ "slug": "kalinga",
+ "region": "CAR",
+ "psgc": [
+  1403200000
+ ],
+ "bbox": [
+  120.91,
+  17.25,
+  121.53,
+  17.69
+ ],
+ "roads": {
+  "pieces": 1627,
+  "km": 1521.6,
+  "droppedKm": 16.7,
+  "droppedPieces": 24,
+  "floodKm": 179.4,
+  "landslideKm": 504.4,
+  "mainKm": 496.4
+ },
+ "hospitals": 7,
+ "hospitalsInside": 5,
+ "towns": 7,
+ "cells": 433,
+ "people": 286188,
+ "within": {
+  "open": 238294,
+  "flood": 143607,
+  "slide": 196712
+ },
+ "noRouteBy": {
+  "open": 267,
+  "flood": 44319,
+  "slide": 69739
+ },
+ "lost": {
+  "flood": 94687,
+  "slide": 50524
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 257646,
+   "mean": 16
+  },
+  {
+   "k": 2,
+   "within": 258370,
+   "mean": 14
+  },
+  {
+   "k": 3,
+   "within": 259778,
+   "mean": 13.7
+  },
+  {
+   "k": 4,
+   "within": 259778,
+   "mean": 13.6
+  },
+  {
+   "k": 5,
+   "within": 259778,
+   "mean": 13.6
+  },
+  {
+   "k": 6,
+   "within": 259778,
+   "mean": 13.6
+  },
+  {
+   "k": 7,
+   "within": 259778,
+   "mean": 13.6
+  }
+ ],
+ "maxNew": 7,
+ "topology": {
+  "components": 9,
+  "deadEnds": 221,
+  "largestShare": 95.7,
+  "nodes": 4466,
+  "cutOffKm": 58
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 41,
+ "seconds": 1
+}

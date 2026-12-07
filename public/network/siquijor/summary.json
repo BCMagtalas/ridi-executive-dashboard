@@ -1,0 +1,87 @@
+{
+ "name": "Siquijor",
+ "slug": "siquijor",
+ "region": "NIR",
+ "psgc": [
+  1806100000
+ ],
+ "bbox": [
+  123.46,
+  9.1,
+  123.7,
+  9.3
+ ],
+ "roads": {
+  "pieces": 623,
+  "km": 445.9,
+  "droppedKm": 1.8,
+  "droppedPieces": 3,
+  "floodKm": 1.5,
+  "landslideKm": 21.5,
+  "mainKm": 122
+ },
+ "hospitals": 3,
+ "hospitalsInside": 3,
+ "towns": 6,
+ "cells": 83,
+ "people": 98415,
+ "within": {
+  "open": 98415,
+  "flood": 98415,
+  "slide": 97408
+ },
+ "noRouteBy": {
+  "open": 0,
+  "flood": 0,
+  "slide": 1007
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 1007
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 98415,
+   "mean": 9.1
+  },
+  {
+   "k": 2,
+   "within": 98415,
+   "mean": 8
+  },
+  {
+   "k": 3,
+   "within": 98415,
+   "mean": 7.1
+  },
+  {
+   "k": 4,
+   "within": 98415,
+   "mean": 6.4
+  },
+  {
+   "k": 5,
+   "within": 98415,
+   "mean": 6
+  },
+  {
+   "k": 6,
+   "within": 98415,
+   "mean": 5.9
+  }
+ ],
+ "maxNew": 6,
+ "topology": {
+  "components": 1,
+  "deadEnds": 42,
+  "largestShare": 100,
+  "nodes": 1280,
+  "cutOffKm": 0
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 22,
+ "seconds": 0
+}

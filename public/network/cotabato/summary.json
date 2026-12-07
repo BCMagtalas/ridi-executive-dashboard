@@ -1,0 +1,98 @@
+{
+ "name": "Cotabato",
+ "slug": "cotabato",
+ "region": "R12",
+ "psgc": [
+  1204700000,
+  1999900000
+ ],
+ "bbox": [
+  124.34,
+  6.74,
+  125.29,
+  7.64
+ ],
+ "roads": {
+  "pieces": 8799,
+  "km": 8218.3,
+  "droppedKm": 20.7,
+  "droppedPieces": 42,
+  "floodKm": 282.2,
+  "landslideKm": 2048.2,
+  "mainKm": 1370.5
+ },
+ "hospitals": 39,
+ "hospitalsInside": 33,
+ "towns": 18,
+ "cells": 1005,
+ "people": 1790451,
+ "within": {
+  "open": 1509870,
+  "flood": 1490700,
+  "slide": 1410119
+ },
+ "noRouteBy": {
+  "open": 2283,
+  "flood": 32071,
+  "slide": 294792
+ },
+ "lost": {
+  "flood": 20879,
+  "slide": 113950
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1541031,
+   "mean": 15.8
+  },
+  {
+   "k": 2,
+   "within": 1571938,
+   "mean": 15.2
+  },
+  {
+   "k": 3,
+   "within": 1594555,
+   "mean": 14.7
+  },
+  {
+   "k": 4,
+   "within": 1599898,
+   "mean": 14.3
+  },
+  {
+   "k": 5,
+   "within": 1612168,
+   "mean": 13.9
+  },
+  {
+   "k": 6,
+   "within": 1623466,
+   "mean": 13.7
+  },
+  {
+   "k": 7,
+   "within": 1623466,
+   "mean": 13.6
+  },
+  {
+   "k": 8,
+   "within": 1623466,
+   "mean": 13.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 26,
+  "deadEnds": 1207,
+  "largestShare": 96.6,
+  "nodes": 19280,
+  "cutOffKm": 234.4
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 27,
+ "seconds": 17
+}

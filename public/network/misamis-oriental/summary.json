@@ -1,0 +1,97 @@
+{
+ "name": "Misamis Oriental",
+ "slug": "misamis-oriental",
+ "region": "R10",
+ "psgc": [
+  1004300000
+ ],
+ "bbox": [
+  124.25,
+  8.16,
+  125.25,
+  9.09
+ ],
+ "roads": {
+  "pieces": 5869,
+  "km": 4337.7,
+  "droppedKm": 9.4,
+  "droppedPieces": 42,
+  "floodKm": 382.7,
+  "landslideKm": 1700,
+  "mainKm": 969.9
+ },
+ "hospitals": 30,
+ "hospitalsInside": 26,
+ "towns": 23,
+ "cells": 634,
+ "people": 1657591,
+ "within": {
+  "open": 1581443,
+  "flood": 1101387,
+  "slide": 1363272
+ },
+ "noRouteBy": {
+  "open": 5582,
+  "flood": 415947,
+  "slide": 224208
+ },
+ "lost": {
+  "flood": 480056,
+  "slide": 220102
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1602562,
+   "mean": 8.2
+  },
+  {
+   "k": 2,
+   "within": 1603954,
+   "mean": 7.8
+  },
+  {
+   "k": 3,
+   "within": 1605798,
+   "mean": 7.5
+  },
+  {
+   "k": 4,
+   "within": 1611052,
+   "mean": 7.3
+  },
+  {
+   "k": 5,
+   "within": 1611052,
+   "mean": 7.1
+  },
+  {
+   "k": 6,
+   "within": 1611052,
+   "mean": 7
+  },
+  {
+   "k": 7,
+   "within": 1611052,
+   "mean": 6.9
+  },
+  {
+   "k": 8,
+   "within": 1611052,
+   "mean": 6.9
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 7,
+  "deadEnds": 658,
+  "largestShare": 98.7,
+  "nodes": 13150,
+  "cutOffKm": 69.4
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 31,
+ "seconds": 8
+}

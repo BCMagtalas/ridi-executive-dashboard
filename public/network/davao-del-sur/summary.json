@@ -1,0 +1,97 @@
+{
+ "name": "Davao del Sur",
+ "slug": "davao-del-sur",
+ "region": "R11",
+ "psgc": [
+  1102400000
+ ],
+ "bbox": [
+  125.05,
+  6.44,
+  125.68,
+  7.57
+ ],
+ "roads": {
+  "pieces": 10359,
+  "km": 6890.6,
+  "droppedKm": 15.2,
+  "droppedPieces": 46,
+  "floodKm": 340.6,
+  "landslideKm": 2554,
+  "mainKm": 1657.3
+ },
+ "hospitals": 73,
+ "hospitalsInside": 58,
+ "towns": 12,
+ "cells": 754,
+ "people": 2698890,
+ "within": {
+  "open": 2634177,
+  "flood": 2526163,
+  "slide": 2364420
+ },
+ "noRouteBy": {
+  "open": 2268,
+  "flood": 44625,
+  "slide": 312823
+ },
+ "lost": {
+  "flood": 109812,
+  "slide": 279962
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 2634707,
+   "mean": 6.6
+  },
+  {
+   "k": 2,
+   "within": 2634976,
+   "mean": 6.5
+  },
+  {
+   "k": 3,
+   "within": 2634976,
+   "mean": 6.5
+  },
+  {
+   "k": 4,
+   "within": 2635129,
+   "mean": 6.4
+  },
+  {
+   "k": 5,
+   "within": 2635290,
+   "mean": 6.4
+  },
+  {
+   "k": 6,
+   "within": 2635290,
+   "mean": 6.4
+  },
+  {
+   "k": 7,
+   "within": 2635290,
+   "mean": 6.4
+  },
+  {
+   "k": 8,
+   "within": 2635290,
+   "mean": 6.4
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 27,
+  "deadEnds": 1123,
+  "largestShare": 91.9,
+  "nodes": 19563,
+  "cutOffKm": 550.2
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 13,
+ "seconds": 16
+}

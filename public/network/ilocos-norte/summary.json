@@ -1,0 +1,97 @@
+{
+ "name": "Ilocos Norte",
+ "slug": "ilocos-norte",
+ "region": "R01",
+ "psgc": [
+  102800000
+ ],
+ "bbox": [
+  120.43,
+  17.79,
+  120.98,
+  18.64
+ ],
+ "roads": {
+  "pieces": 3094,
+  "km": 2199.1,
+  "droppedKm": 54.4,
+  "droppedPieces": 113,
+  "floodKm": 214.2,
+  "landslideKm": 576.7,
+  "mainKm": 611.5
+ },
+ "hospitals": 27,
+ "hospitalsInside": 24,
+ "towns": 24,
+ "cells": 567,
+ "people": 703589,
+ "within": {
+  "open": 638578,
+  "flood": 543900,
+  "slide": 570650
+ },
+ "noRouteBy": {
+  "open": 13026,
+  "flood": 93049,
+  "slide": 67864
+ },
+ "lost": {
+  "flood": 101318,
+  "slide": 70284
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 638581,
+   "mean": 11.7
+  },
+  {
+   "k": 2,
+   "within": 670058,
+   "mean": 10.5
+  },
+  {
+   "k": 3,
+   "within": 674658,
+   "mean": 10
+  },
+  {
+   "k": 4,
+   "within": 677364,
+   "mean": 9.6
+  },
+  {
+   "k": 5,
+   "within": 678265,
+   "mean": 9.2
+  },
+  {
+   "k": 6,
+   "within": 682192,
+   "mean": 8.8
+  },
+  {
+   "k": 7,
+   "within": 682211,
+   "mean": 8.5
+  },
+  {
+   "k": 8,
+   "within": 682874,
+   "mean": 8.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 16,
+  "deadEnds": 320,
+  "largestShare": 96.2,
+  "nodes": 6773,
+  "cutOffKm": 87.7
+ },
+ "towns60": {
+  "none": 2
+ },
+ "routeMinutes": 52,
+ "seconds": 3
+}

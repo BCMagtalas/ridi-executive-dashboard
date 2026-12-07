@@ -1,0 +1,97 @@
+{
+ "name": "Pangasinan",
+ "slug": "pangasinan",
+ "region": "R01",
+ "psgc": [
+  105500000
+ ],
+ "bbox": [
+  119.75,
+  15.62,
+  120.92,
+  16.42
+ ],
+ "roads": {
+  "pieces": 10341,
+  "km": 7159.2,
+  "droppedKm": 62.9,
+  "droppedPieces": 142,
+  "floodKm": 1189.4,
+  "landslideKm": 503.2,
+  "mainKm": 1571.7
+ },
+ "hospitals": 71,
+ "hospitalsInside": 64,
+ "towns": 47,
+ "cells": 1068,
+ "people": 3591985,
+ "within": {
+  "open": 3497573,
+  "flood": 3095833,
+  "slide": 3493284
+ },
+ "noRouteBy": {
+  "open": 48258,
+  "flood": 418039,
+  "slide": 56240
+ },
+ "lost": {
+  "flood": 402011,
+  "slide": 6715
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 3497573,
+   "mean": 8.6
+  },
+  {
+   "k": 2,
+   "within": 3512852,
+   "mean": 8.4
+  },
+  {
+   "k": 3,
+   "within": 3513408,
+   "mean": 8.2
+  },
+  {
+   "k": 4,
+   "within": 3513441,
+   "mean": 8.1
+  },
+  {
+   "k": 5,
+   "within": 3523587,
+   "mean": 7.9
+  },
+  {
+   "k": 6,
+   "within": 3523587,
+   "mean": 7.8
+  },
+  {
+   "k": 7,
+   "within": 3523587,
+   "mean": 7.7
+  },
+  {
+   "k": 8,
+   "within": 3523587,
+   "mean": 7.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 19,
+  "deadEnds": 1228,
+  "largestShare": 98,
+  "nodes": 19437,
+  "cutOffKm": 123.8
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 20,
+ "seconds": 23
+}

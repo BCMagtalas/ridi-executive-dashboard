@@ -18,10 +18,10 @@ import { EMPTY_CHAT, type Chat } from '../lib/chat'
 const AssistantTab = lazy(() => import('../components/infra/AssistantTab').then((m) => ({ default: m.AssistantTab })))
 import { PROJECT_KINDS, circle, loadPipeline, newId, pipelineServed, projectFeature, projectImpact, projectKind, savePipeline, type Impact, type Project } from '../lib/projects'
 import { Figure } from '../components/Figure'
-import { ChartTooltipBox, Panel, Segmented } from '../components/ui'
+import { ChartTooltipBox, Panel, Segmented, Select } from '../components/ui'
 import { cx } from '../lib/cx'
 import { POP_CLASSES } from '../lib/infraMapStyle'
-import { GEOLIBRE_STORY_URL, GEOLIBRE_URL, INFRA_LAYERS, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
+import { GEOLIBRE_STORY_URL, GEOLIBRE_URL, INFRA_LAYERS, provinceLabUrl, provinceLabs, POP_YEAR, extractLabel, infraArea, regionGrowth, regionPop } from '../lib/infra'
 import { ACCESS_CLASSES, NO_ROUTE_COLOR, accessGeoJSON, accessPaint, accessTarget, defaultThreshold, fmtDist, targetNoun, cellsGeoJSON, computeAccess, suggestSites, type Measure, type Site, fmtPeople as people, type Access } from '../lib/access'
 import { loadLayer, loadPopulation } from '../lib/infraData'
 import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
@@ -434,6 +434,16 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : showBridges ? `${sel.name} outlined. Hover a bridge for its people and detour; click one, or a row in the list, for its card.` : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <div className="flex items-center gap-1.5">
+            {provinceLabs(sel.code).length > 0 && (
+              <Select
+                label={`Road network lab for a province in ${sel.code}, opens in GeoLibre`}
+                hideLabel
+                value=""
+                options={[{ value: '', label: 'Province lab' }, ...provinceLabs(sel.code).map((p) => ({ value: p.slug, label: p.name }))]}
+                onChange={(v) => v && window.open(provinceLabUrl(v), '_blank', 'noopener,noreferrer')}
+                className="shadow-none"
+              />
+            )}
             <a
               href={GEOLIBRE_STORY_URL}
               target="_blank"

@@ -1,0 +1,92 @@
+{
+ "name": "Aurora",
+ "slug": "aurora",
+ "region": "R03",
+ "psgc": [
+  307700000
+ ],
+ "bbox": [
+  121.29,
+  15.01,
+  122.23,
+  16.51
+ ],
+ "roads": {
+  "pieces": 1368,
+  "km": 1056.7,
+  "droppedKm": 16.7,
+  "droppedPieces": 48,
+  "floodKm": 584.5,
+  "landslideKm": 515.3,
+  "mainKm": 370.1
+ },
+ "hospitals": 7,
+ "hospitalsInside": 4,
+ "towns": 7,
+ "cells": 459,
+ "people": 271383,
+ "within": {
+  "open": 210794,
+  "flood": 103424,
+  "slide": 133453
+ },
+ "noRouteBy": {
+  "open": 8016,
+  "flood": 167003,
+  "slide": 137930
+ },
+ "lost": {
+  "flood": 107746,
+  "slide": 79761
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 224917,
+   "mean": 15.6
+  },
+  {
+   "k": 2,
+   "within": 230161,
+   "mean": 14.2
+  },
+  {
+   "k": 3,
+   "within": 234978,
+   "mean": 13.1
+  },
+  {
+   "k": 4,
+   "within": 236038,
+   "mean": 12.6
+  },
+  {
+   "k": 5,
+   "within": 236038,
+   "mean": 12.5
+  },
+  {
+   "k": 6,
+   "within": 236062,
+   "mean": 12.4
+  },
+  {
+   "k": 7,
+   "within": 236062,
+   "mean": 12.4
+  }
+ ],
+ "maxNew": 7,
+ "topology": {
+  "components": 11,
+  "deadEnds": 210,
+  "largestShare": 82.8,
+  "nodes": 3201,
+  "cutOffKm": 170.6
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 39,
+ "seconds": 1
+}

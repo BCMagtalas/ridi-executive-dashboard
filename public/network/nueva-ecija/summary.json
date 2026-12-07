@@ -1,0 +1,97 @@
+{
+ "name": "Nueva Ecija",
+ "slug": "nueva-ecija",
+ "region": "R03",
+ "psgc": [
+  304900000
+ ],
+ "bbox": [
+  120.62,
+  15.18,
+  121.38,
+  16.14
+ ],
+ "roads": {
+  "pieces": 10664,
+  "km": 7626,
+  "droppedKm": 64.7,
+  "droppedPieces": 174,
+  "floodKm": 1118.9,
+  "landslideKm": 645.6,
+  "mainKm": 1787.4
+ },
+ "hospitals": 67,
+ "hospitalsInside": 38,
+ "towns": 31,
+ "cells": 999,
+ "people": 2556603,
+ "within": {
+  "open": 2458087,
+  "flood": 2129795,
+  "slide": 2411357
+ },
+ "noRouteBy": {
+  "open": 33000,
+  "flood": 270703,
+  "slide": 115970
+ },
+ "lost": {
+  "flood": 328305,
+  "slide": 49195
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 2462363,
+   "mean": 10.6
+  },
+  {
+   "k": 2,
+   "within": 2465030,
+   "mean": 10.3
+  },
+  {
+   "k": 3,
+   "within": 2469854,
+   "mean": 10
+  },
+  {
+   "k": 4,
+   "within": 2469875,
+   "mean": 9.8
+  },
+  {
+   "k": 5,
+   "within": 2474686,
+   "mean": 9.6
+  },
+  {
+   "k": 6,
+   "within": 2474707,
+   "mean": 9.4
+  },
+  {
+   "k": 7,
+   "within": 2482786,
+   "mean": 9.2
+  },
+  {
+   "k": 8,
+   "within": 2482786,
+   "mean": 9.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 31,
+  "deadEnds": 1381,
+  "largestShare": 93.3,
+  "nodes": 19231,
+  "cutOffKm": 441.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 22,
+ "seconds": 21
+}

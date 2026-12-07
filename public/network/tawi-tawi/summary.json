@@ -1,0 +1,82 @@
+{
+ "name": "Tawi-Tawi",
+ "slug": "tawi-tawi",
+ "region": "BARMM",
+ "psgc": [
+  1907000000
+ ],
+ "bbox": [
+  118.42,
+  4.65,
+  120.61,
+  7.05
+ ],
+ "roads": {
+  "pieces": 562,
+  "km": 497.9,
+  "droppedKm": 2.5,
+  "droppedPieces": 4,
+  "floodKm": 59.5,
+  "landslideKm": 18.5,
+  "mainKm": 82.1
+ },
+ "hospitals": 3,
+ "hospitalsInside": 3,
+ "towns": 5,
+ "cells": 467,
+ "people": 369002,
+ "within": {
+  "open": 119314,
+  "flood": 113453,
+  "slide": 104826
+ },
+ "noRouteBy": {
+  "open": 168454,
+  "flood": 233811,
+  "slide": 200212
+ },
+ "lost": {
+  "flood": 5861,
+  "slide": 14488
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 147980,
+   "mean": 23.4
+  },
+  {
+   "k": 2,
+   "within": 185336,
+   "mean": 16.9
+  },
+  {
+   "k": 3,
+   "within": 185388,
+   "mean": 16.7
+  },
+  {
+   "k": 4,
+   "within": 185388,
+   "mean": 16.6
+  },
+  {
+   "k": 5,
+   "within": 185388,
+   "mean": 16.6
+  }
+ ],
+ "maxNew": 5,
+ "topology": {
+  "components": 13,
+  "deadEnds": 107,
+  "largestShare": 71.2,
+  "nodes": 1092,
+  "cutOffKm": 207.3
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 40,
+ "seconds": 0
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Ilocos Sur",
+ "slug": "ilocos-sur",
+ "region": "R01",
+ "psgc": [
+  102900000
+ ],
+ "bbox": [
+  120.35,
+  16.67,
+  120.8,
+  17.9
+ ],
+ "roads": {
+  "pieces": 3723,
+  "km": 2743.4,
+  "droppedKm": 67.7,
+  "droppedPieces": 137,
+  "floodKm": 415.8,
+  "landslideKm": 1450.4,
+  "mainKm": 619.9
+ },
+ "hospitals": 30,
+ "hospitalsInside": 24,
+ "towns": 28,
+ "cells": 569,
+ "people": 847116,
+ "within": {
+  "open": 761889,
+  "flood": 619213,
+  "slide": 685364
+ },
+ "noRouteBy": {
+  "open": 20862,
+  "flood": 144866,
+  "slide": 154304
+ },
+ "lost": {
+  "flood": 142676,
+  "slide": 85884
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 775763,
+   "mean": 10.7
+  },
+  {
+   "k": 2,
+   "within": 786735,
+   "mean": 10.1
+  },
+  {
+   "k": 3,
+   "within": 786791,
+   "mean": 9.7
+  },
+  {
+   "k": 4,
+   "within": 795481,
+   "mean": 9.3
+  },
+  {
+   "k": 5,
+   "within": 802259,
+   "mean": 9
+  },
+  {
+   "k": 6,
+   "within": 808139,
+   "mean": 8.8
+  },
+  {
+   "k": 7,
+   "within": 808304,
+   "mean": 8.5
+  },
+  {
+   "k": 8,
+   "within": 808304,
+   "mean": 8.3
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 32,
+  "deadEnds": 461,
+  "largestShare": 87.9,
+  "nodes": 9393,
+  "cutOffKm": 286.5
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 61,
+ "seconds": 3
+}

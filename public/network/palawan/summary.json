@@ -1,0 +1,97 @@
+{
+ "name": "Palawan",
+ "slug": "palawan",
+ "region": "MIM",
+ "psgc": [
+  1705300000
+ ],
+ "bbox": [
+  116.93,
+  7.8,
+  121.23,
+  12.33
+ ],
+ "roads": {
+  "pieces": 5038,
+  "km": 4641.2,
+  "droppedKm": 22.8,
+  "droppedPieces": 92,
+  "floodKm": 99.2,
+  "landslideKm": 1073.5,
+  "mainKm": 1313.4
+ },
+ "hospitals": 24,
+ "hospitalsInside": 24,
+ "towns": 19,
+ "cells": 3363,
+ "people": 1315229,
+ "within": {
+  "open": 781313,
+  "flood": 767343,
+  "slide": 660463
+ },
+ "noRouteBy": {
+  "open": 116633,
+  "flood": 183392,
+  "slide": 565272
+ },
+ "lost": {
+  "flood": 13970,
+  "slide": 122018
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 793176,
+   "mean": 26.4
+  },
+  {
+   "k": 2,
+   "within": 808056,
+   "mean": 26.2
+  },
+  {
+   "k": 3,
+   "within": 813318,
+   "mean": 26.1
+  },
+  {
+   "k": 4,
+   "within": 829231,
+   "mean": 24.9
+  },
+  {
+   "k": 5,
+   "within": 829788,
+   "mean": 24.7
+  },
+  {
+   "k": 6,
+   "within": 830403,
+   "mean": 24.6
+  },
+  {
+   "k": 7,
+   "within": 831764,
+   "mean": 24.5
+  },
+  {
+   "k": 8,
+   "within": 831764,
+   "mean": 24.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 22,
+  "deadEnds": 864,
+  "largestShare": 80.6,
+  "nodes": 11452,
+  "cutOffKm": 867.7
+ },
+ "towns60": {
+  "none": 4
+ },
+ "routeMinutes": 78,
+ "seconds": 22
+}

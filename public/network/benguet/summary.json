@@ -1,0 +1,97 @@
+{
+ "name": "Benguet",
+ "slug": "benguet",
+ "region": "CAR",
+ "psgc": [
+  1401100000
+ ],
+ "bbox": [
+  120.52,
+  16.2,
+  120.93,
+  16.92
+ ],
+ "roads": {
+  "pieces": 5152,
+  "km": 3150.1,
+  "droppedKm": 27.8,
+  "droppedPieces": 80,
+  "floodKm": 0,
+  "landslideKm": 2832.1,
+  "mainKm": 829.5
+ },
+ "hospitals": 30,
+ "hospitalsInside": 27,
+ "towns": 11,
+ "cells": 518,
+ "people": 993668,
+ "within": {
+  "open": 896981,
+  "flood": 896981,
+  "slide": 779500
+ },
+ "noRouteBy": {
+  "open": 42110,
+  "flood": 42110,
+  "slide": 214168
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 174429
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 896981,
+   "mean": 9.2
+  },
+  {
+   "k": 2,
+   "within": 897787,
+   "mean": 9.1
+  },
+  {
+   "k": 3,
+   "within": 898289,
+   "mean": 9
+  },
+  {
+   "k": 4,
+   "within": 898448,
+   "mean": 9
+  },
+  {
+   "k": 5,
+   "within": 898918,
+   "mean": 8.9
+  },
+  {
+   "k": 6,
+   "within": 898918,
+   "mean": 8.9
+  },
+  {
+   "k": 7,
+   "within": 898918,
+   "mean": 8.9
+  },
+  {
+   "k": 8,
+   "within": 898918,
+   "mean": 8.9
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 33,
+  "deadEnds": 751,
+  "largestShare": 89,
+  "nodes": 13648,
+  "cutOffKm": 380.6
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 16,
+ "seconds": 7
+}

@@ -1,0 +1,82 @@
+{
+ "name": "Marinduque",
+ "slug": "marinduque",
+ "region": "MIM",
+ "psgc": [
+  1704000000
+ ],
+ "bbox": [
+  121.81,
+  13.2,
+  122.19,
+  13.57
+ ],
+ "roads": {
+  "pieces": 714,
+  "km": 599.2,
+  "droppedKm": 1.8,
+  "droppedPieces": 9,
+  "floodKm": 50.8,
+  "landslideKm": 346.8,
+  "mainKm": 156.6
+ },
+ "hospitals": 7,
+ "hospitalsInside": 7,
+ "towns": 5,
+ "cells": 215,
+ "people": 203783,
+ "within": {
+  "open": 143168,
+  "flood": 74959,
+  "slide": 95823
+ },
+ "noRouteBy": {
+  "open": 2010,
+  "flood": 79863,
+  "slide": 96666
+ },
+ "lost": {
+  "flood": 68209,
+  "slide": 48953
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 168245,
+   "mean": 16.2
+  },
+  {
+   "k": 2,
+   "within": 193196,
+   "mean": 12.2
+  },
+  {
+   "k": 3,
+   "within": 194310,
+   "mean": 10.9
+  },
+  {
+   "k": 4,
+   "within": 194952,
+   "mean": 9.9
+  },
+  {
+   "k": 5,
+   "within": 194952,
+   "mean": 9.9
+  }
+ ],
+ "maxNew": 5,
+ "topology": {
+  "components": 2,
+  "deadEnds": 88,
+  "largestShare": 97.9,
+  "nodes": 1963,
+  "cutOffKm": 9.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 35,
+ "seconds": 0
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Lanao del Norte",
+ "slug": "lanao-del-norte",
+ "region": "R10",
+ "psgc": [
+  1003500000
+ ],
+ "bbox": [
+  123.62,
+  7.7,
+  124.56,
+  8.33
+ ],
+ "roads": {
+  "pieces": 4259,
+  "km": 3410.2,
+  "droppedKm": 14.5,
+  "droppedPieces": 45,
+  "floodKm": 132.4,
+  "landslideKm": 1359.1,
+  "mainKm": 1030.1
+ },
+ "hospitals": 32,
+ "hospitalsInside": 19,
+ "towns": 15,
+ "cells": 489,
+ "people": 1074770,
+ "within": {
+  "open": 970740,
+  "flood": 847549,
+  "slide": 804040
+ },
+ "noRouteBy": {
+  "open": 73,
+  "flood": 61978,
+  "slide": 226152
+ },
+ "lost": {
+  "flood": 123191,
+  "slide": 168891
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1022980,
+   "mean": 11.1
+  },
+  {
+   "k": 2,
+   "within": 1026832,
+   "mean": 10.6
+  },
+  {
+   "k": 3,
+   "within": 1026832,
+   "mean": 10.5
+  },
+  {
+   "k": 4,
+   "within": 1030051,
+   "mean": 10.3
+  },
+  {
+   "k": 5,
+   "within": 1030051,
+   "mean": 10.2
+  },
+  {
+   "k": 6,
+   "within": 1030051,
+   "mean": 10.2
+  },
+  {
+   "k": 7,
+   "within": 1030051,
+   "mean": 10.1
+  },
+  {
+   "k": 8,
+   "within": 1030051,
+   "mean": 10.1
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 12,
+  "deadEnds": 547,
+  "largestShare": 93.7,
+  "nodes": 9723,
+  "cutOffKm": 187
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 22,
+ "seconds": 4
+}

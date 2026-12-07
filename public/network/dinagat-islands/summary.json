@@ -1,0 +1,82 @@
+{
+ "name": "Dinagat Islands",
+ "slug": "dinagat-islands",
+ "region": "R13",
+ "psgc": [
+  1608500000
+ ],
+ "bbox": [
+  125.46,
+  9.85,
+  125.71,
+  10.47
+ ],
+ "roads": {
+  "pieces": 661,
+  "km": 473.5,
+  "droppedKm": 5.8,
+  "droppedPieces": 16,
+  "floodKm": 137.6,
+  "landslideKm": 251.1,
+  "mainKm": 91.2
+ },
+ "hospitals": 3,
+ "hospitalsInside": 3,
+ "towns": 5,
+ "cells": 188,
+ "people": 167184,
+ "within": {
+  "open": 104815,
+  "flood": 32229,
+  "slide": 37137
+ },
+ "noRouteBy": {
+  "open": 3260,
+  "flood": 134262,
+  "slide": 130047
+ },
+ "lost": {
+  "flood": 72588,
+  "slide": 69666
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 134712,
+   "mean": 17.5
+  },
+  {
+   "k": 2,
+   "within": 136294,
+   "mean": 16.5
+  },
+  {
+   "k": 3,
+   "within": 136294,
+   "mean": 16.5
+  },
+  {
+   "k": 4,
+   "within": 136294,
+   "mean": 16.5
+  },
+  {
+   "k": 5,
+   "within": 136294,
+   "mean": 16.5
+  }
+ ],
+ "maxNew": 5,
+ "topology": {
+  "components": 6,
+  "deadEnds": 130,
+  "largestShare": 89.4,
+  "nodes": 1678,
+  "cutOffKm": 56.6
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 21,
+ "seconds": 0
+}

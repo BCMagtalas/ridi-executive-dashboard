@@ -1,0 +1,77 @@
+{
+ "name": "Biliran",
+ "slug": "biliran",
+ "region": "R08",
+ "psgc": [
+  807800000
+ ],
+ "bbox": [
+  124.26,
+  11.46,
+  124.62,
+  11.82
+ ],
+ "roads": {
+  "pieces": 540,
+  "km": 457.6,
+  "droppedKm": 1.2,
+  "droppedPieces": 8,
+  "floodKm": 24.6,
+  "landslideKm": 197.8,
+  "mainKm": 176
+ },
+ "hospitals": 2,
+ "hospitalsInside": 1,
+ "towns": 4,
+ "cells": 122,
+ "people": 236033,
+ "within": {
+  "open": 153660,
+  "flood": 123917,
+  "slide": 119047
+ },
+ "noRouteBy": {
+  "open": 9546,
+  "flood": 11890,
+  "slide": 116986
+ },
+ "lost": {
+  "flood": 29743,
+  "slide": 34613
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 160292,
+   "mean": 21.3
+  },
+  {
+   "k": 2,
+   "within": 186178,
+   "mean": 17.3
+  },
+  {
+   "k": 3,
+   "within": 202354,
+   "mean": 14.9
+  },
+  {
+   "k": 4,
+   "within": 210313,
+   "mean": 14.3
+  }
+ ],
+ "maxNew": 4,
+ "topology": {
+  "components": 5,
+  "deadEnds": 67,
+  "largestShare": 69.2,
+  "nodes": 1346,
+  "cutOffKm": 144.1
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 23,
+ "seconds": 0
+}

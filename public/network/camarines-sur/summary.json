@@ -1,0 +1,97 @@
+{
+ "name": "Camarines Sur",
+ "slug": "camarines-sur",
+ "region": "R05",
+ "psgc": [
+  501700000
+ ],
+ "bbox": [
+  122.56,
+  13.26,
+  123.97,
+  14.13
+ ],
+ "roads": {
+  "pieces": 5119,
+  "km": 4003,
+  "droppedKm": 23.2,
+  "droppedPieces": 58,
+  "floodKm": 393.5,
+  "landslideKm": 381.6,
+  "mainKm": 908.3
+ },
+ "hospitals": 31,
+ "hospitalsInside": 28,
+ "towns": 26,
+ "cells": 1083,
+ "people": 2549649,
+ "within": {
+  "open": 2196067,
+  "flood": 1864061,
+  "slide": 2104652
+ },
+ "noRouteBy": {
+  "open": 36324,
+  "flood": 330050,
+  "slide": 297882
+ },
+ "lost": {
+  "flood": 341485,
+  "slide": 93023
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 2241271,
+   "mean": 14.1
+  },
+  {
+   "k": 2,
+   "within": 2294253,
+   "mean": 13.3
+  },
+  {
+   "k": 3,
+   "within": 2322064,
+   "mean": 12.7
+  },
+  {
+   "k": 4,
+   "within": 2332302,
+   "mean": 12.1
+  },
+  {
+   "k": 5,
+   "within": 2345334,
+   "mean": 11.8
+  },
+  {
+   "k": 6,
+   "within": 2362114,
+   "mean": 11.5
+  },
+  {
+   "k": 7,
+   "within": 2362114,
+   "mean": 11.3
+  },
+  {
+   "k": 8,
+   "within": 2367943,
+   "mean": 11.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 24,
+  "deadEnds": 540,
+  "largestShare": 96.2,
+  "nodes": 10529,
+  "cutOffKm": 134.3
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 47,
+ "seconds": 10
+}

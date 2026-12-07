@@ -1,0 +1,2336 @@
+{
+ "version": "0.2.0",
+ "name": "Agusan del Norte: road network lab (Whitebox network tools)",
+ "mapView": {
+  "center": [
+   125.49,
+   9.085
+  ],
+  "zoom": 8.9,
+  "bearing": 0,
+  "pitch": 0
+ },
+ "basemapStyleUrl": "https://tiles.openfreemap.org/styles/positron",
+ "basemapVisible": true,
+ "basemapOpacity": 1,
+ "layerGroups": [
+  {
+   "id": "g-results",
+   "name": "Results: App Controls drive the top two",
+   "collapsed": false,
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "g-inputs",
+   "name": "The tools’ inputs",
+   "collapsed": true,
+   "visible": true,
+   "opacity": 1
+  }
+ ],
+ "layers": [
+  {
+   "type": "geojson",
+   "visible": true,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "outline",
+   "name": "Agusan del Norte (outline)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/outline.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [
+     3,
+     2
+    ],
+    "strokeBlur": 0,
+    "fillColor": "#ffffff",
+    "fillOpacity": 0,
+    "strokeColor": "#15171b",
+    "strokeWidth": 1.4,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": false,
+    "hover": false,
+    "fields": []
+   },
+   "descriptiveMetadata": {
+    "title": "Agusan del Norte",
+    "abstract": "Province boundary, PSA 2023 (simplified), via philippines-json-maps (MIT).",
+    "license": "MIT",
+    "attribution": "PSA; philippines-json-maps"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-roads",
+   "name": "Roads",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/roads.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#9aa3ad",
+    "strokeWidth": 1,
+    "fillColor": "#9aa3ad",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": false,
+    "titleField": "kind",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Road class"
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "flood",
+      "label": "In a flood zone (1 = yes)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     },
+     {
+      "field": "landslide",
+      "label": "High landslide susceptibility (1 = yes)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Roads",
+    "abstract": "3,264 pieces of road, 2,646 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-main",
+   "name": "Main roads",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/main-roads.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#6b7280",
+    "strokeWidth": 1.4,
+    "fillColor": "#6b7280",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": false,
+    "titleField": "kind",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Road class"
+     },
+     {
+      "field": "km",
+      "label": "Length, km",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Main roads",
+    "abstract": "Motorway, trunk, primary and secondary roads, 729.7 km: the input to the centrality model. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": true,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-hospitals",
+   "name": "Hospitals",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/hospitals.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#b8860b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "inside",
+      "label": "In the province (1) or within 10 km of it (0)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Hospitals",
+    "abstract": "24 hospitals mapped in OpenStreetMap, 17 in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-towns",
+   "name": "Town halls",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/towns.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#4b5563",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3.5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "kind",
+      "label": "Type"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Town halls",
+    "abstract": "8 municipal and city halls and the provincial capitol: the origins of the routes and the candidate sites for new hospitals.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-demand",
+   "name": "Population points",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/demand.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "people",
+    "fields": [
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Population points",
+    "abstract": "The centre of each of 450 populated H3 cells, 819,332 people: demand for location-allocation, weighted by people.",
+    "license": "CC-BY-4.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-candidates",
+   "name": "Hospital candidates",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/candidates.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#4b5563",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "existing",
+      "label": "Existing hospital"
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Hospital candidates",
+    "abstract": "Existing hospitals (existing = true, always kept) and town halls (candidates): the facilities input of location-allocation.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-cells",
+   "name": "Cells",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/cells.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "min_open",
+    "vectorStyleClassCount": 6,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "Under 15 min"
+     },
+     {
+      "value": 15,
+      "color": "#b3c7ee",
+      "label": "15 to 30 min"
+     },
+     {
+      "value": 30,
+      "color": "#6f94dc",
+      "label": "30 min to 1 h"
+     },
+     {
+      "value": 60,
+      "color": "#1d5bc6",
+      "label": "1 to 2 h"
+     },
+     {
+      "value": 120,
+      "color": "#002b82",
+      "label": "2 h or more"
+     },
+     {
+      "value": 9999,
+      "color": "#2b2b33",
+      "label": "No road route to a hospital"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "people",
+    "fields": [
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "min_open",
+      "label": "Minutes to a hospital, no closures (9999: no route)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": true
+     },
+     {
+      "field": "min_flood",
+      "label": "With flood closures",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "min_slide",
+      "label": "With landslide closures",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     },
+     {
+      "field": "lost_flood",
+      "label": "Loses 30-min access in a flood (1 = yes)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Cells",
+    "abstract": "Minutes from each populated cell to the nearest hospital by closest facility, three runs: no closures, flood closures and landslide closures. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-sites",
+   "name": "Hospital sites",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/sites.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#15171b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "k",
+      "label": "New hospitals in this solution",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     },
+     {
+      "field": "served",
+      "label": "People it would serve",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Hospital sites",
+    "abstract": "Location-allocation solutions for 1 to 8 new hospitals; k is the number added. Read by the New hospitals control.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-inputs",
+   "id": "net-curve",
+   "name": "Coverage by new hospitals",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/curve.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#15171b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "descriptiveMetadata": {
+    "title": "Coverage by new hospitals",
+    "abstract": "One point per solution, k = 1 to 8, for the coverage chart.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-results",
+   "id": "net-islands",
+   "name": "Roads not joined to the main network (connected components)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/islands.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#ce1126",
+    "strokeWidth": 2,
+    "fillColor": "#ce1126",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "kind",
+    "fields": [
+     {
+      "field": "component",
+      "label": "Component",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     },
+     {
+      "field": "component_km",
+      "label": "Km in this component",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Roads not joined to the main network",
+    "abstract": "55.7 km of road in 10 pieces with no mapped link to the largest network (which holds 97.5% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-results",
+   "id": "net-central",
+   "name": "Junctions on the most shortest paths (betweenness)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/central.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#ce1126",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "betweenness",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0.05,
+      "color": "#fdecee",
+      "label": "0.05 to 0.2"
+     },
+     {
+      "value": 0.2,
+      "color": "#f5b0b8",
+      "label": "0.2 to 0.4"
+     },
+     {
+      "value": 0.4,
+      "color": "#e5677a",
+      "label": "0.4 to 0.6"
+     },
+     {
+      "value": 0.6,
+      "color": "#ce1126",
+      "label": "0.6 to 0.8"
+     },
+     {
+      "value": 0.8,
+      "color": "#850a18",
+      "label": "0.8 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "betweenness",
+    "fields": [
+     {
+      "field": "betweenness",
+      "label": "Betweenness, share of the highest",
+      "kind": "number",
+      "format": {
+       "thousands": false,
+       "decimals": 2
+      }
+     },
+     {
+      "field": "degree",
+      "label": "Roads meeting",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Junctions on the most shortest paths",
+    "abstract": "Betweenness centrality of the main-road junctions, scaled so the highest is 1; those under 0.05 are left out. A closure at a dark junction reroutes the most trips. Network centrality metrics. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-results",
+   "id": "net-routes",
+   "name": "Fastest route from each town hall to a hospital (closest facility)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/routes.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "strokeColor": "#15171b",
+    "strokeWidth": 2.2,
+    "fillColor": "#15171b",
+    "fillOpacity": 1,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "minutes",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#fbf3dc",
+      "label": "0 to 15 min"
+     },
+     {
+      "value": 15,
+      "color": "#efd38a",
+      "label": "15 to 30 min"
+     },
+     {
+      "value": 30,
+      "color": "#d6a42c",
+      "label": "30 to 60 min"
+     },
+     {
+      "value": 60,
+      "color": "#a87a06",
+      "label": "60 to 90 min"
+     },
+     {
+      "value": 90,
+      "color": "#6e4f00",
+      "label": "90 min or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "town",
+    "fields": [
+     {
+      "field": "hospital",
+      "label": "Nearest hospital",
+      "hover": true
+     },
+     {
+      "field": "minutes",
+      "label": "Minutes",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": true
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Fastest route from each town hall to a hospital",
+    "abstract": "Closest facility on the road network, no closures; the longest takes 13 minutes. Town halls with no route are on another island or a road the map leaves unconnected. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-results",
+   "id": "net-access",
+   "name": "Hospitals within an hour of each town hall (accessibility)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/access.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 5,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "hospitals_60",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "0 to 1"
+     },
+     {
+      "value": 1,
+      "color": "#b3c7ee",
+      "label": "1 to 2"
+     },
+     {
+      "value": 2,
+      "color": "#6f94dc",
+      "label": "2 to 4"
+     },
+     {
+      "value": 4,
+      "color": "#1d5bc6",
+      "label": "4 to 6"
+     },
+     {
+      "value": 6,
+      "color": "#002b82",
+      "label": "6 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "hospitals_60",
+      "label": "Hospitals within 60 min",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Hospitals within an hour of each town hall",
+    "abstract": "Network accessibility metrics: how many of the 24 hospitals each town hall reaches in 60 minutes by road. 0 reach none. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": true,
+   "opacity": 1,
+   "groupId": "g-results",
+   "id": "net-cells-pick",
+   "name": "People beyond the travel time, with closures (controls)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/default-cells.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "minutes",
+    "vectorStyleClassCount": 6,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#e8eefa",
+      "label": "Under 15 min"
+     },
+     {
+      "value": 15,
+      "color": "#b3c7ee",
+      "label": "15 to 30 min"
+     },
+     {
+      "value": 30,
+      "color": "#6f94dc",
+      "label": "30 min to 1 h"
+     },
+     {
+      "value": 60,
+      "color": "#1d5bc6",
+      "label": "1 to 2 h"
+     },
+     {
+      "value": 120,
+      "color": "#002b82",
+      "label": "2 h or more"
+     },
+     {
+      "value": 9999,
+      "color": "#2b2b33",
+      "label": "No road route to a hospital"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "people",
+    "fields": [
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "minutes",
+      "label": "Minutes to a hospital with the chosen closures (9999: no route)",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": true
+     },
+     {
+      "field": "min_open",
+      "label": "With no closures",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM (SELECT *, CASE {{closure}} WHEN 'flood' THEN min_flood WHEN 'landslide' THEN min_slide ELSE min_open END AS minutes FROM cells) WHERE minutes > {{minutes}}",
+    "upstreamLayerIds": [
+     "net-cells"
+    ],
+    "parameterIds": [
+     "closure",
+     "minutes"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "People beyond the travel time, with closures",
+    "abstract": "Populated cells farther from a hospital than the More than control, with the roads the closure control names closed. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": true,
+   "opacity": 1,
+   "groupId": "g-results",
+   "id": "net-sites-pick",
+   "name": "New hospitals, location-allocation (controls)",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/network/agusan-del-norte/default-sites.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#15171b",
+    "fillOpacity": 0.95,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1.5,
+    "circleRadius": 6,
+    "labels": {
+     "enabled": true,
+     "field": "first_k",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "bottom",
+     "offsetX": 0,
+     "offsetY": -1.4,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    }
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "served",
+      "label": "People it would serve",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "within_30",
+      "label": "People in Agusan del Norte within 30 min, with these sites",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "within_30_pct",
+      "label": "Share of the province",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      },
+      "hover": false
+     },
+     {
+      "field": "mean_min",
+      "label": "Average trip, min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "first_k",
+      "label": "Picked from this many new hospitals on",
+      "kind": "number",
+      "format": {
+       "thousands": false
+      },
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM hospital_sites WHERE k = {{net_sites}}",
+    "upstreamLayerIds": [
+     "net-sites"
+    ],
+    "parameterIds": [
+     "net_sites"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "New hospitals",
+    "abstract": "Town halls where new hospitals would cut total travel time the most, weighted by people, with the existing hospitals kept (location-allocation, greedy solver), as many as the control says. The number is the smallest solution a site first appears in. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  }
+ ],
+ "selectedLayerId": "net-cells-pick",
+ "bookmarkGroups": [
+  {
+   "id": "bg-prov",
+   "name": "Province",
+   "collapsed": false
+  }
+ ],
+ "bookmarks": [
+  {
+   "id": "bm-prov",
+   "name": "Agusan del Norte",
+   "lng": 125.49,
+   "lat": 9.085,
+   "zoom": 8.9,
+   "pitch": 0,
+   "bearing": 0,
+   "createdAt": 0,
+   "groupId": "bg-prov"
+  }
+ ],
+ "widgets": [
+  {
+   "id": "w-net-beyond",
+   "layerId": "net-cells-pick",
+   "type": "indicator",
+   "field": "people",
+   "indicatorAggregation": "sum",
+   "suffix": " people",
+   "title": "People beyond the chosen time, with the chosen closures",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-net-hist",
+   "layerId": "net-cells-pick",
+   "type": "histogram",
+   "field": "minutes",
+   "bins": 16,
+   "title": "Cells beyond the chosen time, by minutes (9999: no route)",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-net-sites",
+   "layerId": "net-sites-pick",
+   "type": "list",
+   "listFields": [
+    "name",
+    "served",
+    "first_k"
+   ],
+   "sortBy": "served",
+   "sortDir": "desc",
+   "limit": 8,
+   "title": "New hospitals by location-allocation, people each would serve",
+   "color": "#15171b"
+  },
+  {
+   "id": "w-net-curve",
+   "layerId": "net-curve",
+   "type": "line",
+   "field": "within_30_pct",
+   "title": "Share within 30 min of a hospital as new hospitals are added (1 to 8), %",
+   "color": "#15171b"
+  },
+  {
+   "id": "w-net-routes",
+   "layerId": "net-routes",
+   "type": "histogram",
+   "field": "minutes",
+   "bins": 12,
+   "title": "Minutes from each town hall to the nearest hospital",
+   "color": "#b8860b"
+  },
+  {
+   "id": "w-net-access",
+   "layerId": "net-access",
+   "type": "bar",
+   "category": "name",
+   "aggregation": "sum",
+   "valueField": "hospitals_60",
+   "title": "Hospitals within an hour of each town hall",
+   "color": "#1d5bc6"
+  }
+ ],
+ "dashboardColumns": 2,
+ "appParameters": [
+  {
+   "id": "closure",
+   "type": "select",
+   "label": "Road closures",
+   "options": [
+    {
+     "value": "none",
+     "label": "No roads closed"
+    },
+    {
+     "value": "flood",
+     "label": "Roads in flood zones closed (402.1 km)"
+    },
+    {
+     "value": "landslide",
+     "label": "Roads on high landslide susceptibility closed (1,127 km)"
+    }
+   ],
+   "defaultValue": "flood",
+   "value": "flood"
+  },
+  {
+   "id": "minutes",
+   "type": "number",
+   "label": "More than",
+   "min": 15,
+   "max": 240,
+   "step": 15,
+   "unit": "min",
+   "defaultValue": 30,
+   "value": 30
+  },
+  {
+   "id": "net_sites",
+   "type": "number",
+   "label": "New hospitals (location-allocation)",
+   "min": 1,
+   "max": 8,
+   "step": 1,
+   "unit": "sites",
+   "defaultValue": 3,
+   "value": 3
+  }
+ ],
+ "plugins": {
+  "manifestUrls": [],
+  "activePluginIds": [
+   "maplibre-layer-control",
+   "maplibre-gl-basemap-control",
+   "maplibre-gl-esri-wayback"
+  ],
+  "mapControlPositions": {
+   "maplibre-layer-control": "top-right",
+   "maplibre-gl-basemap-control": "top-right"
+  },
+  "settings": {}
+ },
+ "models": [
+  {
+   "id": "m-net-closest",
+   "name": "Whitebox: fastest route from each town hall to a hospital",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "in-incidents",
+      "kind": "input",
+      "x": 40,
+      "y": 160,
+      "layerId": "net-towns"
+     },
+     {
+      "id": "in-facilities",
+      "kind": "input",
+      "x": 40,
+      "y": 280,
+      "layerId": "net-hospitals"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "closest_facility_network",
+      "parameters": {
+       "edge_cost_field": "cost",
+       "max_snap_distance": 5000,
+       "blocked_field": "none"
+      }
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Routes to the nearest hospital"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-incidents",
+      "from": "in-incidents",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "incidents"
+     },
+     {
+      "id": "e-facilities",
+      "from": "in-facilities",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "facilities"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-closest-flood",
+   "name": "Whitebox: fastest route to a hospital, flood roads closed",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "in-incidents",
+      "kind": "input",
+      "x": 40,
+      "y": 160,
+      "layerId": "net-towns"
+     },
+     {
+      "id": "in-facilities",
+      "kind": "input",
+      "x": 40,
+      "y": 280,
+      "layerId": "net-hospitals"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "closest_facility_network",
+      "parameters": {
+       "edge_cost_field": "cost",
+       "max_snap_distance": 5000,
+       "blocked_field": "flood"
+      }
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Routes to the nearest hospital, flood roads closed"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-incidents",
+      "from": "in-incidents",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "incidents"
+     },
+     {
+      "id": "e-facilities",
+      "from": "in-facilities",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "facilities"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-la",
+   "name": "Whitebox: 3 new hospitals by location-allocation",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "in-demand_points",
+      "kind": "input",
+      "x": 40,
+      "y": 160,
+      "layerId": "net-demand"
+     },
+     {
+      "id": "in-facilities",
+      "kind": "input",
+      "x": 40,
+      "y": 280,
+      "layerId": "net-candidates"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "location_allocation_network",
+      "parameters": {
+       "edge_cost_field": "cost",
+       "max_snap_distance": 5000,
+       "facility_count": 27,
+       "demand_weight_field": "people",
+       "required_facility_field": "existing",
+       "solver_mode": "greedy"
+      }
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Allocation to existing and 3 new hospitals"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-demand_points",
+      "from": "in-demand_points",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "demand_points"
+     },
+     {
+      "id": "e-facilities",
+      "from": "in-facilities",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "facilities"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-central",
+   "name": "Whitebox: betweenness of main-road junctions",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-main"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "network_centrality_metrics",
+      "parameters": {
+       "edge_cost_field": "cost"
+      }
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Junction centrality"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-components",
+   "name": "Whitebox: connected pieces of the road network",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "network_connected_components",
+      "parameters": {}
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Road network components"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-audit",
+   "name": "Whitebox: topology audit, dead ends and disconnected nodes",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "network_topology_audit",
+      "parameters": {}
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Road network audit"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-access",
+   "name": "Whitebox: hospitals within an hour of each town hall",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "in-origins",
+      "kind": "input",
+      "x": 40,
+      "y": 160,
+      "layerId": "net-towns"
+     },
+     {
+      "id": "in-destinations",
+      "kind": "input",
+      "x": 40,
+      "y": 280,
+      "layerId": "net-hospitals"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "network_accessibility_metrics",
+      "parameters": {
+       "edge_cost_field": "cost",
+       "max_snap_distance": 5000,
+       "impedance_cutoff": 60
+      }
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Hospitals within 60 min"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-origins",
+      "from": "in-origins",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "origins"
+     },
+     {
+      "id": "e-destinations",
+      "from": "in-destinations",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "destinations"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  },
+  {
+   "id": "m-net-od",
+   "name": "Whitebox: routes from every town hall to every hospital",
+   "steps": [],
+   "graph": {
+    "nodes": [
+     {
+      "id": "in-input",
+      "kind": "input",
+      "x": 40,
+      "y": 40,
+      "layerId": "net-roads"
+     },
+     {
+      "id": "in-origins",
+      "kind": "input",
+      "x": 40,
+      "y": 160,
+      "layerId": "net-towns"
+     },
+     {
+      "id": "in-destinations",
+      "kind": "input",
+      "x": 40,
+      "y": 280,
+      "layerId": "net-hospitals"
+     },
+     {
+      "id": "tool",
+      "kind": "tool",
+      "x": 320,
+      "y": 100,
+      "provider": "whitebox",
+      "toolId": "network_routes_from_od",
+      "parameters": {
+       "edge_cost_field": "cost",
+       "max_snap_distance": 5000
+      }
+     },
+     {
+      "id": "out",
+      "kind": "output",
+      "x": 600,
+      "y": 100,
+      "name": "Town hall to hospital routes"
+     }
+    ],
+    "edges": [
+     {
+      "id": "e-input",
+      "from": "in-input",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "input"
+     },
+     {
+      "id": "e-origins",
+      "from": "in-origins",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "origins"
+     },
+     {
+      "id": "e-destinations",
+      "from": "in-destinations",
+      "fromPort": "out",
+      "to": "tool",
+      "toPort": "destinations"
+     },
+     {
+      "id": "e-out",
+      "from": "tool",
+      "fromPort": "output",
+      "to": "out",
+      "toPort": "in"
+     }
+    ]
+   }
+  }
+ ],
+ "mapLayout": {
+  "rows": 1,
+  "cols": 1,
+  "syncView": true
+ },
+ "legend": {
+  "title": "Legend",
+  "groupByLayer": true,
+  "panelVisible": true,
+  "overrides": {}
+ },
+ "interaction": {
+  "identify": "all",
+  "controls": {
+   "search": false,
+   "scale": true,
+   "measure": {
+    "visible": true,
+    "collapsed": true
+   },
+   "minimap": {
+    "visible": true,
+    "collapsed": true
+   }
+  }
+ },
+ "metadata": {
+  "description": "Agusan del Norte (R13) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 755,980 of 819,332 people (92.3%) are within 30 minutes of a hospital; closing the 402.1 km of road in flood zones leaves 601,519 (154,461 fewer), and closing roads on high landslide susceptibility leaves 671,457. 3 new hospitals at the town halls location-allocation picks would bring 759,929 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Agusan del Norte: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "sources": [
+   "OpenStreetMap contributors (ODbL)",
+   "Kontur Population 2023 (CC BY 4.0)",
+   "Aqueduct Floods v2 (WRI), riverine, historical climate, 100-year return period, CC BY 4.0",
+   "Aqueduct Floods v2 (WRI), coastal, historical, no subsidence, 100-year return period, CC BY 4.0",
+   "NASA Global Landslide Susceptibility Map (Stanley and Kirschbaum 2017), public domain",
+   "PSA 2023 boundaries via philippines-json-maps (MIT)"
+  ]
+ }
+}

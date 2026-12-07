@@ -1,0 +1,97 @@
+{
+ "name": "Abra",
+ "slug": "abra",
+ "region": "CAR",
+ "psgc": [
+  1400100000
+ ],
+ "bbox": [
+  120.5,
+  17.17,
+  121.11,
+  17.97
+ ],
+ "roads": {
+  "pieces": 1440,
+  "km": 1385.7,
+  "droppedKm": 38.4,
+  "droppedPieces": 64,
+  "floodKm": 111.4,
+  "landslideKm": 890,
+  "mainKm": 270.6
+ },
+ "hospitals": 2,
+ "hospitalsInside": 2,
+ "towns": 9,
+ "cells": 582,
+ "people": 255858,
+ "within": {
+  "open": 138706,
+  "flood": 89840,
+  "slide": 92864
+ },
+ "noRouteBy": {
+  "open": 723,
+  "flood": 9984,
+  "slide": 133430
+ },
+ "lost": {
+  "flood": 48866,
+  "slide": 45843
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 148348,
+   "mean": 34
+  },
+  {
+   "k": 2,
+   "within": 157116,
+   "mean": 31.7
+  },
+  {
+   "k": 3,
+   "within": 160417,
+   "mean": 29.6
+  },
+  {
+   "k": 4,
+   "within": 174397,
+   "mean": 27.7
+  },
+  {
+   "k": 5,
+   "within": 183329,
+   "mean": 25.9
+  },
+  {
+   "k": 6,
+   "within": 184452,
+   "mean": 24.7
+  },
+  {
+   "k": 7,
+   "within": 186752,
+   "mean": 24.1
+  },
+  {
+   "k": 8,
+   "within": 189121,
+   "mean": 23.8
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 15,
+  "deadEnds": 206,
+  "largestShare": 90.7,
+  "nodes": 4745,
+  "cutOffKm": 139.5
+ },
+ "towns60": {
+  "none": 5
+ },
+ "routeMinutes": 140,
+ "seconds": 1
+}

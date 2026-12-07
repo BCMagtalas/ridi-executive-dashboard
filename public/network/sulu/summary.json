@@ -1,0 +1,92 @@
+{
+ "name": "Sulu",
+ "slug": "sulu",
+ "region": "R09",
+ "psgc": [
+  906600000
+ ],
+ "bbox": [
+  119.92,
+  5.46,
+  121.94,
+  6.43
+ ],
+ "roads": {
+  "pieces": 569,
+  "km": 574.7,
+  "droppedKm": 2.1,
+  "droppedPieces": 9,
+  "floodKm": 32.9,
+  "landslideKm": 58.5,
+  "mainKm": 571.1
+ },
+ "hospitals": 5,
+ "hospitalsInside": 5,
+ "towns": 7,
+ "cells": 502,
+ "people": 848942,
+ "within": {
+  "open": 587868,
+  "flood": 582261,
+  "slide": 484677
+ },
+ "noRouteBy": {
+  "open": 190156,
+  "flood": 195763,
+  "slide": 214842
+ },
+ "lost": {
+  "flood": 5607,
+  "slide": 103191
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 615960,
+   "mean": 15
+  },
+  {
+   "k": 2,
+   "within": 628281,
+   "mean": 14.8
+  },
+  {
+   "k": 3,
+   "within": 656105,
+   "mean": 12.4
+  },
+  {
+   "k": 4,
+   "within": 683479,
+   "mean": 11.5
+  },
+  {
+   "k": 5,
+   "within": 683479,
+   "mean": 11.3
+  },
+  {
+   "k": 6,
+   "within": 683479,
+   "mean": 11.3
+  },
+  {
+   "k": 7,
+   "within": 683479,
+   "mean": 11.3
+  }
+ ],
+ "maxNew": 7,
+ "topology": {
+  "components": 9,
+  "deadEnds": 88,
+  "largestShare": 74.9,
+  "nodes": 1052,
+  "cutOffKm": 122.6
+ },
+ "towns60": {
+  "none": 2
+ },
+ "routeMinutes": 24,
+ "seconds": 0
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Pampanga",
+ "slug": "pampanga",
+ "region": "R03",
+ "psgc": [
+  305400000
+ ],
+ "bbox": [
+  120.36,
+  14.77,
+  120.95,
+  15.28
+ ],
+ "roads": {
+  "pieces": 11413,
+  "km": 4938.3,
+  "droppedKm": 59,
+  "droppedPieces": 246,
+  "floodKm": 709,
+  "landslideKm": 76.7,
+  "mainKm": 1554.2
+ },
+ "hospitals": 144,
+ "hospitalsInside": 76,
+ "towns": 27,
+ "cells": 410,
+ "people": 2834478,
+ "within": {
+  "open": 2794976,
+  "flood": 2557439,
+  "slide": 2794355
+ },
+ "noRouteBy": {
+  "open": 34522,
+  "flood": 274464,
+  "slide": 35898
+ },
+ "lost": {
+  "flood": 249851,
+  "slide": 1533
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 2794976,
+   "mean": 6.8
+  },
+  {
+   "k": 2,
+   "within": 2794976,
+   "mean": 6.7
+  },
+  {
+   "k": 3,
+   "within": 2794976,
+   "mean": 6.6
+  },
+  {
+   "k": 4,
+   "within": 2794976,
+   "mean": 6.5
+  },
+  {
+   "k": 5,
+   "within": 2794976,
+   "mean": 6.5
+  },
+  {
+   "k": 6,
+   "within": 2794976,
+   "mean": 6.4
+  },
+  {
+   "k": 7,
+   "within": 2794976,
+   "mean": 6.3
+  },
+  {
+   "k": 8,
+   "within": 2796088,
+   "mean": 6.3
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 24,
+  "deadEnds": 1023,
+  "largestShare": 96.3,
+  "nodes": 15241,
+  "cutOffKm": 129.8
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 34,
+ "seconds": 13
+}

@@ -972,6 +972,59 @@ const netWidgets = [
   { id: 'w-net-access', layerId: 'net-access', type: 'bar', category: 'name', aggregation: 'sum', valueField: 'hospitals_60', title: 'Masbate: hospitals within an hour of each town hall', color: '#1d5bc6' },
 ]
 
+// ---- Network lab for every province (scripts/build-network-provinces.mjs): an index layer here, with a
+// link to each province's own project (written at the end of this script)
+const PROV = json('src/data/network-provinces.json')
+const provUrl = (slug) => `https://web.geolibre.app/?url=${encodeURIComponent(`${SITE}network/${slug}.geolibre.json`)}`
+const PROV_SUM = Object.fromEntries(PROV.provinces.map((s) => [s.slug, s]))
+const pctOf = (a, s) => r1((a / s.people) * 100)
+const provIndex = {
+  type: 'FeatureCollection',
+  features: json('public/network/areas.geojson').features.flatMap((f) => {
+    const s = PROV_SUM[f.properties.slug]
+    if (!s || s.skipped) return []
+    return [{
+      type: 'Feature',
+      properties: {
+        name: s.name, region: s.region, people: s.people, hospitals: s.hospitalsInside, roads_km: Math.round(s.roads.km),
+        within_pct: pctOf(s.within.open, s), beyond_pct: r1(100 - pctOf(s.within.open, s)), flood_pct: pctOf(s.within.flood, s), slide_pct: pctOf(s.within.slide, s),
+        flood_drop: s.within.open - s.within.flood, slide_drop: s.within.open - s.within.slide, no_route: s.noRouteBy.open,
+        new3_gain: (s.curve[Math.min(2, s.curve.length - 1)]?.within ?? s.within.open) - s.within.open, cut_off_km: s.topology.cutOffKm,
+        project: provUrl(s.slug),
+      },
+      geometry: f.geometry,
+    }]
+  }),
+}
+writeFileSync('public/geolibre/net-provinces.geojson', JSON.stringify(provIndex))
+// For the dashboard's province picker
+writeFileSync('src/data/network-province-index.json', JSON.stringify(PROV.provinces.filter((p) => !p.skipped).map((p) => ({ name: p.name, slug: p.slug, region: p.region }))) + '\n')
+const PROV_ABSTRACT = `The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm ${PROV.wasm}): roads but residential streets and tracks, cut into pieces of at most ${PROV.pieceKm} km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to ${PROV.snapMetres / 1000} km), with no walking or ferries. Each province opens as its own GeoLibre project, with the layers, models, controls and charts of the Masbate lab: the link is in the popup.`
+networkLayers.unshift(
+  net({
+    id: 'net-provinces', name: 'Network lab: every province (open each one from its popup)', visible: false, opacity: 0.85, source: { type: 'geojson', data: `${SITE}geolibre/net-provinces.geojson` },
+    style: { ...base, fillColor: '#ce1126', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0.6, circleRadius: 3, labels: labels(''), ...stops('beyond_pct', 'FlagRed', [0, 10, 20, 35, 50], '%') },
+    popup: {
+      click: true, hover: true, titleField: 'name',
+      fields: [
+        num('beyond_pct', `People more than ${PROV.limit} min by road from a hospital`, { decimals: 1, suffix: '%' }),
+        num('flood_drop', `Lose ${PROV.limit}-min access when flood roads close`),
+        num('slide_drop', 'When landslide roads close'),
+        num('new3_gain', `Brought within ${PROV.limit} min by 3 new hospitals`),
+        num('people', 'People'),
+        num('hospitals', 'Hospitals in the province', { thousands: false }),
+        num('cut_off_km', 'Km of road not joined to the main network', { decimals: 1 }),
+        { field: 'project', label: 'Province network lab', kind: 'link', format: { linkLabel: 'Open in GeoLibre' } },
+      ].map((f, i) => ({ ...f, hover: i < 2 })),
+    },
+    ...meta('Network lab: every province', `${provIndex.features.length} provinces, shaded by the share of people more than ${PROV.limit} minutes by road from a hospital. ${PROV_ABSTRACT}`, 'ODbL-1.0', ATTR_POP, { lineage: 'PSA 2023 boundaries via philippines-json-maps (MIT), simplified; Metro Manila is the four NCR districts, Basilan includes the City of Isabela and Cotabato the BARMM Special Geographic Area.' }),
+  }),
+)
+netWidgets.push(
+  { id: 'w-prov-flood', layerId: 'net-provinces', type: 'list', listFields: ['name', 'flood_drop', 'flood_pct'], sortBy: 'flood_drop', sortDir: 'desc', limit: 15, title: `Provinces: people who lose ${PROV.limit}-min access to a hospital when flood roads close`, color: '#ce1126' },
+  { id: 'w-prov-beyond', layerId: 'net-provinces', type: 'list', listFields: ['name', 'beyond_pct', 'new3_gain'], sortBy: 'beyond_pct', sortDir: 'desc', limit: 15, title: `Provinces: share more than ${PROV.limit} min from a hospital by road, and people 3 new hospitals would bring within`, color: '#1d5bc6' },
+)
+
 // GeoLibre draws later layers on top: regions at the bottom, then hazards, gaps and infrastructure
 const layers = [tableLayer, ...regionLayers, ...hazardLayers, ...accessLayers, ...infraLayers, ...planningLayers, ...networkLayers]
 
@@ -1137,7 +1190,7 @@ const project = {
   basemapVisible: true,
   basemapOpacity: 1,
   layerGroups: [
-    { id: 'g-network', name: 'Network lab: Masbate (Whitebox network tools)', collapsed: true, visible: true, opacity: 1 },
+    { id: 'g-network', name: 'Network lab (Whitebox network tools): every province, Masbate in full', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-planning', name: 'Planning: App Controls drive these', collapsed: false, visible: true, opacity: 1 },
     { id: 'g-infra', name: 'Infrastructure (OpenStreetMap)', collapsed: true, visible: true, opacity: 1 },
     { id: 'g-access', name: 'Access, travel time and bridges', collapsed: true, visible: true, opacity: 1 },
@@ -1199,7 +1252,7 @@ const project = {
   interaction: { identify: 'all', controls: { search: false, scale: true, measure: { visible: true, collapsed: true }, minimap: { visible: true, collapsed: true } } },
   metadata: {
     description:
-      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time, with the new hospitals worth building as numbered black points. App Controls, at the top of the Layers panel, drive the Planning layers: travel time to any kind of facility beyond a chosen number of minutes, in one region or all; how many new hospitals to build and a radius around them; which facilities sit in which hazard zone; and the RIDI year. A story version, which opens as a presentation of the findings chapter by chapter: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-story.geolibre.json. Charts that follow the controls: Analyst workspace, Processing > Dashboard. Saved models: Processing > Model builder. Regional analysis: one polygon per region with population, access, power and hazard figures, one layer each. Access, travel time and bridges: cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network, and the bridges whose closure costs hospital trips the most. Planning: hospital catchments and load, new hospital sites (greedy maximal coverage from town halls), facilities in hazard zones, and people both far from a hospital and in a hazard zone. Network lab: Masbate province worked through with the Whitebox network tools (closest facility, service area, location-allocation, centrality, connected components, topology audit, accessibility, OD routes), each saved as a model under Processing > Model builder; the Masbate controls switch road closures and the number of new hospitals. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region; turn Atlas off for a national page.',
+      'Companion to the RIDI dashboard (https://bcmagtalas.github.io/ridi-executive-dashboard/). Opens as one map of hospital travel time, with the new hospitals worth building as numbered black points. App Controls, at the top of the Layers panel, drive the Planning layers: travel time to any kind of facility beyond a chosen number of minutes, in one region or all; how many new hospitals to build and a radius around them; which facilities sit in which hazard zone; and the RIDI year. A story version, which opens as a presentation of the findings chapter by chapter: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-story.geolibre.json. Charts that follow the controls: Analyst workspace, Processing > Dashboard. Saved models: Processing > Model builder. Regional analysis: one polygon per region with population, access, power and hazard figures, one layer each. Access, travel time and bridges: cells beyond the planning distances or 30 minutes by road and ferry, rural people off the all-season network, and the bridges whose closure costs hospital trips the most. Planning: hospital catchments and load, new hospital sites (greedy maximal coverage from town halls), facilities in hazard zones, and people both far from a hospital and in a hazard zone. Network lab: Masbate province worked through with the Whitebox network tools (closest facility, service area, location-allocation, centrality, connected components, topology audit, accessibility, OD routes), each saved as a model under Processing > Model builder; the Masbate controls switch road closures and the number of new hospitals. The same lab for every province: the Network lab: every province layer shades each by the share of people more than 30 minutes by road from a hospital, and its popup opens that province’s own project, with the same layers, models, controls and charts. Natural hazards: open global models. Infrastructure: OpenStreetMap. Print Layout opens as an atlas, one page per region; turn Atlas off for a national page.',
     sources: [
       'OpenStreetMap contributors (ODbL)',
       'Kontur Population 2023 (CC BY 4.0); OCHA subnational population 2022–2025 (CC BY-IGO)',
@@ -1217,6 +1270,131 @@ writeFileSync('public/infra/ridi-infrastructure.geolibre.json', JSON.stringify(p
 const firstShown = new Set(storymap.chapters[0].onChapterEnter.filter((a) => a.opacity > 0).map((a) => a.layerId))
 const storyLayers = layers.map((l) => (STORY_LAYERS.includes(l.id) ? { ...l, visible: true, opacity: firstShown.has(l.id) ? 1 : 0 } : l))
 writeFileSync('public/infra/ridi-story.geolibre.json', JSON.stringify({ ...project, name: 'RIDI story: far from care, in harm’s way', layers: storyLayers, storymap }, null, 1))
+// ---- One project per province: the Masbate lab's layers, models, controls and charts on that
+// province's files. Layer names are short and the same in every project, so the SQL of the derived
+// layers reads the same tables (cells, hospital_sites) everywhere.
+const AREAS = Object.fromEntries(json('public/network/areas.geojson').features.map((f) => [f.properties.slug, f]))
+let provProjects = 0
+for (const s of PROV.provinces) {
+  if (s.skipped) continue
+  const dir = `public/network/${s.slug}`
+  const src = (n) => ({ type: 'geojson', data: `${SITE}network/${s.slug}/${n}.geojson` })
+  const L = (o) => ({ type: 'geojson', visible: false, opacity: 1, groupId: 'g-results', ...o })
+  const abstract = `${s.name}: ${PROV_ABSTRACT.replace(/ Each province opens.*$/, '')} From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.`
+  const pct = (a) => r1((a / s.people) * 100)
+  const sitesDefault = Math.min(3, s.maxNew)
+  const closure = [
+    { value: 'none', label: 'No roads closed' },
+    { value: 'flood', label: `Roads in flood zones closed (${fmtN(s.roads.floodKm)} km)` },
+    { value: 'landslide', label: `Roads on high landslide susceptibility closed (${fmtN(s.roads.landslideKm)} km)` },
+  ]
+  const params = [
+    { id: 'closure', type: 'select', label: 'Road closures', options: closure, defaultValue: 'flood', value: 'flood' },
+    { id: 'minutes', type: 'number', label: 'More than', min: 15, max: 240, step: 15, unit: 'min', defaultValue: 30, value: 30 },
+    ...(s.maxNew ? [{ id: 'net_sites', type: 'number', label: 'New hospitals (location-allocation)', min: 1, max: s.maxNew, step: 1, unit: 'sites', defaultValue: sitesDefault, value: sitesDefault }] : []),
+  ]
+  const sites = json(`${dir}/sites.geojson`).features
+  const cellsAll = json(`${dir}/cells.geojson`).features
+  writeFileSync(`${dir}/curve.geojson`, JSON.stringify({ type: 'FeatureCollection', features: s.curve.map((c) => ({ type: 'Feature', properties: { k: c.k, within_30: c.within, within_30_pct: pct(c.within), mean_min: c.mean }, geometry: (sites.find((f) => f.properties.k === c.k && f.properties.first_k === c.k) ?? sites[0]).geometry })) }))
+  const pickMinP = (p) => p.min_flood
+  writeFileSync(`${dir}/default-cells.geojson`, JSON.stringify({ type: 'FeatureCollection', features: cellsAll.filter((f) => pickMinP(f.properties) > 30).map((f) => ({ ...f, properties: { ...f.properties, minutes: pickMinP(f.properties) } })) }))
+  writeFileSync(`${dir}/default-sites.geojson`, JSON.stringify({ type: 'FeatureCollection', features: sites.filter((f) => f.properties.k === sitesDefault) }))
+  writeFileSync(`${dir}/outline.geojson`, JSON.stringify({ type: 'FeatureCollection', features: [AREAS[s.slug]] }))
+  const roadPopup = [{ field: 'kind', label: 'Road class' }, num('km', 'Length, km', { decimals: 2 }), num('flood', 'In a flood zone (1 = yes)', { thousands: false }), num('landslide', 'High landslide susceptibility (1 = yes)', { thousands: false })]
+  const cellPopup = [num('people', 'People'), num('min_open', 'Minutes to a hospital, no closures (9999: no route)', { thousands: false }), num('min_flood', 'With flood closures', { thousands: false }), num('min_slide', 'With landslide closures', { thousands: false }), num('lost_flood', `Loses ${PROV.limit}-min access in a flood (1 = yes)`, { thousands: false })]
+  const pLayers = [
+    L({ id: 'outline', groupId: 'g-inputs', visible: true, name: `${s.name} (outline)`, source: src('outline'), style: { ...base, fillColor: '#ffffff', fillOpacity: 0, strokeColor: '#15171b', strokeWidth: 1.4, strokeDash: [3, 2], circleRadius: 3, labels: labels('') }, popup: { click: false, hover: false, fields: [] }, ...meta(`${s.name}`, 'Province boundary, PSA 2023 (simplified), via philippines-json-maps (MIT).', 'MIT', 'PSA; philippines-json-maps') }),
+    L({ id: 'net-roads', groupId: 'g-inputs', name: 'Roads', source: src('roads'), style: lineStyle('#9aa3ad', 1), popup: { click: true, hover: false, titleField: 'kind', fields: roadPopup }, ...meta('Roads', `${fmtN(s.roads.pieces)} pieces of road, ${fmtN(s.roads.km)} km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. ${abstract}`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-main', groupId: 'g-inputs', name: 'Main roads', source: src('main-roads'), style: lineStyle('#6b7280', 1.4), popup: { click: true, hover: false, titleField: 'kind', fields: roadPopup.slice(0, 2) }, ...meta('Main roads', `Motorway, trunk, primary and secondary roads, ${fmtN(s.roads.mainKm)} km: the input to the centrality model. ${abstract}`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-hospitals', groupId: 'g-inputs', visible: true, name: 'Hospitals', source: src('hospitals'), style: point('#b8860b', 5), popup: { click: true, hover: true, titleField: 'name', fields: [num('inside', 'In the province (1) or within 10 km of it (0)', { thousands: false })] }, ...meta('Hospitals', `${s.hospitals} hospitals mapped in OpenStreetMap, ${s.hospitalsInside} in the province and the rest within 10 km of it; existing = true marks them as required in location-allocation.`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-towns', groupId: 'g-inputs', name: 'Town halls', source: src('towns'), style: point('#4b5563', 3.5), popup: { click: true, hover: true, titleField: 'name', fields: [{ field: 'kind', label: 'Type' }] }, ...meta('Town halls', `${s.towns} municipal and city halls and the provincial capitol: the origins of the routes and the candidate sites for new hospitals.`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-demand', groupId: 'g-inputs', name: 'Population points', source: src('demand'), style: cellStyle('#1d5bc6'), popup: { click: true, hover: true, titleField: 'people', fields: [num('people', 'People')] }, ...meta('Population points', `The centre of each of ${fmtN(s.cells)} populated H3 cells, ${fmtN(s.people)} people: demand for location-allocation, weighted by people.`, 'CC-BY-4.0', ATTR_POP) }),
+    L({ id: 'net-candidates', groupId: 'g-inputs', name: 'Hospital candidates', source: src('candidates'), style: point('#4b5563', 3), popup: { click: true, hover: true, titleField: 'name', fields: [{ field: 'existing', label: 'Existing hospital' }] }, ...meta('Hospital candidates', 'Existing hospitals (existing = true, always kept) and town halls (candidates): the facilities input of location-allocation.', 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-cells', groupId: 'g-inputs', name: 'Cells', source: src('cells'), style: { ...cellStyle('#1d5bc6'), ...netMinutes('min_open') }, popup: { click: true, hover: true, titleField: 'people', fields: cellPopup.map((f, i) => ({ ...f, hover: i < 2 })) }, ...meta('Cells', `Minutes from each populated cell to the nearest hospital by closest facility, three runs: no closures, flood closures and landslide closures. ${abstract}`, 'ODbL-1.0', ATTR_POP) }),
+    L({ id: 'net-sites', groupId: 'g-inputs', name: 'Hospital sites', source: src('sites'), style: point('#15171b', 5), popup: { click: true, hover: true, titleField: 'name', fields: [num('k', 'New hospitals in this solution', { thousands: false }), num('served', 'People it would serve')] }, ...meta('Hospital sites', `Location-allocation solutions for 1 to ${s.maxNew} new hospitals; k is the number added. Read by the New hospitals control.`, 'ODbL-1.0', ATTR_POP) }),
+    L({ id: 'net-curve', groupId: 'g-inputs', name: 'Coverage by new hospitals', source: src('curve'), style: point('#15171b', 3), ...meta('Coverage by new hospitals', `One point per solution, k = 1 to ${s.maxNew}, for the coverage chart.`, 'ODbL-1.0', ATTR_POP) }),
+    L({ id: 'net-islands', name: 'Roads not joined to the main network (connected components)', source: src('islands'), style: lineStyle('#ce1126', 2), popup: { click: true, hover: true, titleField: 'kind', fields: [num('component', 'Component', { thousands: false }), num('component_km', 'Km in this component', { decimals: 1 })] }, ...meta('Roads not joined to the main network', `${fmtN(s.topology.cutOffKm)} km of road in ${s.topology.components - 1} pieces with no mapped link to the largest network (which holds ${s.topology.largestShare}% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. ${abstract}`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-central', name: 'Junctions on the most shortest paths (betweenness)', source: src('central'), style: { ...point('#ce1126', 4), ...stops('betweenness', 'FlagRed', [0.05, 0.2, 0.4, 0.6, 0.8], '', 0) }, popup: { click: true, hover: true, titleField: 'betweenness', fields: [num('betweenness', 'Betweenness, share of the highest', { decimals: 2, thousands: false }), num('degree', 'Roads meeting', { thousands: false })] }, ...meta('Junctions on the most shortest paths', `Betweenness centrality of the main-road junctions, scaled so the highest is 1; those under 0.05 are left out. A closure at a dark junction reroutes the most trips. Network centrality metrics. ${abstract}`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-routes', name: 'Fastest route from each town hall to a hospital (closest facility)', source: src('routes'), style: { ...lineStyle('#15171b', 2.2), ...stops('minutes', 'Gold', [0, 15, 30, 60, 90], ' min', 0) }, popup: { click: true, hover: true, titleField: 'town', fields: [{ field: 'hospital', label: 'Nearest hospital' }, num('minutes', 'Minutes', { thousands: false })].map((f, i) => ({ ...f, hover: i < 2 })) }, ...meta('Fastest route from each town hall to a hospital', `Closest facility on the road network, no closures${s.routeMinutes != null ? `; the longest takes ${s.routeMinutes} minutes` : ''}. Town halls with no route are on another island or a road the map leaves unconnected. ${abstract}`, 'ODbL-1.0', ATTR_OSM) }),
+    L({ id: 'net-access', name: 'Hospitals within an hour of each town hall (accessibility)', source: src('access'), style: { ...point('#1d5bc6', 5), ...stops('hospitals_60', 'FlagBlue', [0, 1, 2, 4, 6], '', 0) }, popup: { click: true, hover: true, titleField: 'name', fields: [num('hospitals_60', 'Hospitals within 60 min', { thousands: false })] }, ...meta('Hospitals within an hour of each town hall', `Network accessibility metrics: how many of the ${s.hospitals} hospitals each town hall reaches in 60 minutes by road. ${s.towns60.none} reach none. ${abstract}`, 'ODbL-1.0', ATTR_OSM) }),
+    L({
+      id: 'net-cells-pick', visible: true, name: 'People beyond the travel time, with closures (controls)', source: src('default-cells'),
+      style: { ...cellStyle('#1d5bc6'), ...netMinutes('minutes') },
+      popup: { click: true, hover: true, titleField: 'people', fields: [num('people', 'People'), num('minutes', 'Minutes to a hospital with the chosen closures (9999: no route)', { thousands: false }), num('min_open', 'With no closures', { thousands: false })].map((f, i) => ({ ...f, hover: i < 2 })) },
+      derivation: sql(`SELECT * FROM (SELECT *, CASE {{closure}} WHEN 'flood' THEN min_flood WHEN 'landslide' THEN min_slide ELSE min_open END AS minutes FROM cells) WHERE minutes > {{minutes}}`, ['net-cells'], ['closure', 'minutes']),
+      ...meta('People beyond the travel time, with closures', `Populated cells farther from a hospital than the More than control, with the roads the closure control names closed. ${abstract}`, 'ODbL-1.0', ATTR_POP),
+    }),
+    ...(s.maxNew
+      ? [L({
+          id: 'net-sites-pick', visible: true, name: 'New hospitals, location-allocation (controls)', source: src('default-sites'),
+          style: { ...point('#15171b', 6), strokeColor: '#ffffff', strokeWidth: 1.5, labels: { ...labels('first_k'), size: 12, offsetY: -1.4, anchor: 'bottom' } },
+          popup: { click: true, hover: true, titleField: 'name', fields: [num('served', 'People it would serve'), num('within_30', `People in ${s.name} within ${PROV.limit} min, with these sites`), num('within_30_pct', 'Share of the province', { decimals: 1, suffix: '%' }), num('mean_min', 'Average trip, min', { decimals: 1 }), num('first_k', 'Picked from this many new hospitals on', { thousands: false })].map((f, i) => ({ ...f, hover: i < 2 })) },
+          derivation: sql('SELECT * FROM hospital_sites WHERE k = {{net_sites}}', ['net-sites'], ['net_sites']),
+          ...meta('New hospitals', `Town halls where new hospitals would cut total travel time the most, weighted by people, with the existing hospitals kept (location-allocation, greedy solver), as many as the control says. The number is the smallest solution a site first appears in. ${abstract}`, 'ODbL-1.0', ATTR_POP),
+        })]
+      : []),
+  ]
+  const route = { edge_cost_field: 'cost', max_snap_distance: PROV.snapMetres }
+  const pModels = [
+    wbModel('m-net-closest', 'Whitebox: fastest route from each town hall to a hospital', 'closest_facility_network', { input: 'net-roads', incidents: 'net-towns', facilities: 'net-hospitals' }, { ...route, blocked_field: 'none' }, 'Routes to the nearest hospital'),
+    wbModel('m-net-closest-flood', 'Whitebox: fastest route to a hospital, flood roads closed', 'closest_facility_network', { input: 'net-roads', incidents: 'net-towns', facilities: 'net-hospitals' }, { ...route, blocked_field: 'flood' }, 'Routes to the nearest hospital, flood roads closed'),
+    ...(s.maxNew ? [wbModel('m-net-la', `Whitebox: ${sitesDefault} new hospitals by location-allocation`, 'location_allocation_network', { input: 'net-roads', demand_points: 'net-demand', facilities: 'net-candidates' }, { ...route, facility_count: s.hospitals + sitesDefault, demand_weight_field: 'people', required_facility_field: 'existing', solver_mode: 'greedy' }, `Allocation to existing and ${sitesDefault} new hospitals`)] : []),
+    wbModel('m-net-central', 'Whitebox: betweenness of main-road junctions', 'network_centrality_metrics', { input: 'net-main' }, { edge_cost_field: 'cost' }, 'Junction centrality'),
+    wbModel('m-net-components', 'Whitebox: connected pieces of the road network', 'network_connected_components', { input: 'net-roads' }, {}, 'Road network components'),
+    wbModel('m-net-audit', 'Whitebox: topology audit, dead ends and disconnected nodes', 'network_topology_audit', { input: 'net-roads' }, {}, 'Road network audit'),
+    wbModel('m-net-access', 'Whitebox: hospitals within an hour of each town hall', 'network_accessibility_metrics', { input: 'net-roads', origins: 'net-towns', destinations: 'net-hospitals' }, { ...route, impedance_cutoff: 60 }, 'Hospitals within 60 min'),
+    wbModel('m-net-od', 'Whitebox: routes from every town hall to every hospital', 'network_routes_from_od', { input: 'net-roads', origins: 'net-towns', destinations: 'net-hospitals' }, { ...route }, 'Town hall to hospital routes'),
+  ]
+  const pWidgets = [
+    { id: 'w-net-beyond', layerId: 'net-cells-pick', type: 'indicator', field: 'people', indicatorAggregation: 'sum', suffix: ' people', title: 'People beyond the chosen time, with the chosen closures', color: '#ce1126' },
+    { id: 'w-net-hist', layerId: 'net-cells-pick', type: 'histogram', field: 'minutes', bins: 16, title: 'Cells beyond the chosen time, by minutes (9999: no route)', color: '#ce1126' },
+    ...(s.maxNew
+      ? [
+          { id: 'w-net-sites', layerId: 'net-sites-pick', type: 'list', listFields: ['name', 'served', 'first_k'], sortBy: 'served', sortDir: 'desc', limit: s.maxNew, title: 'New hospitals by location-allocation, people each would serve', color: '#15171b' },
+          { id: 'w-net-curve', layerId: 'net-curve', type: 'line', field: 'within_30_pct', title: `Share within ${PROV.limit} min of a hospital as new hospitals are added (1 to ${s.maxNew}), %`, color: '#15171b' },
+        ]
+      : []),
+    { id: 'w-net-routes', layerId: 'net-routes', type: 'histogram', field: 'minutes', bins: 12, title: 'Minutes from each town hall to the nearest hospital', color: '#b8860b' },
+    { id: 'w-net-access', layerId: 'net-access', type: 'bar', category: 'name', aggregation: 'sum', valueField: 'hospitals_60', title: 'Hospitals within an hour of each town hall', color: '#1d5bc6' },
+  ]
+  const [bx0, by0, bx1, by1] = s.bbox
+  const zoom = r1(Math.max(5.5, Math.min(11, Math.log2(360 / Math.max(bx1 - bx0, (by1 - by0) * 1.3)) + 0.4)))
+  const center = [Math.round(((bx0 + bx1) / 2) * 1000) / 1000, Math.round(((by0 + by1) / 2) * 1000) / 1000]
+  const drop = s.within.open - s.within.flood
+  const lab = {
+    version: '0.2.0',
+    name: `${s.name}: road network lab (Whitebox network tools)`,
+    mapView: { center, zoom, bearing: 0, pitch: 0 },
+    basemapStyleUrl: 'https://tiles.openfreemap.org/styles/positron',
+    basemapVisible: true,
+    basemapOpacity: 1,
+    layerGroups: [
+      { id: 'g-results', name: 'Results: App Controls drive the top two', collapsed: false, visible: true, opacity: 1 },
+      { id: 'g-inputs', name: 'The tools’ inputs', collapsed: true, visible: true, opacity: 1 },
+    ],
+    // Later layers draw on top: inputs below the results
+    layers: [...pLayers.filter((l) => l.groupId === 'g-inputs'), ...pLayers.filter((l) => l.groupId !== 'g-inputs')],
+    selectedLayerId: 'net-cells-pick',
+    bookmarkGroups: [{ id: 'bg-prov', name: 'Province', collapsed: false }],
+    bookmarks: [{ id: 'bm-prov', name: s.name, lng: center[0], lat: center[1], zoom, pitch: 0, bearing: 0, createdAt: 0, groupId: 'bg-prov' }],
+    widgets: pWidgets,
+    dashboardColumns: 2,
+    appParameters: params,
+    plugins,
+    models: pModels,
+    mapLayout: { rows: 1, cols: 1, syncView: true },
+    legend: { title: 'Legend', groupByLayer: true, panelVisible: true, overrides: {} },
+    interaction: { identify: 'all', controls: { search: false, scale: true, measure: { visible: true, collapsed: true }, minimap: { visible: true, collapsed: true } } },
+    metadata: {
+      description: `${s.name} (${s.region}) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, ${fmtN(s.within.open)} of ${fmtN(s.people)} people (${pct(s.within.open)}%) are within ${PROV.limit} minutes of a hospital; closing the ${fmtN(s.roads.floodKm)} km of road in flood zones leaves ${fmtN(s.within.flood)} (${drop > 0 ? `${fmtN(drop)} fewer` : 'no change'}), and closing roads on high landslide susceptibility leaves ${fmtN(s.within.slide)}.${s.maxNew ? ` ${sitesDefault} new hospitals at the town halls location-allocation picks would bring ${fmtN(s.curve[sitesDefault - 1].within)} within ${PROV.limit} minutes.` : ''} App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. ${abstract} RIDI project: https://web.geolibre.app/?url=${SITE}infra/ridi-infrastructure.geolibre.json`,
+      sources: ['OpenStreetMap contributors (ODbL)', 'Kontur Population 2023 (CC BY 4.0)', ...Object.values(HAZ.sources).filter((x) => /Aqueduct|Landslide/i.test(x)), 'PSA 2023 boundaries via philippines-json-maps (MIT)'],
+    },
+  }
+  writeFileSync(`public/network/${s.slug}.geolibre.json`, JSON.stringify(lab, null, 1))
+  provProjects++
+}
+console.log(`${provProjects} province projects; index ${(readFileSync('public/geolibre/net-provinces.geojson').length / 1e6).toFixed(1)} MB`)
+
 const size = (p) => `${(readFileSync(p).length / 1e6).toFixed(1)} MB`
 console.log(`${travelFeatures.length} travel cells (${size('public/geolibre/travel.geojson')}); ${bridgeFeatures.length} bridges (${size('public/geolibre/bridges-critical.geojson')})`)
 console.log(`${layers.length} layers; ${gapFeatures.length} gap cells (${size('public/geolibre/access-gaps.geojson')}); regions ${size('public/geolibre/regions.geojson')}`)

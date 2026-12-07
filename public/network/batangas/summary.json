@@ -1,0 +1,97 @@
+{
+ "name": "Batangas",
+ "slug": "batangas",
+ "region": "R04A",
+ "psgc": [
+  401000000
+ ],
+ "bbox": [
+  120.58,
+  13.53,
+  121.47,
+  14.22
+ ],
+ "roads": {
+  "pieces": 11552,
+  "km": 5812.9,
+  "droppedKm": 56.9,
+  "droppedPieces": 178,
+  "floodKm": 20.9,
+  "landslideKm": 1004.1,
+  "mainKm": 1620.7
+ },
+ "hospitals": 115,
+ "hospitalsInside": 85,
+ "towns": 29,
+ "cells": 683,
+ "people": 3188492,
+ "within": {
+  "open": 3124781,
+  "flood": 3120874,
+  "slide": 2897430
+ },
+ "noRouteBy": {
+  "open": 34530,
+  "flood": 38273,
+  "slide": 268766
+ },
+ "lost": {
+  "flood": 4256,
+  "slide": 228511
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 3124781,
+   "mean": 6.9
+  },
+  {
+   "k": 2,
+   "within": 3124781,
+   "mean": 6.8
+  },
+  {
+   "k": 3,
+   "within": 3124781,
+   "mean": 6.8
+  },
+  {
+   "k": 4,
+   "within": 3124781,
+   "mean": 6.7
+  },
+  {
+   "k": 5,
+   "within": 3124781,
+   "mean": 6.6
+  },
+  {
+   "k": 6,
+   "within": 3124781,
+   "mean": 6.6
+  },
+  {
+   "k": 7,
+   "within": 3128870,
+   "mean": 6.5
+  },
+  {
+   "k": 8,
+   "within": 3128870,
+   "mean": 6.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 18,
+  "deadEnds": 1457,
+  "largestShare": 98.1,
+  "nodes": 18604,
+  "cutOffKm": 82
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 17,
+ "seconds": 18
+}

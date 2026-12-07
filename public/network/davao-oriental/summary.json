@@ -1,0 +1,97 @@
+{
+ "name": "Davao Oriental",
+ "slug": "davao-oriental",
+ "region": "R11",
+ "psgc": [
+  1102500000
+ ],
+ "bbox": [
+  125.94,
+  6.34,
+  126.6,
+  8
+ ],
+ "roads": {
+  "pieces": 3588,
+  "km": 3497.1,
+  "droppedKm": 21.1,
+  "droppedPieces": 46,
+  "floodKm": 218.6,
+  "landslideKm": 2079.8,
+  "mainKm": 754.9
+ },
+ "hospitals": 9,
+ "hospitalsInside": 7,
+ "towns": 13,
+ "cells": 885,
+ "people": 710566,
+ "within": {
+  "open": 508745,
+  "flood": 437098,
+  "slide": 324484
+ },
+ "noRouteBy": {
+  "open": 10247,
+  "flood": 151952,
+  "slide": 383664
+ },
+ "lost": {
+  "flood": 72034,
+  "slide": 195011
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 558674,
+   "mean": 20.2
+  },
+  {
+   "k": 2,
+   "within": 576448,
+   "mean": 19.1
+  },
+  {
+   "k": 3,
+   "within": 582221,
+   "mean": 18.2
+  },
+  {
+   "k": 4,
+   "within": 588392,
+   "mean": 17.5
+  },
+  {
+   "k": 5,
+   "within": 595577,
+   "mean": 17
+  },
+  {
+   "k": 6,
+   "within": 598249,
+   "mean": 16.5
+  },
+  {
+   "k": 7,
+   "within": 598249,
+   "mean": 16.4
+  },
+  {
+   "k": 8,
+   "within": 598249,
+   "mean": 16.4
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 24,
+  "deadEnds": 560,
+  "largestShare": 95.2,
+  "nodes": 10417,
+  "cutOffKm": 148.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 45,
+ "seconds": 6
+}

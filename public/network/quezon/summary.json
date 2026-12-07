@@ -1,0 +1,97 @@
+{
+ "name": "Quezon",
+ "slug": "quezon",
+ "region": "R04A",
+ "psgc": [
+  405600000
+ ],
+ "bbox": [
+  121.24,
+  13.16,
+  122.79,
+  15.21
+ ],
+ "roads": {
+  "pieces": 8893,
+  "km": 6021.3,
+  "droppedKm": 49.1,
+  "droppedPieces": 136,
+  "floodKm": 191.9,
+  "landslideKm": 1106.5,
+  "mainKm": 1834.3
+ },
+ "hospitals": 70,
+ "hospitalsInside": 34,
+ "towns": 34,
+ "cells": 1755,
+ "people": 2662609,
+ "within": {
+  "open": 2089123,
+  "flood": 1831229,
+  "slide": 1752984
+ },
+ "noRouteBy": {
+  "open": 151274,
+  "flood": 326950,
+  "slide": 678104
+ },
+ "lost": {
+  "flood": 259162,
+  "slide": 342585
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 2153166,
+   "mean": 14.2
+  },
+  {
+   "k": 2,
+   "within": 2200804,
+   "mean": 13.6
+  },
+  {
+   "k": 3,
+   "within": 2248023,
+   "mean": 13.1
+  },
+  {
+   "k": 4,
+   "within": 2252919,
+   "mean": 12.7
+  },
+  {
+   "k": 5,
+   "within": 2270457,
+   "mean": 12.4
+  },
+  {
+   "k": 6,
+   "within": 2271046,
+   "mean": 12.2
+  },
+  {
+   "k": 7,
+   "within": 2282822,
+   "mean": 12
+  },
+  {
+   "k": 8,
+   "within": 2284058,
+   "mean": 11.9
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 39,
+  "deadEnds": 1210,
+  "largestShare": 81.3,
+  "nodes": 18020,
+  "cutOffKm": 1094.3
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 36,
+ "seconds": 24
+}

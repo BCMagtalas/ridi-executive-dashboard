@@ -1,0 +1,97 @@
+{
+ "name": "Eastern Samar",
+ "slug": "eastern-samar",
+ "region": "R08",
+ "psgc": [
+  802600000
+ ],
+ "bbox": [
+  125.13,
+  10.69,
+  125.97,
+  12.35
+ ],
+ "roads": {
+  "pieces": 1673,
+  "km": 1292.5,
+  "droppedKm": 16.9,
+  "droppedPieces": 46,
+  "floodKm": 185.2,
+  "landslideKm": 92.7,
+  "mainKm": 496.1
+ },
+ "hospitals": 21,
+ "hospitalsInside": 20,
+ "towns": 19,
+ "cells": 711,
+ "people": 541556,
+ "within": {
+  "open": 452015,
+  "flood": 331091,
+  "slide": 367421
+ },
+ "noRouteBy": {
+  "open": 9668,
+  "flood": 136339,
+  "slide": 44891
+ },
+ "lost": {
+  "flood": 120924,
+  "slide": 84599
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 484299,
+   "mean": 14.3
+  },
+  {
+   "k": 2,
+   "within": 486172,
+   "mean": 13.7
+  },
+  {
+   "k": 3,
+   "within": 490887,
+   "mean": 13.1
+  },
+  {
+   "k": 4,
+   "within": 491298,
+   "mean": 12.5
+  },
+  {
+   "k": 5,
+   "within": 491544,
+   "mean": 12
+  },
+  {
+   "k": 6,
+   "within": 496832,
+   "mean": 11.6
+  },
+  {
+   "k": 7,
+   "within": 498019,
+   "mean": 11.4
+  },
+  {
+   "k": 8,
+   "within": 498019,
+   "mean": 11.2
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 16,
+  "deadEnds": 204,
+  "largestShare": 87.7,
+  "nodes": 3609,
+  "cutOffKm": 163.2
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 29,
+ "seconds": 1
+}

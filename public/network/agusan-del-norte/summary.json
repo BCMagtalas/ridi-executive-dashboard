@@ -1,0 +1,97 @@
+{
+ "name": "Agusan del Norte",
+ "slug": "agusan-del-norte",
+ "region": "R13",
+ "psgc": [
+  1600200000
+ ],
+ "bbox": [
+  125.21,
+  8.7,
+  125.77,
+  9.47
+ ],
+ "roads": {
+  "pieces": 3264,
+  "km": 2646.1,
+  "droppedKm": 9.9,
+  "droppedPieces": 18,
+  "floodKm": 402.1,
+  "landslideKm": 1126.5,
+  "mainKm": 729.7
+ },
+ "hospitals": 24,
+ "hospitalsInside": 17,
+ "towns": 8,
+ "cells": 450,
+ "people": 819332,
+ "within": {
+  "open": 755980,
+  "flood": 601519,
+  "slide": 671457
+ },
+ "noRouteBy": {
+  "open": 428,
+  "flood": 57097,
+  "slide": 140558
+ },
+ "lost": {
+  "flood": 155228,
+  "slide": 89950
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 755981,
+   "mean": 11.9
+  },
+  {
+   "k": 2,
+   "within": 758381,
+   "mean": 11.5
+  },
+  {
+   "k": 3,
+   "within": 759929,
+   "mean": 11.3
+  },
+  {
+   "k": 4,
+   "within": 759929,
+   "mean": 11.1
+  },
+  {
+   "k": 5,
+   "within": 759929,
+   "mean": 11
+  },
+  {
+   "k": 6,
+   "within": 759929,
+   "mean": 10.9
+  },
+  {
+   "k": 7,
+   "within": 759929,
+   "mean": 10.9
+  },
+  {
+   "k": 8,
+   "within": 759929,
+   "mean": 10.9
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 11,
+  "deadEnds": 414,
+  "largestShare": 97.5,
+  "nodes": 7423,
+  "cutOffKm": 55.7
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 13,
+ "seconds": 3
+}

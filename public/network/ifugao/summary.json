@@ -1,0 +1,97 @@
+{
+ "name": "Ifugao",
+ "slug": "ifugao",
+ "region": "CAR",
+ "psgc": [
+  1402700000
+ ],
+ "bbox": [
+  120.89,
+  16.6,
+  121.57,
+  17.08
+ ],
+ "roads": {
+  "pieces": 2597,
+  "km": 2531.5,
+  "droppedKm": 35.7,
+  "droppedPieces": 53,
+  "floodKm": 20.1,
+  "landslideKm": 1069.1,
+  "mainKm": 499.2
+ },
+ "hospitals": 18,
+ "hospitalsInside": 1,
+ "towns": 8,
+ "cells": 348,
+ "people": 167246,
+ "within": {
+  "open": 93864,
+  "flood": 93864,
+  "slide": 37716
+ },
+ "noRouteBy": {
+  "open": 11314,
+  "flood": 12123,
+  "slide": 100755
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 58085
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 113285,
+   "mean": 22
+  },
+  {
+   "k": 2,
+   "within": 124519,
+   "mean": 19.5
+  },
+  {
+   "k": 3,
+   "within": 132559,
+   "mean": 17.5
+  },
+  {
+   "k": 4,
+   "within": 136239,
+   "mean": 16.7
+  },
+  {
+   "k": 5,
+   "within": 136239,
+   "mean": 16.1
+  },
+  {
+   "k": 6,
+   "within": 136751,
+   "mean": 15.8
+  },
+  {
+   "k": 7,
+   "within": 136751,
+   "mean": 15.6
+  },
+  {
+   "k": 8,
+   "within": 137277,
+   "mean": 15.5
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 20,
+  "deadEnds": 538,
+  "largestShare": 89.4,
+  "nodes": 7893,
+  "cutOffKm": 221.2
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 37,
+ "seconds": 2
+}

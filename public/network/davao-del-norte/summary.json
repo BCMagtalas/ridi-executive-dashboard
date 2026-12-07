@@ -1,0 +1,97 @@
+{
+ "name": "Davao del Norte",
+ "slug": "davao-del-norte",
+ "region": "R11",
+ "psgc": [
+  1102300000
+ ],
+ "bbox": [
+  125.31,
+  6.89,
+  125.94,
+  8
+ ],
+ "roads": {
+  "pieces": 8226,
+  "km": 5619.8,
+  "droppedKm": 9.9,
+  "droppedPieces": 44,
+  "floodKm": 428.1,
+  "landslideKm": 1466.9,
+  "mainKm": 1459
+ },
+ "hospitals": 59,
+ "hospitalsInside": 30,
+ "towns": 12,
+ "cells": 583,
+ "people": 1463754,
+ "within": {
+  "open": 1336777,
+  "flood": 1285133,
+  "slide": 1291332
+ },
+ "noRouteBy": {
+  "open": 10664,
+  "flood": 60650,
+  "slide": 117706
+ },
+ "lost": {
+  "flood": 51644,
+  "slide": 55244
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 1355385,
+   "mean": 11
+  },
+  {
+   "k": 2,
+   "within": 1357845,
+   "mean": 10.4
+  },
+  {
+   "k": 3,
+   "within": 1378100,
+   "mean": 9.9
+  },
+  {
+   "k": 4,
+   "within": 1385896,
+   "mean": 9.7
+  },
+  {
+   "k": 5,
+   "within": 1385896,
+   "mean": 9.6
+  },
+  {
+   "k": 6,
+   "within": 1385896,
+   "mean": 9.5
+  },
+  {
+   "k": 7,
+   "within": 1385896,
+   "mean": 9.5
+  },
+  {
+   "k": 8,
+   "within": 1385896,
+   "mean": 9.4
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 13,
+  "deadEnds": 816,
+  "largestShare": 91.2,
+  "nodes": 16173,
+  "cutOffKm": 546.4
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 23,
+ "seconds": 10
+}

@@ -1,0 +1,97 @@
+{
+ "name": "Southern Leyte",
+ "slug": "southern-leyte",
+ "region": "R08",
+ "psgc": [
+  806400000
+ ],
+ "bbox": [
+  124.75,
+  9.9,
+  125.3,
+  10.6
+ ],
+ "roads": {
+  "pieces": 1628,
+  "km": 1262.8,
+  "droppedKm": 28.9,
+  "droppedPieces": 69,
+  "floodKm": 172.2,
+  "landslideKm": 637.7,
+  "mainKm": 352.4
+ },
+ "hospitals": 21,
+ "hospitalsInside": 19,
+ "towns": 15,
+ "cells": 347,
+ "people": 464054,
+ "within": {
+  "open": 434162,
+  "flood": 284501,
+  "slide": 225645
+ },
+ "noRouteBy": {
+  "open": 49,
+  "flood": 95099,
+  "slide": 238409
+ },
+ "lost": {
+  "flood": 149661,
+  "slide": 211197
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 440139,
+   "mean": 11.5
+  },
+  {
+   "k": 2,
+   "within": 444478,
+   "mean": 10.5
+  },
+  {
+   "k": 3,
+   "within": 449131,
+   "mean": 9.9
+  },
+  {
+   "k": 4,
+   "within": 452532,
+   "mean": 9.4
+  },
+  {
+   "k": 5,
+   "within": 452532,
+   "mean": 9.1
+  },
+  {
+   "k": 6,
+   "within": 452532,
+   "mean": 8.9
+  },
+  {
+   "k": 7,
+   "within": 452532,
+   "mean": 8.6
+  },
+  {
+   "k": 8,
+   "within": 452532,
+   "mean": 8.4
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 10,
+  "deadEnds": 224,
+  "largestShare": 92.8,
+  "nodes": 3918,
+  "cutOffKm": 88.5
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 21,
+ "seconds": 1
+}

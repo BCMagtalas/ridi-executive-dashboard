@@ -1,0 +1,97 @@
+{
+ "name": "Occidental Mindoro",
+ "slug": "occidental-mindoro",
+ "region": "MIM",
+ "psgc": [
+  1705100000
+ ],
+ "bbox": [
+  120.02,
+  12.16,
+  121.26,
+  13.9
+ ],
+ "roads": {
+  "pieces": 2268,
+  "km": 1708.6,
+  "droppedKm": 30.3,
+  "droppedPieces": 73,
+  "floodKm": 48.3,
+  "landslideKm": 444.4,
+  "mainKm": 465.5
+ },
+ "hospitals": 14,
+ "hospitalsInside": 12,
+ "towns": 9,
+ "cells": 1076,
+ "people": 538758,
+ "within": {
+  "open": 401835,
+  "flood": 372813,
+  "slide": 347228
+ },
+ "noRouteBy": {
+  "open": 23222,
+  "flood": 45775,
+  "slide": 137064
+ },
+ "lost": {
+  "flood": 29022,
+  "slide": 55220
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 404429,
+   "mean": 17.5
+  },
+  {
+   "k": 2,
+   "within": 448107,
+   "mean": 15
+  },
+  {
+   "k": 3,
+   "within": 464729,
+   "mean": 13.9
+  },
+  {
+   "k": 4,
+   "within": 464729,
+   "mean": 13.8
+  },
+  {
+   "k": 5,
+   "within": 464729,
+   "mean": 13.8
+  },
+  {
+   "k": 6,
+   "within": 464729,
+   "mean": 13.7
+  },
+  {
+   "k": 7,
+   "within": 464729,
+   "mean": 13.7
+  },
+  {
+   "k": 8,
+   "within": 464729,
+   "mean": 13.7
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 31,
+  "deadEnds": 340,
+  "largestShare": 77,
+  "nodes": 4389,
+  "cutOffKm": 355.9
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 35,
+ "seconds": 2
+}

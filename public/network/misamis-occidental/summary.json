@@ -1,0 +1,97 @@
+{
+ "name": "Misamis Occidental",
+ "slug": "misamis-occidental",
+ "region": "R10",
+ "psgc": [
+  1004200000
+ ],
+ "bbox": [
+  123.56,
+  8.02,
+  123.87,
+  8.66
+ ],
+ "roads": {
+  "pieces": 3376,
+  "km": 2986.6,
+  "droppedKm": 29.5,
+  "droppedPieces": 53,
+  "floodKm": 97.6,
+  "landslideKm": 868,
+  "mainKm": 772.7
+ },
+ "hospitals": 22,
+ "hospitalsInside": 17,
+ "towns": 12,
+ "cells": 343,
+ "people": 617980,
+ "within": {
+  "open": 602173,
+  "flood": 596491,
+  "slide": 546764
+ },
+ "noRouteBy": {
+  "open": 6814,
+  "flood": 12448,
+  "slide": 63404
+ },
+ "lost": {
+  "flood": 5682,
+  "slide": 60286
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 602173,
+   "mean": 7.3
+  },
+  {
+   "k": 2,
+   "within": 602594,
+   "mean": 7
+  },
+  {
+   "k": 3,
+   "within": 602986,
+   "mean": 6.9
+  },
+  {
+   "k": 4,
+   "within": 602986,
+   "mean": 6.7
+  },
+  {
+   "k": 5,
+   "within": 603117,
+   "mean": 6.6
+  },
+  {
+   "k": 6,
+   "within": 603117,
+   "mean": 6.5
+  },
+  {
+   "k": 7,
+   "within": 603117,
+   "mean": 6.4
+  },
+  {
+   "k": 8,
+   "within": 603117,
+   "mean": 6.4
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 7,
+  "deadEnds": 387,
+  "largestShare": 98.8,
+  "nodes": 6748,
+  "cutOffKm": 42.9
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 9,
+ "seconds": 3
+}

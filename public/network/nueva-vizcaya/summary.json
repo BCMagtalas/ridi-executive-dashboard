@@ -1,0 +1,97 @@
+{
+ "name": "Nueva Vizcaya",
+ "slug": "nueva-vizcaya",
+ "region": "R02",
+ "psgc": [
+  205000000
+ ],
+ "bbox": [
+  120.77,
+  15.77,
+  121.52,
+  16.75
+ ],
+ "roads": {
+  "pieces": 4835,
+  "km": 4132.5,
+  "droppedKm": 55.1,
+  "droppedPieces": 119,
+  "floodKm": 335.3,
+  "landslideKm": 2280.5,
+  "mainKm": 782
+ },
+ "hospitals": 15,
+ "hospitalsInside": 11,
+ "towns": 18,
+ "cells": 774,
+ "people": 582765,
+ "within": {
+  "open": 462706,
+  "flood": 383185,
+  "slide": 262019
+ },
+ "noRouteBy": {
+  "open": 26361,
+  "flood": 73137,
+  "slide": 266870
+ },
+ "lost": {
+  "flood": 79847,
+  "slide": 206259
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 468128,
+   "mean": 16.2
+  },
+  {
+   "k": 2,
+   "within": 471503,
+   "mean": 15.7
+  },
+  {
+   "k": 3,
+   "within": 474090,
+   "mean": 15.2
+  },
+  {
+   "k": 4,
+   "within": 476427,
+   "mean": 14.8
+  },
+  {
+   "k": 5,
+   "within": 476546,
+   "mean": 14.5
+  },
+  {
+   "k": 6,
+   "within": 477567,
+   "mean": 14.3
+  },
+  {
+   "k": 7,
+   "within": 480554,
+   "mean": 14.1
+  },
+  {
+   "k": 8,
+   "within": 480554,
+   "mean": 13.9
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 23,
+  "deadEnds": 1005,
+  "largestShare": 86.2,
+  "nodes": 14313,
+  "cutOffKm": 572.4
+ },
+ "towns60": {
+  "none": 1
+ },
+ "routeMinutes": 21,
+ "seconds": 7
+}

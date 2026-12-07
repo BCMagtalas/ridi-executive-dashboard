@@ -1,0 +1,97 @@
+{
+ "name": "Zamboanga del Norte",
+ "slug": "zamboanga-del-norte",
+ "region": "R09",
+ "psgc": [
+  907200000
+ ],
+ "bbox": [
+  121.91,
+  7.14,
+  123.57,
+  8.73
+ ],
+ "roads": {
+  "pieces": 5436,
+  "km": 5550.5,
+  "droppedKm": 31.8,
+  "droppedPieces": 71,
+  "floodKm": 308.7,
+  "landslideKm": 2153.2,
+  "mainKm": 1197.5
+ },
+ "hospitals": 19,
+ "hospitalsInside": 15,
+ "towns": 21,
+ "cells": 1182,
+ "people": 1270461,
+ "within": {
+  "open": 951683,
+  "flood": 582276,
+  "slide": 743762
+ },
+ "noRouteBy": {
+  "open": 5531,
+  "flood": 274575,
+  "slide": 366865
+ },
+ "lost": {
+  "flood": 371480,
+  "slide": 239081
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 974362,
+   "mean": 20
+  },
+  {
+   "k": 2,
+   "within": 987926,
+   "mean": 19.3
+  },
+  {
+   "k": 3,
+   "within": 1008163,
+   "mean": 18.7
+  },
+  {
+   "k": 4,
+   "within": 1023818,
+   "mean": 18.1
+  },
+  {
+   "k": 5,
+   "within": 1038574,
+   "mean": 17.6
+  },
+  {
+   "k": 6,
+   "within": 1047813,
+   "mean": 17.2
+  },
+  {
+   "k": 7,
+   "within": 1053826,
+   "mean": 16.9
+  },
+  {
+   "k": 8,
+   "within": 1059246,
+   "mean": 16.6
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 30,
+  "deadEnds": 817,
+  "largestShare": 95.5,
+  "nodes": 16137,
+  "cutOffKm": 232.1
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 44,
+ "seconds": 15
+}

@@ -1,0 +1,77 @@
+{
+ "name": "Apayao",
+ "slug": "apayao",
+ "region": "CAR",
+ "psgc": [
+  1408100000
+ ],
+ "bbox": [
+  120.93,
+  17.69,
+  121.49,
+  18.46
+ ],
+ "roads": {
+  "pieces": 1638,
+  "km": 1497.7,
+  "droppedKm": 14.7,
+  "droppedPieces": 22,
+  "floodKm": 99.8,
+  "landslideKm": 478.7,
+  "mainKm": 501.8
+ },
+ "hospitals": 10,
+ "hospitalsInside": 1,
+ "towns": 4,
+ "cells": 563,
+ "people": 133186,
+ "within": {
+  "open": 74691,
+  "flood": 74691,
+  "slide": 50998
+ },
+ "noRouteBy": {
+  "open": 4652,
+  "flood": 4652,
+  "slide": 74803
+ },
+ "lost": {
+  "flood": 0,
+  "slide": 23707
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 74703,
+   "mean": 48.1
+  },
+  {
+   "k": 2,
+   "within": 74703,
+   "mean": 48
+  },
+  {
+   "k": 3,
+   "within": 74703,
+   "mean": 48
+  },
+  {
+   "k": 4,
+   "within": 74703,
+   "mean": 48
+  }
+ ],
+ "maxNew": 4,
+ "topology": {
+  "components": 12,
+  "deadEnds": 199,
+  "largestShare": 94.3,
+  "nodes": 4384,
+  "cutOffKm": 81
+ },
+ "towns60": {
+  "none": 0
+ },
+ "routeMinutes": 2,
+ "seconds": 1
+}
