@@ -1,0 +1,86 @@
+{
+ "area": "Masbate and Ticao (Masbate province)",
+ "snapMetres": 5000,
+ "limit": 30,
+ "noRoute": 9999,
+ "roads": {
+  "pieces": 6577,
+  "km": 2849.3,
+  "floodKm": 100.7,
+  "landslideKm": 436.5,
+  "mainKm": 1631.6
+ },
+ "hospitals": 10,
+ "towns": 28,
+ "cells": 815,
+ "people": 1076928,
+ "within": {
+  "open": 459480,
+  "flood": 384007,
+  "slide": 281767
+ },
+ "noRouteBy": {
+  "open": 104573,
+  "flood": 143395,
+  "slide": 616840
+ },
+ "lost": {
+  "flood": 84961,
+  "slide": 188283
+ },
+ "curve": [
+  {
+   "k": 1,
+   "within": 461513,
+   "mean": 36.6
+  },
+  {
+   "k": 2,
+   "within": 575794,
+   "mean": 30.7
+  },
+  {
+   "k": 3,
+   "within": 605604,
+   "mean": 26.5
+  },
+  {
+   "k": 4,
+   "within": 633050,
+   "mean": 24
+  },
+  {
+   "k": 5,
+   "within": 683914,
+   "mean": 22.5
+  },
+  {
+   "k": 6,
+   "within": 725056,
+   "mean": 21.2
+  },
+  {
+   "k": 7,
+   "within": 750622,
+   "mean": 20.3
+  },
+  {
+   "k": 8,
+   "within": 756289,
+   "mean": 19.8
+  }
+ ],
+ "maxNew": 8,
+ "topology": {
+  "components": 187,
+  "deadEnds": 2419,
+  "largestShare": 84.5,
+  "nodes": 15599,
+  "cutOffKm": 355.7
+ },
+ "towns60": {
+  "none": 3
+ },
+ "routeMinutes": 114,
+ "wasm": "1.9.0"
+}
