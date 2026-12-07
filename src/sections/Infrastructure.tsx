@@ -433,7 +433,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
         title={showBridges ? `Road bridges by the detour if closed, sized by the people whose fastest route to a ${bridgeTarget === 'hospitals' ? 'hospital' : 'town centre'} crosses them` : tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
         subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : showBridges ? `${sel.name} outlined. Hover a bridge for its people and detour; click one, or a row in the list, for its card.` : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
             {provinceLabs(sel.code).length > 0 && (
               <Select
                 label={`Road network lab for a province in ${sel.code}, opens in GeoLibre`}
@@ -441,7 +441,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
                 value=""
                 options={[{ value: '', label: 'Province lab' }, ...provinceLabs(sel.code).map((p) => ({ value: p.slug, label: p.name }))]}
                 onChange={(v) => v && window.open(provinceLabUrl(v), '_blank', 'noopener,noreferrer')}
-                className="shadow-none"
+                className="shrink-0 shadow-none"
               />
             )}
             <a
@@ -449,7 +449,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
               target="_blank"
               rel="noreferrer"
               title="A guided story in GeoLibre: who is far from a hospital, the bridges and hazards in the way, and where new hospitals would reach the most people"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] whitespace-nowrap text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink"
             >
               Story <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
             </a>
@@ -458,7 +458,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
               target="_blank"
               rel="noreferrer"
               title="Open the regional analysis, access, planning, hazards and infrastructure in GeoLibre, a free browser GIS, with controls to set travel times, new hospitals and hazards, charts, and a printable report"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] text-ink-2 shadow-card transition-colors duration-150 hover:bg-raised hover:text-ink"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-[500] whitespace-nowrap text-ink-2 shadow-card transition-colors duration-150 hover:bg-raised hover:text-ink"
             >
               Open in GeoLibre <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
             </a>
