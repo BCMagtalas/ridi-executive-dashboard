@@ -831,7 +831,7 @@ for (const [id, { file, features }] of Object.entries(DEFAULT_OUTPUT)) {
 // are saved as models (Processing > Model builder, a click to rerun) and their results ship as
 // layers; the controls then pick among results precomputed for each closure and number of sites.
 const NET = json('src/data/network-summary.json')
-const NET_ABSTRACT = `Whitebox network tools on ${NET.area}: every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to ${NET.snapMetres / 1000} km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm ${NET.wasm}, the WebAssembly build GeoLibre runs, so the saved models give the same result.`
+const NET_ABSTRACT = `Whitebox network tools on ${NET.area}: every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at ${NET.walk} km/h from each cell to the road node it joins (up to ${NET.snapMetres / 1000} km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm ${NET.wasm}, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.`
 const net = (o) => ({ type: 'geojson', visible: false, opacity: 1, groupId: 'g-network', ...o })
 const netSrc = (n) => ({ type: 'geojson', data: `${SITE}geolibre/net-${n}.geojson` })
 // GeoLibre Web passes Whitebox's output_mode option as an output file, so Network Service Area fails there
@@ -917,7 +917,7 @@ for (const [id, { file, features }] of Object.entries(NET_DEFAULT)) {
 }
 
 // The Whitebox runs as Model Builder graphs: input layers -> Whitebox tool -> output layer
-const ROUTE = { edge_cost_field: 'cost', max_snap_distance: NET.snapMetres }
+const ROUTE = { edge_cost_field: 'cost', max_snap_distance: NET.snapDegrees }
 function wbModel(id, name, toolId, inputs, parameters, outName, extra = null) {
   const nodes = Object.entries(inputs).map(([port, layerId], i) => ({ id: `in-${port}`, kind: 'input', x: 40, y: 40 + i * 120, layerId }))
   const edges = Object.keys(inputs).map((port) => ({ id: `e-${port}`, from: `in-${port}`, fromPort: 'out', to: 'tool', toPort: port }))
@@ -977,7 +977,7 @@ const provIndex = {
 writeFileSync('public/geolibre/net-provinces.geojson', JSON.stringify(provIndex))
 // For the dashboard's province picker
 writeFileSync('src/data/network-province-index.json', JSON.stringify(PROV.provinces.filter((p) => !p.skipped).map((p) => ({ name: p.name, slug: p.slug, region: p.region }))) + '\n')
-const PROV_ABSTRACT = `The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm ${PROV.wasm}): roads but residential streets and tracks, cut into pieces of at most ${PROV.pieceKm} km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to ${PROV.snapMetres / 1000} km), with no walking or ferries. Each province opens as its own GeoLibre project, with the layers, models, controls and charts of the Masbate lab: the link is in the popup.`
+const PROV_ABSTRACT = `The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm ${PROV.wasm}): roads but residential streets and tracks shown, cut into pieces of at most ${PROV.pieceKm} km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at ${PROV.walk} km/h from each cell to the road node it joins (up to ${PROV.snapMetres / 1000} km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. Each province opens as its own GeoLibre project, with the layers, models, controls and charts of the Masbate lab: the link is in the popup.`
 networkLayers.unshift(
   net({
     id: 'net-provinces', name: 'Network lab: every province (open each one from its popup)', visible: false, opacity: 0.85, source: { type: 'geojson', data: `${SITE}geolibre/net-provinces.geojson` },
@@ -1312,7 +1312,7 @@ for (const s of PROV.provinces) {
         })]
       : []),
   ]
-  const route = { edge_cost_field: 'cost', max_snap_distance: PROV.snapMetres }
+  const route = { edge_cost_field: 'cost', max_snap_distance: PROV.snapDegrees }
   const pModels = [
     wbModel('m-net-closest', 'Whitebox: fastest route from each town hall to a hospital', 'closest_facility_network', { input: 'net-roads', incidents: 'net-towns', facilities: 'net-hospitals' }, { ...route, blocked_field: 'none' }, 'Routes to the nearest hospital'),
     wbModel('m-net-closest-flood', 'Whitebox: fastest route to a hospital, flood roads closed', 'closest_facility_network', { input: 'net-roads', incidents: 'net-towns', facilities: 'net-hospitals' }, { ...route, blocked_field: 'flood' }, 'Routes to the nearest hospital, flood roads closed'),

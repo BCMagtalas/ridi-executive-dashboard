@@ -1,6 +1,8 @@
 {
  "area": "Masbate and Ticao (Masbate province)",
- "snapMetres": 5000,
+ "snapMetres": 10000,
+ "snapDegrees": 0.0898,
+ "walk": 5,
  "limit": 30,
  "noRoute": 9999,
  "roads": {
@@ -15,59 +17,59 @@
  "cells": 815,
  "people": 1076928,
  "within": {
-  "open": 470050,
-  "flood": 384007,
-  "slide": 281767
+  "open": 402634,
+  "flood": 337446,
+  "slide": 264236
  },
  "noRouteBy": {
-  "open": 94457,
-  "flood": 143395,
-  "slide": 616840
+  "open": 77007,
+  "flood": 122539,
+  "slide": 540749
  },
  "lost": {
-  "flood": 86043,
-  "slide": 188283
+  "flood": 65188,
+  "slide": 138398
  },
  "curve": [
   {
    "k": 1,
-   "within": 472083,
-   "mean": 36.2
+   "within": 404667,
+   "mean": 41.9
   },
   {
    "k": 2,
-   "within": 586364,
-   "mean": 30.4
+   "within": 509915,
+   "mean": 36.1
   },
   {
    "k": 3,
-   "within": 616174,
-   "mean": 26.2
+   "within": 524039,
+   "mean": 32.8
   },
   {
    "k": 4,
-   "within": 643620,
-   "mean": 23.8
+   "within": 542341,
+   "mean": 30.4
   },
   {
    "k": 5,
-   "within": 694484,
-   "mean": 22.3
+   "within": 594181,
+   "mean": 29
   },
   {
    "k": 6,
-   "within": 735626,
-   "mean": 21
+   "within": 634852,
+   "mean": 27.6
   },
   {
    "k": 7,
-   "within": 761192,
-   "mean": 20.1
+   "within": 653972,
+   "mean": 26.8
   },
   {
    "k": 8,
-   "within": 766859,
-   "mean": 19.6
+   "within": 670505,
+   "mean": 26.2
   }
  ],
  "maxNew": 8,

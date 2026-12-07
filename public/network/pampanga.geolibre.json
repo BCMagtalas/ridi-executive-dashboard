@@ -195,7 +195,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads",
-    "abstract": "11,592 pieces of road, 5,035 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "11,592 pieces of road, 5,035 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -278,7 +278,7 @@
    },
    "descriptiveMetadata": {
     "title": "Main roads",
-    "abstract": "Motorway, trunk, primary and secondary roads, 1,572 km: the input to the centrality model. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Motorway, trunk, primary and secondary roads, 1,572 km: the input to the centrality model. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -735,7 +735,7 @@
    },
    "descriptiveMetadata": {
     "title": "Cells",
-    "abstract": "Minutes from each populated cell to the nearest hospital by closest facility, three runs: no closures, flood closures and landslide closures. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Minutes from each populated cell to the nearest hospital by closest facility, three runs: no closures, flood closures and landslide closures. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -971,7 +971,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "111.6 km of road in 23 pieces with no mapped link to the largest network (which holds 96.6% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "111.6 km of road in 23 pieces with no mapped link to the largest network (which holds 96.6% of road nodes): other islands, and stretches the map leaves unconnected, many of them mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1091,7 +1091,7 @@
    },
    "descriptiveMetadata": {
     "title": "Junctions on the most shortest paths",
-    "abstract": "Betweenness centrality of the main-road junctions, scaled so the highest is 1; those under 0.05 are left out. A closure at a dark junction reroutes the most trips. Network centrality metrics. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Betweenness centrality of the main-road junctions, scaled so the highest is 1; those under 0.05 are left out. A closure at a dark junction reroutes the most trips. Network centrality metrics. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1208,7 +1208,7 @@
    },
    "descriptiveMetadata": {
     "title": "Fastest route from each town hall to a hospital",
-    "abstract": "Closest facility on the road network, no closures; the longest takes 34 minutes. Town halls with no route are on another island or a road the map leaves unconnected. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Closest facility on the road network, no closures; the longest takes 34 minutes. Town halls with no route are on another island or a road the map leaves unconnected. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1319,7 +1319,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals within an hour of each town hall",
-    "abstract": "Network accessibility metrics: how many of the 146 hospitals each town hall reaches in 60 minutes by road. 0 reach none. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Network accessibility metrics: how many of the 146 hospitals each town hall reaches in 60 minutes by road. 0 reach none. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -1467,7 +1467,7 @@
    },
    "descriptiveMetadata": {
     "title": "People beyond the travel time, with closures",
-    "abstract": "Populated cells farther from a hospital than the More than control, with the roads the closure control names closed. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Populated cells farther from a hospital than the More than control, with the roads the closure control names closed. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -1597,7 +1597,7 @@
    },
    "descriptiveMetadata": {
     "title": "New hospitals",
-    "abstract": "Town halls where new hospitals would cut total travel time the most, weighted by people, with the existing hospitals kept (location-allocation, greedy solver), as many as the control says. The number is the smallest solution a site first appears in. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
+    "abstract": "Town halls where new hospitals would cut total travel time the most, weighted by people, with the existing hospitals kept (location-allocation, greedy solver), as many as the control says. The number is the smallest solution a site first appears in. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -1783,7 +1783,7 @@
       "toolId": "closest_facility_network",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "blocked_field": "none"
       }
      },
@@ -1863,7 +1863,7 @@
       "toolId": "closest_facility_network",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "blocked_field": "flood"
       }
      },
@@ -1943,7 +1943,7 @@
       "toolId": "location_allocation_network",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "facility_count": 149,
        "demand_weight_field": "people",
        "required_facility_field": "existing",
@@ -2172,7 +2172,7 @@
       "toolId": "network_accessibility_metrics",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "impedance_cutoff": 60
       }
      },
@@ -2252,7 +2252,7 @@
       "toolId": "network_routes_from_od",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000
+       "max_snap_distance": 0.0898
       }
      },
      {
@@ -2323,7 +2323,7 @@
   }
  },
  "metadata": {
-  "description": "Pampanga (R03) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 2,801,137 of 2,827,413 people (99.1%) are within 30 minutes of a hospital; closing the 722.2 km of road in flood zones leaves 2,562,688 (238,449 fewer), and closing roads on high landslide susceptibility leaves 2,787,665. 3 new hospitals at the town halls location-allocation picks would bring 2,801,137 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
+  "description": "Pampanga (R03) worked through with GeoLibre’s Whitebox network tools, as the Masbate lab in the RIDI project. On the roads alone, 2,710,682 of 2,827,413 people (95.9%) are within 30 minutes of a hospital; closing the 722.2 km of road in flood zones leaves 2,370,377 (340,305 fewer), and closing roads on high landslide susceptibility leaves 2,708,121. 3 new hospitals at the town halls location-allocation picks would bring 2,711,614 within 30 minutes. App Controls, at the top of the Layers panel, switch road closures, the travel time and the number of new hospitals. Charts: Analyst workspace, Processing > Dashboard. The Whitebox runs are saved as models: Developer workspace, Processing > Model builder. Pampanga: The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. From scripts/build-network-provinces.mjs; the saved models give the same result in GeoLibre. RIDI project: https://web.geolibre.app/?url=https://bcmagtalas.github.io/ridi-executive-dashboard/infra/ridi-infrastructure.geolibre.json",
   "sources": [
    "OpenStreetMap contributors (ODbL)",
    "Kontur Population 2023 (CC BY 4.0)",

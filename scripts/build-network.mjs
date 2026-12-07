@@ -13,8 +13,10 @@
 // 100-year river or coastal flood zone) and `landslide` (1 on high landslide susceptibility).
 // Whitebox measures network length in metres, so cost times length is minutes.
 //
-// Unlike build-planning.mjs, times are on the road network only: from the road node nearest each
-// cell or town (up to 5 km away), with no walking, no ferries and no hospitals off the two islands.
+// Times are on the roads, with the walk at 5 km/h from a cell to the road node Whitebox joins it to
+// (up to 10 km away) and from a hospital's node to the hospital, as in the national travel times, and
+// walking straight to a hospital when that is quicker (within an hour); no ferries and no hospitals
+// off the two islands. Whitebox reads max_snap_distance in the input's units, degrees here.
 //
 // Usage:
 //   node scripts/build-network.mjs <roads.geojsonl>
@@ -26,7 +28,7 @@ import { createReadStream, readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { inflateSync } from 'node:zlib'
 import { cellToBoundary, cellToLatLng } from 'h3-js'
-import { SPEED, km } from './road-graph.mjs'
+import { Grid, SPEED, WALK, km } from './road-graph.mjs'
 import { initTools, runTool } from '../node_modules/geolibre-wasm/tools.mjs'
 
 const path = process.argv[2]
@@ -34,7 +36,9 @@ if (!path) throw new Error('usage: node scripts/build-network.mjs roads.geojsonl
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const LIMIT = 30 // minutes, as in the rest of the dashboard
 const NO_ROUTE = 9999
-const SNAP_M = 5000 // from a cell, town or hospital to the nearest road node
+const SNAP_M = 10000 // from a cell, town or hospital to the nearest road node
+const SNAP_DEG = Number((SNAP_M / 111320).toFixed(4)) // Whitebox measures it in degrees here
+const walkMin = (k) => (k / WALK) * 60
 const MAX_NEW = 8 // new hospitals tried by location-allocation
 const r5 = (v) => Math.round(v * 1e5) / 1e5
 const r1 = (v) => Math.round(v * 10) / 10
@@ -218,16 +222,40 @@ async function wb(tool, params, outputs = ['output']) {
   console.log(`  ${tool} ${Date.now() - t} ms`)
   return Object.fromEntries(outputs.map((o) => [o, JSON.parse(new TextDecoder().decode(r.files[`${o}.${o === 'report' ? 'json' : 'geojson'}`]))]))
 }
-const route = { edge_cost_field: 'cost', max_snap_distance: SNAP_M }
+const route = { edge_cost_field: 'cost', max_snap_distance: SNAP_DEG }
+const nodes = new Grid(Float64Array.from(roads.features.flatMap((f) => f.geometry.coordinates.map((p) => p[0]))), Float64Array.from(roads.features.flatMap((f) => f.geometry.coordinates.map((p) => p[1]))))
+/** km from a point to the nearest road node, as Whitebox joins it with every road open */
+const toNode = ([x, y]) => {
+  const n = nodes.nearest(x, y, SNAP_M / 1000)
+  return n.i < 0 ? Infinity : n.d
+}
 
 // 1. Minutes from every populated cell to the nearest hospital, with no closures and with roads in
 //    flood zones or on high landslide susceptibility closed (closest facility, one run each)
 const SCEN = { open: 'none', flood: 'flood', slide: 'landslide' }
 const minutes = {}
+// Whitebox's COST runs between the road nodes it joins the cell and the hospital to, the ends of the
+// route, so the walks to and from them are added; walking straight to a hospital counts when quicker.
+const hospGrid = new Grid(Float64Array.from(hospitals.features, (f) => f.geometry.coordinates[0]), Float64Array.from(hospitals.features, (f) => f.geometry.coordinates[1]))
+const direct = cells.map((c) => {
+  const h = hospGrid.nearest(c.lon, c.lat, WALK)
+  return h.i < 0 ? NO_ROUTE : walkMin(h.d)
+})
 for (const [s, field] of Object.entries(SCEN)) {
   const { output } = await wb('closest_facility_network', { input: roads, incidents: demand, facilities: hospitals, ...route, blocked_field: field })
-  const m = new Float64Array(cells.length).fill(NO_ROUTE)
-  for (const f of output.features) m[f.properties.INCIDENT_FID] = Math.min(m[f.properties.INCIDENT_FID], f.properties.COST)
+  const m = Float64Array.from(direct)
+  for (const f of output.features) {
+    const { INCIDENT_FID: i, FACILITY_FID: h, COST } = f.properties
+    const cell = demand.features[i].geometry.coordinates
+    const hosp = hospitals.features[h].geometry.coordinates
+    const g = f.geometry?.coordinates
+    let walk
+    if (g?.length) {
+      const [a, b] = km(...cell, ...g[0]) <= km(...cell, ...g.at(-1)) ? [g[0], g.at(-1)] : [g.at(-1), g[0]]
+      walk = km(...cell, ...a) + km(...b, ...hosp)
+    } else walk = toNode(cell) + toNode(hosp)
+    m[i] = Math.min(m[i], COST + walkMin(walk))
+  }
   minutes[s] = m
 }
 // Whitebox joins each cell to the single nearest open road. With roads closed it can join a farther
@@ -286,6 +314,9 @@ const candidates = {
   ],
 }
 INPUT.candidates = candidates
+// The walks to and from the road nodes, with every road open
+const cellWalk = demand.features.map((f) => toNode(f.geometry.coordinates))
+const candWalk = candidates.features.map((f) => toNode(f.geometry.coordinates))
 const sites = []
 const alloc = []
 const curve = []
@@ -295,11 +326,12 @@ for (let k = 1; k <= MAX_NEW; k++) {
   const best = Float64Array.from(minutes.open)
   const servedBy = new Map()
   for (const f of output.features) {
-    const { DEMAND_FID: d, FACILITY_FID: fac, COST } = f.properties
+    const { DEMAND_FID: d, FACILITY_FID: fac } = f.properties
+    const COST = f.properties.COST + walkMin(cellWalk[d] + candWalk[fac])
     if (COST >= best[d]) continue
     best[d] = COST
     if (fac >= H) servedBy.set(fac, (servedBy.get(fac) ?? 0) + cells[d].people)
-    if (fac >= H && k === MAX_NEW) alloc.push(f)
+    if (fac >= H && k === MAX_NEW) alloc.push({ ...f, properties: { ...f.properties, COST } })
   }
   const reached = cells.reduce((t, c, i) => t + (best[i] <= LIMIT ? c.people : 0), 0)
   const weighted = cells.reduce((t, c, i) => t + (best[i] < NO_ROUTE ? c.people * best[i] : 0), 0) / cells.reduce((t, c, i) => t + (best[i] < NO_ROUTE ? c.people : 0), 0)
@@ -365,6 +397,8 @@ out('access', access)
 const summary = {
   area: 'Masbate and Ticao (Masbate province)',
   snapMetres: SNAP_M,
+  snapDegrees: SNAP_DEG,
+  walk: WALK,
   limit: LIMIT,
   noRoute: NO_ROUTE,
   roads: { pieces: roads.features.length, km: roadKm(roads.features), floodKm: roadKm(roads.features.filter((f) => f.properties.flood)), landslideKm: roadKm(roads.features.filter((f) => f.properties.landslide)), mainKm: roadKm(mainRoads.features) },

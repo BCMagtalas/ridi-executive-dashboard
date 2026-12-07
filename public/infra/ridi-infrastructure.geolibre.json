@@ -9122,7 +9122,7 @@
    },
    "descriptiveMetadata": {
     "title": "Network lab: every province",
-    "abstract": "83 provinces, shaded by the share of people more than 30 minutes by road from a hospital. The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking or ferries. Each province opens as its own GeoLibre project, with the layers, models, controls and charts of the Masbate lab: the link is in the popup.",
+    "abstract": "83 provinces, shaded by the share of people more than 30 minutes by road from a hospital. The Masbate network lab run on every province with the same Whitebox network tools (scripts/build-network-provinces.mjs, geolibre-wasm 1.9.0): roads but residential streets and tracks shown, cut into pieces of at most 2 km at typical speeds by class; hospitals and roads within 10 km of the province count. Travel times and new sites route on every road class, residential streets included, and add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do; no ferries. The saved models run on the roads shown and give Whitebox's road times without the walks, so they differ from the layers. Each province opens as its own GeoLibre project, with the layers, models, controls and charts of the Masbate lab: the link is in the popup.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
     "lineage": "PSA 2023 boundaries via philippines-json-maps (MIT), simplified; Metro Manila is the four NCR districts, Basilan includes the City of Isabela and Cotabato the BARMM Special Geographic Area."
@@ -9231,7 +9231,7 @@
    },
    "descriptiveMetadata": {
     "title": "Masbate roads",
-    "abstract": "6,577 pieces of road, 2,849 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "6,577 pieces of road, 2,849 km, each with cost (minutes per metre at its class speed) and the closure fields none, flood and landslide used as blocked_field. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -9339,7 +9339,7 @@
    },
    "descriptiveMetadata": {
     "title": "Masbate main roads",
-    "abstract": "The roads above without residential streets and tracks, 1,648 km: the input to the centrality model, which is too slow on every street in a browser. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "The roads above without residential streets and tracks, 1,648 km: the input to the centrality model, which is too slow on every street in a browser. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -9787,7 +9787,7 @@
    },
    "descriptiveMetadata": {
     "title": "Masbate cells",
-    "abstract": "Minutes from each populated cell to the nearest hospital by closest facility, three runs: no closures, flood closures and landslide closures. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Minutes from each populated cell to the nearest hospital by closest facility, three runs: no closures, flood closures and landslide closures. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -10023,7 +10023,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads not joined to the main network",
-    "abstract": "355.7 km of road in 186 pieces with no mapped link to the largest network (which holds 84.5% of road nodes): Ticao, and stretches the map leaves unconnected. Some are real gaps; many are mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "355.7 km of road in 186 pieces with no mapped link to the largest network (which holds 84.5% of road nodes): Ticao, and stretches the map leaves unconnected. Some are real gaps; many are mapping gaps worth fixing in OpenStreetMap. Network connected components and topology audit. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10143,7 +10143,7 @@
    },
    "descriptiveMetadata": {
     "title": "Junctions on the most shortest paths",
-    "abstract": "Betweenness centrality of the main-road junctions, scaled so the highest is 1; those under 0.05 are left out. A closure at a dark junction reroutes the most trips. Network centrality metrics. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Betweenness centrality of the main-road junctions, scaled so the highest is 1; those under 0.05 are left out. A closure at a dark junction reroutes the most trips. Network centrality metrics. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10245,7 +10245,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads within 30 minutes of a hospital",
-    "abstract": "Network service area from the 10 hospitals, no closures. Not saved as a model: GeoLibre Web reads the tool’s output_mode option as a file to write, so the tool fails there; open Processing > Whitebox toolbox > Network Service Area to try it once that is fixed. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Network service area from the 10 hospitals, no closures. Not saved as a model: GeoLibre Web reads the tool’s output_mode option as a file to write, so the tool fails there; open Processing > Whitebox toolbox > Network Service Area to try it once that is fixed. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10347,7 +10347,7 @@
    },
    "descriptiveMetadata": {
     "title": "Roads within 30 minutes of a hospital, flood roads closed",
-    "abstract": "As the layer above with blocked_field = flood: the 100.7 km of road in a 100-year river or coastal flood zone closed. Switch between the two to see what a flood takes away. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "As the layer above with blocked_field = flood: the 100.7 km of road in a 100-year river or coastal flood zone closed. Switch between the two to see what a flood takes away. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10464,7 +10464,7 @@
    },
    "descriptiveMetadata": {
     "title": "Fastest route from each town hall to a hospital",
-    "abstract": "Closest facility on the road network, no closures; the longest takes 114 minutes. Town halls with no route are on Ticao or a road the map leaves unconnected. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Closest facility on the road network, no closures; the longest takes 114 minutes. Town halls with no route are on Ticao or a road the map leaves unconnected. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10575,7 +10575,7 @@
    },
    "descriptiveMetadata": {
     "title": "Hospitals within an hour of each town hall",
-    "abstract": "Network accessibility metrics: how many of the 10 hospitals each town hall reaches in 60 minutes by road. 3 reach none. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Network accessibility metrics: how many of the 10 hospitals each town hall reaches in 60 minutes by road. 3 reach none. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL)"
    }
@@ -10694,7 +10694,7 @@
    },
    "descriptiveMetadata": {
     "title": "Who the new hospitals would serve",
-    "abstract": "The routes from each cell to the new hospital it is allocated to, in the solution with 8 new hospitals. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "The routes from each cell to the new hospital it is allocated to, in the solution with 8 new hospitals. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    }
@@ -10838,7 +10838,7 @@
    },
    "descriptiveMetadata": {
     "title": "Masbate: people beyond the travel time, with closures",
-    "abstract": "Populated cells farther from a hospital than the More than control, with the roads the closure control names closed. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Populated cells farther from a hospital than the More than control, with the roads the closure control names closed. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    },
@@ -10968,7 +10968,7 @@
    },
    "descriptiveMetadata": {
     "title": "Masbate: new hospitals",
-    "abstract": "Town halls where new hospitals would cut total travel time the most, weighted by people, with the existing hospitals kept (location-allocation, greedy solver), as many as the control says. The number is the smallest solution a site first appears in: solutions are solved afresh for each number, so a site can come and go. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Time on the roads only, from the road node nearest each place (up to 5 km), with no walking, ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs, so the saved models give the same result.",
+    "abstract": "Town halls where new hospitals would cut total travel time the most, weighted by people, with the existing hospitals kept (location-allocation, greedy solver), as many as the control says. The number is the smallest solution a site first appears in: solutions are solved afresh for each number, so a site can come and go. Whitebox network tools on Masbate and Ticao (Masbate province): every mapped road, cut into pieces of at most 1 km, at typical speeds by class. Times add the walk at 5 km/h from each cell to the road node it joins (up to 10 km) and from a hospital's node to the hospital, as the national travel times do, with no ferries or hospitals off the islands. From scripts/build-network.mjs with geolibre-wasm 1.9.0, the WebAssembly build GeoLibre runs; the saved models give Whitebox's road times, without the walks.",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
    },
@@ -12070,7 +12070,7 @@
       "toolId": "closest_facility_network",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "blocked_field": "none"
       }
      },
@@ -12150,7 +12150,7 @@
       "toolId": "closest_facility_network",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "blocked_field": "flood"
       }
      },
@@ -12230,7 +12230,7 @@
       "toolId": "location_allocation_network",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "facility_count": 13,
        "demand_weight_field": "people",
        "required_facility_field": "existing",
@@ -12459,7 +12459,7 @@
       "toolId": "network_accessibility_metrics",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000,
+       "max_snap_distance": 0.0898,
        "impedance_cutoff": 60
       }
      },
@@ -12539,7 +12539,7 @@
       "toolId": "network_routes_from_od",
       "parameters": {
        "edge_cost_field": "cost",
-       "max_snap_distance": 5000
+       "max_snap_distance": 0.0898
       }
      },
      {

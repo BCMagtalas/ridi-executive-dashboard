@@ -2,9 +2,14 @@
 // tools (geolibre-wasm), so each province gets its own GeoLibre project (build-geolibre.mjs).
 //
 // What changes from Masbate, so 83 provinces fit in a few tens of megabytes:
-// - Roads: every class but residential streets, living streets and tracks, simplified harder (about
-//   55 m) and cut into pieces of at most 2 km. Each piece keeps `cost` (minutes per metre) and the
-//   closure fields `none`, `flood` and `landslide`, as in Masbate.
+// - Roads shown and saved in the project: every class but residential streets, living streets and
+//   tracks, simplified harder (about 55 m) and cut into pieces of at most 2 km. Each piece keeps
+//   `cost` (minutes per metre) and the closure fields `none`, `flood` and `landslide`, as in Masbate.
+// - Travel times and new hospital sites route on every road class, simplified the same way, and
+//   charge the walk at 5 km/h from a cell to the road node Whitebox joins it to and from a hospital's
+//   node to the hospital, as the national travel times do; walking straight to a hospital counts
+//   when it is quicker, within an hour. Whitebox reads max_snap_distance in the input's units,
+//   degrees here, so it is given in degrees.
 // - Roads and hospitals within 10 km of the province count, so a hospital just over the border is
 //   reached; cells and town halls are those inside the province.
 // - Town halls are municipal and city halls and provincial capitols, not barangay halls.
@@ -26,7 +31,7 @@ import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, wri
 import { createInterface } from 'node:readline'
 import { inflateSync } from 'node:zlib'
 import { cellToBoundary, cellToLatLng } from 'h3-js'
-import { SPEED, km } from './road-graph.mjs'
+import { Grid, SPEED, WALK, km } from './road-graph.mjs'
 import { initTools, runTool } from '../node_modules/geolibre-wasm/tools.mjs'
 import { classAsc, sample } from './hazards-whitebox.mjs'
 
@@ -37,7 +42,10 @@ if (!roadsPath || !provDir) throw new Error('usage: node scripts/build-network-p
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const LIMIT = 30
 const NO_ROUTE = 9999
-const SNAP_M = 5000
+const SNAP_M = 10000
+// Whitebox measures the snap in the input's units, degrees for these WGS 84 layers
+const SNAP_DEG = Number((SNAP_M / 111320).toFixed(4))
+const walkMin = (k) => (k / WALK) * 60
 const MAX_NEW = 8
 const PIECE_KM = 2
 const EPS = 0.0005
@@ -176,7 +184,7 @@ for await (const line of createInterface({ input: createReadStream(roadsPath) })
   if (!line.startsWith('{')) continue
   const f = JSON.parse(line.replace(/,$/, ''))
   const kind = f.properties.h
-  if (!KEEP.has(kind) || f.geometry?.type !== 'LineString' || f.geometry.coordinates.length < 2) continue
+  if (!(kind in SPEED) || f.geometry?.type !== 'LineString' || f.geometry.coordinates.length < 2) continue
   const c = new Int32Array(f.geometry.coordinates.length * 2)
   const bb = [Infinity, Infinity, -Infinity, -Infinity]
   f.geometry.coordinates.forEach(([x, y], i) => {
@@ -290,7 +298,7 @@ async function wb(tool, params, outputs = ['output']) {
   if (r.exitCode !== 0) throw new Error(`${tool}: ${r.stdout.join(' ')}`)
   return Object.fromEntries(outputs.map((o) => [o, JSON.parse(new TextDecoder().decode(r.files[`${o}.${o === 'report' ? 'json' : 'geojson'}`]))]))
 }
-const route = { edge_cost_field: 'cost', max_snap_distance: SNAP_M }
+const route = { edge_cost_field: 'cost', max_snap_distance: SNAP_DEG }
 
 async function analyse(ui) {
   const u = units[ui]
@@ -299,28 +307,45 @@ async function analyse(ui) {
   const MARGIN = 0.11 // degrees, a little over 10 km
   const cand = []
   ways.forEach((w, i) => w.bb[2] >= bx0 - MARGIN && w.bb[0] <= bx1 + MARGIN && w.bb[3] >= by0 - MARGIN && w.bb[1] <= by1 + MARGIN && cand.push(i))
-  const list = (await within10(ui, cand.map((i, k) => wayText(k, ways[i].c)))).map((k) => ways[cand[k]])
+  const listAll = (await within10(ui, cand.map((i, k) => wayText(k, ways[i].c)))).map((k) => ways[cand[k]])
+  const list = listAll.filter((w) => KEEP.has(w.kind))
   const hospHere = new Set(await within10(ui, HOSP_TEXT))
-  const pieces = network(list, EPS, PIECE_KM)
-  const hz = await flagPieces(pieces)
-  const roads = fc(
-    pieces.map((p, j) => {
-      const h = hz[j]
-      return { type: 'Feature', properties: { kind: p.kind, km: Math.round(p.km * 1000) / 1000, cost: cost(p.kind), none: 0, flood: h.river || h.coast ? 1 : 0, landslide: h.landslide }, geometry: line(p.c) }
-    }),
-  )
-  // Drop fragments joined to nothing under MIN_COMP_KM: stubs whose links are residential streets,
-  // which would otherwise catch the nearest-node snap of a whole town and leave it with no route.
+  // Road pieces with closure flags; fragments joined to nothing under MIN_COMP_KM are dropped, as
+  // they would otherwise catch the nearest-node snap of a whole town and leave it with no route.
   // The pieces are joined as Whitebox joins them for routing (network_connected_components).
-  let dropped
-  {
+  async function build(ws) {
+    const pieces = network(ws, EPS, PIECE_KM)
+    const hz = await flagPieces(pieces)
+    const roads = fc(
+      pieces.map((p, j) => {
+        const h = hz[j]
+        return { type: 'Feature', properties: { kind: p.kind, km: Math.round(p.km * 1000) / 1000, cost: cost(p.kind), none: 0, flood: h.river || h.coast ? 1 : 0, landslide: h.landslide }, geometry: line(p.c) }
+      }),
+    )
     const { output } = await wb('network_connected_components', { input: roads })
     if (output.features.length !== roads.features.length) throw new Error(`${u.name}: components returned ${output.features.length} of ${roads.features.length} pieces`)
     const compLen = new Map()
     for (const f of output.features) compLen.set(f.properties.COMP_ID, (compLen.get(f.properties.COMP_ID) ?? 0) + f.properties.km)
     const keep = output.features.map((f) => compLen.get(f.properties.COMP_ID) >= MIN_COMP_KM)
-    dropped = roads.features.filter((_, i) => !keep[i])
+    const dropped = roads.features.filter((_, i) => !keep[i])
     roads.features = roads.features.filter((_, i) => keep[i])
+    return { roads, dropped }
+  }
+  const { roads, dropped } = await build(list)
+  // Every road class, for the travel times and new sites only (not saved: too large)
+  const { roads: net } = await build(listAll)
+  const nodeLon = []
+  const nodeLat = []
+  for (const f of net.features)
+    for (const [x, y] of f.geometry.coordinates) {
+      nodeLon.push(x)
+      nodeLat.push(y)
+    }
+  const nodes = new Grid(Float64Array.from(nodeLon), Float64Array.from(nodeLat))
+  /** km from a point to the nearest node of the routing network, as Whitebox joins it with every road open */
+  const toNode = ([x, y]) => {
+    const n = nodes.nearest(x, y, SNAP_M / 1000)
+    return n.i < 0 ? Infinity : n.d
   }
   let mainList = list.filter((w) => MAIN.has(w.kind))
   if (mainList.length < 40) mainList = list.filter((w) => MAIN_WIDE.has(w.kind))
@@ -342,7 +367,7 @@ async function analyse(ui) {
     region: u.region,
     psgc: u.psgc,
     bbox: u.bbox,
-    roads: { pieces: roads.features.length, km: roadKm(roads.features), droppedKm: roadKm(dropped), droppedPieces: dropped.length, floodKm: roadKm(roads.features.filter((f) => f.properties.flood)), landslideKm: roadKm(roads.features.filter((f) => f.properties.landslide)), mainKm: roadKm(mainRoads.features) },
+    roads: { pieces: roads.features.length, km: roadKm(roads.features), droppedKm: roadKm(dropped), droppedPieces: dropped.length, floodKm: roadKm(roads.features.filter((f) => f.properties.flood)), landslideKm: roadKm(roads.features.filter((f) => f.properties.landslide)), mainKm: roadKm(mainRoads.features), routingKm: roadKm(net.features) },
     hospitals: H,
     hospitalsInside: hospitals.features.filter((f) => f.properties.inside).length,
     towns: towns.features.length,
@@ -359,13 +384,31 @@ async function analyse(ui) {
     return summary
   }
 
-  // 1. Closest hospital from every cell, three scenarios
+  // 1. Closest hospital from every cell, three scenarios, on every road class. Whitebox's COST runs
+  // between the road nodes it joins the cell and the hospital to; the route's ends are those nodes,
+  // so the walks to and from them are added. Walking straight to a hospital counts when quicker.
+  const hospGrid = new Grid(Float64Array.from(hospitals.features, (f) => f.geometry.coordinates[0]), Float64Array.from(hospitals.features, (f) => f.geometry.coordinates[1]))
+  const direct = cells.map((c) => {
+    const h = hospGrid.nearest(c.lon, c.lat, WALK)
+    return h.i < 0 ? NO_ROUTE : walkMin(h.d)
+  })
   const SCEN = { open: 'none', flood: 'flood', slide: 'landslide' }
   const minutes = {}
   for (const [s, field] of Object.entries(SCEN)) {
-    const { output } = await wb('closest_facility_network', { input: roads, incidents: demand, facilities: hospitals, ...route, blocked_field: field })
-    const m = new Float64Array(cells.length).fill(NO_ROUTE)
-    for (const f of output.features) m[f.properties.INCIDENT_FID] = Math.min(m[f.properties.INCIDENT_FID], f.properties.COST)
+    const { output } = await wb('closest_facility_network', { input: net, incidents: demand, facilities: hospitals, ...route, blocked_field: field })
+    const m = Float64Array.from(direct)
+    for (const f of output.features) {
+      const { INCIDENT_FID: i, FACILITY_FID: h, COST } = f.properties
+      const cell = demand.features[i].geometry.coordinates
+      const hosp = hospitals.features[h].geometry.coordinates
+      const g = f.geometry?.coordinates
+      let walk
+      if (g?.length) {
+        const [a, b] = km(...cell, ...g[0]) <= km(...cell, ...g.at(-1)) ? [g[0], g.at(-1)] : [g.at(-1), g[0]]
+        walk = km(...cell, ...a) + km(...b, ...hosp)
+      } else walk = toNode(cell) + toNode(hosp)
+      m[i] = Math.min(m[i], COST + walkMin(walk))
+    }
     minutes[s] = m
   }
   // Whitebox joins each cell to the single nearest open road. With roads closed it can join a farther
@@ -402,16 +445,20 @@ async function analyse(ui) {
     ...hospitals.features.map((f) => ({ type: 'Feature', properties: { name: f.properties.name, existing: true }, geometry: f.geometry })),
     ...towns.features.map((f) => ({ type: 'Feature', properties: { name: f.properties.name, existing: false }, geometry: f.geometry })),
   ])
+  // The walks to and from the road nodes, with every road open
+  const cellWalk = demand.features.map((f) => toNode(f.geometry.coordinates))
+  const candWalk = candidates.features.map((f) => toNode(f.geometry.coordinates))
   const sites = []
   const curve = []
   const maxNew = Math.min(MAX_NEW, towns.features.length)
   for (let k = 1; k <= maxNew; k++) {
-    const { output } = await wb('location_allocation_network', { input: roads, demand_points: demand, facilities: candidates, facility_count: H + k, demand_weight_field: 'people', required_facility_field: 'existing', ...route })
+    const { output } = await wb('location_allocation_network', { input: net, demand_points: demand, facilities: candidates, facility_count: H + k, demand_weight_field: 'people', required_facility_field: 'existing', ...route })
     // The existing hospitals stay, so a cell's best open time (above) is there in every solution
     const best = Float64Array.from(minutes.open)
     const servedBy = new Map()
     for (const f of output.features) {
-      const { DEMAND_FID: d, FACILITY_FID: fac, COST } = f.properties
+      const { DEMAND_FID: d, FACILITY_FID: fac } = f.properties
+      const COST = f.properties.COST + walkMin(cellWalk[d] + candWalk[fac])
       if (COST >= best[d]) continue
       best[d] = COST
       if (fac >= H) servedBy.set(fac, (servedBy.get(fac) ?? 0) + cells[d].people)
@@ -499,5 +546,5 @@ writeFileSync(
   `${OUT}/areas.geojson`,
   JSON.stringify(fc(units.map((u) => ({ type: 'Feature', properties: { name: u.name, slug: u.slug, region: u.region }, geometry: { type: 'MultiPolygon', coordinates: u.polys.map((p) => p.map((ring) => ring.map(([x, y]) => [r4(x), r4(y)]))) } })))),
 )
-writeFileSync('src/data/network-provinces.json', JSON.stringify({ limit: LIMIT, noRoute: NO_ROUTE, snapMetres: SNAP_M, maxNew: MAX_NEW, pieceKm: PIECE_KM, wasm: JSON.parse(readFileSync('node_modules/geolibre-wasm/package.json', 'utf8')).version, provinces: all }, null, 1) + '\n')
+writeFileSync('src/data/network-provinces.json', JSON.stringify({ limit: LIMIT, noRoute: NO_ROUTE, snapMetres: SNAP_M, snapDegrees: SNAP_DEG, walk: WALK, maxNew: MAX_NEW, pieceKm: PIECE_KM, wasm: JSON.parse(readFileSync('node_modules/geolibre-wasm/package.json', 'utf8')).version, provinces: all }, null, 1) + '\n')
 console.log(`${all.length} of ${units.length} provinces summarised`)
