@@ -11,7 +11,9 @@
       NASA Black Marble VNP46A4 collection 2, the yearly lunar-BRDF-adjusted night lights at 15 arc
       seconds (Román et al. 2018; doi:10.5067/VIIRS/VNP46A4.002), tiles h29-h30 v06-v08. Writes the
       snow-free near-nadir composite radiance (nW/cm²/sr) on the 0.0025° grid of the other inputs
-      (5200 x 7200 Float32 from 114°E 22°N, nearest pixel), -1 where there is no value.
+      (5200 x 7200 Float32 from 114°E 22°N, nearest pixel), -1 where there is no value, and beside
+      it lit_km.bin, each pixel's distance in km to the nearest pixel with any light (radiance > 0;
+      Black Marble sets background to 0), which is what counts a pixel's people as electrified.
 """
 import sys
 
@@ -87,6 +89,14 @@ def viirs(out, tiles):
         print(f'{path}: h{h}v{v}, {n} px, max {a.max():.1f}')
     grid.tofile(out)
     print(f'{out}: {(grid >= 0).sum()} pixels with a value')
+    import os
+
+    from scipy.ndimage import distance_transform_edt
+
+    # 0.0025 degrees is 0.278 km north-south; east-west it is 0.27 km at 12 N, close enough here
+    km = (distance_transform_edt(~(grid > 0)) * 0.278).astype(np.float32)
+    km.tofile(os.path.join(os.path.dirname(out), 'lit_km.bin'))
+    print(f'lit_km.bin: {(grid > 0).sum()} lit pixels')
 
 
 if __name__ == '__main__':

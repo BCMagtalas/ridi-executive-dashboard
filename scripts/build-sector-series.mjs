@@ -20,8 +20,9 @@
 //   viirs/VNP46A4.A<Y>001.h{29,30}v{06,07,08}.*.h5     NASA Black Marble yearly lights, Y = 2020..2025
 // and the predicted grid (gridfinder) as GRID=path/grid_ph.geojsonl, which has no years.
 //
-// The threshold of light that counts a pixel's people as electrified is set so that the 2020 lights
-// and WorldPop 2020 give HREA's 2020 national figure (81.9%), then held for every year.
+// A pixel's people count as electrified within a distance of any lit pixel, set so that the 2020
+// lights and WorldPop 2020 give HREA's 2020 national figure (81.9%), then held for every year
+// (electrify-series.mjs).
 //
 // Usage:
 //   GRID=.../grid_ph.geojsonl node scripts/build-sector-series.mjs <dl> <work> [year ...] [--merge]
@@ -35,7 +36,7 @@ const args = process.argv.slice(2)
 const [dl, work, ...rest] = args.filter((a) => !a.startsWith('--')).map((a, i) => (i < 2 ? resolve(a) : a))
 if (!dl || !work) throw new Error('usage: node scripts/build-sector-series.mjs <dl> <work> [year ...] [--merge]')
 const YEARS = (rest.length ? rest : ['2021', '2022', '2023', '2024', '2025']).map(Number)
-const LIT = process.env.LIT ?? '1'
+const LIT_KM = process.env.LIT_KM ?? '3'
 
 const run = (cmd, argv, env = {}) => {
   console.log(`\n$ ${cmd} ${argv.join(' ')}`)
@@ -51,7 +52,7 @@ function year(Y) {
   for (const d of [infra, gis, extra]) mkdirSync(d, { recursive: true })
   const pbf = join(dir, 'ph.osm.pbf')
   const roads = join(dir, 'roads.geojsonl')
-  const env = { INFRA_DIR: infra, OSM_DATE: `${Y}-12-31`, YEAR: String(Y), LIT }
+  const env = { INFRA_DIR: infra, OSM_DATE: `${Y}-12-31`, YEAR: String(Y), LIT_KM }
 
   if (!existsSync(pbf)) run('osmium', ['time-filter', '-O', '-o', pbf, join(dl, 'philippines.osh.pbf'), `${Y}-12-31T23:59:59Z`])
   if (!existsSync(join(infra, 'infra-summary.json'))) run('node', [...NODE, 'scripts/build-infra.mjs', pbf, gis], env)
@@ -69,8 +70,8 @@ function year(Y) {
   // Night lights when the year's tiles are in; otherwise HREA 2020 (HREA=dir of build-sector-extra's
   // ls_sum.bin and n_sum.bin), and electrify.mjs swaps in the lights later
   const tiles = existsSync(join(dl, 'viirs')) ? readdirSync(join(dl, 'viirs')).filter((f) => f.startsWith(`VNP46A4.A${Y}001.`) && f.endsWith('.h5')).map((f) => join(dl, 'viirs', f)) : []
-  if (!existsSync(join(extra, 'rad.bin')) && tiles.length >= 5) run('python3', ['scripts/prep-series.py', 'viirs', join(extra, 'rad.bin'), ...tiles])
-  if (!existsSync(join(extra, 'rad.bin')))
+  if (!existsSync(join(extra, 'lit_km.bin')) && tiles.length >= 5) run('python3', ['scripts/prep-series.py', 'viirs', join(extra, 'rad.bin'), ...tiles])
+  if (!existsSync(join(extra, 'lit_km.bin')))
     for (const f of ['ls_sum.bin', 'n_sum.bin']) if (!existsSync(join(extra, f))) symlinkSync(join(process.env.HREA, f), join(extra, f))
   if (!existsSync(join(infra, 'sector-extra.json'))) run('node', ['scripts/build-sector-extra.mjs', extra], env)
   if (!existsSync(join(infra, 'sector-access-summary.json'))) run('node', [...NODE, 'scripts/build-sector-access.mjs', roads], env)
@@ -89,7 +90,7 @@ for (const Y of YEARS) {
   const inf = JSON.parse(readFileSync(join(work, String(Y), 'infra', 'infra-summary.json'), 'utf8'))
   years[Y] = {
     osm: inf.extract,
-    electrification: s.meta.electrification ? `night lights over ${s.meta.electrification.threshold} nW/cm²/sr` : 'HREA 2020, held',
+    electrification: s.meta.electrification ? `night lights within ${s.meta.electrification.km} km` : 'HREA 2020, held',
     facilities: s.meta.facilities,
     national: pick(s.national),
     regions: Object.fromEntries(Object.entries(s.regions).map(([c, r]) => [c, pick(r)])),
@@ -101,7 +102,6 @@ writeFileSync(
   JSON.stringify({
     built: new Date().toISOString().slice(0, 10),
     method: 'scripts/build-sector-series.mjs; OpenStreetMap at the end of each year, WorldPop Global2 people, Ookla Q4 speed tests, Black Marble yearly night lights',
-    lit: Number(LIT),
     years,
   }),
 )

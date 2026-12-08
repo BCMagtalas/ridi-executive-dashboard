@@ -132,9 +132,13 @@ tests showed, not from a change of method.
   been built, or only mapped. The gains are an upper bound on new infrastructure, largest where mapping
   campaigns ran.
 - **Electrification** needs a measure that exists every year. HREA stops in 2020, so the series uses NASA's
-  Black Marble yearly night lights (VNP46A4): a pixel's people count as electrified where its light is
-  above a threshold, set so the 2020 lights give HREA's 2020 national figure and then held. Until those
-  files are in, the indicator is held at HREA 2020 and the energy sector moves only with the grid.
+  Black Marble yearly night lights (VNP46A4). Black Marble removes the faint background, setting it to
+  zero, and 38% of people in 2020 lived in pixels reading zero, so no brightness threshold reaches HREA's
+  81.9%. Instead a pixel's people count as electrified within a distance of any lit pixel: 3.07 km, the
+  distance at which the 2020 lights and WorldPop 2020 give HREA's 2020 national figure, then held. The
+  indicator rises from 84% in 2021 to 91% in 2025, with a small dip in 2024 that is the lights' own
+  year-to-year noise as much as any loss of power. It measures settlements near light, not household
+  connections, so it reads a lit town's unconnected households as served.
 - **People differ from today's figures,** which use Kontur's 2023 grid; WorldPop places people a little
   differently, so the series' last year and the figures above it do not match exactly.
 

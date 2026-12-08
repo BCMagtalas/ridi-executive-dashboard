@@ -2,10 +2,11 @@
 // night lights (VNP46A4), once its tiles are in: it swaps the indicator into the years' summaries
 // built by build-sector-series.mjs without rerunning the routing.
 //
-// 1. Calibration: the light threshold (nW/cm²/sr) above which a 0.0025° pixel's people count as
-//    electrified is the one at which the 2020 lights and WorldPop 2020 give the national figure of
-//    the HREA 2020 indicator (src/data/sector-access-summary.json); it is then held for every year,
-//    so the series moves with the lights, not with a changing threshold.
+// 1. Calibration: a 0.0025° pixel's people count as electrified when it lies within a distance of
+//    a lit pixel (any radiance: Black Marble zeroes the faint background, so no radiance threshold
+//    reaches HREA's figure). The distance is the one at which the 2020 lights and WorldPop 2020 give
+//    the national figure of the HREA 2020 indicator (src/data/sector-access-summary.json); it is
+//    then held for every year, so the series moves with the lights, not with the rule.
 // 2. For each year: prep-series.py viirs, build-sector-extra.mjs with that threshold, then the
 //    indicator, the energy sector and the overall score of the country, each region and province.
 //
@@ -36,10 +37,10 @@ const f32 = (p) => {
 const cal = join(work, '2020')
 mkdirSync(cal, { recursive: true })
 if (!existsSync(join(cal, 'wp_sum.bin'))) run('node', ['scripts/build-population-year.mjs', join(dl, 'phl_pop_2020_CN_100m_R2025A_v1.tif'), '2020'], { INFRA_DIR: cal })
-if (!existsSync(join(cal, 'rad.bin'))) run('python3', ['scripts/prep-series.py', 'viirs', join(cal, 'rad.bin'), ...tilesOf(2020)])
+if (!existsSync(join(cal, 'lit_km.bin'))) run('python3', ['scripts/prep-series.py', 'viirs', join(cal, 'rad.bin'), ...tilesOf(2020)])
 const target = JSON.parse(readFileSync('src/data/sector-access-summary.json', 'utf8')).national.indicators.enr_household
 const wp = f32(join(cal, 'wp_sum.bin'))
-const rad = f32(join(cal, 'rad.bin'))
+const km = f32(join(cal, 'lit_km.bin'))
 const lit = (t) => {
   let a = 0
   let all = 0
@@ -47,20 +48,20 @@ const lit = (t) => {
     const n = wp[k]
     if (!(n > 0.01)) continue
     all += n
-    if (rad[k] >= t) a += n
+    if (km[k] <= t) a += n
   }
   return a / all
 }
-// The share lit falls as the threshold rises: bisect for the target
+// The share rises with the distance: bisect for the target
 let lo = 0
-let hi = 50
+let hi = 30
 for (let k = 0; k < 30; k++) {
   const mid = (lo + hi) / 2
-  if (lit(mid) > target) lo = mid
+  if (lit(mid) < target) lo = mid
   else hi = mid
 }
 const LIT = Math.round(((lo + hi) / 2) * 100) / 100
-console.log(`threshold ${LIT} nW/cm²/sr: 2020 lights give ${(lit(LIT) * 100).toFixed(1)}% against HREA 2020 ${(target * 100).toFixed(1)}%`)
+console.log(`within ${LIT} km of light: 2020 lights give ${(lit(LIT) * 100).toFixed(1)}% against HREA 2020 ${(target * 100).toFixed(1)}%`)
 
 // Province of each cell, as build-sector-access.mjs
 const BASE = JSON.parse(readFileSync('public/infra/population.json', 'utf8'))
@@ -85,8 +86,8 @@ for (const Y of YEARS) {
   const dir = join(work, String(Y))
   const infra = join(dir, 'infra')
   const extra = join(dir, 'extra')
-  if (!existsSync(join(extra, 'rad.bin'))) run('python3', ['scripts/prep-series.py', 'viirs', join(extra, 'rad.bin'), ...tilesOf(Y)])
-  run('node', ['scripts/build-sector-extra.mjs', extra], { INFRA_DIR: infra, YEAR: String(Y), LIT: String(LIT), GRID: process.env.GRID })
+  if (!existsSync(join(extra, 'lit_km.bin'))) run('python3', ['scripts/prep-series.py', 'viirs', join(extra, 'rad.bin'), ...tilesOf(Y)])
+  run('node', ['scripts/build-sector-extra.mjs', extra], { INFRA_DIR: infra, YEAR: String(Y), LIT_KM: String(LIT), GRID: process.env.GRID })
   const POP = JSON.parse(readFileSync(join(infra, 'population.json'), 'utf8'))
   const e = new Uint8Array(Buffer.from(JSON.parse(readFileSync(join(infra, 'sector-extra.json'), 'utf8')).electrified, 'base64'))
   const score = (i) => (e[i] === 255 ? 0 : e[i] / 100)
@@ -111,7 +112,7 @@ for (const Y of YEARS) {
   patch(S.national, share(() => true))
   POP.regions.forEach((code, r) => patch(S.regions[code], share((i) => POP.r[i] === r)))
   for (const p of S.provinces) patch(p, share((i) => prov[i] === slugs.indexOf(p.slug)))
-  S.meta.electrification = { source: 'NASA Black Marble VNP46A4 yearly night lights with WorldPop people', threshold: LIT }
+  S.meta.electrification = { source: 'NASA Black Marble VNP46A4 yearly night lights with WorldPop people', km: LIT }
   writeFileSync(sp, JSON.stringify(S, null, 1))
   console.log(`${Y}: electrification ${(S.national.indicators.enr_household * 100).toFixed(1)}%, energy ${(S.national.sectors.ENR * 100).toFixed(1)}, overall ${(S.national.overall * 100).toFixed(1)}`)
 }

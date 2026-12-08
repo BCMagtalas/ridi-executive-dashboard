@@ -52,19 +52,20 @@ const f32 = (p) => {
   const b = readFileSync(p)
   return new Float32Array(b.buffer, b.byteOffset, b.length / 4)
 }
-// For the yearly series (build-sector-series.mjs) the dir holds rad.bin, that year's VIIRS night
+// For the yearly series (build-sector-series.mjs) the dir holds lit_km.bin, from that year's VIIRS night
 // lights on the same grid (prep-series.py viirs), and $INFRA_DIR/wp_sum.bin that year's people
-// (build-population-year.mjs): a pixel's people count as electrified where its light is above LIT
-// nW/cm²/sr, the threshold that makes the 2020 lights give the HREA 2020 national figure.
-const VIIRS = existsSync(`${dir}/rad.bin`)
-const LIT = Number(process.env.LIT ?? 1)
+// (build-population-year.mjs): a pixel's people count as electrified where it lies within LIT_KM of
+// a lit pixel (lit_km.bin), the distance that makes the 2020 lights give the HREA 2020 national
+// figure. Black Marble zeroes faint light, so a radiance threshold alone cannot reach it.
+const VIIRS = existsSync(`${dir}/lit_km.bin`)
+const LIT = Number(process.env.LIT_KM ?? 3)
 const lsSum = VIIRS ? null : f32(`${dir}/ls_sum.bin`)
 const nSum = VIIRS ? f32(`${INFRA}/wp_sum.bin`) : f32(`${dir}/n_sum.bin`)
-const rad = VIIRS ? f32(`${dir}/rad.bin`) : null
+const rad = VIIRS ? f32(`${dir}/lit_km.bin`) : null
 const cellLs = new Float64Array(M)
 const cellN = new Float64Array(M)
 let pixels = 0
-const LITS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5]
+const LITS = [0, 0.5, 1, 2, 3, 4, 5]
 const litPeople = new Float64Array(LITS.length)
 let allPeople = 0
 for (let y = 0; y < H; y++)
@@ -77,13 +78,13 @@ for (let y = 0; y < H; y++)
     cellN[i] += n
     if (VIIRS) {
       const r = rad[k]
-      cellLs[i] += r >= LIT ? n : 0
+      cellLs[i] += r <= LIT ? n : 0
       allPeople += n
-      LITS.forEach((t, j) => (litPeople[j] += r >= t ? n : 0))
+      LITS.forEach((t, j) => (litPeople[j] += r <= t ? n : 0))
     } else cellLs[i] += Math.max(0, lsSum[k])
     pixels++
   }
-if (VIIRS) console.log('people in lit pixels by threshold: ' + LITS.map((t, j) => `${t}: ${((litPeople[j] / allPeople) * 100).toFixed(1)}%`).join(', '))
+if (VIIRS) console.log('people within km of light: ' + LITS.map((t, j) => `${t}: ${((litPeople[j] / allPeople) * 100).toFixed(1)}%`).join(', '))
 const electrified = new Uint8Array(M).fill(255)
 let fromRing = 0
 let none = 0
@@ -106,7 +107,7 @@ for (let i = 0; i < M; i++) {
     fromRing++
   } else none++
 }
-console.log(`${VIIRS ? `VIIRS (lit at ${LIT})` : 'HREA'}: ${pixels} coarse pixels; ${M - fromRing - none} cells with settled pixels, ${fromRing} from the cells around, ${none} with none near`)
+console.log(`${VIIRS ? `VIIRS (within ${LIT} km of light)` : 'HREA'}: ${pixels} coarse pixels; ${M - fromRing - none} cells with settled pixels, ${fromRing} from the cells around, ${none} with none near`)
 
 // 2. Speed tests: per cell, tests and test-weighted download, fixed and mobile
 const tests = { mobile: new Float64Array(M), fixed: new Float64Array(M) }
@@ -176,7 +177,7 @@ writeFileSync(
   `${INFRA}/sector-extra.json`,
   JSON.stringify({
     sources: {
-      electrified: VIIRS ? `NASA Black Marble VNP46A4 yearly night lights, people in pixels at ${LIT} nW/cm²/sr or more (WorldPop)` : 'HREA v1.1 set_lightscore 2020 (University of Michigan), mean over settled pixels',
+      electrified: VIIRS ? `NASA Black Marble VNP46A4 yearly night lights, people within ${LIT} km of a lit pixel (WorldPop)` : 'HREA v1.1 set_lightscore 2020 (University of Michigan), mean over settled pixels',
       internet: `Ookla Speedtest open data, fixed and mobile, ${process.env.YEAR ?? 2024} Q4 (CC BY-NC-SA 4.0)`,
       gridKm: 'gridfinder v1.1.1 (Arderne et al. 2020, CC BY 4.0)',
     },
