@@ -13,6 +13,12 @@
 // cannot be regrouped (no lengths behind them), so Regions VI and VII keep their 2023 averages, Negros
 // included, and NIR has none.
 //
+// The 2019 round (NRRIP III) is added beside it, from the 2021 write-up's Table O (page 32), transcribed
+// into scripts/data/dpwh-atlas-iri-2019.tsv: length by class and average per 2019 region, 12,426 km, no
+// BARMM or MIMAROPA, no district offices. It surveyed all primary roads and a cycle of secondary ones, so
+// its roads differ from 2023's (89 km in the Cordillera against 1,110; 1,892 km in Western Visayas
+// against 492): the two years sit side by side, not as a trend.
+//
 // Usage: node scripts/prep-road-roughness.mjs, writes src/data/road-roughness.json.
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -51,6 +57,25 @@ for (const [code, km] of Object.entries(published)) {
   if (Math.abs(est - AVERAGE[code]) > 0.25) throw new Error(`${code}: average ${AVERAGE[code]}, lengths suggest ${est.toFixed(2)}`)
 }
 
+// 2019, as published: per 2019 region, rows checked against their totals and the national row
+const y2019 = { national: null, regions: {} }
+const COLS = ['good_iri', 'good', 'fair_iri', 'fair', 'poor_iri', 'poor', 'bad_iri', 'bad', 'iri', 'total']
+for (const l of readFileSync('scripts/data/dpwh-atlas-iri-2019.tsv', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1)) {
+  const [name, ...v] = l.split('\t')
+  const x = Object.fromEntries(COLS.map((k, i) => [k, Number(v[i])]))
+  const len = x.good + x.fair + x.poor + x.bad
+  if (Math.abs(len - x.total) > 0.05) throw new Error(`2019 ${name}: classes sum to ${len.toFixed(2)}, total ${x.total}`)
+  const w = (x.good_iri * x.good + x.fair_iri * x.fair + x.poor_iri * x.poor + x.bad_iri * x.bad) / len
+  if (Math.abs(w - x.iri) > 0.05) throw new Error(`2019 ${name}: classes average ${w.toFixed(3)}, table says ${x.iri}`)
+  const r = { iri: x.iri, good: x.good, fair: x.fair, poor: x.poor, bad: x.bad, total: x.total }
+  if (name === 'PHILIPPINES') y2019.national = r
+  else y2019.regions[name === 'CAR' || name === 'NCR' ? name : regionCode(name)] = r
+}
+for (const k of KEYS) {
+  const sum = Object.values(y2019.regions).reduce((a, r) => a + r[k], 0)
+  if (Math.abs(sum - y2019.national[k]) > 0.1) throw new Error(`2019 ${k}: regions sum to ${sum.toFixed(2)}, national ${y2019.national[k]}`)
+}
+
 const r2 = (x) => Math.round(x * 100) / 100
 const regions = {}
 for (const o of offices) {
@@ -72,6 +97,12 @@ writeFileSync(
       national: { iri: NATIONAL_IRI, ...grand },
       regions,
       offices,
+      y2019: {
+        year: 2019,
+        source: 'DPWH Atlas 2021 road write-up, Table O (National Road Roughness Index Program III)',
+        notes: 'Per 2019 region (VI and VII include Negros); 12,426 km of all primary and some secondary national roads; no BARMM or MIMAROPA. A different set of roads from 2023, so not a trend.',
+        ...y2019,
+      },
     },
     null,
     1,

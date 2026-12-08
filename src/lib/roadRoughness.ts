@@ -3,7 +3,8 @@ import data from '../data/road-roughness.json'
 /*
  * Road roughness on national roads, 2023 (DPWH Atlas; scripts/prep-road-roughness.mjs). A reference
  * beside the transport indicators, not scored: one year, a 38% sample of national roads, no MIMAROPA.
- * Lengths are km by IRI class; iri is DPWH's average for the 2023 region (none for NIR).
+ * Lengths are km by IRI class; iri is DPWH's average for the 2023 region (none for NIR). The 2019 round
+ * sits beside it per 2019 region; it surveyed other roads, so the two are not a trend.
  */
 
 export interface RoughnessKm {
@@ -22,11 +23,22 @@ export interface RoughnessOffice extends RoughnessKm {
   region: string
 }
 
-const D = data as unknown as { source: string; url: string; year: number; classes: string; notes: string; national: RoughnessKm & { iri: number }; regions: Record<string, RoughnessRegion>; offices: RoughnessOffice[] }
+export interface RoughnessYear {
+  year: number
+  source: string
+  notes: string
+  national: RoughnessKm & { iri: number }
+  regions: Record<string, RoughnessKm & { iri: number }>
+}
+
+const D = data as unknown as { source: string; url: string; year: number; classes: string; notes: string; national: RoughnessKm & { iri: number }; regions: Record<string, RoughnessRegion>; offices: RoughnessOffice[]; y2019: RoughnessYear }
 
 export const ROAD_ROUGHNESS = D
 /** Share of the surveyed length in poor or bad condition (IRI over 5) */
 export const poorShare = (r: RoughnessKm) => (r.poor + r.bad) / r.total
 export const roughnessRegion = (code: string | null) => (code ? (D.regions[code] ?? null) : D.national)
+/** The 2019 round for a 2019 region (VI and VII include Negros; NIR, BARMM and MIMAROPA have none); a different set of roads from 2023 */
+export const ROUGHNESS_2019 = D.y2019
+export const roughness2019 = (code: string | null) => (code ? (D.y2019.regions[code] ?? null) : D.y2019.national)
 /** A region's surveyed offices, roughest first */
 export const roughnessOffices = (code: string) => D.offices.filter((o) => o.region === code).sort((a, b) => poorShare(b) - poorShare(a))

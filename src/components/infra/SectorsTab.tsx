@@ -6,7 +6,7 @@ import type { Dashboard } from '../../lib/state'
 import { fmtPeople } from '../../lib/access'
 import { SECTOR_ACCESS, SECTOR_SENSITIVITY as SENS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
 import { SERIES_LIGHTS, SectorTrend, sectorChanges } from './SectorTrend'
-import { ROAD_ROUGHNESS as RR, poorShare, roughnessOffices, roughnessRegion } from '../../lib/roadRoughness'
+import { ROAD_ROUGHNESS as RR, poorShare, roughness2019, roughnessOffices, roughnessRegion } from '../../lib/roadRoughness'
 
 const METHOD_URL = 'https://github.com/BCMagtalas/ridi-executive-dashboard/blob/main/docs/access-methods.md'
 const score = (v: number | null) => (v === null ? '—' : String(Math.round(v * 100)))
@@ -202,37 +202,56 @@ function Roughness({ code }: { code: string | null }) {
       <span className="block text-muted">
         {r === null
           ? `DPWH's ${RR.year} roughness survey has no figures here. Not scored.`
-          : `Share of ${km(r.total)} km surveyed by DPWH in ${RR.year} with a roughness (IRI) over 5 m/km${r.iri !== null ? `; average ${r.iri} m/km against ${N.iri} nationally` : ''}. A reference, not scored: one year, about 38% of national roads.`}
+          : `Share of ${km(r.total)} km surveyed by DPWH in ${RR.year} with a roughness (IRI) over 5 m/km${r.iri !== null ? `; average ${r.iri} m/km against ${N.iri} nationally` : ''}. A reference, not scored: about 38% of national roads.`}{' '}
+        {earlier(code)}
       </span>
     </li>
   )
 }
 
+/** The 2019 round in a sentence: other roads, so beside 2023, not a trend */
+function earlier(code: string | null) {
+  if (code === 'NIR') return 'In 2019 Negros was surveyed within Regions VI and VII.'
+  const e = roughness2019(code)
+  if (e === null) return 'Not surveyed in 2019.'
+  const as2019 = code === 'R06' || code === 'R07' ? ' (the region as it was, Negros included)' : ''
+  return `In 2019${as2019}: ${Math.round(poorShare(e) * 100)}% poor or bad of ${km(e.total)} km, average ${e.iri}; a different set of roads, so not a trend.`
+}
+
 function RoughnessTable({ code }: { code: string | null }) {
-  const rows = code
-    ? roughnessOffices(code).map((o) => ({ key: o.name, cells: [o.name, km(o.total), `${Math.round(poorShare(o) * 100)}%`] }))
-    : Object.entries(RR.regions)
-        .sort(([, a], [, b]) => poorShare(b) - poorShare(a))
-        .map(([c, r]) => ({ key: c, cells: [c, km(r.total), r.iri ?? '—', `${Math.round(poorShare(r) * 100)}%`] }))
+  const offices = code ? roughnessOffices(code).map((o) => ({ key: o.name, cells: [o.name, km(o.total), `${Math.round(poorShare(o) * 100)}%`] })) : []
+  const regions = Object.entries(RR.regions)
+    .sort(([, a], [, b]) => poorShare(b) - poorShare(a))
+    .map(([c, r]) => {
+      const e = roughness2019(c)
+      return { key: c, strong: c === code, cells: [c, km(r.total), `${Math.round(poorShare(r) * 100)}%`, e ? km(e.total) : '—', e ? `${Math.round(poorShare(e) * 100)}%` : '—'] }
+    })
+  const note = 'text-[11.5px] leading-4 text-muted'
   return (
-    <div>
-      {rows.length === 0 ? (
-        <p className="mb-1 text-[13px] text-ink-2">Road roughness by district office, {RR.year}</p>
-      ) : (
-        <MiniTable
-          caption={code ? `Road roughness by district office, ${RR.year}, roughest first` : `Road roughness by region, ${RR.year}, roughest first`}
-          head={code ? ['District office', 'Surveyed km', 'Poor or bad'] : ['Region', 'Surveyed km', 'Avg IRI', 'Poor or bad']}
-          rows={rows}
-        />
+    <div className="space-y-3">
+      {code && (
+        <div>
+          {offices.length === 0 ? (
+            <p className="mb-1 text-[13px] text-ink-2">Road roughness by district office, {RR.year}</p>
+          ) : (
+            <MiniTable caption={`Road roughness by district office, ${RR.year}, roughest first`} head={['District office', 'Surveyed km', 'Poor or bad']} rows={offices} />
+          )}
+          <p className={cx('mt-1', note)}>
+            {offices.length === 0 ? `DPWH's ${RR.year} survey has no figures for this region. ` : ''}
+            Poor or bad is a roughness (IRI) over 5 m/km. The 2019 round gave no district office figures.
+          </p>
+        </div>
       )}
-      <p className="mt-1 text-[11.5px] leading-4 text-muted">
-        {rows.length === 0 ? `DPWH's ${RR.year} survey has no figures for this region. ` : ''}
-        National roads only, about 38% of them surveyed; poor or bad is a roughness (IRI) over 5 m/km.{' '}
-        {code ? '' : 'Negros offices are counted in NIR; the average IRI is per 2023 region, so that of VI and VII includes Negros and NIR has none. '}
-        <a href={RR.url} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
-          DPWH Atlas
-        </a>
-      </p>
+      <div>
+        <MiniTable caption={`Road roughness by region, ${RR.year} and 2019`} head={['Region', '2023 km', 'Poor or bad', '2019 km', 'Poor or bad']} rows={regions} />
+        <p className={cx('mt-1', note)}>
+          National roads only, about 38% of them surveyed in each round. The rounds surveyed different roads (all primary roads and a cycle of secondary ones), so the two years differ in what was measured, not only in
+          condition: read them side by side, not as a trend. 2023 counts the Negros offices in NIR; 2019 is per region as it was, so VI and VII include Negros. No MIMAROPA in either, no BARMM in 2019.{' '}
+          <a href={RR.url} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
+            DPWH Atlas
+          </a>
+        </p>
+      </div>
     </div>
   )
 }

@@ -1,0 +1,23 @@
+# DPWH Atlas 2021 road write-up, page 32, Table O: 2019 Road Roughness Index by Region, by Length (km) and by
+# Percent Distribution (National Road Roughness Index Program III; the same table is in the 2020 write-up).
+# Transcribed by hand from the table image on 2026-12-09 and checked: each row sums to its total, each
+# column to the national row, and each class-weighted IRI to the average (NCR differs by 0.04 as published). Per class: average IRI and length (km); then the
+# regional average IRI and total length. 2019 regions: VI and VII include Negros; no BARMM or MIMAROPA.
+# Primary roads are all surveyed, secondary roads on a cycle, so the roads differ from the 2023 round.
+name	good_iri	good	fair_iri	fair	poor_iri	poor	bad_iri	bad	iri	total
+PHILIPPINES	2.26	3119.29	4.02	3904.65	5.92	3823.84	8.04	1578.14	4.68	12425.91
+CAR	2.36	10.34	4.20	15.24	6.04	41.62	8.12	22.19	5.83	89.39
+NCR	2.37	125.20	3.95	187.69	5.93	152.20	8.35	92.66	4.91	557.75
+Region I	2.29	145.49	3.92	147.43	5.81	63.35	7.72	13.96	3.75	370.22
+Region II	2.26	137.25	4.03	244.43	5.89	178.60	7.93	61.48	4.56	621.75
+Region III	2.16	167.14	4.00	119.29	5.77	57.23	8.45	15.65	3.63	359.30
+Region IV-A	2.26	257.44	3.70	130.95	5.93	38.54	8.34	25.71	3.34	452.64
+Region IX	2.33	142.24	4.12	351.61	5.91	355.57	8.04	142.22	5.07	991.65
+Region V	2.13	177.50	3.81	117.31	5.84	38.01	8.20	16.53	3.39	349.36
+Region VI	2.29	341.34	4.09	564.14	5.91	711.29	7.98	274.96	5.02	1891.72
+Region VII	2.42	341.23	4.01	642.51	5.87	487.75	7.92	142.01	4.58	1613.51
+Region VIII	2.26	503.33	4.00	567.04	5.95	564.96	7.99	238.77	4.63	1874.09
+Region X	2.22	240.57	3.99	208.84	5.91	215.03	7.83	64.18	4.31	728.63
+Region XI	2.20	196.77	4.16	297.01	5.95	503.68	7.95	204.99	5.24	1202.45
+Region XII	2.12	252.19	4.11	236.97	5.98	351.38	8.23	234.60	5.16	1075.14
+Region XIII	2.11	81.28	4.04	74.20	5.98	64.62	8.05	28.22	4.37	248.32

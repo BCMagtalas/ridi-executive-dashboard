@@ -8,7 +8,7 @@ import { HAZARDS, HAZARDHUNTER_URL, HAZARD_LAYERS, describeHazards, exposedShare
 import { fmtDetour, loadBridges, rankBridges, summariseBridges, type BridgeTarget } from './bridges'
 import { FUEL_LABEL, POWER, RESOURCE, installed, mwPer100k, regionPower, renewableShare } from './power'
 import { SECTOR_ACCESS, SECTOR_INDICATORS, SECTOR_SENSITIVITY, sectorAccessProvinces, sectorAccessRegion } from './sectorAccess'
-import { ROAD_ROUGHNESS, poorShare, roughnessOffices, roughnessRegion } from './roadRoughness'
+import { ROAD_ROUGHNESS, ROUGHNESS_2019, poorShare, roughness2019, roughnessOffices, roughnessRegion } from './roadRoughness'
 
 /*
  * The planning assistant: Claude, called straight from the browser with the
@@ -424,6 +424,12 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
               share_poor_or_bad: r ? Math.round(poorShare(r) * 1000) / 1000 : null,
               average_iri: r?.iri ?? null,
               national: { average_iri: ROAD_ROUGHNESS.national.iri, share_poor_or_bad: Math.round(poorShare(ROAD_ROUGHNESS.national) * 1000) / 1000 },
+              round_2019: ((e) => ({
+                note: `${ROUGHNESS_2019.source}. ${ROUGHNESS_2019.notes} Never present the difference from 2023 as a change in condition.`,
+                surveyed_km: e?.total ?? null,
+                share_poor_or_bad: e ? Math.round(poorShare(e) * 1000) / 1000 : null,
+                average_iri: e?.iri ?? null,
+              }))(code === 'NIR' ? null : roughness2019(code)),
               district_offices: code ? roughnessOffices(code).map((o) => ({ name: o.name, surveyed_km: o.total, share_poor_or_bad: Math.round(poorShare(o) * 1000) / 1000 })) : undefined,
             }))(roughnessRegion(code)),
             regions: code ? undefined : Object.fromEntries(Object.entries(SECTOR_ACCESS.regions).map(([c, r]) => [c, { sectors: r.sectors, overall: r.overall }])),

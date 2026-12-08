@@ -1689,5 +1689,140 @@
    "bad": 17.24,
    "total": 44.85
   }
- ]
+ ],
+ "y2019": {
+  "year": 2019,
+  "source": "DPWH Atlas 2021 road write-up, Table O (National Road Roughness Index Program III)",
+  "notes": "Per 2019 region (VI and VII include Negros); 12,426 km of all primary and some secondary national roads; no BARMM or MIMAROPA. A different set of roads from 2023, so not a trend.",
+  "national": {
+   "iri": 4.68,
+   "good": 3119.29,
+   "fair": 3904.65,
+   "poor": 3823.84,
+   "bad": 1578.14,
+   "total": 12425.91
+  },
+  "regions": {
+   "CAR": {
+    "iri": 5.83,
+    "good": 10.34,
+    "fair": 15.24,
+    "poor": 41.62,
+    "bad": 22.19,
+    "total": 89.39
+   },
+   "NCR": {
+    "iri": 4.91,
+    "good": 125.2,
+    "fair": 187.69,
+    "poor": 152.2,
+    "bad": 92.66,
+    "total": 557.75
+   },
+   "R01": {
+    "iri": 3.75,
+    "good": 145.49,
+    "fair": 147.43,
+    "poor": 63.35,
+    "bad": 13.96,
+    "total": 370.22
+   },
+   "R02": {
+    "iri": 4.56,
+    "good": 137.25,
+    "fair": 244.43,
+    "poor": 178.6,
+    "bad": 61.48,
+    "total": 621.75
+   },
+   "R03": {
+    "iri": 3.63,
+    "good": 167.14,
+    "fair": 119.29,
+    "poor": 57.23,
+    "bad": 15.65,
+    "total": 359.3
+   },
+   "R04A": {
+    "iri": 3.34,
+    "good": 257.44,
+    "fair": 130.95,
+    "poor": 38.54,
+    "bad": 25.71,
+    "total": 452.64
+   },
+   "R09": {
+    "iri": 5.07,
+    "good": 142.24,
+    "fair": 351.61,
+    "poor": 355.57,
+    "bad": 142.22,
+    "total": 991.65
+   },
+   "R05": {
+    "iri": 3.39,
+    "good": 177.5,
+    "fair": 117.31,
+    "poor": 38.01,
+    "bad": 16.53,
+    "total": 349.36
+   },
+   "R06": {
+    "iri": 5.02,
+    "good": 341.34,
+    "fair": 564.14,
+    "poor": 711.29,
+    "bad": 274.96,
+    "total": 1891.72
+   },
+   "R07": {
+    "iri": 4.58,
+    "good": 341.23,
+    "fair": 642.51,
+    "poor": 487.75,
+    "bad": 142.01,
+    "total": 1613.51
+   },
+   "R08": {
+    "iri": 4.63,
+    "good": 503.33,
+    "fair": 567.04,
+    "poor": 564.96,
+    "bad": 238.77,
+    "total": 1874.09
+   },
+   "R10": {
+    "iri": 4.31,
+    "good": 240.57,
+    "fair": 208.84,
+    "poor": 215.03,
+    "bad": 64.18,
+    "total": 728.63
+   },
+   "R11": {
+    "iri": 5.24,
+    "good": 196.77,
+    "fair": 297.01,
+    "poor": 503.68,
+    "bad": 204.99,
+    "total": 1202.45
+   },
+   "R12": {
+    "iri": 5.16,
+    "good": 252.19,
+    "fair": 236.97,
+    "poor": 351.38,
+    "bad": 234.6,
+    "total": 1075.14
+   },
+   "R13": {
+    "iri": 4.37,
+    "good": 81.28,
+    "fair": 74.2,
+    "poor": 64.62,
+    "bad": 28.22,
+    "total": 248.32
+   }
+  }
+ }
 }

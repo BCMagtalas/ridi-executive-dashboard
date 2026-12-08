@@ -80,6 +80,13 @@ Negros offices into NIR. The averages come from the 2023 write-up, not the websi
 shifts Regions V to IX one row; the script checks each average against the class lengths. They cannot
 be regrouped, so VI and VII keep their 2023 averages.
 
+The 2019 round (National Road Roughness Index Program III, 12,426 km; the 2021 write-up's Table O,
+transcribed into `scripts/data/dpwh-atlas-iri-2019.tsv` and checked row by row against its totals and
+class averages) is shown beside 2023, per region as it was then. It is not a trend: each round surveys all
+primary roads and a cycle of secondary ones, so the roads differ (89 km in the Cordillera in 2019 against
+1,110 in 2023; 1,892 km in Western Visayas against 492), and the 2019 round has no BARMM. The 2020 to 2022
+rounds were stopped by the pandemic. The national figure is the same in both, 4.68 and 4.69 m/km.
+
 ### The floating catchment (E2SFCA)
 
 For each facility *j*, a Dijkstra search bounded at the catchment time *d₀* finds every cell *k* that
@@ -201,6 +208,7 @@ tests showed, not from a change of method.
 - Arderne, C. et al. (2020). Predictive mapping of the global power system using open data. *Scientific Data* 7. [link](https://link.springer.com/article/10.1038/s41597-019-0347-4); [World Bank blog](https://blogs.worldbank.org/energy/using-night-lights-map-electrical-grid-infrastructure)
 - High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html); [data](https://hrea.isr.umich.edu/data.html). Stewart, B. and Sánchez-Andrade Nuño, B. (2024). Lost in the Dark. *Joule*.
 - DPWH Atlas 2025, Roads, Table 9: length by IRI condition per region and district office, CY 2023. [DPWH](https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html); DPWH Atlas 2023 write-up, Table K: average IRI per region, CY 2023 (the website's Table 8 shifts Regions V to IX one row).
+- DPWH Atlas 2021 road write-up, Table O: 2019 road roughness index by region, by length and percent distribution (NRRIP III); also in the 2020 write-up.
 - Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. [AWS Open Data Registry](https://registry.opendata.aws/speedtest-global-performance/) (CC BY-NC-SA 4.0)
 - gridfinder data, v1.1.1. [Zenodo 3628142](https://zenodo.org/records/3628142)
 - UNICEF Giga school mapping. [arXiv 2412.14870](https://arxiv.org/pdf/2412.14870); [UNICEF](https://www.unicef.org/innovation/school-mapping)
