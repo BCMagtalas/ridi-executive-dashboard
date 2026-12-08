@@ -120,6 +120,19 @@ nationally, so 2023's regional roads come from the write-up (Table I), which cou
 archive's 2022 bridges differ from the write-up's for BARMM, X and XII with the same total, 8,752. Poor or bad is the
 visual rating, regional from 2016, with 2023 from the write-up.
 
+The archive holds more than the regional series used here, and all of it is transcribed beside them in
+`scripts/data/dpwh-archive/`: national road length by surface per district engineering office (2006, 2013 to 2022,
+with functional class in 2015, 2020 and 2021), condition by surface per office (2016 to 2022), length by functional
+class per region (2017 to 2022), the nationwide condition table by class and surface (2007 to 2024, partial in 2008,
+2011 and 2012, none in 2015 and 2016), bridges by type per region (concrete, steel, Bailey, timber, 2006 to 2024), and
+road length by class and surface per province, city and engineering district (`roads-by-unit.tsv`: national roads
+1982 to 2005 with bridge length from 2000, provincial, city, municipal, barangay and all roads 1982 to 1999). The
+older tables leave blank cells out of their text, so their cells are placed by position on the page; the bridge rows
+are solved so their types add up. `scripts/check-dpwh-archive.mjs` checks every table: rows against their totals,
+offices against their region, regions against the national row. In 36 region-years the units as printed fall short
+of their region (a unit listed without figures, such as Davao del Norte in all roads 1987 to 1989); those stay as
+printed and are counted, not corrected.
+
 ### The floating catchment (E2SFCA)
 
 For each facility *j*, a Dijkstra search bounded at the catchment time *d₀* finds every cell *k* that
