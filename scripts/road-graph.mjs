@@ -136,8 +136,9 @@ const vkey = (x, y) => Math.round(x * 1e6) * 2 ** 25 + Math.round(y * 1e6)
  * Reads roads.geojsonl (road class in h, 'ferry' for ferry routes) into a graph.
  * allSeason: also collect points every 250 m along all-season roads.
  * keepIds: keep the vertex lookup, as graph.nodeAt(lon, lat), until graph.forget() is called.
+ * walk: every road at walking speed (WALK) and no ferries, for journeys made on foot.
  */
-export async function loadGraph(path, { allSeason: wantAllSeason = false, keepIds = false } = {}) {
+export async function loadGraph(path, { allSeason: wantAllSeason = false, keepIds = false, walk = false } = {}) {
   console.time('graph')
   const ids = new Map()
   const nLon = new Grow(Float64Array, 1 << 23)
@@ -169,10 +170,10 @@ export async function loadGraph(path, { allSeason: wantAllSeason = false, keepId
     if (!g) continue
     const parts = g.type === 'MultiLineString' ? g.coordinates : [g.coordinates]
     if (h === 'ferry') {
-      for (const p of parts) if (p.length > 1) ferries.push(p)
+      if (!walk) for (const p of parts) if (p.length > 1) ferries.push(p)
       continue
     }
-    const v = SPEED[h]
+    const v = walk ? WALK : SPEED[h]
     const allSeason = wantAllSeason && ALL_SEASON.has(h)
     for (const p of parts) {
       let prev = node(p[0][0], p[0][1])

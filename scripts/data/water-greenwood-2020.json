@@ -1,0 +1,586 @@
+{
+ "source": "Greenwood et al. 2024, Science; EawagPHH/mapping-safe-drinking-water-use-LMICs v1.0 (MIT), GADM 3.6 level 1, 2020",
+ "provinces": {
+  "bataan": {
+   "gid": "PHL.10_1",
+   "safe": 0.236,
+   "p25": 0.2549,
+   "p75": 0.2985,
+   "premises": 0.6215
+  },
+  "batanes": {
+   "gid": "PHL.11_1",
+   "safe": 0.3998,
+   "p25": 0.3591,
+   "p75": 0.4008,
+   "premises": 0.7143
+  },
+  "batangas": {
+   "gid": "PHL.12_1",
+   "safe": 0.2555,
+   "p25": 0.2749,
+   "p75": 0.3338,
+   "premises": 0.6477
+  },
+  "benguet": {
+   "gid": "PHL.13_1",
+   "safe": 0.2395,
+   "p25": 0.2405,
+   "p75": 0.3032,
+   "premises": 0.6623
+  },
+  "biliran": {
+   "gid": "PHL.14_1",
+   "safe": 0.3347,
+   "p25": 0.3256,
+   "p75": 0.3887,
+   "premises": 0.6504
+  },
+  "bohol": {
+   "gid": "PHL.15_1",
+   "safe": 0.2755,
+   "p25": 0.2927,
+   "p75": 0.3386,
+   "premises": 0.6835
+  },
+  "bukidnon": {
+   "gid": "PHL.16_1",
+   "safe": 0.1862,
+   "p25": 0.1823,
+   "p75": 0.2291,
+   "premises": 0.685
+  },
+  "bulacan": {
+   "gid": "PHL.17_1",
+   "safe": 0.2655,
+   "p25": 0.2849,
+   "p75": 0.3404,
+   "premises": 0.6303
+  },
+  "cagayan": {
+   "gid": "PHL.18_1",
+   "safe": 0.2897,
+   "p25": 0.2939,
+   "p75": 0.3365,
+   "premises": 0.6735
+  },
+  "camarines-norte": {
+   "gid": "PHL.19_1",
+   "safe": 0.2586,
+   "p25": 0.273,
+   "p75": 0.314,
+   "premises": 0.5508
+  },
+  "abra": {
+   "gid": "PHL.1_1",
+   "safe": 0.2229,
+   "p25": 0.2231,
+   "p75": 0.2801,
+   "premises": 0.6282
+  },
+  "camarines-sur": {
+   "gid": "PHL.20_1",
+   "safe": 0.2726,
+   "p25": 0.2852,
+   "p75": 0.3299,
+   "premises": 0.5607
+  },
+  "camiguin": {
+   "gid": "PHL.21_1",
+   "safe": 0.2435,
+   "p25": 0.2465,
+   "p75": 0.2971,
+   "premises": 0.7189
+  },
+  "capiz": {
+   "gid": "PHL.22_1",
+   "safe": 0.2664,
+   "p25": 0.3106,
+   "p75": 0.3576,
+   "premises": 0.5965
+  },
+  "catanduanes": {
+   "gid": "PHL.23_1",
+   "safe": 0.2962,
+   "p25": 0.2926,
+   "p75": 0.3367,
+   "premises": 0.5306
+  },
+  "cavite": {
+   "gid": "PHL.24_1",
+   "safe": 0.2932,
+   "p25": 0.3354,
+   "p75": 0.3908,
+   "premises": 0.6982
+  },
+  "cebu": {
+   "gid": "PHL.25_1",
+   "safe": 0.3176,
+   "p25": 0.3239,
+   "p75": 0.3697,
+   "premises": 0.6477
+  },
+  "davao-de-oro": {
+   "gid": "PHL.26_1",
+   "safe": 0.2053,
+   "p25": 0.1954,
+   "p75": 0.2356,
+   "premises": 0.6493
+  },
+  "davao-del-norte": {
+   "gid": "PHL.27_1",
+   "safe": 0.245,
+   "p25": 0.2521,
+   "p75": 0.2949,
+   "premises": 0.5933
+  },
+  "davao-del-sur": {
+   "gid": "PHL.28_1",
+   "safe": 0.2755,
+   "p25": 0.2822,
+   "p75": 0.338,
+   "premises": 0.7127
+  },
+  "davao-occidental": {
+   "gid": "PHL.28_1",
+   "safe": 0.2755,
+   "p25": 0.2822,
+   "p75": 0.338,
+   "premises": 0.7127
+  },
+  "davao-oriental": {
+   "gid": "PHL.29_1",
+   "safe": 0.1856,
+   "p25": 0.1779,
+   "p75": 0.2254,
+   "premises": 0.6115
+  },
+  "agusan-del-norte": {
+   "gid": "PHL.2_1",
+   "safe": 0.2257,
+   "p25": 0.2478,
+   "p75": 0.3001,
+   "premises": 0.5679
+  },
+  "dinagat-islands": {
+   "gid": "PHL.30_1",
+   "safe": 0.2298,
+   "p25": 0.2235,
+   "p75": 0.2649,
+   "premises": 0.5918
+  },
+  "eastern-samar": {
+   "gid": "PHL.31_1",
+   "safe": 0.1898,
+   "p25": 0.1886,
+   "p75": 0.239,
+   "premises": 0.4884
+  },
+  "guimaras": {
+   "gid": "PHL.32_1",
+   "safe": 0.211,
+   "p25": 0.2207,
+   "p75": 0.271,
+   "premises": 0.5454
+  },
+  "ifugao": {
+   "gid": "PHL.33_1",
+   "safe": 0.1505,
+   "p25": 0.1606,
+   "p75": 0.1967,
+   "premises": 0.63
+  },
+  "ilocos-norte": {
+   "gid": "PHL.34_1",
+   "safe": 0.2722,
+   "p25": 0.3094,
+   "p75": 0.3747,
+   "premises": 0.6869
+  },
+  "ilocos-sur": {
+   "gid": "PHL.35_1",
+   "safe": 0.2911,
+   "p25": 0.3136,
+   "p75": 0.3764,
+   "premises": 0.6648
+  },
+  "iloilo": {
+   "gid": "PHL.36_1",
+   "safe": 0.2755,
+   "p25": 0.2984,
+   "p75": 0.3568,
+   "premises": 0.546
+  },
+  "isabela": {
+   "gid": "PHL.37_1",
+   "safe": 0.2323,
+   "p25": 0.2539,
+   "p75": 0.3033,
+   "premises": 0.6417
+  },
+  "kalinga": {
+   "gid": "PHL.38_1",
+   "safe": 0.1344,
+   "p25": 0.1446,
+   "p75": 0.1773,
+   "premises": 0.6198
+  },
+  "la-union": {
+   "gid": "PHL.39_1",
+   "safe": 0.3084,
+   "p25": 0.324,
+   "p75": 0.3761,
+   "premises": 0.6848
+  },
+  "agusan-del-sur": {
+   "gid": "PHL.3_1",
+   "safe": 0.173,
+   "p25": 0.1751,
+   "p75": 0.2149,
+   "premises": 0.5737
+  },
+  "laguna": {
+   "gid": "PHL.40_1",
+   "safe": 0.2761,
+   "p25": 0.3073,
+   "p75": 0.3541,
+   "premises": 0.6411
+  },
+  "lanao-del-norte": {
+   "gid": "PHL.41_1",
+   "safe": 0.2616,
+   "p25": 0.271,
+   "p75": 0.3139,
+   "premises": 0.6639
+  },
+  "lanao-del-sur": {
+   "gid": "PHL.42_1",
+   "safe": 0.1844,
+   "p25": 0.1997,
+   "p75": 0.2571,
+   "premises": 0.6819
+  },
+  "leyte": {
+   "gid": "PHL.43_1",
+   "safe": 0.2485,
+   "p25": 0.2653,
+   "p75": 0.3167,
+   "premises": 0.6206
+  },
+  "maguindanao-del-norte": {
+   "gid": "PHL.44_1",
+   "safe": 0.2705,
+   "p25": 0.267,
+   "p75": 0.316,
+   "premises": 0.696
+  },
+  "maguindanao-del-sur": {
+   "gid": "PHL.44_1",
+   "safe": 0.2705,
+   "p25": 0.267,
+   "p75": 0.316,
+   "premises": 0.696
+  },
+  "marinduque": {
+   "gid": "PHL.45_1",
+   "safe": 0.2368,
+   "p25": 0.2366,
+   "p75": 0.2994,
+   "premises": 0.7176
+  },
+  "masbate": {
+   "gid": "PHL.46_1",
+   "safe": 0.2588,
+   "p25": 0.2406,
+   "p75": 0.2839,
+   "premises": 0.7455
+  },
+  "metro-manila": {
+   "gid": "PHL.47_1",
+   "safe": 0.3042,
+   "p25": 0.3207,
+   "p75": 0.3701,
+   "premises": 0.675
+  },
+  "misamis-occidental": {
+   "gid": "PHL.48_1",
+   "safe": 0.2707,
+   "p25": 0.2839,
+   "p75": 0.3345,
+   "premises": 0.6914
+  },
+  "misamis-oriental": {
+   "gid": "PHL.49_1",
+   "safe": 0.276,
+   "p25": 0.2944,
+   "p75": 0.3342,
+   "premises": 0.7062
+  },
+  "aklan": {
+   "gid": "PHL.4_1",
+   "safe": 0.2391,
+   "p25": 0.2732,
+   "p75": 0.3198,
+   "premises": 0.5965
+  },
+  "mountain-province": {
+   "gid": "PHL.50_1",
+   "safe": 0.1345,
+   "p25": 0.1435,
+   "p75": 0.1746,
+   "premises": 0.5953
+  },
+  "negros-occidental": {
+   "gid": "PHL.51_1",
+   "safe": 0.2882,
+   "p25": 0.3116,
+   "p75": 0.3546,
+   "premises": 0.6152
+  },
+  "negros-oriental": {
+   "gid": "PHL.52_1",
+   "safe": 0.2598,
+   "p25": 0.2868,
+   "p75": 0.3342,
+   "premises": 0.592
+  },
+  "cotabato": {
+   "gid": "PHL.53_1",
+   "safe": 0.2266,
+   "p25": 0.2283,
+   "p75": 0.2802,
+   "premises": 0.6954
+  },
+  "northern-samar": {
+   "gid": "PHL.54_1",
+   "safe": 0.2443,
+   "p25": 0.2445,
+   "p75": 0.286,
+   "premises": 0.5313
+  },
+  "nueva-ecija": {
+   "gid": "PHL.55_1",
+   "safe": 0.2806,
+   "p25": 0.2965,
+   "p75": 0.3485,
+   "premises": 0.6475
+  },
+  "nueva-vizcaya": {
+   "gid": "PHL.56_1",
+   "safe": 0.2408,
+   "p25": 0.2546,
+   "p75": 0.3058,
+   "premises": 0.6348
+  },
+  "occidental-mindoro": {
+   "gid": "PHL.57_1",
+   "safe": 0.1535,
+   "p25": 0.188,
+   "p75": 0.245,
+   "premises": 0.6563
+  },
+  "oriental-mindoro": {
+   "gid": "PHL.58_1",
+   "safe": 0.2383,
+   "p25": 0.2698,
+   "p75": 0.3279,
+   "premises": 0.6476
+  },
+  "palawan": {
+   "gid": "PHL.59_1",
+   "safe": 0.1949,
+   "p25": 0.2072,
+   "p75": 0.2672,
+   "premises": 0.7259
+  },
+  "albay": {
+   "gid": "PHL.5_1",
+   "safe": 0.2797,
+   "p25": 0.2841,
+   "p75": 0.3243,
+   "premises": 0.5373
+  },
+  "pampanga": {
+   "gid": "PHL.60_1",
+   "safe": 0.3114,
+   "p25": 0.3068,
+   "p75": 0.356,
+   "premises": 0.6513
+  },
+  "pangasinan": {
+   "gid": "PHL.61_1",
+   "safe": 0.2763,
+   "p25": 0.2927,
+   "p75": 0.3426,
+   "premises": 0.6828
+  },
+  "quezon": {
+   "gid": "PHL.62_1",
+   "safe": 0.2514,
+   "p25": 0.2556,
+   "p75": 0.3052,
+   "premises": 0.5688
+  },
+  "quirino": {
+   "gid": "PHL.63_1",
+   "safe": 0.1741,
+   "p25": 0.1672,
+   "p75": 0.2147,
+   "premises": 0.6765
+  },
+  "rizal": {
+   "gid": "PHL.64_1",
+   "safe": 0.2814,
+   "p25": 0.3035,
+   "p75": 0.3578,
+   "premises": 0.6397
+  },
+  "romblon": {
+   "gid": "PHL.65_1",
+   "safe": 0.208,
+   "p25": 0.2165,
+   "p75": 0.2546,
+   "premises": 0.6487
+  },
+  "samar": {
+   "gid": "PHL.66_1",
+   "safe": 0.203,
+   "p25": 0.1821,
+   "p75": 0.2258,
+   "premises": 0.5507
+  },
+  "sarangani": {
+   "gid": "PHL.67_1",
+   "safe": 0.2298,
+   "p25": 0.236,
+   "p75": 0.2868,
+   "premises": 0.7773
+  },
+  "siquijor": {
+   "gid": "PHL.68_1",
+   "safe": 0.4047,
+   "p25": 0.4249,
+   "p75": 0.4616,
+   "premises": 0.8031
+  },
+  "sorsogon": {
+   "gid": "PHL.69_1",
+   "safe": 0.2724,
+   "p25": 0.2658,
+   "p75": 0.3097,
+   "premises": 0.5204
+  },
+  "antique": {
+   "gid": "PHL.6_1",
+   "safe": 0.2069,
+   "p25": 0.2443,
+   "p75": 0.2937,
+   "premises": 0.5936
+  },
+  "south-cotabato": {
+   "gid": "PHL.70_1",
+   "safe": 0.2763,
+   "p25": 0.2899,
+   "p75": 0.3388,
+   "premises": 0.7074
+  },
+  "southern-leyte": {
+   "gid": "PHL.71_1",
+   "safe": 0.2075,
+   "p25": 0.2233,
+   "p75": 0.2786,
+   "premises": 0.552
+  },
+  "sultan-kudarat": {
+   "gid": "PHL.72_1",
+   "safe": 0.2236,
+   "p25": 0.2211,
+   "p75": 0.2697,
+   "premises": 0.7787
+  },
+  "sulu": {
+   "gid": "PHL.73_1",
+   "safe": 0.271,
+   "p25": 0.2919,
+   "p75": 0.3387,
+   "premises": 0.7229
+  },
+  "surigao-del-norte": {
+   "gid": "PHL.74_1",
+   "safe": 0.1732,
+   "p25": 0.1916,
+   "p75": 0.2261,
+   "premises": 0.5521
+  },
+  "surigao-del-sur": {
+   "gid": "PHL.75_1",
+   "safe": 0.1739,
+   "p25": 0.1871,
+   "p75": 0.2315,
+   "premises": 0.5316
+  },
+  "tarlac": {
+   "gid": "PHL.76_1",
+   "safe": 0.2993,
+   "p25": 0.3131,
+   "p75": 0.3636,
+   "premises": 0.6878
+  },
+  "tawi-tawi": {
+   "gid": "PHL.77_1",
+   "safe": 0.2473,
+   "p25": 0.2612,
+   "p75": 0.3231,
+   "premises": 0.745
+  },
+  "zambales": {
+   "gid": "PHL.78_1",
+   "safe": 0.229,
+   "p25": 0.2545,
+   "p75": 0.3044,
+   "premises": 0.6228
+  },
+  "zamboanga-del-norte": {
+   "gid": "PHL.79_1",
+   "safe": 0.1977,
+   "p25": 0.1935,
+   "p75": 0.2394,
+   "premises": 0.7185
+  },
+  "apayao": {
+   "gid": "PHL.7_1",
+   "safe": 0.1829,
+   "p25": 0.181,
+   "p75": 0.2119,
+   "premises": 0.6297
+  },
+  "zamboanga-del-sur": {
+   "gid": "PHL.80_1",
+   "safe": 0.2464,
+   "p25": 0.2639,
+   "p75": 0.3123,
+   "premises": 0.599
+  },
+  "zamboanga-sibugay": {
+   "gid": "PHL.81_1",
+   "safe": 0.2077,
+   "p25": 0.1978,
+   "p75": 0.2382,
+   "premises": 0.6427
+  },
+  "aurora": {
+   "gid": "PHL.8_1",
+   "safe": 0.2232,
+   "p25": 0.2271,
+   "p75": 0.2835,
+   "premises": 0.5708
+  },
+  "basilan": {
+   "gid": "PHL.9_1",
+   "safe": 0.2254,
+   "p25": 0.2118,
+   "p75": 0.2591,
+   "premises": 0.7109
+  }
+ }
+}

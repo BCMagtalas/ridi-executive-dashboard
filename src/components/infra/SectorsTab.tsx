@@ -4,7 +4,7 @@ import { cx } from '../../lib/cx'
 import { SECTORS, type SectorKey } from '../../lib/data'
 import type { Dashboard } from '../../lib/state'
 import { fmtPeople } from '../../lib/access'
-import { SECTOR_ACCESS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
+import { SECTOR_ACCESS, SECTOR_SENSITIVITY as SENS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
 import { SERIES_LIGHTS, SectorTrend, sectorChanges } from './SectorTrend'
 
 const METHOD_URL = 'https://github.com/BCMagtalas/ridi-executive-dashboard/blob/main/docs/access-methods.md'
@@ -35,6 +35,7 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
   const weakest = [...keys].sort((a, b) => (R.sectors[a] ?? 1) - (R.sectors[b] ?? 1))[0]
   const provinces = sectorAccessProvinces(code).sort((a, b) => (valueOf(a) ?? 0) - (valueOf(b) ?? 0))
   const label = sector === 'overall' ? 'all seven sectors' : sectorName(sector).toLowerCase()
+  const ranges = sector === 'overall' && SENS !== null
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -129,15 +130,21 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
             <h3 className="text-[12px] font-[550] text-ink">All regions</h3>
             <span className="text-[11.5px] text-muted">{label}</span>
           </div>
+          {ranges && <p className="mt-1 text-[11.5px] leading-4 text-muted">Right: the rank under {SENS!.weights.draws.toLocaleString()} random weightings of the seven sectors, 5th to 95th percentile.</p>}
           <ul className="mt-1 space-y-px">
             {regions
               .sort(([, a], [, b]) => (valueOf(b) ?? 0) - (valueOf(a) ?? 0))
               .map(([c, r]) => (
                 <li key={c}>
-                  <button type="button" onClick={() => setRegion(c)} className="grid w-full grid-cols-[44px_minmax(0,1fr)_28px] items-center gap-2 text-left text-[12px] text-ink-2 hover:text-ink">
+                  <button type="button" onClick={() => setRegion(c)} className={cx('grid w-full items-center gap-2 text-left text-[12px] text-ink-2 hover:text-ink', ranges ? 'grid-cols-[44px_minmax(0,1fr)_28px_40px]' : 'grid-cols-[44px_minmax(0,1fr)_28px]')}>
                     <span className={cx(c === code && 'font-[550] text-ink')}>{c}</span>
                     <Bar v={valueOf(r)} nat={null} on={c === code} />
                     <span className="num text-right">{score(valueOf(r))}</span>
+                    {ranges && (
+                      <span className="num text-right text-[11.5px] text-muted" title={`Rank ${SENS!.weights.regions[c].rank}; under random sector weights ${SENS!.weights.regions[c].p5} to ${SENS!.weights.regions[c].p95}; with every indicator weighted equally ${SENS!.weights.regions[c].byIndicator}`}>
+                        {SENS!.weights.regions[c].p5 === SENS!.weights.regions[c].p95 ? SENS!.weights.regions[c].p5 : `${SENS!.weights.regions[c].p5}–${SENS!.weights.regions[c].p95}`}
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}
@@ -145,13 +152,19 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
         </div>
 
         <p className="text-[11.5px] leading-4 text-muted">
+          {SENS && (
+            <>
+              How firm: with a 30, 60 or 90 minute catchment, health facility availability is {[30, 60, 90].map((d) => Math.round(SENS!.catchment[d].national * 100)).join(', ')} nationally, and{' '}
+              {((n) => (n === 0 ? 'no region changes rank overall' : `no region moves more than ${n === 1 ? 'one place' : `${n} places`} overall`))(Math.max(SENS.catchment[30].maxRankShift, SENS.catchment[90].maxRankShift))}.{' '}
+            </>
+          )}
           Measured from the map, not the illustrative index panel: each indicator per populated grid cell of about 5 km², weighted by people. Health and education use the DOH travel-time standard and floating catchments
-          (E2SFCA) that share each facility among everyone who can reach it; transport uses the Rural Access Index (SDG 9.1.1); electrification uses night lights (HREA, 2020), internet speed tests (Ookla, late 2024) and the grid gridfinder&apos;s predicted lines. Water measures nearness to mapped works, not connection, and safely managed water is not
-          measured. Facilities are what OpenStreetMap has mapped, an undercount of clinics. {fmtPeople(N.people)} people.{' '}
+          (E2SFCA) that share each facility among everyone who can reach it; transport uses the Rural Access Index (SDG 9.1.1); electrification uses night lights (HREA, 2020), internet speed tests (Ookla, late 2024) and the grid gridfinder&apos;s predicted lines. Water is modelled by province for 2020 (Greenwood et al. 2024): drinking water on premises and safely managed
+          drinking water. Schools are reached on foot, within 30 minutes. Facilities are what OpenStreetMap has mapped, an undercount of clinics. {fmtPeople(N.people)} people.{' '}
           {SERIES_YEARS.length > 1 && (
             <>
               The {SERIES_YEARS[0]} to {SERIES_YEARS[SERIES_YEARS.length - 1]} series rebuilds every measure from the map as it stood at the end of each year, WorldPop&apos;s people for that year, that year&apos;s fourth-quarter speed tests and{' '}
-              {SERIES_LIGHTS ? 'its night lights (NASA Black Marble)' : 'electrification held at 2020'}; its people differ from Kontur&apos;s, so the last year and today&apos;s figures above differ slightly. Some of the change is mapping catching up, not building.{' '}
+              {SERIES_LIGHTS ? 'its night lights (NASA Black Marble)' : 'electrification held at 2020'}, with water held at 2020; its people differ from Kontur&apos;s, so the last year and today&apos;s figures above differ slightly. Some of the change is mapping catching up, not building.{' '}
             </>
           )}
           <a href={METHOD_URL} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">

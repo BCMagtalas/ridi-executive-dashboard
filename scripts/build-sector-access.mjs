@@ -8,7 +8,7 @@
 //               availability  enhanced two-step floating catchment area (E2SFCA, Luo and Qi 2009):
 //                             hospitals and clinics per 10,000 people within 60 min, Gaussian decay,
 //                             each facility shared among the people who can reach it
-//   Education   reach         a school within 15 min by road
+//   Education   reach         a school within 30 min on foot (build-travel-walk.mjs)
 //               university    a university or college within 60 min (higher education)
 //               availability  E2SFCA, schools per 10,000 people within 30 min
 //   Transport   rural access  Rural Access Index (SDG 9.1.1): rural people within 2 km of an
@@ -18,8 +18,8 @@
 //               airport       an airport or airstrip within 2 hours
 //   Energy      grid          within 5 km of the gridfinder grid, or 10 km of a 69 kV+ line or substation
 //               household     the HREA night-light probability of electrification of the cell's settlements
-//   Water       service area  within 5 km of a water treatment works or a water tower or reservoir
-//               safely managed not measured: needs household surveys, see docs
+//   Water       on premises   modelled share with water accessible on premises, by province (Greenwood 2024)
+//               safely managed modelled share using safely managed drinking water, by province (Greenwood 2024)
 //   ICT         mobile        mobile speed tests in or around the cell, or a mapped tower within 5 km
 //               internet      speed tests in or around the cell averaging 25 Mbps or more
 //   Solid waste collection    a materials recovery facility or transfer station within 30 min
@@ -87,6 +87,25 @@ for (const slug of readdirSync('public/network').sort()) {
   }
 }
 console.log(`${provinces.length} provinces; ${prov.filter((x) => x < 0).length} cells in none`)
+
+// Water, modelled by province for 2020 (Greenwood et al. 2024, Science; scripts/prep-water.mjs). A cell
+// takes its province's shares; a cell in no province takes its region's, weighted by people.
+const WATER = json('scripts/data/water-greenwood-2020.json').provinces
+function waterShare(key) {
+  const v = new Float64Array(M)
+  const rs = new Float64Array(POP.regions.length)
+  const rp = new Float64Array(POP.regions.length)
+  for (let i = 0; i < M; i++) {
+    if (prov[i] < 0) continue
+    v[i] = WATER[provinces[prov[i]].slug][key]
+    rs[POP.r[i]] += v[i] * POP.pop[i]
+    rp[POP.r[i]] += POP.pop[i]
+  }
+  for (let i = 0; i < M; i++) if (prov[i] < 0) v[i] = rs[POP.r[i]] / rp[POP.r[i]]
+  return v
+}
+const waterPremises = waterShare('premises')
+const waterSafe = waterShare('safe')
 
 // ---------------------------------------------------------------------------------------------
 // Travel times already built (build-travel.mjs) and straight-line distances (build-access.mjs)
@@ -297,7 +316,9 @@ const perTenK = (n) => (n / people) * 1e4
 console.time('indicators')
 const hosp = tmin('hospitals')
 const health = tmin('health')
-const school = tmin('schools')
+// School reach on foot: the studies that tie distance to attendance and learning measure the walk
+if (!TRAVEL.targets.schools_walk) throw new Error('travel.json has no schools_walk: run scripts/build-travel-walk.mjs first')
+const school = tmin('schools_walk')
 const university = tmin('universities')
 const port = tmin('ports')
 const airport = tmin('airports')
@@ -311,7 +332,6 @@ const collection = travelMinutes(L.collection)
 const landfill = travelMinutes(L.landfill)
 const gridLine = akm('grid')
 const substation = nearestKm(L.grid)
-const water = nearestKm(L.water)
 const telecom = nearestKm(L.telecom)
 console.timeEnd('indicators')
 
@@ -336,8 +356,8 @@ const INDICATORS = [
   },
   {
     sector: 'EDU', id: 'edu_reach', subsector: 'Basic education', name: 'School reach', kind: 'reach',
-    what: 'People with a school within 15 minutes by road',
-    score: (i) => ok(u16(school[i]), 15),
+    what: 'People with a school within a 30-minute walk along the roads at 5 km/h; distance to school lowers attendance and learning beyond about half an hour on foot (docs/access-literature-review.md)',
+    score: (i) => ok(u16(school[i]), 30),
   },
   {
     sector: 'EDU', id: 'edu_university', subsector: 'Higher education', name: 'University or college reach', kind: 'reach',
@@ -381,13 +401,14 @@ const INDICATORS = [
     score: (i) => (electrified[i] === 255 ? 0 : electrified[i] / 100),
   },
   {
-    sector: 'WTR', id: 'wtr_service', name: 'Piped water service area', kind: 'reach',
-    what: 'People within 5 km in a straight line of a water treatment works or a water tower or reservoir, a proxy for a piped network',
-    score: (i) => ok(water[i], 5),
+    sector: 'WTR', id: 'wtr_premises', name: 'Water on premises', kind: 'reach',
+    what: "Modelled share of people whose drinking water is accessible on their premises, the nearest published measure of a household connection; by province, 2020, from household surveys and geospatial covariates (Greenwood et al. 2024, Science)",
+    score: (i) => waterPremises[i],
   },
   {
-    sector: 'WTR', id: 'wtr_safe', name: 'Safely managed water access', kind: 'gap',
-    what: 'Not measured: water quality and use come from household surveys (PSA, JMP), not the map',
+    sector: 'WTR', id: 'wtr_safe', name: 'Safely managed drinking water', kind: 'reach',
+    what: 'Modelled share of people using safely managed drinking water (SDG 6.1.1: an improved source on premises, available when needed and free of E. coli); by province, 2020 (Greenwood et al. 2024, Science)',
+    score: (i) => waterSafe[i],
   },
   {
     sector: 'ICT', id: 'ict_mobile', name: 'Mobile coverage', kind: 'reach',
@@ -455,6 +476,99 @@ const national = summarise(() => true)
 const regions = Object.fromEntries(POP.regions.map((code, r) => [code, summarise((i) => POP.r[i] === r)]))
 const provinceRows = provinces.map((p, k) => ({ ...p, ...summarise((i) => prov[i] === k) }))
 
+// ---------------------------------------------------------------------------------------------
+// Sensitivity (docs/access-literature-review.md): how the figures move with the choices the
+// literature leaves open. Only for today's figures, not the yearly series.
+
+const SENS = INFRA === 'public/infra' && process.env.SENSITIVITY !== '0'
+const rankOf = (vals) => {
+  const order = Object.keys(vals).sort((a, b) => vals[b] - vals[a])
+  return Object.fromEntries(order.map((c, k) => [c, k + 1]))
+}
+const overallRank = rankOf(Object.fromEntries(Object.entries(regions).map(([c, r]) => [c, r.overall])))
+let sensitivity = null
+if (SENS) {
+  // 1. The health catchment: E2SFCA at 30 and 90 minutes as well as 60
+  const catchment = {}
+  for (const d0 of [30, 60, 90]) {
+    const R = d0 === 60 ? healthRatio : e2sfca(L.health, d0)
+    const share = (test) => {
+      let p = 0
+      let s = 0
+      for (let i = 0; i < M; i++)
+        if (test(i)) {
+          p += POP.pop[i]
+          s += POP.pop[i] * Math.min(1, R[i] / HEALTH_BENCH)
+        }
+      return p ? Math.round((s / p) * 1000) / 1000 : null
+    }
+    const regionVals = Object.fromEntries(POP.regions.map((code, r) => [code, share((i) => POP.r[i] === r)]))
+    // The overall score with this catchment: swap the indicator into each region's health sector
+    const overall = Object.fromEntries(
+      Object.entries(regions).map(([c, a]) => {
+        const hlt = (a.indicators.hlt_reach + regionVals[c]) / 2
+        const vals = Object.entries(a.sectors).filter(([k, v]) => v !== null).map(([k, v]) => (k === 'HLT' ? hlt : v))
+        return [c, vals.reduce((x, y) => x + y, 0) / vals.length]
+      }),
+    )
+    const rk = rankOf(overall)
+    catchment[d0] = {
+      national: share(() => true),
+      regions: regionVals,
+      maxRankShift: Math.max(...Object.keys(rk).map((c) => Math.abs(rk[c] - overallRank[c]))),
+    }
+  }
+  // 2. The weights: the regions' overall rank under 5,000 random sets of sector weights (flat
+  // Dirichlet, every set of weights equally likely), and with each indicator weighted equally
+  // instead of each sector
+  let seed = 12345
+  const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648)
+  const codes = Object.keys(regions)
+  const ranks = Object.fromEntries(codes.map((c) => [c, []]))
+  for (let n = 0; n < 5000; n++) {
+    const w = SECTOR_KEYS.map(() => -Math.log(1 - rand()))
+    const sw = w.reduce((a, b) => a + b, 0)
+    const score = Object.fromEntries(
+      codes.map((c) => {
+        let s = 0
+        let ws = 0
+        SECTOR_KEYS.forEach((k, j) => {
+          const v = regions[c].sectors[k]
+          if (v !== null) {
+            s += (w[j] / sw) * v
+            ws += w[j] / sw
+          }
+        })
+        return [c, s / ws]
+      }),
+    )
+    const rk = rankOf(score)
+    for (const c of codes) ranks[c].push(rk[c])
+  }
+  const q = (a, f) => a.slice().sort((x, y) => x - y)[Math.floor(f * (a.length - 1))]
+  const byIndicator = rankOf(
+    Object.fromEntries(
+      codes.map((c) => {
+        const v = Object.values(regions[c].indicators).filter((x) => x !== null)
+        return [c, v.reduce((a, b) => a + b, 0) / v.length]
+      }),
+    ),
+  )
+  sensitivity = {
+    catchment,
+    weights: {
+      draws: 5000,
+      regions: Object.fromEntries(codes.map((c) => [c, { rank: overallRank[c], p5: q(ranks[c], 0.05), median: q(ranks[c], 0.5), p95: q(ranks[c], 0.95), byIndicator: byIndicator[c] }])),
+    },
+  }
+  console.log('\nhealth availability by catchment: ' + [30, 60, 90].map((d) => `${d} min ${(catchment[d].national * 100).toFixed(1)}% (rank shift up to ${catchment[d].maxRankShift})`).join(', '))
+  console.log('rank under random sector weights (5th to 95th percentile):')
+  for (const c of codes.sort((a, b) => overallRank[a] - overallRank[b])) {
+    const r = sensitivity.weights.regions[c]
+    console.log(`  ${c.padEnd(6)} ${String(r.rank).padStart(2)}  ${r.p5}–${r.p95}  by indicator ${r.byIndicator}`)
+  }
+}
+
 const meta = {
   built: new Date().toISOString().slice(0, 10),
   method: 'docs/access-methods.md',
@@ -464,6 +578,9 @@ const meta = {
   facilities: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.length])),
   indicators: INDICATORS.map(({ sector, id, subsector, name, kind, what, ruralOnly, bench }) => ({ sector, id, ...(subsector ? { subsector } : {}), name, kind, what, ...(ruralOnly ? { ruralOnly } : {}), ...(bench ? { bench: Math.round(bench * 100) / 100 } : {}) })),
   sectorScore: 'The mean of the sector’s measured indicators; a sector with one indicator not measured rests on the other.',
+  ...(sensitivity ? { sensitivity } : {}),
+  // The yearly series' electrification (build-sector-extra.mjs on Black Marble lights within LIT_KM)
+  ...(/^NASA Black Marble/.test(EXTRA.sources?.electrified ?? '') ? { electrification: { source: 'NASA Black Marble VNP46A4 yearly night lights with WorldPop people', km: Number(EXTRA.sources.electrified.match(/within ([\d.]+) km/)[1]) } } : {}),
 }
 writeFileSync(INFRA === 'public/infra' ? 'src/data/sector-access-summary.json' : `${INFRA}/sector-access-summary.json`, JSON.stringify({ meta, national, regions, provinces: provinceRows }, null, 1))
 

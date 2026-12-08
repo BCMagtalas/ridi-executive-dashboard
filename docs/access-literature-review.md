@@ -21,8 +21,8 @@ Each assumption gets one of four verdicts:
 | Indicator / assumption | Value used | Verdict | Recommendation |
 |---|---|---|---|
 | Hospital or clinic within 30 min, hospital within 60 min | 30 / 60 min | Supported | Keep |
-| Health availability (E2SFCA) | 60 min, Gaussian decay, 0.5 per 10,000 | Supported (method and benchmark); catchment is a choice | Keep; publish a 30/60/90 min sensitivity |
-| School reach | 15 min by road | Partly supported | Consider 30 min on foot (5 km/h), which the outcome literature measures |
+| Health availability (E2SFCA) | 60 min, Gaussian decay, 0.5 per 10,000 | Supported (method and benchmark); catchment is a choice | **Done**: 70, 78 and 81 of 100; no region moves more than one place |
+| School reach | 30 min on foot (was 15 min by road) | Supported | **Done**: walking at 5 km/h on every road; 98.0% of people |
 | School availability (E2SFCA) | 30 min, national ratio | Method supported; benchmark is relative by design | Keep, labelled as relative |
 | University or college reach | 60 min | Partly supported (commuting range) | Keep |
 | Rural Access Index | 2 km, rural < 300/km² | Supported | Keep |
@@ -31,9 +31,9 @@ Each assumption gets one of four verdicts:
 | Airport reach | 2 h, all aerodromes | Supported (catchment); airstrips overstate | Keep 2 h; restrict to airports with scheduled flights if a list is available |
 | Grid coverage | 5 km from predicted grid, 10 km from HV | Partly supported (literature uses 10 km from MV, 2.5 km in scenarios) | Keep, or align with gridfinder's 10 km |
 | Household electrification, current | HREA 2020 | Supported | Keep |
-| Household electrification, series | within 3.07 km of light, calibrated to HREA | Not supported as a rule; calibrated night-light thresholds are criticised | Replace with a published Black Marble electrification dataset |
-| Piped water service area | 5 km from works, tower or reservoir | Contradicted | Replace with a published piped-water estimate |
-| Safely managed water | not measured | A source now exists | Add from the published subnational estimates |
+| Household electrification, series | within 3.07 km of light, calibrated to HREA | Not supported as a rule; calibrated night-light thresholds are criticised | **Checked instead**: the published map (Chakraborty 2025) ends in early 2022, so it validates the rule (regions rank alike, Spearman 0.92) rather than replacing it |
+| Piped water service area | 5 km from works, tower or reservoir | Contradicted | **Done**: replaced by water on premises (Greenwood 2024), province, 2020; IHME's piped-water rasters need a login and are non-commercial |
+| Safely managed water | Greenwood 2024, province, 2020 | Supported | **Done**: 26.5% of people |
 | Mobile coverage | speed tests in or around the cell, or tower ≤ 5 km | Partly supported (proxy for SDG 9.c.1; test data biased) | Keep, state the bias |
 | Internet availability | ≥ 25 Mbps from speed tests | Partly supported (a regulatory benchmark, not a research finding) | Keep, label as benchmark |
 | Waste collection reach | MRF or transfer station ≤ 30 min | Not supported (the law asks for one per barangay, no time) | Keep as labelled assumption |
@@ -42,7 +42,7 @@ Each assumption gets one of four verdicts:
 | Walking to the road | 5 km/h | Supported | Keep |
 | Ferries | 20 km/h plus 1 h wait | Not supported | Keep as labelled assumption |
 | Population | Kontur 2023; WorldPop for the series | Supported | Keep |
-| Equal weights within and across sectors | equal | Partly supported (common default; needs robustness check) | Publish a weight sensitivity |
+| Equal weights within and across sectors | equal | Partly supported (common default; needs robustness check) | **Done**: rank ranges under 5,000 random weightings; see access-methods.md |
 
 **Overall**, of the 22 values in use, 8 are supported, 9 partly supported, 4 not supported and 1
 contradicted, and the one gap (safely managed water) now has a published source. The ones to act on are

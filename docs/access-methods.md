@@ -44,7 +44,7 @@ of 0.4 points per province (README, *Every province*).
 |---|---|---|---|---|
 | Health | Hospital and clinic reach | Travel time | Hospital or clinic ≤ 30 min **and** hospital ≤ 60 min | DOH AO 2020-0019 (Philippine Health Facility Development Plan): primary care within 30 minutes, a hospital within 1 hour |
 | Health | Health facility availability | E2SFCA, 60 min, Gaussian decay | 0.5 facilities per 10,000 people | DOH target of one primary care facility per 20,000 people |
-| Education | School reach | Travel time | School ≤ 15 min | The dashboard's default; DepEd sets no national travel-time standard |
+| Education | School reach | Walking time | School ≤ 30 min on foot | Walking studies: 14 min on average (Kent et al. 2026), Kenya's 24-min standard, poorer learning beyond 30 min (Ghana); DepEd sets no national standard. See access-literature-review.md |
 | Education | School facility availability | E2SFCA, 30 min, Gaussian decay | National ratio of mapped schools to people | Relative to the country's own supply |
 | Education (higher) | University or college reach | Travel time | University or college ≤ 60 min | The dashboard's default; 752 universities and 1,881 colleges are mapped |
 | Transport | Rural Access Index | Straight-line distance | Rural people ≤ 2 km from an all-season road | SDG 9.1.1 (World Bank custodian) |
@@ -53,8 +53,8 @@ of 0.4 points per province (README, *Every province*).
 | Transport (air) | Airport reach | Travel time | Airport or airstrip ≤ 2 hours | The dashboard's default; every mapped aerodrome counts, small airstrips included, so it overstates reach to scheduled flights |
 | Energy | Grid and service area coverage | Straight-line distance | ≤ 5 km from the distribution grid as gridfinder predicts it, or ≤ 10 km from a 69 kV+ line or a substation | Distribution lines are rarely mapped; gridfinder predicts them from night lights and roads (section 4) |
 | Energy | Household electrification | Night lights | The mean probability that the cell's settlements are electrified | High Resolution Electricity Access (HREA), 2020, on Meta's settlement layer (section 4) |
-| Water | Piped water service area | Straight-line distance | ≤ 5 km from a water treatment works, water tower or reservoir | Proxy for a piped network |
-| Water | Safely managed water access | — | — | **Not measured**: water quality and use come from household surveys (SDG 6.1.1, JMP) |
+| Water | Water on premises | Modelled share, by province | Share of people whose drinking water is accessible on premises, 2020 | Greenwood et al. 2024 (Science), a model of household surveys and geospatial covariates; the on-premises component of SDG 6.1.1, the published stand-in for a household connection. Replaces "within 5 km of a water works", which the literature contradicts (a connection's odds fall 13% for each 100 m from the main; Victor 2022) |
+| Water | Safely managed drinking water | Modelled share, by province | Share of people using safely managed drinking water, 2020 | SDG 6.1.1 (an improved source on premises, available when needed, free of E. coli), as modelled by Greenwood et al. 2024 for every GADM province of 135 countries |
 | ICT | Mobile coverage | Speed tests, distance | Mobile speed tests in or around the cell, or a mapped telecom tower ≤ 5 km | Proxy for SDG 9.c.1 (population covered by a mobile network) |
 | ICT | Internet availability | Speed tests | Fixed and mobile tests in or around the cell averaging ≥ 25 Mbps download | Ookla open data, 2024 Q4; 25 Mbps is the long-standing broadband benchmark for download |
 | Solid waste | Waste collection reach | Travel time | Materials recovery facility or transfer station ≤ 30 min | RA 9003 asks for a materials recovery facility in each barangay or cluster |
@@ -64,7 +64,7 @@ A **reach** indicator scores a cell 1 if it meets the standard and 0 if not, so 
 share of its people who meet it. A **ratio** indicator scores min(1, ratio ÷ benchmark). The Rural Access
 Index counts rural cells only (fewer than 300 people per km², the Degree of Urbanisation's rural threshold).
 A **sector's access score** is the mean of its measured indicators, each counting the same, so road is two of
-transport's four and higher education one of education's three; water rests on its one measured indicator.
+transport's four and higher education one of education's three.
 
 ### The floating catchment (E2SFCA)
 
@@ -100,7 +100,10 @@ catchments are exact algorithms. AI helps where the **inputs** are missing, whic
 
 `scripts/build-sector-extra.mjs` turns the downloaded HREA, Ookla and gridfinder files into per-cell values
 (`public/infra/sector-extra.json`); its header gives the files and the GDAL and Python steps that cut them to the
-Philippines. Only safely managed water is left unmeasured: no open dataset maps water quality and use.
+Philippines. `scripts/prep-water.mjs` turns Greenwood et al.'s published province predictions
+(github.com/EawagPHH/mapping-safe-drinking-water-use-LMICs v1.0, MIT) into `scripts/data/water-greenwood-2020.json`.
+GADM 3.6 predates three splits, so Davao Occidental takes Davao del Sur's value and Maguindanao del Norte and
+del Sur take Maguindanao's. Every cell takes its province's shares, so water varies by province, not within one.
 
 ## 5. Limits
 
@@ -108,8 +111,9 @@ Philippines. Only safely managed water is left unmeasured: no open dataset maps 
   50,991 schools and 4,142 telecom towers. The DOH registry lists far more primary care facilities
   (rural health units and some 20,000 barangay health stations), and the country has tens of thousands of
   towers. Undercounts make access look worse than it is, most in the least-mapped provinces.
-- **Proxies are not service.** Living near a power line or a water tower is not being connected. The water
-  figure and the grid figure say where service is *possible*, not where it is.
+- **Proxies are not service.** Living near a power line is not being connected: the grid figure says where
+  service is *possible*, not where it is. The water figures are modelled, not mapped: a province share from
+  surveys and covariates, for 2020, held for every year of the series.
 - **Remote sensing has its own errors.** HREA reads dim or intermittent light as unlit, so it understates
   small solar systems and rural service; it is from 2020. Speed tests are run where people use the internet,
   so thinly peopled places with no tests count as unserved; they are from the last quarter of 2024.
@@ -121,6 +125,20 @@ Philippines. Only safely managed water is left unmeasured: no open dataset maps 
   supported, not supported or contradicted. Each is stated with its source so another can be set; the dashboard's Access
   tab already lets the threshold move for the reach indicators.
 
+### How firm the figures are
+
+`build-sector-access.mjs` reruns the two choices the literature leaves most open (see
+[access-literature-review.md](access-literature-review.md)) and stores the results in the summary's
+`meta.sensitivity`; the Sectors tab shows them.
+
+- **The health catchment.** With a 30, 60 or 90 minute catchment, health facility availability is 70, 78
+  and 81 of 100 nationally, and no region's overall rank moves more than one place.
+- **The weights.** Each sector counts the same in the overall score. Over 5,000 random weightings of the
+  seven sectors (flat Dirichlet), the tab gives each region's rank from the 5th to the 95th percentile.
+  The top and bottom hold: NCR is 1st or 2nd, BARMM 16th to 18th. The middle is loose: the Cordillera
+  ranges from 11th to 17th, Davao from 6th to 10th. Weighting every indicator equally instead of every
+  sector moves no region more than one place.
+
 ## 6. Five years, 2021 to 2025
 
 Every indicator is rebuilt for 31 December of each year (`scripts/build-sector-series.mjs`): the map as it
@@ -130,6 +148,14 @@ tests; and the same road model, catchments, thresholds and benchmarks, except th
 each year's own national ratio. So a change comes from what was mapped, where people lived and what the
 tests showed, not from a change of method.
 
+- **Electrification is checked against a published map.** The series counts people within 3.07 km of a
+  lit Black Marble pixel, the distance at which the 2020 lights match HREA's 2020 figure. Chakraborty et
+  al. (2025, Earth's Future; Zenodo 14582206, CC BY 4.0) publish a Black Marble electrification map dating
+  each 1 km settlement pixel's first month electrified, 2012 to early 2022. Too short to carry the series
+  (it dates one Philippine pixel in 2022), it serves as a check: in 2021 the regions rank alike under both
+  (Spearman 0.92, Pearson 0.94). It is lower nationally (71.5% against 84.1%) because it counts the 16% of
+  people outside its settlement pixels as unelectrified; of people in settlements it gives 85.4%.
+- **Water is held at 2020.** Greenwood et al.'s province model is for one year, so water does not move.
 - **Mapping catches up with building.** A port, landfill or clinic that appears between two years may have
   been built, or only mapped. The gains are an upper bound on new infrastructure, largest where mapping
   campaigns ran.

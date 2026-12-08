@@ -9,7 +9,7 @@ import { loadPopulation } from './infraData'
  * Access by sector, measured from the map (scripts/build-sector-access.mjs, docs/access-methods.md):
  * two to four indicators per RIDI sector, scored per populated cell and summed over provinces and regions
  * weighted by people. Electrification uses night lights (HREA), ICT speed tests (Ookla) and the grid gridfinder's
- * predicted lines; safely managed water cannot be measured from the map and is null.
+ * predicted lines; water is modelled by province (Greenwood et al. 2024).
  */
 
 export interface SectorAccessArea {
@@ -37,8 +37,14 @@ export interface SectorIndicator {
   bench?: number
 }
 
+/** How the figures move with the choices the literature leaves open (build-sector-access.mjs) */
+export interface SectorSensitivity {
+  catchment: Record<string, { national: number; regions: Record<string, number>; maxRankShift: number }>
+  weights: { draws: number; regions: Record<string, { rank: number; p5: number; median: number; p95: number; byIndicator: number }> }
+}
+
 const S = summary as unknown as {
-  meta: { built: string; benchmarks: Record<string, number>; facilities: Record<string, number>; indicators: SectorIndicator[]; sectorScore: string; ruralDensity: number }
+  meta: { built: string; benchmarks: Record<string, number>; facilities: Record<string, number>; indicators: SectorIndicator[]; sectorScore: string; ruralDensity: number; sensitivity?: SectorSensitivity }
   national: SectorAccessArea
   regions: Record<string, SectorAccessArea>
   provinces: SectorAccessProvince[]
@@ -46,6 +52,7 @@ const S = summary as unknown as {
 
 export const SECTOR_ACCESS = S
 export const SECTOR_INDICATORS = S.meta.indicators
+export const SECTOR_SENSITIVITY = S.meta.sensitivity ?? null
 export const sectorAccessRegion = (code: string | null) => (code ? S.regions[code] : S.national)
 export const sectorAccessProvinces = (region?: string | null) => S.provinces.filter((p) => !region || p.region === region)
 /** A sector's indicators, those of one subsector together in the order the subsectors first appear */

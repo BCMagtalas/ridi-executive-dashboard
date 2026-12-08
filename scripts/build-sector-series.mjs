@@ -6,7 +6,8 @@
 //   2. build-infra.mjs: the facility layers of that snapshot
 //   3. ogr2ogr: its drivable roads and ferry routes (as build-travel.mjs's header)
 //   4. build-population-year.mjs: WorldPop's people for Y on the grid's cells
-//   5. build-travel.mjs --engine=dijkstra: travel times (the same minutes as Whitebox, faster)
+//   5. build-travel.mjs --engine=dijkstra: travel times (the same minutes as Whitebox, faster),
+//      and build-travel-walk.mjs: walking times to schools
 //   6. build-access.mjs: straight-line distances
 //   7. prep-series.py: Ookla's Q4 speed tests and Black Marble's yearly night lights for Y
 //   8. build-sector-extra.mjs: electrification, internet and mobile per cell
@@ -62,6 +63,7 @@ function year(Y) {
   if (existsSync(join(gis, 'osm.gpkg'))) rmSync(join(gis, 'osm.gpkg'))
   if (!existsSync(join(infra, 'population.json'))) run('node', ['scripts/build-population-year.mjs', join(dl, `phl_pop_${Y}_CN_100m_R2025A_v1.tif`), String(Y)], env)
   if (!existsSync(join(infra, 'travel.json'))) run('node', [...NODE, 'scripts/build-travel.mjs', roads, '--engine=dijkstra'], env)
+  if (!JSON.parse(readFileSync(join(infra, 'travel.json'), 'utf8')).walkTargets) run('node', [...NODE, 'scripts/build-travel-walk.mjs', roads], env)
   if (!existsSync(join(infra, 'access.json'))) run('node', [...NODE, 'scripts/build-access.mjs', roads], env)
   for (const t of ['fixed', 'mobile']) {
     const csv = join(extra, `ookla_${t}_ph.csv`)
