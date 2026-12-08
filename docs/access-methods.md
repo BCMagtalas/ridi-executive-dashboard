@@ -107,6 +107,19 @@ grow as local roads are converted to national, so a change in a region's length 
 construction. The write-ups give no regional bridge figures for 2020 and 2021 (those are in the Atlas's Table 1)
 and no bridge condition by region in any year.
 
+The longer series comes from DPWH's historical archive of road and bridge tables, 1982 to 2025, transcribed into
+`scripts/data/dpwh-archive/` (national roads by surface and by condition, bridges, and all roads by class, every
+table with its national row) and checked by `scripts/check-dpwh-archive.mjs`: each row's parts sum to its total and
+the regions to the national row. `scripts/prep-dpwh-history.mjs` reduces it to each region's national road length,
+paved share, poor-or-bad share and bridge count per year, shown in a table under Transport. The 1982 to 1999 tables
+are DPWH's 2012 compilation and use later region names; the Cordillera is counted in Regions I and II until 1985,
+Caraga in X until 1994, ARMM has no row in 1991 to 1994, and Negros has its own rows only in 2015, 2016 and 2024
+(bridges). 2003 and 2004 repeat 2002 exactly and are left out. 2006 to 2012 and 2023 to 2025 give roads only
+nationally, so 2023's regional roads come from the write-up (Table I), which counts more road than the archive's
+2022 (Bicol 2,633 km against 2,447). The 2015 bridge table puts Regions V to IX one row off and is relabelled; the
+archive's 2022 bridges differ from the write-up's for BARMM, X and XII with the same total, 8,752. Poor or bad is the
+visual rating, regional from 2016, with 2023 from the write-up.
+
 ### The floating catchment (E2SFCA)
 
 For each facility *j*, a Dijkstra search bounded at the catchment time *d₀* finds every cell *k* that
@@ -231,6 +244,7 @@ tests showed, not from a change of method.
 - DPWH Atlas 2021 road write-up, Table O: 2019 road roughness index by region, by length and percent distribution (NRRIP III); also in the 2020 write-up.
 - DPWH Atlas road write-ups 2020 to 2023: national road length by surface type per region (2020 and 2021, Figure G; 2022, Figure 11; 2023, Table I). DPWH Atlas bridge write-ups 2020, 2022 and 2023: summary of existing national bridges by type per region, as of 2007, 2022 and 2023.
 - DPWH Atlas road write-ups 2020 to 2023: visual road condition of national roads, 2019 to 2023 (2020 and 2021, Figure K; 2023, Figures 12 and 13, regions for 2023).
+- DPWH historical archive of road and bridge statistics, 1982 to 2025: national roads by surface type and by condition, national bridges, and all roads by administrative class, per region (1982 to 1999 from DPWH's 2012 compilation; the 2025 tables are those of October 2024).
 - Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. [AWS Open Data Registry](https://registry.opendata.aws/speedtest-global-performance/) (CC BY-NC-SA 4.0)
 - gridfinder data, v1.1.1. [Zenodo 3628142](https://zenodo.org/records/3628142)
 - UNICEF Giga school mapping. [arXiv 2412.14870](https://arxiv.org/pdf/2412.14870); [UNICEF](https://www.unicef.org/innovation/school-mapping)

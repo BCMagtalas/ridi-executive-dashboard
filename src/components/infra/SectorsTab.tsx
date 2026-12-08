@@ -7,6 +7,7 @@ import { fmtPeople } from '../../lib/access'
 import { SECTOR_ACCESS, SECTOR_SENSITIVITY as SENS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
 import { SERIES_LIGHTS, SectorTrend, sectorChanges } from './SectorTrend'
 import { BRIDGE_YEARS, DPWH_ASSETS as DA, ROAD_YEARS, bridgesIn, pavedPct, roadsIn } from '../../lib/dpwhAssets'
+import { historyOf } from '../../lib/dpwhHistory'
 import { CONDITION_YEARS, ROAD_CONDITION as RC, ROAD_ROUGHNESS as RR, conditionPoor, conditionRegion, poorShare, roughness2019, roughnessOffices, roughnessRegion } from '../../lib/roadRoughness'
 
 const METHOD_URL = 'https://github.com/BCMagtalas/ridi-executive-dashboard/blob/main/docs/access-methods.md'
@@ -236,6 +237,16 @@ function Condition({ code }: { code: string | null }) {
         {c === null
           ? `DPWH's ${last} visual survey reports Negros within Regions VI and VII. `
           : `Share of the region's national roads rated poor or bad on DPWH's ${last} visual survey (VCI 40 or under); ${Math.round(c.none)}% not assessed. A reference, not scored. `}
+        {code && historyOf(code).some((r) => r.poorBad !== null && r.year < last) && (
+          <>
+            Here, poor or bad:{' '}
+            {historyOf(code)
+              .filter((r) => r.poorBad !== null)
+              .map((r) => `${Math.round(r.poorBad! * 100)}% in ${r.year}`)
+              .join(', ')}
+            .{' '}
+          </>
+        )}
         Nationally, poor or bad: {CONDITION_YEARS.map((y) => `${p1(conditionPoor(RC.years[y]))} in ${y}`).join(', ')}.
       </span>
     </li>
@@ -244,31 +255,34 @@ function Condition({ code }: { code: string | null }) {
 
 /** DPWH's national road length, paved share and bridges over the years, per region as each year had them */
 function Assets({ code }: { code: string | null }) {
-  const NIR = 'DPWH reports Negros within Regions VI and VII.'
-  const roads = ROAD_YEARS.map((y) => ({ y, r: roadsIn(code, y) })).filter((x) => x.r !== null)
-  const bridges = BRIDGE_YEARS.map((y) => ({ y, b: bridgesIn(code, y) })).filter((x) => x.b !== null)
-  const first = roads[0]
-  const last = roads[roads.length - 1]
+  const h = historyOf(code)
+  const roads = h.filter((r) => r.km !== null)
+  const counts = h.filter((r) => r.bridges !== null)
+  const a = roads[0]
+  const z = roads[roads.length - 1]
+  const p1 = (v: number) => `${(v >= 1 ? 100 : Math.min(Math.round(v * 1000) / 10, 99.9)).toFixed(1)}%`
+  const latest = BRIDGE_YEARS.map((y) => ({ y, b: bridgesIn(code, y) })).filter((x) => x.b !== null).pop()
+  const NEGROS = code === 'NIR' ? ' Negros had its own rows only in 2015, 2016 and 2024; otherwise DPWH counts it in Regions VI and VII.' : ''
   return (
     <>
       <li>
         <span className="text-muted">Road · </span>
         <span className="font-[550] text-ink">National roads, paved</span>{' '}
-        <span className="num">{last ? `${pavedPct(last.r!)} of ${km(last.r!.total)} km` : 'no figures'}</span>
+        <span className="num">{z ? `${p1(z.paved!)} of ${km(z.km!)} km` : 'no figures'}</span>
         <span className="block text-muted">
-          {last
-            ? `${first.y === last.y ? '' : `From ${pavedPct(first.r!)} of ${km(first.r!.total)} km in ${first.y}; `}DPWH's length of national roads with concrete or asphalt, ${last.y}${first.y === last.y ? ', its first year with a row here' : ''}. Each year as published then, so part of a change is roads newly converted to national. A reference, not scored.`
-            : NIR}
+          {z
+            ? `${a.year === z.year ? '' : `From ${p1(a.paved!)} of ${km(a.km!)} km in ${a.year}; `}DPWH's length of national roads with concrete or asphalt, ${z.year}. Regions as each year had them, so early years can include land the region later lost, and part of a change is roads newly converted to national. A reference, not scored.${NEGROS}`
+            : 'DPWH reports Negros within Regions VI and VII.'}
         </span>
       </li>
       <li>
         <span className="text-muted">Road · </span>
         <span className="font-[550] text-ink">National bridges</span>{' '}
-        <span className="num">{bridges.length ? `${bridges[bridges.length - 1].b!.number.toLocaleString()} in ${bridges[bridges.length - 1].y}` : 'no figures'}</span>
+        <span className="num">{counts.length ? `${counts[counts.length - 1].bridges!.toLocaleString()} in ${counts[counts.length - 1].year}` : 'no figures'}</span>
         <span className="block text-muted">
-          {bridges.length
-            ? `${bridges.map(({ y, b }) => `${b!.number.toLocaleString()} bridges, ${km(b!.metres / 1000)} km, ${b!.temporary === 0 ? 'none' : b!.temporary} temporary in ${y}`).join('; ')}. Temporary is Bailey or timber. DPWH gives no regional figures for 2020 and 2021 in its write-ups.`
-            : NIR}
+          {counts.length
+            ? `${counts.length > 1 ? `From ${counts[0].bridges!.toLocaleString()} in ${counts[0].year}. ` : ''}${latest ? `In ${latest.y}, ${km(latest.b!.metres / 1000)} km of bridges, ${latest.b!.temporary === 0 ? 'none' : latest.b!.temporary} temporary (Bailey or timber). ` : ''}DPWH's inventory of bridges on national roads.${NEGROS}`
+            : 'DPWH reports Negros within Regions VI and VII.'}
         </span>
       </li>
     </>
@@ -308,6 +322,21 @@ function RoughnessTable({ code }: { code: string | null }) {
           </p>
         </div>
       )}
+      <div>
+        <MiniTable
+          caption={`${code ?? 'Philippines'}: national roads and bridges over the years`}
+          head={['Year', 'Km', 'Paved', 'Poor or bad', 'Bridges']}
+          rows={historyOf(code).map((r) => ({
+            key: String(r.year),
+            cells: [String(r.year), r.km === null ? '—' : km(r.km), r.paved === null ? '—' : `${(r.paved >= 1 ? 100 : Math.min(Math.round(r.paved * 1000) / 10, 99.9)).toFixed(1)}%`, r.poorBad === null ? '—' : `${Math.round(r.poorBad * 100)}%`, r.bridges === null ? '—' : r.bridges.toLocaleString()],
+          }))}
+        />
+        <p className={cx('mt-1', note)}>
+          DPWH's historical archive of road and bridge tables, with 2023 roads from the Atlas write-up. Regions as each year listed them: the Cordillera counts in Regions I and II until 1985, Caraga in X until 1994, ARMM and BARMM in IX and XII in the years
+          without their own row, and Negros in VI and VII except 2015, 2016 and 2024. Poor or bad is DPWH's visual rating (VCI 40 or under), regional from 2016. 2003 and 2004 repeat 2002 in the archive and are left out; 2006 to 2012 have no
+          regional road figures.
+        </p>
+      </div>
       <div>
         <MiniTable
           caption={`National roads and bridges by region, ${ROAD_YEARS[0]} to ${ROAD_YEARS[ROAD_YEARS.length - 1]}`}
