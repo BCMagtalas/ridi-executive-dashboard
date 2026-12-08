@@ -69,14 +69,16 @@ transport's four and higher education one of education's three.
 ### Road roughness, a reference
 
 Beside the transport indicators, not in any score, the dashboard shows DPWH's 2023 survey of road
-roughness on national roads (Atlas 2025, Tables 8 and 9): the share of the surveyed length with an
+roughness on national roads (Atlas 2025, Table 9; Atlas 2023, Table K): the share of the surveyed length with an
 International Roughness Index over 5 m/km, which DPWH grades poor (over 5 to 7) or bad (over 7), and its
 average IRI per region. It is not scored because it covers one year, 13,084 km (about 38% of national
 roads), no MIMAROPA and only some district offices, and because roughness slows travel appreciably only
 above about 5 m/km, which the travel-time model would need per road, not per region. The tables are read
 by hand (they sit behind a CAPTCHA) into `scripts/data/dpwh-atlas-2025-iri.tsv`;
 `node scripts/prep-road-roughness.mjs` checks the offices against the published totals and regroups the
-Negros offices into NIR. Table 8's averages cannot be regrouped, so VI and VII keep their 2023 averages.
+Negros offices into NIR. The averages come from the 2023 write-up, not the website's Table 8, which
+shifts Regions V to IX one row; the script checks each average against the class lengths. They cannot
+be regrouped, so VI and VII keep their 2023 averages.
 
 ### The floating catchment (E2SFCA)
 
@@ -198,7 +200,7 @@ tests showed, not from a change of method.
 - RA 9003, Ecological Solid Waste Management Act. [ADB](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf)
 - Arderne, C. et al. (2020). Predictive mapping of the global power system using open data. *Scientific Data* 7. [link](https://link.springer.com/article/10.1038/s41597-019-0347-4); [World Bank blog](https://blogs.worldbank.org/energy/using-night-lights-map-electrical-grid-infrastructure)
 - High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html); [data](https://hrea.isr.umich.edu/data.html). Stewart, B. and Sánchez-Andrade Nuño, B. (2024). Lost in the Dark. *Joule*.
-- DPWH Atlas 2025, Roads, Tables 8 and 9: average IRI and length by IRI condition, CY 2023. [DPWH](https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html)
+- DPWH Atlas 2025, Roads, Table 9: length by IRI condition per region and district office, CY 2023. [DPWH](https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html); DPWH Atlas 2023 write-up, Table K: average IRI per region, CY 2023 (the website's Table 8 shifts Regions V to IX one row).
 - Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. [AWS Open Data Registry](https://registry.opendata.aws/speedtest-global-performance/) (CC BY-NC-SA 4.0)
 - gridfinder data, v1.1.1. [Zenodo 3628142](https://zenodo.org/records/3628142)
 - UNICEF Giga school mapping. [arXiv 2412.14870](https://arxiv.org/pdf/2412.14870); [UNICEF](https://www.unicef.org/innovation/school-mapping)

@@ -1,5 +1,5 @@
 {
- "source": "DPWH Atlas 2025, Roads, Tables 8 and 9 (CY 2023)",
+ "source": "DPWH Atlas: 2025 website, Table 9 (length by IRI condition), and 2023 write-up, Table K (average IRI); CY 2023",
  "url": "https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html",
  "year": 2023,
  "classes": "IRI (m/km): good 1 to 3, fair over 3 to 5, poor over 5 to 7, bad over 7",
@@ -68,7 +68,7 @@
    "offices": 16
   },
   "R05": {
-   "iri": 4.93,
+   "iri": 5.13,
    "good": 390.15,
    "fair": 403.32,
    "poor": 431.34,
@@ -86,7 +86,7 @@
    "offices": 9
   },
   "R06": {
-   "iri": 5.13,
+   "iri": 4.56,
    "good": 51.84,
    "fair": 28.64,
    "poor": 36.02,
@@ -95,7 +95,7 @@
    "offices": 5
   },
   "R07": {
-   "iri": 4.56,
+   "iri": 4.22,
    "good": 75.61,
    "fair": 108.32,
    "poor": 66.15,
@@ -104,7 +104,7 @@
    "offices": 6
   },
   "R08": {
-   "iri": 4.22,
+   "iri": 3.75,
    "good": 255.19,
    "fair": 183.93,
    "poor": 77.21,
@@ -113,7 +113,7 @@
    "offices": 9
   },
   "R09": {
-   "iri": 3.75,
+   "iri": 4.93,
    "good": 92.17,
    "fair": 247.18,
    "poor": 245.36,
