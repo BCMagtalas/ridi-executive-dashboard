@@ -87,6 +87,15 @@ primary roads and a cycle of secondary ones, so the roads differ (89 km in the C
 1,110 in 2023; 1,892 km in Western Visayas against 492), and the 2019 round has no BARMM. The 2020 to 2022
 rounds were stopped by the pandemic. The national figure is the same in both, 4.68 and 4.69 m/km.
 
+DPWH's visual condition survey (RoCond, Visual Condition Index: good over 70, fair over 40 to 70, poor over 20
+to 40, bad 1 to 20) is shown with it. Unlike roughness it rates the whole national network every year, so its
+national shares form a series: poor or bad 14.9% in 2019, 15.8% in 2020, 17.8% in 2021, 20.3% in 2022 and
+18.3% in 2023, with 5.6 to 7.4% of the network unassessed each year and the network growing from 33,120 km
+(2020) to 34,352 km (2022). Regions are published for 2023 only (the 2023 write-up's Figure 13), per 2023 region,
+so Negros is inside VI and VII and NIR has none; MIMAROPA is included. Each row is checked to sum to 100
+(`scripts/data/dpwh-road-condition-vci.tsv`). The 2021 write-up gives that year's bad share as 5.65% in its
+figure and first sentence and 5.60% later; 5.65 sums to 100.
+
 ### The floating catchment (E2SFCA)
 
 For each facility *j*, a Dijkstra search bounded at the catchment time *d₀* finds every cell *k* that
@@ -209,6 +218,7 @@ tests showed, not from a change of method.
 - High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html); [data](https://hrea.isr.umich.edu/data.html). Stewart, B. and Sánchez-Andrade Nuño, B. (2024). Lost in the Dark. *Joule*.
 - DPWH Atlas 2025, Roads, Table 9: length by IRI condition per region and district office, CY 2023. [DPWH](https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html); DPWH Atlas 2023 write-up, Table K: average IRI per region, CY 2023 (the website's Table 8 shifts Regions V to IX one row).
 - DPWH Atlas 2021 road write-up, Table O: 2019 road roughness index by region, by length and percent distribution (NRRIP III); also in the 2020 write-up.
+- DPWH Atlas road write-ups 2020 to 2023: visual road condition of national roads, 2019 to 2023 (2020 and 2021, Figure K; 2023, Figures 12 and 13, regions for 2023).
 - Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. [AWS Open Data Registry](https://registry.opendata.aws/speedtest-global-performance/) (CC BY-NC-SA 4.0)
 - gridfinder data, v1.1.1. [Zenodo 3628142](https://zenodo.org/records/3628142)
 - UNICEF Giga school mapping. [arXiv 2412.14870](https://arxiv.org/pdf/2412.14870); [UNICEF](https://www.unicef.org/innovation/school-mapping)

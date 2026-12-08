@@ -1824,5 +1824,168 @@
     "total": 248.32
    }
   }
+ },
+ "condition": {
+  "source": "DPWH Atlas road write-ups 2020 to 2023: visual road condition (RoCond) of national roads",
+  "classes": "Visual Condition Index: good over 70, fair over 40 to 70, poor over 20 to 40, bad 1 to 20; none is length not assessed",
+  "notes": "Percent of the whole national network each year (33,120 km in 2020 to 34,352 km in 2022), 5.6 to 7.4% of it not assessed. Regions are per 2023 region, so VI and VII include Negros and NIR has none.",
+  "years": {
+   "2019": {
+    "good": 44.33,
+    "fair": 33.37,
+    "poor": 10.17,
+    "bad": 4.72,
+    "none": 7.41
+   },
+   "2020": {
+    "good": 43.79,
+    "fair": 34.12,
+    "poor": 11.25,
+    "bad": 4.55,
+    "none": 6.29
+   },
+   "2021": {
+    "good": 40.7,
+    "fair": 35.91,
+    "poor": 12.18,
+    "bad": 5.65,
+    "none": 5.56
+   },
+   "2022": {
+    "good": 36.91,
+    "fair": 36.59,
+    "poor": 13.04,
+    "bad": 7.25,
+    "none": 6.22
+   },
+   "2023": {
+    "good": 36.9,
+    "fair": 38.21,
+    "poor": 11.84,
+    "bad": 6.47,
+    "none": 6.58
+   }
+  },
+  "regions": {
+   "BARMM": {
+    "good": 36.91,
+    "fair": 35.76,
+    "poor": 14.51,
+    "bad": 7.77,
+    "none": 5.06
+   },
+   "CAR": {
+    "good": 29.94,
+    "fair": 43.81,
+    "poor": 11.03,
+    "bad": 4.51,
+    "none": 10.7
+   },
+   "NCR": {
+    "good": 56.86,
+    "fair": 24.68,
+    "poor": 8,
+    "bad": 2.04,
+    "none": 8.42
+   },
+   "R01": {
+    "good": 35.64,
+    "fair": 39.41,
+    "poor": 11.5,
+    "bad": 6.94,
+    "none": 6.51
+   },
+   "R02": {
+    "good": 25.7,
+    "fair": 38.55,
+    "poor": 21.03,
+    "bad": 10.88,
+    "none": 3.84
+   },
+   "R03": {
+    "good": 40.27,
+    "fair": 38.5,
+    "poor": 10.18,
+    "bad": 5.9,
+    "none": 5.16
+   },
+   "R04A": {
+    "good": 34.48,
+    "fair": 36.24,
+    "poor": 12.61,
+    "bad": 7.93,
+    "none": 8.74
+   },
+   "MIM": {
+    "good": 35.87,
+    "fair": 48.23,
+    "poor": 10.29,
+    "bad": 2.6,
+    "none": 3.01
+   },
+   "R09": {
+    "good": 45,
+    "fair": 33.41,
+    "poor": 9.77,
+    "bad": 3.55,
+    "none": 8.27
+   },
+   "R05": {
+    "good": 26.12,
+    "fair": 38.69,
+    "poor": 17.7,
+    "bad": 13.52,
+    "none": 3.98
+   },
+   "R06": {
+    "good": 44,
+    "fair": 34.52,
+    "poor": 9.52,
+    "bad": 5.04,
+    "none": 6.92
+   },
+   "R07": {
+    "good": 35.28,
+    "fair": 34.87,
+    "poor": 11.23,
+    "bad": 10.84,
+    "none": 7.78
+   },
+   "R08": {
+    "good": 36.83,
+    "fair": 36.89,
+    "poor": 11.62,
+    "bad": 7.43,
+    "none": 7.23
+   },
+   "R10": {
+    "good": 47.06,
+    "fair": 35.88,
+    "poor": 8.65,
+    "bad": 3.08,
+    "none": 5.33
+   },
+   "R11": {
+    "good": 34.1,
+    "fair": 43.43,
+    "poor": 10.38,
+    "bad": 4.01,
+    "none": 8.08
+   },
+   "R12": {
+    "good": 43.99,
+    "fair": 39.1,
+    "poor": 9.59,
+    "bad": 3.03,
+    "none": 4.29
+   },
+   "R13": {
+    "good": 28.16,
+    "fair": 44.26,
+    "poor": 12.63,
+    "bad": 6.41,
+    "none": 8.54
+   }
+  }
  }
 }

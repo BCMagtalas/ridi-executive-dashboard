@@ -31,7 +31,27 @@ export interface RoughnessYear {
   regions: Record<string, RoughnessKm & { iri: number }>
 }
 
-const D = data as unknown as { source: string; url: string; year: number; classes: string; notes: string; national: RoughnessKm & { iri: number }; regions: Record<string, RoughnessRegion>; offices: RoughnessOffice[]; y2019: RoughnessYear }
+/** Visual road condition (VCI), % of the network's length by class; none is not assessed */
+export interface ConditionShares {
+  good: number
+  fair: number
+  poor: number
+  bad: number
+  none: number
+}
+
+const D = data as unknown as {
+  source: string
+  url: string
+  year: number
+  classes: string
+  notes: string
+  national: RoughnessKm & { iri: number }
+  regions: Record<string, RoughnessRegion>
+  offices: RoughnessOffice[]
+  y2019: RoughnessYear
+  condition: { source: string; classes: string; notes: string; years: Record<string, ConditionShares>; regions: Record<string, ConditionShares> }
+}
 
 export const ROAD_ROUGHNESS = D
 /** Share of the surveyed length in poor or bad condition (IRI over 5) */
@@ -42,3 +62,10 @@ export const ROUGHNESS_2019 = D.y2019
 export const roughness2019 = (code: string | null) => (code ? (D.y2019.regions[code] ?? null) : D.y2019.national)
 /** A region's surveyed offices, roughest first */
 export const roughnessOffices = (code: string) => D.offices.filter((o) => o.region === code).sort((a, b) => poorShare(b) - poorShare(a))
+
+/** DPWH's visual condition survey of the whole network each year: national 2019 to 2023, regions in 2023 (none for NIR) */
+export const ROAD_CONDITION = D.condition
+export const CONDITION_YEARS = Object.keys(D.condition.years).map(Number).sort((a, b) => a - b)
+export const conditionRegion = (code: string | null) => (code ? (D.condition.regions[code] ?? null) : D.condition.years[CONDITION_YEARS[CONDITION_YEARS.length - 1]])
+/** Poor or bad, in percent of the network */
+export const conditionPoor = (c: ConditionShares) => c.poor + c.bad

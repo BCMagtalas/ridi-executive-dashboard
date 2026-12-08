@@ -1,0 +1,29 @@
+# DPWH Atlas, visual road condition (RoCond, Visual Condition Index) of national roads: % of total length.
+# VCI: good over 70, fair over 40 to 70, poor over 20 to 40, bad 1 to 20; "none" is length not assessed.
+# National 2019 and 2020: 2020 road write-up, Figure K. 2021: 2021 write-up, Figure K and text (bad 5.65; its
+# later sentence says 5.60, but 5.65 sums to 100). 2022 and 2023: 2023 write-up, Figure 12.
+# Regions 2023: 2023 write-up, Figure 13 (per 2023 region: VI and VII include Negros; IV-B is MIMAROPA).
+# Read from the local PDFs on 2026-12-09.
+name	good	fair	poor	bad	none
+2019	44.33	33.37	10.17	4.72	7.41
+2020	43.79	34.12	11.25	4.55	6.29
+2021	40.70	35.91	12.18	5.65	5.56
+2022	36.91	36.59	13.04	7.25	6.22
+2023	36.90	38.21	11.84	6.47	6.58
+BARMM	36.91	35.76	14.51	7.77	5.06
+CAR	29.94	43.81	11.03	4.51	10.70
+NCR	56.86	24.68	8.00	2.04	8.42
+I	35.64	39.41	11.50	6.94	6.51
+II	25.70	38.55	21.03	10.88	3.84
+III	40.27	38.50	10.18	5.90	5.16
+IV-A	34.48	36.24	12.61	7.93	8.74
+IV-B	35.87	48.23	10.29	2.60	3.01
+IX	45.00	33.41	9.77	3.55	8.27
+V	26.12	38.69	17.70	13.52	3.98
+VI	44.00	34.52	9.52	5.04	6.92
+VII	35.28	34.87	11.23	10.84	7.78
+VIII	36.83	36.89	11.62	7.43	7.23
+X	47.06	35.88	8.65	3.08	5.33
+XI	34.10	43.43	10.38	4.01	8.08
+XII	43.99	39.10	9.59	3.03	4.29
+XIII	28.16	44.26	12.63	6.41	8.54

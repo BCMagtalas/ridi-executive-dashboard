@@ -6,7 +6,7 @@ import type { Dashboard } from '../../lib/state'
 import { fmtPeople } from '../../lib/access'
 import { SECTOR_ACCESS, SECTOR_SENSITIVITY as SENS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
 import { SERIES_LIGHTS, SectorTrend, sectorChanges } from './SectorTrend'
-import { ROAD_ROUGHNESS as RR, poorShare, roughness2019, roughnessOffices, roughnessRegion } from '../../lib/roadRoughness'
+import { CONDITION_YEARS, ROAD_CONDITION as RC, ROAD_ROUGHNESS as RR, conditionPoor, conditionRegion, poorShare, roughness2019, roughnessOffices, roughnessRegion } from '../../lib/roadRoughness'
 
 const METHOD_URL = 'https://github.com/BCMagtalas/ridi-executive-dashboard/blob/main/docs/access-methods.md'
 const score = (v: number | null) => (v === null ? '—' : String(Math.round(v * 100)))
@@ -95,6 +95,7 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
                         </li>
                       ))}
                       {k === 'TRN' && <Roughness code={code} />}
+                      {k === 'TRN' && <Condition code={code} />}
                     </ul>
                   )}
                 </li>
@@ -209,6 +210,36 @@ function Roughness({ code }: { code: string | null }) {
   )
 }
 
+/** DPWH's visual condition survey (VCI) of the whole network, 2023, with the national series: a reference, not scored */
+function Condition({ code }: { code: string | null }) {
+  const last = CONDITION_YEARS[CONDITION_YEARS.length - 1]
+  const c = conditionRegion(code)
+  const N = conditionRegion(null)!
+  const p1 = (n: number) => `${n.toFixed(1)}%`
+  return (
+    <li>
+      <span className="text-muted">Road · </span>
+      <span className="font-[550] text-ink">Road condition, national roads</span>{' '}
+      <span className="num">
+        {c === null ? (
+          'no figures'
+        ) : (
+          <>
+            {Math.round(conditionPoor(c))}% poor or bad
+            {code && <span className="text-muted"> · national {Math.round(conditionPoor(N))}%</span>}
+          </>
+        )}
+      </span>
+      <span className="block text-muted">
+        {c === null
+          ? `DPWH's ${last} visual survey reports Negros within Regions VI and VII. `
+          : `Share of the region's national roads rated poor or bad on DPWH's ${last} visual survey (VCI 40 or under); ${Math.round(c.none)}% not assessed. A reference, not scored. `}
+        Nationally, poor or bad: {CONDITION_YEARS.map((y) => `${p1(conditionPoor(RC.years[y]))} in ${y}`).join(', ')}.
+      </span>
+    </li>
+  )
+}
+
 /** The 2019 round in a sentence: other roads, so beside 2023, not a trend */
 function earlier(code: string | null) {
   if (code === 'NIR') return 'In 2019 Negros was surveyed within Regions VI and VII.'
@@ -242,6 +273,20 @@ function RoughnessTable({ code }: { code: string | null }) {
           </p>
         </div>
       )}
+      <div>
+        <MiniTable
+          caption="Road condition of national roads, visual survey (% of length)"
+          head={['Year', 'Good', 'Fair', 'Poor', 'Bad', 'Not assessed']}
+          rows={[
+            ...CONDITION_YEARS.map((y) => ({ key: String(y), cells: [String(y), ...(['good', 'fair', 'poor', 'bad', 'none'] as const).map((k) => RC.years[y][k].toFixed(1))] })),
+            ...(code && RC.regions[code] ? [{ key: code, strong: true, cells: [`${code}, ${CONDITION_YEARS[CONDITION_YEARS.length - 1]}`, ...(['good', 'fair', 'poor', 'bad', 'none'] as const).map((k) => RC.regions[code][k].toFixed(1))] }] : []),
+          ]}
+        />
+        <p className={cx('mt-1', note)}>
+          DPWH rates every national road by eye each year (Visual Condition Index: good over 70, fair over 40, poor over 20, bad 20 or under), so unlike roughness the years form a series. The network grew from 33,120 km in 2020 to 34,352
+          km in 2022, and 5.6 to 7.4% of it went unassessed each year. Regions only for 2023, with Negros inside VI and VII.
+        </p>
+      </div>
       <div>
         <MiniTable caption={`Road roughness by region, ${RR.year} and 2019`} head={['Region', '2023 km', 'Poor or bad', '2019 km', 'Poor or bad']} rows={regions} />
         <p className={cx('mt-1', note)}>

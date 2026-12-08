@@ -19,6 +19,9 @@
 // its roads differ from 2023's (89 km in the Cordillera against 1,110; 1,892 km in Western Visayas
 // against 492): the two years sit side by side, not as a trend.
 //
+// The visual condition survey (RoCond, Visual Condition Index) rates the whole network every year, so its
+// shares form a series: national 2019 to 2023 and regions in 2023, from scripts/data/dpwh-road-condition-vci.tsv.
+//
 // Usage: node scripts/prep-road-roughness.mjs, writes src/data/road-roughness.json.
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -76,6 +79,19 @@ for (const k of KEYS) {
   if (Math.abs(sum - y2019.national[k]) > 0.1) throw new Error(`2019 ${k}: regions sum to ${sum.toFixed(2)}, national ${y2019.national[k]}`)
 }
 
+// Visual condition: % of network length by VCI class, each row summing to 100
+const condition = { years: {}, regions: {} }
+const VCI = ['good', 'fair', 'poor', 'bad', 'none']
+for (const l of readFileSync('scripts/data/dpwh-road-condition-vci.tsv', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1)) {
+  const [name, ...v] = l.split('\t')
+  const x = Object.fromEntries(VCI.map((k, i) => [k, Number(v[i])]))
+  const sum = VCI.reduce((a, k) => a + x[k], 0)
+  if (Math.abs(sum - 100) > 0.05) throw new Error(`condition ${name}: sums to ${sum.toFixed(2)}`)
+  if (/^\d{4}$/.test(name)) condition.years[name] = x
+  else condition.regions[name === 'IV-B' ? 'MIM' : ['CAR', 'NCR', 'BARMM'].includes(name) ? name : `R${ROMAN[name]}`] = x
+}
+if (Object.keys(condition.regions).length !== 17 || Object.keys(condition.regions).some((c) => c.includes('undefined'))) throw new Error('condition regions')
+
 const r2 = (x) => Math.round(x * 100) / 100
 const regions = {}
 for (const o of offices) {
@@ -102,6 +118,12 @@ writeFileSync(
         source: 'DPWH Atlas 2021 road write-up, Table O (National Road Roughness Index Program III)',
         notes: 'Per 2019 region (VI and VII include Negros); 12,426 km of all primary and some secondary national roads; no BARMM or MIMAROPA. A different set of roads from 2023, so not a trend.',
         ...y2019,
+      },
+      condition: {
+        source: 'DPWH Atlas road write-ups 2020 to 2023: visual road condition (RoCond) of national roads',
+        classes: 'Visual Condition Index: good over 70, fair over 40 to 70, poor over 20 to 40, bad 1 to 20; none is length not assessed',
+        notes: 'Percent of the whole national network each year (33,120 km in 2020 to 34,352 km in 2022), 5.6 to 7.4% of it not assessed. Regions are per 2023 region, so VI and VII include Negros and NIR has none.',
+        ...condition,
       },
     },
     null,
