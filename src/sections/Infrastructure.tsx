@@ -10,6 +10,9 @@ import { ProjectsTab } from '../components/infra/ProjectsTab'
 import { OutlookTab } from '../components/infra/OutlookTab'
 import { CompareTab } from '../components/infra/CompareTab'
 import { RiskTab } from '../components/infra/RiskTab'
+import { SectorsTab } from '../components/infra/SectorsTab'
+import { SECTORS } from '../lib/data'
+import { SCORE_CLASSES, scorePaint, sectorGeoJSON, type SectorChoice } from '../lib/sectorAccess'
 import { BridgesView } from '../components/infra/BridgesView'
 import { CUT_COLOR, DETOUR_CLASSES, bridgesGeoJSON, bridgesPaint, fmtDetour, loadBridges, type Bridge, type BridgeData, type BridgeTarget } from '../lib/bridges'
 import { HAZARD_CORNERS, hazard, hazardUrl, loadFaults, type HazardId } from '../lib/hazards'
@@ -28,10 +31,11 @@ import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../l
 import type { FeatureCollection } from 'geojson'
 
 const nf = new Intl.NumberFormat('en-US')
-type Tab = 'layers' | 'access' | 'risk' | 'projects' | 'outlook' | 'compare' | 'ask'
+type Tab = 'layers' | 'access' | 'sectors' | 'risk' | 'projects' | 'outlook' | 'compare' | 'ask'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'layers', label: 'Layers' },
   { id: 'access', label: 'Access' },
+  { id: 'sectors', label: 'Sectors' },
   { id: 'risk', label: 'Risk' },
   { id: 'projects', label: 'Projects' },
   { id: 'outlook', label: 'Outlook' },
@@ -59,6 +63,20 @@ function AccessLegend({ threshold, measure }: { threshold: number; measure: Meas
         <p key={c.max} className="flex items-center gap-1.5 leading-4">
           <span className="inline-block h-2.5 w-3.5 rounded-[2px]" style={{ background: c.color }} />
           {c.label(threshold, measure)}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function ScoreLegend({ label }: { label: string }) {
+  return (
+    <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
+      <p className="mb-1 font-[550] text-ink">Access score, {label}</p>
+      {[...SCORE_CLASSES].reverse().map((c) => (
+        <p key={c.min} className="flex items-center gap-1.5 leading-4">
+          <span className="inline-block h-2.5 w-3.5 rounded-[2px]" style={{ background: c.color }} />
+          {c.label}
         </p>
       ))}
     </div>
@@ -185,6 +203,20 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   }, [tab, targetId, measure])
   const accessReady = access && access.a.target.id === targetId && access.a.measure === measure ? access : null
 
+  // Access by sector: the chosen sector's score per cell
+  const [sector, setSector] = useState<SectorChoice>('overall')
+  const [sectorGeo, setSectorGeo] = useState<{ s: SectorChoice; geo: FeatureCollection } | null>(null)
+  useEffect(() => {
+    if (tab !== 'sectors') return
+    let live = true
+    sectorGeoJSON(sector).then((geo) => live && setSectorGeo({ s: sector, geo }))
+    return () => {
+      live = false
+    }
+  }, [tab, sector])
+  const sectorReady = sectorGeo && sectorGeo.s === sector ? sectorGeo.geo : null
+  const sectorLabel = sector === 'overall' ? 'all seven sectors' : SECTORS.find((s) => s.key === sector)!.name.toLowerCase()
+
   // Projects: a pipeline kept in this browser, and the one being drawn or edited
   const [pipeline, setPipeline] = useState<Project[]>(loadPipeline)
   const [draft, setDraft] = useState<Project | null>(null)
@@ -281,6 +313,15 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
   )
   const overlays = useMemo<Overlay[]>(() => {
     const out: Overlay[] = []
+    if (tab === 'sectors' && sectorReady)
+      out.push({
+        id: 'sectors',
+        data: sectorReady,
+        type: 'fill',
+        paint: scorePaint(),
+        place: 'under',
+        tip: (p) => <ChartTooltipBox title={`${people(Number(p.p))} people`} rows={[{ label: `Access score, ${sectorLabel}`, value: `${p.s} of 100` }, { label: 'Region', value: String(p.r) }]} />,
+      })
     if (tab === 'access' && accessReady) out.push({ id: 'access', data: accessReady.geo, type: 'fill', paint: accessPaint(threshold), place: 'under', tip: accessTip })
     if (tab === 'access' && liveSuggestion?.sites.length) {
       const data: FeatureCollection = {
@@ -375,7 +416,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     return out
     // tOf reads thresholdFor
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, accessReady, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults, showBridges, bridgeGeo, bridges, riskMode])
+  }, [tab, accessReady, targetId, threshold, accessTip, pipeline, draft, draftReady, projectTip, thresholdFor, liveSuggestion, hazardId, faults, showBridges, bridgeGeo, bridges, riskMode, sectorReady, sectorLabel])
   // In access mode the map shows only the facilities being measured, over major roads for context
   const mapVisible = useMemo(
     () =>
@@ -430,8 +471,8 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
     <div className="grid gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_380px]">
       <Figure
         label="Map 1"
-        title={showBridges ? `Road bridges by the detour if closed, sized by the people whose fastest route to a ${bridgeTarget === 'hospitals' ? 'hospital' : 'town centre'} crosses them` : tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
-        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : showBridges ? `${sel.name} outlined. Hover a bridge for its people and detour; click one, or a row in the list, for its card.` : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
+        title={showBridges ? `Road bridges by the detour if closed, sized by the people whose fastest route to a ${bridgeTarget === 'hospitals' ? 'hospital' : 'town centre'} crosses them` : tab === 'risk' ? `${hazard(hazardId).what.replace(/ \(.*\)$/, '')}, with infrastructure in OpenStreetMap` : tab === 'access' ? `${measure === 'min' ? 'Travel time by road and ferry' : 'Distance'} to the nearest ${targetNoun(accessTarget(targetId))}, people in ${POP_YEAR}` : tab === 'sectors' ? `Access score out of 100, ${sectorLabel}, people in ${POP_YEAR}` : `Infrastructure in OpenStreetMap, ${extractLabel().replace(/^\d+ /, '')}`}
+        subtitle={tab === 'compare' ? `${sel.name} outlined; ${others.join(' and ')} dashed.` : tab === 'projects' && placing ? 'Click the map to place the project.' : showBridges ? `${sel.name} outlined. Hover a bridge for its people and detour; click one, or a row in the list, for its card.` : tab === 'risk' ? `${sel.name} outlined. Click any facility for the hazards at its site and its coordinates for HazardHunterPH.` : tab === 'sectors' ? `${sel.name} outlined. Darker cells score lower; hover a cell for its score and people.` : tab === 'access' ? `${sel.name} outlined. Shading is ${measure === 'min' ? 'travel time by road and ferry' : 'straight-line distance'} to the nearest ${targetNoun(accessTarget(targetId))}; hover a cell for its people.` : `${sel.name} outlined. Search or click any feature for details; switch layers on in the table.`}
         controls={
           <div className="flex flex-wrap items-center justify-end gap-1.5">
             {provinceLabs(sel.code).length > 0 && (
@@ -490,6 +531,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
           {picked && <FeatureCard key={`${picked.layer.id}${picked.lon}${picked.lat}`} pick={picked} onClose={() => setPicked(null)} onZoom={() => fly(picked.lon, picked.lat, 15)} />}
           {tab === 'access' && <AccessLegend threshold={threshold} measure={measure} />}
           {tab === 'risk' && (showBridges ? <BridgeLegend /> : <HazardLegend id={hazardId} />)}
+          {tab === 'sectors' && <ScoreLegend label={sectorLabel} />}
           {population && tab === 'layers' && (
             <div className="pointer-events-none absolute bottom-9 left-2.5 z-10 rounded-md bg-card/95 px-2 py-1.5 text-[11px] text-ink-2 shadow-card">
               <p className="mb-1 font-[550] text-ink">People per km², {POP_YEAR}</p>
@@ -577,6 +619,7 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
             )}
           </div>
         )}
+        {tab === 'sectors' && <SectorsTab d={d} sector={sector} setSector={setSector} setRegion={setRegion} />}
         {tab === 'compare' && <CompareTab d={d} others={others} setOthers={setOthers} />}
         {tab === 'ask' && (
           <Suspense fallback={<p className="text-[12px] text-muted">Loading…</p>}>

@@ -2258,6 +2258,1326 @@
    }
   },
   {
+   "id": "map-acc-overall",
+   "name": "Access by sector: all seven sectors, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_overall",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 46,
+      "color": "#e8eefa",
+      "label": "46 to 55"
+     },
+     {
+      "value": 55,
+      "color": "#b3c7ee",
+      "label": "55 to 61"
+     },
+     {
+      "value": 61,
+      "color": "#6f94dc",
+      "label": "61 to 66"
+     },
+     {
+      "value": 66,
+      "color": "#1d5bc6",
+      "label": "66 to 79"
+     },
+     {
+      "value": 79,
+      "color": "#002b82",
+      "label": "79 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_overall",
+      "label": "All sectors",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "acc_enr",
+      "label": "Energy",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_wtr",
+      "label": "Water",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_ict",
+      "label": "ICT",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_trn",
+      "label": "Transport",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_edu",
+      "label": "Education",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_hlt",
+      "label": "Health",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_swm",
+      "label": "Solid waste",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: all seven sectors, score out of 100",
+    "abstract": "The Access dimension of the RIDI framework measured from the map: the mean of the seven sectors' access scores, each the mean of its measured indicators, weighted by people. Method: docs/access-methods.md in the dashboard's repository (scripts/build-sector-access.mjs). Higher is better.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-enr",
+   "name": "Access by sector: Energy, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_enr",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 35,
+      "color": "#e8eefa",
+      "label": "35 to 54"
+     },
+     {
+      "value": 54,
+      "color": "#b3c7ee",
+      "label": "54 to 72"
+     },
+     {
+      "value": 72,
+      "color": "#6f94dc",
+      "label": "72 to 75"
+     },
+     {
+      "value": 75,
+      "color": "#1d5bc6",
+      "label": "75 to 94"
+     },
+     {
+      "value": 94,
+      "color": "#002b82",
+      "label": "94 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_enr",
+      "label": "Energy access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_enr_grid",
+      "label": "Grid and service area coverage, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: Energy, score out of 100",
+    "abstract": "Energy access, out of 100: the mean of grid and service area coverage (People within 10 km in a straight line of a 69 kV or higher power line or a substation, a proxy for the reach of distribution lines, which are rarely mapped); and household electrification (not measured). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-wtr",
+   "name": "Access by sector: Water, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_wtr",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 6,
+      "color": "#e8eefa",
+      "label": "6 to 17"
+     },
+     {
+      "value": 17,
+      "color": "#b3c7ee",
+      "label": "17 to 21"
+     },
+     {
+      "value": 21,
+      "color": "#6f94dc",
+      "label": "21 to 32"
+     },
+     {
+      "value": 32,
+      "color": "#1d5bc6",
+      "label": "32 to 51"
+     },
+     {
+      "value": 51,
+      "color": "#002b82",
+      "label": "51 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_wtr",
+      "label": "Water access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_wtr_service",
+      "label": "Piped water service area, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: Water, score out of 100",
+    "abstract": "Water access, out of 100: the mean of piped water service area (People within 5 km in a straight line of a water treatment works or a water tower or reservoir, a proxy for a piped network); and safely managed water access (not measured). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-ict",
+   "name": "Access by sector: ICT, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_ict",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 26,
+      "color": "#e8eefa",
+      "label": "26 to 35"
+     },
+     {
+      "value": 35,
+      "color": "#b3c7ee",
+      "label": "35 to 42"
+     },
+     {
+      "value": 42,
+      "color": "#6f94dc",
+      "label": "42 to 51"
+     },
+     {
+      "value": 51,
+      "color": "#1d5bc6",
+      "label": "51 to 83"
+     },
+     {
+      "value": 83,
+      "color": "#002b82",
+      "label": "83 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_ict",
+      "label": "ICT access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_ict_mobile",
+      "label": "Mobile coverage, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: ICT, score out of 100",
+    "abstract": "ICT access, out of 100: the mean of mobile coverage (People within 5 km in a straight line of a mapped telecom tower; OpenStreetMap holds a fraction of the towers, so this understates coverage); and internet availability (not measured). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-trn",
+   "name": "Access by sector: Transport, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_trn",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 75,
+      "color": "#e8eefa",
+      "label": "75 to 81"
+     },
+     {
+      "value": 81,
+      "color": "#b3c7ee",
+      "label": "81 to 86"
+     },
+     {
+      "value": 86,
+      "color": "#6f94dc",
+      "label": "86 to 90"
+     },
+     {
+      "value": 90,
+      "color": "#1d5bc6",
+      "label": "90 to 95"
+     },
+     {
+      "value": 95,
+      "color": "#002b82",
+      "label": "95 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_trn",
+      "label": "Transport access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_trn_rai",
+      "label": "Rural Access Index, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_trn_terminal",
+      "label": "Public transport terminal reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: Transport, score out of 100",
+    "abstract": "Transport access, out of 100: the mean of rural access index (Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²); and public transport terminal reach (People with a bus terminal or passenger port within 30 minutes by road). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-edu",
+   "name": "Access by sector: Education, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_edu",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 68,
+      "color": "#e8eefa",
+      "label": "68 to 80"
+     },
+     {
+      "value": 80,
+      "color": "#b3c7ee",
+      "label": "80 to 84"
+     },
+     {
+      "value": 84,
+      "color": "#6f94dc",
+      "label": "84 to 89"
+     },
+     {
+      "value": 89,
+      "color": "#1d5bc6",
+      "label": "89 to 91"
+     },
+     {
+      "value": 91,
+      "color": "#002b82",
+      "label": "91 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_edu",
+      "label": "Education access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_edu_reach",
+      "label": "School reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_edu_avail",
+      "label": "School facility availability, score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "edu_per_10k",
+      "label": "Schools per 10,000 within 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: Education, score out of 100",
+    "abstract": "Education access, out of 100: the mean of school reach (People with a school within 15 minutes by road); and school facility availability (Schools per 10,000 people within 30 minutes (E2SFCA, Gaussian decay), against the national ratio of mapped schools to people (4.35 per 10,000)). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-hlt",
+   "name": "Access by sector: Health, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_hlt",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 64,
+      "color": "#e8eefa",
+      "label": "64 to 69"
+     },
+     {
+      "value": 69,
+      "color": "#b3c7ee",
+      "label": "69 to 76"
+     },
+     {
+      "value": 76,
+      "color": "#6f94dc",
+      "label": "76 to 81"
+     },
+     {
+      "value": 81,
+      "color": "#1d5bc6",
+      "label": "81 to 91"
+     },
+     {
+      "value": 91,
+      "color": "#002b82",
+      "label": "91 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_hlt",
+      "label": "Health access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_hlt_reach",
+      "label": "Hospital and clinic reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_hlt_avail",
+      "label": "Health facility availability, score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt_per_10k",
+      "label": "Facilities per 10,000 within 60 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: Health, score out of 100",
+    "abstract": "Health access, out of 100: the mean of hospital and clinic reach (People with a hospital or clinic within 30 minutes and a hospital within 1 hour by road and ferry, the DOH access standard (AO 2020-0019)); and health facility availability (Hospitals and clinics per 10,000 people within 60 minutes, each shared among the people who can reach it (E2SFCA, Gaussian decay), against the DOH target of one primary care facility per 20,000 people (0.5 per 10,000)). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
+   "id": "map-acc-swm",
+   "name": "Access by sector: Solid waste, score out of 100",
+   "type": "geojson",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/regions.geojson"
+   },
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-regions",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#cccccc",
+    "fillOpacity": 0.85,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 1,
+    "circleRadius": 4,
+    "textColor": "#111827",
+    "textHaloColor": "#ffffff",
+    "textHaloWidth": 1.5,
+    "textSize": 12,
+    "labels": {
+     "enabled": true,
+     "field": "code",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_swm",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "FlagBlue",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleStops": [
+     {
+      "value": 12,
+      "color": "#e8eefa",
+      "label": "12 to 26"
+     },
+     {
+      "value": 26,
+      "color": "#b3c7ee",
+      "label": "26 to 39"
+     },
+     {
+      "value": 39,
+      "color": "#6f94dc",
+      "label": "39 to 52"
+     },
+     {
+      "value": 52,
+      "color": "#1d5bc6",
+      "label": "52 to 64"
+     },
+     {
+      "value": 64,
+      "color": "#002b82",
+      "label": "64 or more"
+     }
+    ],
+    "vectorStyleExpression": ""
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_swm",
+      "label": "Solid waste access score",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "ai_swm_collection",
+      "label": "Waste collection reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_swm_disposal",
+      "label": "Disposal facility access, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "pop_2023",
+      "label": "People, 2023",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      }
+     },
+     {
+      "field": "growth_pct",
+      "label": "Growth a year",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1,
+       "suffix": "%"
+      }
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: Solid waste, score out of 100",
+    "abstract": "Solid waste access, out of 100: the mean of waste collection reach (People with a materials recovery facility or transfer station within 30 minutes by road (RA 9003 asks for one per barangay or cluster)); and disposal facility access (People with a landfill within 60 minutes by road). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "keywords": [
+     "Philippines",
+     "regions",
+     "infrastructure planning"
+    ]
+   }
+  },
+  {
    "id": "map-ridi",
    "name": "RIDI 2025 (illustrative panel)",
    "type": "geojson",
@@ -7054,6 +8374,412 @@
    "visible": false,
    "opacity": 1,
    "groupId": "g-planning",
+   "id": "pl-sector-cells",
+   "name": "Sector access cells",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/sector-access-cells.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "overall",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#ce1126",
+      "label": "Under 20"
+     },
+     {
+      "value": 20,
+      "color": "#f08a7e",
+      "label": "20 to 40"
+     },
+     {
+      "value": 40,
+      "color": "#f3e3b5",
+      "label": "40 to 60"
+     },
+     {
+      "value": 60,
+      "color": "#6f94dc",
+      "label": "60 to 80"
+     },
+     {
+      "value": 80,
+      "color": "#002b82",
+      "label": "80 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "overall",
+      "label": "All sectors, score of 100",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "enr",
+      "label": "Energy",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "wtr",
+      "label": "Water",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "ict",
+      "label": "ICT",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "trn",
+      "label": "Transport",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "edu",
+      "label": "Education",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt",
+      "label": "Health",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "swm",
+      "label": "Solid waste",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt_per_10k",
+      "label": "Health facilities per 10,000 within 60 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      },
+      "hover": false
+     },
+     {
+      "field": "edu_per_10k",
+      "label": "Schools per 10,000 within 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      },
+      "hover": false
+     },
+     {
+      "field": "province",
+      "label": "Province",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Sector access cells",
+    "abstract": "Every populated cell with its access score out of 100 for each sector and overall. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-access",
+   "id": "acc-provinces",
+   "name": "Access by sector: provinces",
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/sector-access-provinces.geojson"
+   },
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#1d5bc6",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0.8,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "acc_overall",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#ce1126",
+      "label": "Under 20"
+     },
+     {
+      "value": 20,
+      "color": "#f08a7e",
+      "label": "20 to 40"
+     },
+     {
+      "value": 40,
+      "color": "#f3e3b5",
+      "label": "40 to 60"
+     },
+     {
+      "value": 60,
+      "color": "#6f94dc",
+      "label": "60 to 80"
+     },
+     {
+      "value": 80,
+      "color": "#002b82",
+      "label": "80 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "name",
+    "fields": [
+     {
+      "field": "acc_overall",
+      "label": "All sectors, score of 100",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": true
+     },
+     {
+      "field": "acc_enr",
+      "label": "Energy",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_wtr",
+      "label": "Water",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_ict",
+      "label": "ICT",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_trn",
+      "label": "Transport",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_edu",
+      "label": "Education",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_hlt",
+      "label": "Health",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "acc_swm",
+      "label": "Solid waste",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "region",
+      "label": "Region",
+      "hover": false
+     }
+    ]
+   },
+   "descriptiveMetadata": {
+    "title": "Access by sector: provinces",
+    "abstract": "Each of the 83 provinces with its access score out of 100, overall and by sector. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
    "id": "pl-travel",
    "name": "Travel cells",
    "source": {
@@ -8153,6 +9879,238 @@
    "source": {
     "type": "geojson",
     "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/default-travel.geojson"
+   }
+  },
+  {
+   "type": "geojson",
+   "visible": false,
+   "opacity": 1,
+   "groupId": "g-planning",
+   "id": "pl-sector-low",
+   "name": "People below the access score (controls)",
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24,
+    "strokeWidthUnit": "pixels",
+    "strokeOpacity": 1,
+    "strokeDash": [],
+    "strokeBlur": 0,
+    "fillColor": "#ce1126",
+    "fillOpacity": 0.8,
+    "strokeColor": "#ffffff",
+    "strokeWidth": 0,
+    "circleRadius": 3,
+    "labels": {
+     "enabled": true,
+     "field": "",
+     "expression": "",
+     "placement": "point",
+     "lineGap": false,
+     "lineGapPadding": 3,
+     "lineSpacing": 250,
+     "onePerPolygon": true,
+     "size": 12,
+     "color": "#15171b",
+     "haloColor": "#ffffff",
+     "haloWidth": 1.5,
+     "minZoom": 0,
+     "maxZoom": 24,
+     "allowOverlap": false,
+     "anchor": "center",
+     "offsetX": 0,
+     "offsetY": 0,
+     "rotation": 0,
+     "maxWidth": 10,
+     "transform": "none",
+     "numberFormatEnabled": false,
+     "numberDecimals": 0,
+     "numberLocale": "",
+     "dedupe": "off",
+     "sizeExpression": "",
+     "colorExpression": "",
+     "opacityExpression": "",
+     "visibilityExpression": "",
+     "priorityExpression": ""
+    },
+    "vectorStyleMode": "graduated",
+    "vectorStyleProperty": "score",
+    "vectorStyleClassCount": 5,
+    "vectorStyleColorRamp": "custom",
+    "vectorStyleClassificationScheme": "manual",
+    "vectorStyleExpression": "",
+    "vectorStyleStops": [
+     {
+      "value": 0,
+      "color": "#ce1126",
+      "label": "Under 20"
+     },
+     {
+      "value": 20,
+      "color": "#f08a7e",
+      "label": "20 to 40"
+     },
+     {
+      "value": 40,
+      "color": "#f3e3b5",
+      "label": "40 to 60"
+     },
+     {
+      "value": 60,
+      "color": "#6f94dc",
+      "label": "60 to 80"
+     },
+     {
+      "value": 80,
+      "color": "#002b82",
+      "label": "80 or more"
+     }
+    ]
+   },
+   "popup": {
+    "click": true,
+    "hover": true,
+    "titleField": "region",
+    "fields": [
+     {
+      "field": "score",
+      "label": "Score for the chosen sector, of 100",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "overall",
+      "label": "All sectors, score of 100",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": true
+     },
+     {
+      "field": "enr",
+      "label": "Energy",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "wtr",
+      "label": "Water",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "ict",
+      "label": "ICT",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "trn",
+      "label": "Transport",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "edu",
+      "label": "Education",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt",
+      "label": "Health",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "swm",
+      "label": "Solid waste",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "people",
+      "label": "People",
+      "kind": "number",
+      "format": {
+       "thousands": true
+      },
+      "hover": false
+     },
+     {
+      "field": "hlt_per_10k",
+      "label": "Health facilities per 10,000 within 60 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      },
+      "hover": false
+     },
+     {
+      "field": "edu_per_10k",
+      "label": "Schools per 10,000 within 30 min",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 2
+      },
+      "hover": false
+     },
+     {
+      "field": "province",
+      "label": "Province",
+      "hover": false
+     }
+    ]
+   },
+   "derivation": {
+    "kind": "sql-query",
+    "engine": "duckdb",
+    "sql": "SELECT * FROM ( SELECT *, CASE {{sector}} WHEN 'ENR' THEN enr WHEN 'WTR' THEN wtr WHEN 'ICT' THEN ict WHEN 'TRN' THEN trn WHEN 'EDU' THEN edu WHEN 'HLT' THEN hlt WHEN 'SWM' THEN swm ELSE overall END AS score FROM sector_access_cells) WHERE score < {{below}} AND ({{region}} = 'All' OR region = {{region}})",
+    "upstreamLayerIds": [
+     "pl-sector-cells"
+    ],
+    "parameterIds": [
+     "sector",
+     "below",
+     "region"
+    ],
+    "autoUpdate": true
+   },
+   "descriptiveMetadata": {
+    "title": "People below the access score",
+    "abstract": "Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+   },
+   "source": {
+    "type": "geojson",
+    "data": "https://bcmagtalas.github.io/ridi-executive-dashboard/geolibre/default-sector-low.geojson"
    }
   },
   {
@@ -11504,6 +13462,106 @@
    "color": "#1d5bc6"
   },
   {
+   "id": "w-acc-low",
+   "layerId": "pl-sector-low",
+   "type": "indicator",
+   "field": "people",
+   "indicatorAggregation": "sum",
+   "suffix": " people",
+   "title": "People below the chosen access score for the chosen sector",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-acc-low-region",
+   "layerId": "pl-sector-low",
+   "type": "bar",
+   "category": "region",
+   "aggregation": "sum",
+   "valueField": "people",
+   "title": "People below the chosen access score, by region",
+   "color": "#ce1126"
+  },
+  {
+   "id": "w-acc-overall",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_overall",
+   "title": "Access by sector, all seven, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-enr",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_enr",
+   "title": "Access: Energy, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-wtr",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_wtr",
+   "title": "Access: Water, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-ict",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_ict",
+   "title": "Access: ICT, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-trn",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_trn",
+   "title": "Access: Transport, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-edu",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_edu",
+   "title": "Access: Education, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-hlt",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_hlt",
+   "title": "Access: Health, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
+   "id": "w-acc-swm",
+   "layerId": "map-hosp-30",
+   "type": "bar",
+   "category": "code",
+   "aggregation": "sum",
+   "valueField": "acc_swm",
+   "title": "Access: Solid waste, score of 100",
+   "color": "#1d5bc6"
+  },
+  {
    "id": "w-net-beyond",
    "layerId": "net-cells-pick",
    "type": "indicator",
@@ -11907,6 +13965,58 @@
    ],
    "defaultValue": "Hospital",
    "value": "Hospital"
+  },
+  {
+   "id": "sector",
+   "type": "select",
+   "label": "Access score for",
+   "options": [
+    {
+     "value": "overall",
+     "label": "All seven sectors"
+    },
+    {
+     "value": "ENR",
+     "label": "Energy"
+    },
+    {
+     "value": "WTR",
+     "label": "Water"
+    },
+    {
+     "value": "ICT",
+     "label": "ICT"
+    },
+    {
+     "value": "TRN",
+     "label": "Transport"
+    },
+    {
+     "value": "EDU",
+     "label": "Education"
+    },
+    {
+     "value": "HLT",
+     "label": "Health"
+    },
+    {
+     "value": "SWM",
+     "label": "Solid waste"
+    }
+   ],
+   "defaultValue": "overall",
+   "value": "overall"
+  },
+  {
+   "id": "below",
+   "type": "number",
+   "label": "Access score below",
+   "min": 10,
+   "max": 100,
+   "step": 10,
+   "unit": "of 100",
+   "defaultValue": 50,
+   "value": 50
   },
   {
    "id": "year",

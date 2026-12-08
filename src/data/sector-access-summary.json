@@ -1,0 +1,3542 @@
+{
+ "meta": {
+  "built": "2026-12-08",
+  "method": "docs/access-methods.md",
+  "cells": 56842,
+  "ruralDensity": 300,
+  "benchmarks": {
+   "hlt_avail": 0.5,
+   "edu_avail": 4.35
+  },
+  "facilities": {
+   "hospitals": 2117,
+   "health": 6884,
+   "schools": 50991,
+   "terminals": 3283,
+   "grid": 915,
+   "water": 2941,
+   "telecom": 4142,
+   "collection": 661,
+   "landfill": 183
+  },
+  "indicators": [
+   {
+    "sector": "HLT",
+    "id": "hlt_reach",
+    "name": "Hospital and clinic reach",
+    "kind": "reach",
+    "what": "People with a hospital or clinic within 30 minutes and a hospital within 1 hour by road and ferry, the DOH access standard (AO 2020-0019)"
+   },
+   {
+    "sector": "HLT",
+    "id": "hlt_avail",
+    "name": "Health facility availability",
+    "kind": "ratio",
+    "what": "Hospitals and clinics per 10,000 people within 60 minutes, each shared among the people who can reach it (E2SFCA, Gaussian decay), against the DOH target of one primary care facility per 20,000 people (0.5 per 10,000)",
+    "bench": 0.5
+   },
+   {
+    "sector": "EDU",
+    "id": "edu_reach",
+    "name": "School reach",
+    "kind": "reach",
+    "what": "People with a school within 15 minutes by road"
+   },
+   {
+    "sector": "EDU",
+    "id": "edu_avail",
+    "name": "School facility availability",
+    "kind": "ratio",
+    "what": "Schools per 10,000 people within 30 minutes (E2SFCA, Gaussian decay), against the national ratio of mapped schools to people (4.35 per 10,000)",
+    "bench": 4.35
+   },
+   {
+    "sector": "TRN",
+    "id": "trn_rai",
+    "name": "Rural Access Index",
+    "kind": "reach",
+    "what": "Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²",
+    "ruralOnly": true
+   },
+   {
+    "sector": "TRN",
+    "id": "trn_terminal",
+    "name": "Public transport terminal reach",
+    "kind": "reach",
+    "what": "People with a bus terminal or passenger port within 30 minutes by road"
+   },
+   {
+    "sector": "ENR",
+    "id": "enr_grid",
+    "name": "Grid and service area coverage",
+    "kind": "reach",
+    "what": "People within 10 km in a straight line of a 69 kV or higher power line or a substation, a proxy for the reach of distribution lines, which are rarely mapped"
+   },
+   {
+    "sector": "ENR",
+    "id": "enr_household",
+    "name": "Household electrification",
+    "kind": "gap",
+    "what": "Not measured: needs settlement-level night lights (VIIRS), as in the High Resolution Electricity Access data, or the household electrification reported by distribution utilities"
+   },
+   {
+    "sector": "WTR",
+    "id": "wtr_service",
+    "name": "Piped water service area",
+    "kind": "reach",
+    "what": "People within 5 km in a straight line of a water treatment works or a water tower or reservoir, a proxy for a piped network"
+   },
+   {
+    "sector": "WTR",
+    "id": "wtr_safe",
+    "name": "Safely managed water access",
+    "kind": "gap",
+    "what": "Not measured: water quality and use come from household surveys (PSA, JMP), not the map"
+   },
+   {
+    "sector": "ICT",
+    "id": "ict_mobile",
+    "name": "Mobile coverage",
+    "kind": "reach",
+    "what": "People within 5 km in a straight line of a mapped telecom tower; OpenStreetMap holds a fraction of the towers, so this understates coverage"
+   },
+   {
+    "sector": "ICT",
+    "id": "ict_internet",
+    "name": "Internet availability",
+    "kind": "gap",
+    "what": "Not measured: needs crowdsourced speed tests (Ookla open data) or operator coverage maps"
+   },
+   {
+    "sector": "SWM",
+    "id": "swm_collection",
+    "name": "Waste collection reach",
+    "kind": "reach",
+    "what": "People with a materials recovery facility or transfer station within 30 minutes by road (RA 9003 asks for one per barangay or cluster)"
+   },
+   {
+    "sector": "SWM",
+    "id": "swm_disposal",
+    "name": "Disposal facility access",
+    "kind": "reach",
+    "what": "People with a landfill within 60 minutes by road"
+   }
+  ],
+  "sectorScore": "The mean of the sector’s measured indicators; a sector with one indicator not measured rests on the other."
+ },
+ "national": {
+  "people": 117312627,
+  "rural": 16137128,
+  "indicators": {
+   "hlt_reach": 0.896,
+   "hlt_avail": 0.779,
+   "edu_reach": 0.964,
+   "edu_avail": 0.687,
+   "trn_rai": 0.936,
+   "trn_terminal": 0.86,
+   "enr_grid": 0.796,
+   "wtr_service": 0.491,
+   "ict_mobile": 0.629,
+   "swm_collection": 0.48,
+   "swm_disposal": 0.672
+  },
+  "ratios": {
+   "hlt_avail": 0.59,
+   "edu_avail": 4.26
+  },
+  "sectors": {
+   "ENR": 0.796,
+   "WTR": 0.491,
+   "ICT": 0.629,
+   "TRN": 0.898,
+   "EDU": 0.826,
+   "HLT": 0.838,
+   "SWM": 0.576
+  },
+  "overall": 0.722
+ },
+ "regions": {
+  "R01": {
+   "people": 6117188,
+   "rural": 676316,
+   "indicators": {
+    "hlt_reach": 0.958,
+    "hlt_avail": 0.866,
+    "edu_reach": 0.987,
+    "edu_avail": 0.865,
+    "trn_rai": 0.986,
+    "trn_terminal": 0.908,
+    "enr_grid": 0.946,
+    "wtr_service": 0.409,
+    "ict_mobile": 0.825,
+    "swm_collection": 0.504,
+    "swm_disposal": 0.635
+   },
+   "ratios": {
+    "hlt_avail": 0.55,
+    "edu_avail": 5.26
+   },
+   "sectors": {
+    "ENR": 0.946,
+    "WTR": 0.409,
+    "ICT": 0.825,
+    "TRN": 0.947,
+    "EDU": 0.926,
+    "HLT": 0.912,
+    "SWM": 0.57
+   },
+   "overall": 0.791
+  },
+  "R02": {
+   "people": 4432617,
+   "rural": 1264577,
+   "indicators": {
+    "hlt_reach": 0.825,
+    "hlt_avail": 0.682,
+    "edu_reach": 0.959,
+    "edu_avail": 0.898,
+    "trn_rai": 0.967,
+    "trn_terminal": 0.697,
+    "enr_grid": 0.64,
+    "wtr_service": 0.21,
+    "ict_mobile": 0.391,
+    "swm_collection": 0.246,
+    "swm_disposal": 0.483
+   },
+   "ratios": {
+    "hlt_avail": 0.41,
+    "edu_avail": 6.5
+   },
+   "sectors": {
+    "ENR": 0.64,
+    "WTR": 0.21,
+    "ICT": 0.391,
+    "TRN": 0.832,
+    "EDU": 0.929,
+    "HLT": 0.754,
+    "SWM": 0.365
+   },
+   "overall": 0.589
+  },
+  "R03": {
+   "people": 13836822,
+   "rural": 720732,
+   "indicators": {
+    "hlt_reach": 0.972,
+    "hlt_avail": 0.891,
+    "edu_reach": 0.966,
+    "edu_avail": 0.631,
+    "trn_rai": 0.927,
+    "trn_terminal": 0.932,
+    "enr_grid": 0.959,
+    "wtr_service": 0.779,
+    "ict_mobile": 0.865,
+    "swm_collection": 0.777,
+    "swm_disposal": 0.885
+   },
+   "ratios": {
+    "hlt_avail": 0.85,
+    "edu_avail": 3.1
+   },
+   "sectors": {
+    "ENR": 0.959,
+    "WTR": 0.779,
+    "ICT": 0.865,
+    "TRN": 0.93,
+    "EDU": 0.799,
+    "HLT": 0.932,
+    "SWM": 0.831
+   },
+   "overall": 0.871
+  },
+  "R04A": {
+   "people": 16647123,
+   "rural": 797349,
+   "indicators": {
+    "hlt_reach": 0.95,
+    "hlt_avail": 0.875,
+    "edu_reach": 0.98,
+    "edu_avail": 0.538,
+    "trn_rai": 0.944,
+    "trn_terminal": 0.947,
+    "enr_grid": 0.943,
+    "wtr_service": 0.827,
+    "ict_mobile": 0.856,
+    "swm_collection": 0.714,
+    "swm_disposal": 0.875
+   },
+   "ratios": {
+    "hlt_avail": 0.62,
+    "edu_avail": 2.6
+   },
+   "sectors": {
+    "ENR": 0.943,
+    "WTR": 0.827,
+    "ICT": 0.856,
+    "TRN": 0.946,
+    "EDU": 0.759,
+    "HLT": 0.913,
+    "SWM": 0.795
+   },
+   "overall": 0.863
+  },
+  "R05": {
+   "people": 7412065,
+   "rural": 1322726,
+   "indicators": {
+    "hlt_reach": 0.795,
+    "hlt_avail": 0.586,
+    "edu_reach": 0.963,
+    "edu_avail": 0.84,
+    "trn_rai": 0.925,
+    "trn_terminal": 0.774,
+    "enr_grid": 0.603,
+    "wtr_service": 0.138,
+    "ict_mobile": 0.409,
+    "swm_collection": 0.077,
+    "swm_disposal": 0.434
+   },
+   "ratios": {
+    "hlt_avail": 0.37,
+    "edu_avail": 5.26
+   },
+   "sectors": {
+    "ENR": 0.603,
+    "WTR": 0.138,
+    "ICT": 0.409,
+    "TRN": 0.85,
+    "EDU": 0.902,
+    "HLT": 0.691,
+    "SWM": 0.256
+   },
+   "overall": 0.55
+  },
+  "R06": {
+   "people": 5730992,
+   "rural": 740736,
+   "indicators": {
+    "hlt_reach": 0.929,
+    "hlt_avail": 0.826,
+    "edu_reach": 0.976,
+    "edu_avail": 0.831,
+    "trn_rai": 0.901,
+    "trn_terminal": 0.841,
+    "enr_grid": 0.738,
+    "wtr_service": 0.324,
+    "ict_mobile": 0.517,
+    "swm_collection": 0.322,
+    "swm_disposal": 0.726
+   },
+   "ratios": {
+    "hlt_avail": 0.56,
+    "edu_avail": 5.3
+   },
+   "sectors": {
+    "ENR": 0.738,
+    "WTR": 0.324,
+    "ICT": 0.517,
+    "TRN": 0.871,
+    "EDU": 0.904,
+    "HLT": 0.878,
+    "SWM": 0.524
+   },
+   "overall": 0.679
+  },
+  "R07": {
+   "people": 6737102,
+   "rural": 812277,
+   "indicators": {
+    "hlt_reach": 0.959,
+    "hlt_avail": 0.839,
+    "edu_reach": 0.984,
+    "edu_avail": 0.695,
+    "trn_rai": 0.966,
+    "trn_terminal": 0.946,
+    "enr_grid": 0.856,
+    "wtr_service": 0.512,
+    "ict_mobile": 0.648,
+    "swm_collection": 0.488,
+    "swm_disposal": 0.795
+   },
+   "ratios": {
+    "hlt_avail": 0.53,
+    "edu_avail": 4.56
+   },
+   "sectors": {
+    "ENR": 0.856,
+    "WTR": 0.512,
+    "ICT": 0.648,
+    "TRN": 0.956,
+    "EDU": 0.839,
+    "HLT": 0.899,
+    "SWM": 0.642
+   },
+   "overall": 0.765
+  },
+  "R08": {
+   "people": 5069645,
+   "rural": 1174028,
+   "indicators": {
+    "hlt_reach": 0.822,
+    "hlt_avail": 0.787,
+    "edu_reach": 0.961,
+    "edu_avail": 0.887,
+    "trn_rai": 0.882,
+    "trn_terminal": 0.823,
+    "enr_grid": 0.745,
+    "wtr_service": 0.168,
+    "ict_mobile": 0.418,
+    "swm_collection": 0.332,
+    "swm_disposal": 0.728
+   },
+   "ratios": {
+    "hlt_avail": 0.69,
+    "edu_avail": 7.94
+   },
+   "sectors": {
+    "ENR": 0.745,
+    "WTR": 0.168,
+    "ICT": 0.418,
+    "TRN": 0.853,
+    "EDU": 0.924,
+    "HLT": 0.805,
+    "SWM": 0.53
+   },
+   "overall": 0.635
+  },
+  "R09": {
+   "people": 5402073,
+   "rural": 1277947,
+   "indicators": {
+    "hlt_reach": 0.756,
+    "hlt_avail": 0.53,
+    "edu_reach": 0.893,
+    "edu_avail": 0.697,
+    "trn_rai": 0.918,
+    "trn_terminal": 0.694,
+    "enr_grid": 0.544,
+    "wtr_service": 0.185,
+    "ict_mobile": 0.346,
+    "swm_collection": 0.147,
+    "swm_disposal": 0.169
+   },
+   "ratios": {
+    "hlt_avail": 0.28,
+    "edu_avail": 4.93
+   },
+   "sectors": {
+    "ENR": 0.544,
+    "WTR": 0.185,
+    "ICT": 0.346,
+    "TRN": 0.806,
+    "EDU": 0.795,
+    "HLT": 0.643,
+    "SWM": 0.158
+   },
+   "overall": 0.497
+  },
+  "R10": {
+   "people": 5047913,
+   "rural": 1034742,
+   "indicators": {
+    "hlt_reach": 0.916,
+    "hlt_avail": 0.791,
+    "edu_reach": 0.963,
+    "edu_avail": 0.806,
+    "trn_rai": 0.982,
+    "trn_terminal": 0.853,
+    "enr_grid": 0.771,
+    "wtr_service": 0.311,
+    "ict_mobile": 0.47,
+    "swm_collection": 0.31,
+    "swm_disposal": 0.459
+   },
+   "ratios": {
+    "hlt_avail": 0.5,
+    "edu_avail": 5.15
+   },
+   "sectors": {
+    "ENR": 0.771,
+    "WTR": 0.311,
+    "ICT": 0.47,
+    "TRN": 0.918,
+    "EDU": 0.885,
+    "HLT": 0.854,
+    "SWM": 0.385
+   },
+   "overall": 0.656
+  },
+  "R11": {
+   "people": 6381788,
+   "rural": 934167,
+   "indicators": {
+    "hlt_reach": 0.855,
+    "hlt_avail": 0.716,
+    "edu_reach": 0.966,
+    "edu_avail": 0.668,
+    "trn_rai": 0.966,
+    "trn_terminal": 0.863,
+    "enr_grid": 0.723,
+    "wtr_service": 0.475,
+    "ict_mobile": 0.513,
+    "swm_collection": 0.472,
+    "swm_disposal": 0.74
+   },
+   "ratios": {
+    "hlt_avail": 0.62,
+    "edu_avail": 3.59
+   },
+   "sectors": {
+    "ENR": 0.723,
+    "WTR": 0.475,
+    "ICT": 0.513,
+    "TRN": 0.915,
+    "EDU": 0.817,
+    "HLT": 0.786,
+    "SWM": 0.606
+   },
+   "overall": 0.691
+  },
+  "R12": {
+   "people": 5172089,
+   "rural": 966184,
+   "indicators": {
+    "hlt_reach": 0.839,
+    "hlt_avail": 0.617,
+    "edu_reach": 0.938,
+    "edu_avail": 0.738,
+    "trn_rai": 0.953,
+    "trn_terminal": 0.768,
+    "enr_grid": 0.671,
+    "wtr_service": 0.172,
+    "ict_mobile": 0.289,
+    "swm_collection": 0.111,
+    "swm_disposal": 0.413
+   },
+   "ratios": {
+    "hlt_avail": 0.32,
+    "edu_avail": 4.04
+   },
+   "sectors": {
+    "ENR": 0.671,
+    "WTR": 0.172,
+    "ICT": 0.289,
+    "TRN": 0.861,
+    "EDU": 0.838,
+    "HLT": 0.728,
+    "SWM": 0.262
+   },
+   "overall": 0.546
+  },
+  "NCR": {
+   "people": 12798993,
+   "rural": 1,
+   "indicators": {
+    "hlt_reach": 1,
+    "hlt_avail": 0.991,
+    "edu_reach": 1,
+    "edu_avail": 0.378,
+    "trn_rai": 1,
+    "trn_terminal": 0.997,
+    "enr_grid": 1,
+    "wtr_service": 1,
+    "ict_mobile": 1,
+    "swm_collection": 1,
+    "swm_disposal": 0.997
+   },
+   "ratios": {
+    "hlt_avail": 0.93,
+    "edu_avail": 1.64
+   },
+   "sectors": {
+    "ENR": 1,
+    "WTR": 1,
+    "ICT": 1,
+    "TRN": 0.999,
+    "EDU": 0.689,
+    "HLT": 0.996,
+    "SWM": 0.999
+   },
+   "overall": 0.955
+  },
+  "CAR": {
+   "people": 1987310,
+   "rural": 692814,
+   "indicators": {
+    "hlt_reach": 0.757,
+    "hlt_avail": 0.755,
+    "edu_reach": 0.942,
+    "edu_avail": 0.863,
+    "trn_rai": 0.913,
+    "trn_terminal": 0.603,
+    "enr_grid": 0.522,
+    "wtr_service": 0.34,
+    "ict_mobile": 0.532,
+    "swm_collection": 0.432,
+    "swm_disposal": 0.543
+   },
+   "ratios": {
+    "hlt_avail": 0.72,
+    "edu_avail": 8.21
+   },
+   "sectors": {
+    "ENR": 0.522,
+    "WTR": 0.34,
+    "ICT": 0.532,
+    "TRN": 0.758,
+    "EDU": 0.903,
+    "HLT": 0.756,
+    "SWM": 0.488
+   },
+   "overall": 0.614
+  },
+  "R13": {
+   "people": 3147921,
+   "rural": 747011,
+   "indicators": {
+    "hlt_reach": 0.835,
+    "hlt_avail": 0.75,
+    "edu_reach": 0.954,
+    "edu_avail": 0.865,
+    "trn_rai": 0.933,
+    "trn_terminal": 0.843,
+    "enr_grid": 0.719,
+    "wtr_service": 0.172,
+    "ict_mobile": 0.268,
+    "swm_collection": 0.206,
+    "swm_disposal": 0.553
+   },
+   "ratios": {
+    "hlt_avail": 0.51,
+    "edu_avail": 6.31
+   },
+   "sectors": {
+    "ENR": 0.719,
+    "WTR": 0.172,
+    "ICT": 0.268,
+    "TRN": 0.888,
+    "EDU": 0.91,
+    "HLT": 0.793,
+    "SWM": 0.38
+   },
+   "overall": 0.59
+  },
+  "MIM": {
+   "people": 3205055,
+   "rural": 1324916,
+   "indicators": {
+    "hlt_reach": 0.681,
+    "hlt_avail": 0.633,
+    "edu_reach": 0.898,
+    "edu_avail": 0.83,
+    "trn_rai": 0.888,
+    "trn_terminal": 0.635,
+    "enr_grid": 0.358,
+    "wtr_service": 0.159,
+    "ict_mobile": 0.34,
+    "swm_collection": 0.17,
+    "swm_disposal": 0.069
+   },
+   "ratios": {
+    "hlt_avail": 0.5,
+    "edu_avail": 6.68
+   },
+   "sectors": {
+    "ENR": 0.358,
+    "WTR": 0.159,
+    "ICT": 0.34,
+    "TRN": 0.762,
+    "EDU": 0.864,
+    "HLT": 0.657,
+    "SWM": 0.12
+   },
+   "overall": 0.466
+  },
+  "NIR": {
+   "people": 4584645,
+   "rural": 978940,
+   "indicators": {
+    "hlt_reach": 0.879,
+    "hlt_avail": 0.53,
+    "edu_reach": 0.97,
+    "edu_avail": 0.8,
+    "trn_rai": 0.98,
+    "trn_terminal": 0.811,
+    "enr_grid": 0.79,
+    "wtr_service": 0.257,
+    "ict_mobile": 0.44,
+    "swm_collection": 0.293,
+    "swm_disposal": 0.611
+   },
+   "ratios": {
+    "hlt_avail": 0.31,
+    "edu_avail": 4.96
+   },
+   "sectors": {
+    "ENR": 0.79,
+    "WTR": 0.257,
+    "ICT": 0.44,
+    "TRN": 0.896,
+    "EDU": 0.885,
+    "HLT": 0.705,
+    "SWM": 0.452
+   },
+   "overall": 0.632
+  },
+  "BARMM": {
+   "people": 3601286,
+   "rural": 671665,
+   "indicators": {
+    "hlt_reach": 0.789,
+    "hlt_avail": 0.522,
+    "edu_reach": 0.873,
+    "edu_avail": 0.555,
+    "trn_rai": 0.888,
+    "trn_terminal": 0.696,
+    "enr_grid": 0.5,
+    "wtr_service": 0.065,
+    "ict_mobile": 0.416,
+    "swm_collection": 0,
+    "swm_disposal": 0.242
+   },
+   "ratios": {
+    "hlt_avail": 0.28,
+    "edu_avail": 3.97
+   },
+   "sectors": {
+    "ENR": 0.5,
+    "WTR": 0.065,
+    "ICT": 0.416,
+    "TRN": 0.792,
+    "EDU": 0.714,
+    "HLT": 0.656,
+    "SWM": 0.121
+   },
+   "overall": 0.466
+  }
+ },
+ "provinces": [
+  {
+   "slug": "abra",
+   "name": "Abra",
+   "region": "CAR",
+   "people": 256126,
+   "rural": 128438,
+   "indicators": {
+    "hlt_reach": 0.524,
+    "hlt_avail": 0.427,
+    "edu_reach": 0.944,
+    "edu_avail": 0.941,
+    "trn_rai": 0.947,
+    "trn_terminal": 0.472,
+    "enr_grid": 0.018,
+    "wtr_service": 0.202,
+    "ict_mobile": 0.304,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.24,
+    "edu_avail": 10.98
+   },
+   "sectors": {
+    "ENR": 0.018,
+    "WTR": 0.202,
+    "ICT": 0.304,
+    "TRN": 0.71,
+    "EDU": 0.942,
+    "HLT": 0.476,
+    "SWM": 0
+   },
+   "overall": 0.379
+  },
+  {
+   "slug": "agusan-del-norte",
+   "name": "Agusan del Norte",
+   "region": "R13",
+   "people": 823391,
+   "rural": 116096,
+   "indicators": {
+    "hlt_reach": 0.895,
+    "hlt_avail": 0.815,
+    "edu_reach": 0.969,
+    "edu_avail": 0.82,
+    "trn_rai": 0.958,
+    "trn_terminal": 0.894,
+    "enr_grid": 0.946,
+    "wtr_service": 0.354,
+    "ict_mobile": 0.346,
+    "swm_collection": 0.53,
+    "swm_disposal": 0.81
+   },
+   "ratios": {
+    "hlt_avail": 0.46,
+    "edu_avail": 4.59
+   },
+   "sectors": {
+    "ENR": 0.946,
+    "WTR": 0.354,
+    "ICT": 0.346,
+    "TRN": 0.926,
+    "EDU": 0.895,
+    "HLT": 0.855,
+    "SWM": 0.67
+   },
+   "overall": 0.713
+  },
+  {
+   "slug": "agusan-del-sur",
+   "name": "Agusan del Sur",
+   "region": "R13",
+   "people": 924715,
+   "rural": 270907,
+   "indicators": {
+    "hlt_reach": 0.818,
+    "hlt_avail": 0.648,
+    "edu_reach": 0.939,
+    "edu_avail": 0.838,
+    "trn_rai": 0.924,
+    "trn_terminal": 0.782,
+    "enr_grid": 0.59,
+    "wtr_service": 0.035,
+    "ict_mobile": 0.15,
+    "swm_collection": 0.027,
+    "swm_disposal": 0.618
+   },
+   "ratios": {
+    "hlt_avail": 0.34,
+    "edu_avail": 6.02
+   },
+   "sectors": {
+    "ENR": 0.59,
+    "WTR": 0.035,
+    "ICT": 0.15,
+    "TRN": 0.853,
+    "EDU": 0.889,
+    "HLT": 0.733,
+    "SWM": 0.323
+   },
+   "overall": 0.51
+  },
+  {
+   "slug": "aklan",
+   "name": "Aklan",
+   "region": "R06",
+   "people": 795202,
+   "rural": 80435,
+   "indicators": {
+    "hlt_reach": 0.949,
+    "hlt_avail": 0.892,
+    "edu_reach": 0.972,
+    "edu_avail": 0.814,
+    "trn_rai": 0.945,
+    "trn_terminal": 0.831,
+    "enr_grid": 0.913,
+    "wtr_service": 0.522,
+    "ict_mobile": 0.546,
+    "swm_collection": 0.326,
+    "swm_disposal": 0.556
+   },
+   "ratios": {
+    "hlt_avail": 0.56,
+    "edu_avail": 5.23
+   },
+   "sectors": {
+    "ENR": 0.913,
+    "WTR": 0.522,
+    "ICT": 0.546,
+    "TRN": 0.888,
+    "EDU": 0.893,
+    "HLT": 0.921,
+    "SWM": 0.441
+   },
+   "overall": 0.732
+  },
+  {
+   "slug": "albay",
+   "name": "Albay",
+   "region": "R05",
+   "people": 1522183,
+   "rural": 154762,
+   "indicators": {
+    "hlt_reach": 0.911,
+    "hlt_avail": 0.866,
+    "edu_reach": 0.98,
+    "edu_avail": 0.849,
+    "trn_rai": 0.943,
+    "trn_terminal": 0.853,
+    "enr_grid": 0.832,
+    "wtr_service": 0.217,
+    "ict_mobile": 0.604,
+    "swm_collection": 0.345,
+    "swm_disposal": 0.818
+   },
+   "ratios": {
+    "hlt_avail": 0.75,
+    "edu_avail": 4.94
+   },
+   "sectors": {
+    "ENR": 0.832,
+    "WTR": 0.217,
+    "ICT": 0.604,
+    "TRN": 0.898,
+    "EDU": 0.915,
+    "HLT": 0.889,
+    "SWM": 0.581
+   },
+   "overall": 0.705
+  },
+  {
+   "slug": "antique",
+   "name": "Antique",
+   "region": "R06",
+   "people": 733972,
+   "rural": 156947,
+   "indicators": {
+    "hlt_reach": 0.864,
+    "hlt_avail": 0.788,
+    "edu_reach": 0.942,
+    "edu_avail": 0.888,
+    "trn_rai": 0.885,
+    "trn_terminal": 0.512,
+    "enr_grid": 0.488,
+    "wtr_service": 0.159,
+    "ict_mobile": 0.338,
+    "swm_collection": 0.111,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.43,
+    "edu_avail": 7.4
+   },
+   "sectors": {
+    "ENR": 0.488,
+    "WTR": 0.159,
+    "ICT": 0.338,
+    "TRN": 0.699,
+    "EDU": 0.915,
+    "HLT": 0.826,
+    "SWM": 0.056
+   },
+   "overall": 0.497
+  },
+  {
+   "slug": "apayao",
+   "name": "Apayao",
+   "region": "CAR",
+   "people": 129731,
+   "rural": 100327,
+   "indicators": {
+    "hlt_reach": 0.445,
+    "hlt_avail": 0.441,
+    "edu_reach": 0.784,
+    "edu_avail": 0.801,
+    "trn_rai": 0.825,
+    "trn_terminal": 0.236,
+    "enr_grid": 0.026,
+    "wtr_service": 0.038,
+    "ict_mobile": 0.218,
+    "swm_collection": 0,
+    "swm_disposal": 0.126
+   },
+   "ratios": {
+    "hlt_avail": 0.24,
+    "edu_avail": 10.85
+   },
+   "sectors": {
+    "ENR": 0.026,
+    "WTR": 0.038,
+    "ICT": 0.218,
+    "TRN": 0.531,
+    "EDU": 0.793,
+    "HLT": 0.443,
+    "SWM": 0.063
+   },
+   "overall": 0.302
+  },
+  {
+   "slug": "aurora",
+   "name": "Aurora",
+   "region": "R03",
+   "people": 271339,
+   "rural": 80189,
+   "indicators": {
+    "hlt_reach": 0.804,
+    "hlt_avail": 0.738,
+    "edu_reach": 0.942,
+    "edu_avail": 0.882,
+    "trn_rai": 0.902,
+    "trn_terminal": 0.719,
+    "enr_grid": 0.537,
+    "wtr_service": 0.08,
+    "ict_mobile": 0.471,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.39,
+    "edu_avail": 6.77
+   },
+   "sectors": {
+    "ENR": 0.537,
+    "WTR": 0.08,
+    "ICT": 0.471,
+    "TRN": 0.811,
+    "EDU": 0.912,
+    "HLT": 0.771,
+    "SWM": 0
+   },
+   "overall": 0.512
+  },
+  {
+   "slug": "basilan",
+   "name": "Basilan",
+   "region": "BARMM",
+   "people": 348763,
+   "rural": 133659,
+   "indicators": {
+    "hlt_reach": 0.819,
+    "hlt_avail": 0.812,
+    "edu_reach": 0.936,
+    "edu_avail": 0.823,
+    "trn_rai": 0.864,
+    "trn_terminal": 0.78,
+    "enr_grid": 0.379,
+    "wtr_service": 0.268,
+    "ict_mobile": 0.423,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.57,
+    "edu_avail": 7.45
+   },
+   "sectors": {
+    "ENR": 0.379,
+    "WTR": 0.268,
+    "ICT": 0.423,
+    "TRN": 0.822,
+    "EDU": 0.88,
+    "HLT": 0.816,
+    "SWM": 0
+   },
+   "overall": 0.513
+  },
+  {
+   "slug": "bataan",
+   "name": "Bataan",
+   "region": "R03",
+   "people": 845600,
+   "rural": 63421,
+   "indicators": {
+    "hlt_reach": 0.993,
+    "hlt_avail": 0.936,
+    "edu_reach": 0.968,
+    "edu_avail": 0.674,
+    "trn_rai": 0.989,
+    "trn_terminal": 0.986,
+    "enr_grid": 1,
+    "wtr_service": 0.847,
+    "ict_mobile": 0.894,
+    "swm_collection": 0.681,
+    "swm_disposal": 0.936
+   },
+   "ratios": {
+    "hlt_avail": 0.73,
+    "edu_avail": 3.05
+   },
+   "sectors": {
+    "ENR": 1,
+    "WTR": 0.847,
+    "ICT": 0.894,
+    "TRN": 0.988,
+    "EDU": 0.821,
+    "HLT": 0.965,
+    "SWM": 0.809
+   },
+   "overall": 0.903
+  },
+  {
+   "slug": "batanes",
+   "name": "Batanes",
+   "region": "R02",
+   "people": 20885,
+   "rural": 12311,
+   "indicators": {
+    "hlt_reach": 0.881,
+    "hlt_avail": 0.887,
+    "edu_reach": 0.971,
+    "edu_avail": 0.994,
+    "trn_rai": 0.999,
+    "trn_terminal": 0.987,
+    "enr_grid": 0,
+    "wtr_service": 0,
+    "ict_mobile": 0.774,
+    "swm_collection": 0,
+    "swm_disposal": 0.143
+   },
+   "ratios": {
+    "hlt_avail": 2.87,
+    "edu_avail": 12.93
+   },
+   "sectors": {
+    "ENR": 0,
+    "WTR": 0,
+    "ICT": 0.774,
+    "TRN": 0.993,
+    "EDU": 0.982,
+    "HLT": 0.884,
+    "SWM": 0.072
+   },
+   "overall": 0.529
+  },
+  {
+   "slug": "batangas",
+   "name": "Batangas",
+   "region": "R04A",
+   "people": 3197371,
+   "rural": 143119,
+   "indicators": {
+    "hlt_reach": 0.975,
+    "hlt_avail": 0.908,
+    "edu_reach": 0.992,
+    "edu_avail": 0.79,
+    "trn_rai": 0.945,
+    "trn_terminal": 0.975,
+    "enr_grid": 0.979,
+    "wtr_service": 0.821,
+    "ict_mobile": 0.757,
+    "swm_collection": 0.742,
+    "swm_disposal": 0.8
+   },
+   "ratios": {
+    "hlt_avail": 0.75,
+    "edu_avail": 3.79
+   },
+   "sectors": {
+    "ENR": 0.979,
+    "WTR": 0.821,
+    "ICT": 0.757,
+    "TRN": 0.96,
+    "EDU": 0.891,
+    "HLT": 0.942,
+    "SWM": 0.771
+   },
+   "overall": 0.874
+  },
+  {
+   "slug": "benguet",
+   "name": "Benguet",
+   "region": "CAR",
+   "people": 995031,
+   "rural": 169119,
+   "indicators": {
+    "hlt_reach": 0.916,
+    "hlt_avail": 0.934,
+    "edu_reach": 0.977,
+    "edu_avail": 0.839,
+    "trn_rai": 0.973,
+    "trn_terminal": 0.812,
+    "enr_grid": 0.948,
+    "wtr_service": 0.634,
+    "ict_mobile": 0.799,
+    "swm_collection": 0.791,
+    "swm_disposal": 0.906
+   },
+   "ratios": {
+    "hlt_avail": 0.99,
+    "edu_avail": 5.57
+   },
+   "sectors": {
+    "ENR": 0.948,
+    "WTR": 0.634,
+    "ICT": 0.799,
+    "TRN": 0.893,
+    "EDU": 0.908,
+    "HLT": 0.925,
+    "SWM": 0.849
+   },
+   "overall": 0.851
+  },
+  {
+   "slug": "biliran",
+   "name": "Biliran",
+   "region": "R08",
+   "people": 236033,
+   "rural": 31634,
+   "indicators": {
+    "hlt_reach": 0.699,
+    "hlt_avail": 0.313,
+    "edu_reach": 0.974,
+    "edu_avail": 0.932,
+    "trn_rai": 0.987,
+    "trn_terminal": 0.807,
+    "enr_grid": 0.163,
+    "wtr_service": 0,
+    "ict_mobile": 0.382,
+    "swm_collection": 0.509,
+    "swm_disposal": 0.968
+   },
+   "ratios": {
+    "hlt_avail": 0.16,
+    "edu_avail": 6.41
+   },
+   "sectors": {
+    "ENR": 0.163,
+    "WTR": 0,
+    "ICT": 0.382,
+    "TRN": 0.897,
+    "EDU": 0.953,
+    "HLT": 0.506,
+    "SWM": 0.738
+   },
+   "overall": 0.52
+  },
+  {
+   "slug": "bohol",
+   "name": "Bohol",
+   "region": "R07",
+   "people": 1279103,
+   "rural": 410825,
+   "indicators": {
+    "hlt_reach": 0.931,
+    "hlt_avail": 0.909,
+    "edu_reach": 0.981,
+    "edu_avail": 0.935,
+    "trn_rai": 0.96,
+    "trn_terminal": 0.882,
+    "enr_grid": 0.657,
+    "wtr_service": 0.11,
+    "ict_mobile": 0.342,
+    "swm_collection": 0.013,
+    "swm_disposal": 0.34
+   },
+   "ratios": {
+    "hlt_avail": 0.91,
+    "edu_avail": 9.02
+   },
+   "sectors": {
+    "ENR": 0.657,
+    "WTR": 0.11,
+    "ICT": 0.342,
+    "TRN": 0.921,
+    "EDU": 0.958,
+    "HLT": 0.92,
+    "SWM": 0.177
+   },
+   "overall": 0.584
+  },
+  {
+   "slug": "bukidnon",
+   "name": "Bukidnon",
+   "region": "R10",
+   "people": 1577257,
+   "rural": 536414,
+   "indicators": {
+    "hlt_reach": 0.858,
+    "hlt_avail": 0.759,
+    "edu_reach": 0.95,
+    "edu_avail": 0.817,
+    "trn_rai": 0.987,
+    "trn_terminal": 0.761,
+    "enr_grid": 0.71,
+    "wtr_service": 0.145,
+    "ict_mobile": 0.317,
+    "swm_collection": 0.109,
+    "swm_disposal": 0.42
+   },
+   "ratios": {
+    "hlt_avail": 0.52,
+    "edu_avail": 5.1
+   },
+   "sectors": {
+    "ENR": 0.71,
+    "WTR": 0.145,
+    "ICT": 0.317,
+    "TRN": 0.874,
+    "EDU": 0.884,
+    "HLT": 0.809,
+    "SWM": 0.265
+   },
+   "overall": 0.572
+  },
+  {
+   "slug": "bulacan",
+   "name": "Bulacan",
+   "region": "R03",
+   "people": 3461842,
+   "rural": 58064,
+   "indicators": {
+    "hlt_reach": 0.98,
+    "hlt_avail": 0.895,
+    "edu_reach": 0.975,
+    "edu_avail": 0.486,
+    "trn_rai": 0.817,
+    "trn_terminal": 0.973,
+    "enr_grid": 0.987,
+    "wtr_service": 0.913,
+    "ict_mobile": 0.893,
+    "swm_collection": 0.879,
+    "swm_disposal": 0.964
+   },
+   "ratios": {
+    "hlt_avail": 0.82,
+    "edu_avail": 2.15
+   },
+   "sectors": {
+    "ENR": 0.987,
+    "WTR": 0.913,
+    "ICT": 0.893,
+    "TRN": 0.895,
+    "EDU": 0.73,
+    "HLT": 0.938,
+    "SWM": 0.922
+   },
+   "overall": 0.897
+  },
+  {
+   "slug": "cagayan",
+   "name": "Cagayan",
+   "region": "R02",
+   "people": 1504741,
+   "rural": 467083,
+   "indicators": {
+    "hlt_reach": 0.808,
+    "hlt_avail": 0.762,
+    "edu_reach": 0.941,
+    "edu_avail": 0.887,
+    "trn_rai": 0.949,
+    "trn_terminal": 0.642,
+    "enr_grid": 0.606,
+    "wtr_service": 0.201,
+    "ict_mobile": 0.353,
+    "swm_collection": 0.068,
+    "swm_disposal": 0.457
+   },
+   "ratios": {
+    "hlt_avail": 0.47,
+    "edu_avail": 6.44
+   },
+   "sectors": {
+    "ENR": 0.606,
+    "WTR": 0.201,
+    "ICT": 0.353,
+    "TRN": 0.796,
+    "EDU": 0.914,
+    "HLT": 0.785,
+    "SWM": 0.263
+   },
+   "overall": 0.56
+  },
+  {
+   "slug": "camarines-norte",
+   "name": "Camarines Norte",
+   "region": "R05",
+   "people": 715248,
+   "rural": 145516,
+   "indicators": {
+    "hlt_reach": 0.854,
+    "hlt_avail": 0.601,
+    "edu_reach": 0.974,
+    "edu_avail": 0.784,
+    "trn_rai": 0.921,
+    "trn_terminal": 0.842,
+    "enr_grid": 0.493,
+    "wtr_service": 0,
+    "ict_mobile": 0.378,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.3,
+    "edu_avail": 4.46
+   },
+   "sectors": {
+    "ENR": 0.493,
+    "WTR": 0,
+    "ICT": 0.378,
+    "TRN": 0.882,
+    "EDU": 0.879,
+    "HLT": 0.728,
+    "SWM": 0
+   },
+   "overall": 0.48
+  },
+  {
+   "slug": "camarines-sur",
+   "name": "Camarines Sur",
+   "region": "R05",
+   "people": 2551636,
+   "rural": 323490,
+   "indicators": {
+    "hlt_reach": 0.855,
+    "hlt_avail": 0.501,
+    "edu_reach": 0.976,
+    "edu_avail": 0.823,
+    "trn_rai": 0.905,
+    "trn_terminal": 0.828,
+    "enr_grid": 0.706,
+    "wtr_service": 0.208,
+    "ict_mobile": 0.414,
+    "swm_collection": 0.011,
+    "swm_disposal": 0.627
+   },
+   "ratios": {
+    "hlt_avail": 0.25,
+    "edu_avail": 4.73
+   },
+   "sectors": {
+    "ENR": 0.706,
+    "WTR": 0.208,
+    "ICT": 0.414,
+    "TRN": 0.867,
+    "EDU": 0.9,
+    "HLT": 0.678,
+    "SWM": 0.319
+   },
+   "overall": 0.585
+  },
+  {
+   "slug": "camiguin",
+   "name": "Camiguin",
+   "region": "R10",
+   "people": 83718,
+   "rural": 21731,
+   "indicators": {
+    "hlt_reach": 0.971,
+    "hlt_avail": 0.709,
+    "edu_reach": 0.969,
+    "edu_avail": 0.96,
+    "trn_rai": 1,
+    "trn_terminal": 0.989,
+    "enr_grid": 0,
+    "wtr_service": 0,
+    "ict_mobile": 0.393,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.35,
+    "edu_avail": 6.45
+   },
+   "sectors": {
+    "ENR": 0,
+    "WTR": 0,
+    "ICT": 0.393,
+    "TRN": 0.994,
+    "EDU": 0.964,
+    "HLT": 0.84,
+    "SWM": 0
+   },
+   "overall": 0.456
+  },
+  {
+   "slug": "capiz",
+   "name": "Capiz",
+   "region": "R06",
+   "people": 860776,
+   "rural": 188026,
+   "indicators": {
+    "hlt_reach": 0.885,
+    "hlt_avail": 0.877,
+    "edu_reach": 0.97,
+    "edu_avail": 0.875,
+    "trn_rai": 0.898,
+    "trn_terminal": 0.758,
+    "enr_grid": 0.717,
+    "wtr_service": 0.393,
+    "ict_mobile": 0.438,
+    "swm_collection": 0,
+    "swm_disposal": 0.92
+   },
+   "ratios": {
+    "hlt_avail": 0.79,
+    "edu_avail": 5.95
+   },
+   "sectors": {
+    "ENR": 0.717,
+    "WTR": 0.393,
+    "ICT": 0.438,
+    "TRN": 0.828,
+    "EDU": 0.923,
+    "HLT": 0.881,
+    "SWM": 0.46
+   },
+   "overall": 0.663
+  },
+  {
+   "slug": "catanduanes",
+   "name": "Catanduanes",
+   "region": "R05",
+   "people": 322929,
+   "rural": 78415,
+   "indicators": {
+    "hlt_reach": 0.79,
+    "hlt_avail": 0.717,
+    "edu_reach": 0.966,
+    "edu_avail": 0.924,
+    "trn_rai": 0.92,
+    "trn_terminal": 0.557,
+    "enr_grid": 0.445,
+    "wtr_service": 0,
+    "ict_mobile": 0.631,
+    "swm_collection": 0.047,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.53,
+    "edu_avail": 8.05
+   },
+   "sectors": {
+    "ENR": 0.445,
+    "WTR": 0,
+    "ICT": 0.631,
+    "TRN": 0.739,
+    "EDU": 0.945,
+    "HLT": 0.754,
+    "SWM": 0.024
+   },
+   "overall": 0.505
+  },
+  {
+   "slug": "cavite",
+   "name": "Cavite",
+   "region": "R04A",
+   "people": 3765481,
+   "rural": 32046,
+   "indicators": {
+    "hlt_reach": 1,
+    "hlt_avail": 0.954,
+    "edu_reach": 0.997,
+    "edu_avail": 0.45,
+    "trn_rai": 0.99,
+    "trn_terminal": 0.999,
+    "enr_grid": 0.998,
+    "wtr_service": 0.99,
+    "ict_mobile": 0.988,
+    "swm_collection": 0.975,
+    "swm_disposal": 0.995
+   },
+   "ratios": {
+    "hlt_avail": 0.67,
+    "edu_avail": 2.03
+   },
+   "sectors": {
+    "ENR": 0.998,
+    "WTR": 0.99,
+    "ICT": 0.988,
+    "TRN": 0.994,
+    "EDU": 0.724,
+    "HLT": 0.977,
+    "SWM": 0.985
+   },
+   "overall": 0.951
+  },
+  {
+   "slug": "cebu",
+   "name": "Cebu",
+   "region": "R07",
+   "people": 5253837,
+   "rural": 371562,
+   "indicators": {
+    "hlt_reach": 0.969,
+    "hlt_avail": 0.831,
+    "edu_reach": 0.987,
+    "edu_avail": 0.634,
+    "trn_rai": 0.986,
+    "trn_terminal": 0.964,
+    "enr_grid": 0.909,
+    "wtr_service": 0.618,
+    "ict_mobile": 0.73,
+    "swm_collection": 0.605,
+    "swm_disposal": 0.909
+   },
+   "ratios": {
+    "hlt_avail": 0.44,
+    "edu_avail": 3.49
+   },
+   "sectors": {
+    "ENR": 0.909,
+    "WTR": 0.618,
+    "ICT": 0.73,
+    "TRN": 0.975,
+    "EDU": 0.811,
+    "HLT": 0.9,
+    "SWM": 0.757
+   },
+   "overall": 0.814
+  },
+  {
+   "slug": "cotabato",
+   "name": "Cotabato",
+   "region": "R12",
+   "people": 1794587,
+   "rural": 367487,
+   "indicators": {
+    "hlt_reach": 0.845,
+    "hlt_avail": 0.534,
+    "edu_reach": 0.956,
+    "edu_avail": 0.793,
+    "trn_rai": 0.992,
+    "trn_terminal": 0.828,
+    "enr_grid": 0.801,
+    "wtr_service": 0.023,
+    "ict_mobile": 0.163,
+    "swm_collection": 0.004,
+    "swm_disposal": 0.55
+   },
+   "ratios": {
+    "hlt_avail": 0.27,
+    "edu_avail": 4.68
+   },
+   "sectors": {
+    "ENR": 0.801,
+    "WTR": 0.023,
+    "ICT": 0.163,
+    "TRN": 0.91,
+    "EDU": 0.875,
+    "HLT": 0.69,
+    "SWM": 0.277
+   },
+   "overall": 0.534
+  },
+  {
+   "slug": "davao-de-oro",
+   "name": "Davao de Oro",
+   "region": "R11",
+   "people": 980922,
+   "rural": 200797,
+   "indicators": {
+    "hlt_reach": 0.775,
+    "hlt_avail": 0.431,
+    "edu_reach": 0.97,
+    "edu_avail": 0.745,
+    "trn_rai": 0.993,
+    "trn_terminal": 0.871,
+    "enr_grid": 0.506,
+    "wtr_service": 0.131,
+    "ict_mobile": 0.263,
+    "swm_collection": 0.124,
+    "swm_disposal": 0.616
+   },
+   "ratios": {
+    "hlt_avail": 0.22,
+    "edu_avail": 4.08
+   },
+   "sectors": {
+    "ENR": 0.506,
+    "WTR": 0.131,
+    "ICT": 0.263,
+    "TRN": 0.932,
+    "EDU": 0.857,
+    "HLT": 0.603,
+    "SWM": 0.37
+   },
+   "overall": 0.523
+  },
+  {
+   "slug": "davao-del-norte",
+   "name": "Davao del Norte",
+   "region": "R11",
+   "people": 1466837,
+   "rural": 186936,
+   "indicators": {
+    "hlt_reach": 0.913,
+    "hlt_avail": 0.763,
+    "edu_reach": 0.978,
+    "edu_avail": 0.629,
+    "trn_rai": 0.965,
+    "trn_terminal": 0.919,
+    "enr_grid": 0.682,
+    "wtr_service": 0.472,
+    "ict_mobile": 0.502,
+    "swm_collection": 0.378,
+    "swm_disposal": 0.958
+   },
+   "ratios": {
+    "hlt_avail": 0.52,
+    "edu_avail": 3.01
+   },
+   "sectors": {
+    "ENR": 0.682,
+    "WTR": 0.472,
+    "ICT": 0.502,
+    "TRN": 0.942,
+    "EDU": 0.804,
+    "HLT": 0.838,
+    "SWM": 0.668
+   },
+   "overall": 0.701
+  },
+  {
+   "slug": "davao-del-sur",
+   "name": "Davao del Sur",
+   "region": "R11",
+   "people": 2700544,
+   "rural": 185292,
+   "indicators": {
+    "hlt_reach": 0.985,
+    "hlt_avail": 0.951,
+    "edu_reach": 0.989,
+    "edu_avail": 0.622,
+    "trn_rai": 0.978,
+    "trn_terminal": 0.937,
+    "enr_grid": 0.963,
+    "wtr_service": 0.746,
+    "ict_mobile": 0.774,
+    "swm_collection": 0.865,
+    "swm_disposal": 0.976
+   },
+   "ratios": {
+    "hlt_avail": 1.03,
+    "edu_avail": 3.25
+   },
+   "sectors": {
+    "ENR": 0.963,
+    "WTR": 0.746,
+    "ICT": 0.774,
+    "TRN": 0.958,
+    "EDU": 0.806,
+    "HLT": 0.968,
+    "SWM": 0.921
+   },
+   "overall": 0.877
+  },
+  {
+   "slug": "davao-occidental",
+   "name": "Davao Occidental",
+   "region": "R11",
+   "people": 416312,
+   "rural": 131199,
+   "indicators": {
+    "hlt_reach": 0.261,
+    "hlt_avail": 0.268,
+    "edu_reach": 0.823,
+    "edu_avail": 0.678,
+    "trn_rai": 0.89,
+    "trn_terminal": 0.452,
+    "enr_grid": 0.3,
+    "wtr_service": 0,
+    "ict_mobile": 0.051,
+    "swm_collection": 0,
+    "swm_disposal": 0.004
+   },
+   "ratios": {
+    "hlt_avail": 0.13,
+    "edu_avail": 3.94
+   },
+   "sectors": {
+    "ENR": 0.3,
+    "WTR": 0,
+    "ICT": 0.051,
+    "TRN": 0.671,
+    "EDU": 0.751,
+    "HLT": 0.265,
+    "SWM": 0.002
+   },
+   "overall": 0.291
+  },
+  {
+   "slug": "davao-oriental",
+   "name": "Davao Oriental",
+   "region": "R11",
+   "people": 710747,
+   "rural": 213879,
+   "indicators": {
+    "hlt_reach": 0.706,
+    "hlt_avail": 0.388,
+    "edu_reach": 0.93,
+    "edu_avail": 0.831,
+    "trn_rai": 0.98,
+    "trn_terminal": 0.733,
+    "enr_grid": 0.426,
+    "wtr_service": 0.218,
+    "ict_mobile": 0.142,
+    "swm_collection": 0,
+    "swm_disposal": 0.004
+   },
+   "ratios": {
+    "hlt_avail": 0.19,
+    "edu_avail": 5.42
+   },
+   "sectors": {
+    "ENR": 0.426,
+    "WTR": 0.218,
+    "ICT": 0.142,
+    "TRN": 0.857,
+    "EDU": 0.881,
+    "HLT": 0.547,
+    "SWM": 0.002
+   },
+   "overall": 0.439
+  },
+  {
+   "slug": "dinagat-islands",
+   "name": "Dinagat Islands",
+   "region": "R13",
+   "people": 167205,
+   "rural": 52149,
+   "indicators": {
+    "hlt_reach": 0.812,
+    "hlt_avail": 0.777,
+    "edu_reach": 0.947,
+    "edu_avail": 0.867,
+    "trn_rai": 0.852,
+    "trn_terminal": 0.95,
+    "enr_grid": 0,
+    "wtr_service": 0.062,
+    "ict_mobile": 0,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.66,
+    "edu_avail": 7.66
+   },
+   "sectors": {
+    "ENR": 0,
+    "WTR": 0.062,
+    "ICT": 0,
+    "TRN": 0.901,
+    "EDU": 0.907,
+    "HLT": 0.795,
+    "SWM": 0
+   },
+   "overall": 0.381
+  },
+  {
+   "slug": "eastern-samar",
+   "name": "Eastern Samar",
+   "region": "R08",
+   "people": 543073,
+   "rural": 200758,
+   "indicators": {
+    "hlt_reach": 0.712,
+    "hlt_avail": 0.831,
+    "edu_reach": 0.921,
+    "edu_avail": 0.86,
+    "trn_rai": 0.818,
+    "trn_terminal": 0.761,
+    "enr_grid": 0.696,
+    "wtr_service": 0.035,
+    "ict_mobile": 0.485,
+    "swm_collection": 0.121,
+    "swm_disposal": 0.27
+   },
+   "ratios": {
+    "hlt_avail": 0.87,
+    "edu_avail": 9.1
+   },
+   "sectors": {
+    "ENR": 0.696,
+    "WTR": 0.035,
+    "ICT": 0.485,
+    "TRN": 0.79,
+    "EDU": 0.891,
+    "HLT": 0.772,
+    "SWM": 0.196
+   },
+   "overall": 0.552
+  },
+  {
+   "slug": "guimaras",
+   "name": "Guimaras",
+   "region": "R06",
+   "people": 233479,
+   "rural": 69898,
+   "indicators": {
+    "hlt_reach": 0.961,
+    "hlt_avail": 0.623,
+    "edu_reach": 0.965,
+    "edu_avail": 0.875,
+    "trn_rai": 0.938,
+    "trn_terminal": 0.946,
+    "enr_grid": 0.669,
+    "wtr_service": 0.094,
+    "ict_mobile": 0.588,
+    "swm_collection": 0.023,
+    "swm_disposal": 0.023
+   },
+   "ratios": {
+    "hlt_avail": 0.31,
+    "edu_avail": 5.2
+   },
+   "sectors": {
+    "ENR": 0.669,
+    "WTR": 0.094,
+    "ICT": 0.588,
+    "TRN": 0.942,
+    "EDU": 0.92,
+    "HLT": 0.792,
+    "SWM": 0.023
+   },
+   "overall": 0.575
+  },
+  {
+   "slug": "ifugao",
+   "name": "Ifugao",
+   "region": "CAR",
+   "people": 166938,
+   "rural": 108611,
+   "indicators": {
+    "hlt_reach": 0.428,
+    "hlt_avail": 0.531,
+    "edu_reach": 0.888,
+    "edu_avail": 0.801,
+    "trn_rai": 0.859,
+    "trn_terminal": 0.348,
+    "enr_grid": 0.386,
+    "wtr_service": 0,
+    "ict_mobile": 0.213,
+    "swm_collection": 0.27,
+    "swm_disposal": 0.314
+   },
+   "ratios": {
+    "hlt_avail": 0.43,
+    "edu_avail": 8.46
+   },
+   "sectors": {
+    "ENR": 0.386,
+    "WTR": 0,
+    "ICT": 0.213,
+    "TRN": 0.603,
+    "EDU": 0.845,
+    "HLT": 0.48,
+    "SWM": 0.292
+   },
+   "overall": 0.403
+  },
+  {
+   "slug": "ilocos-norte",
+   "name": "Ilocos Norte",
+   "region": "R01",
+   "people": 703586,
+   "rural": 165866,
+   "indicators": {
+    "hlt_reach": 0.977,
+    "hlt_avail": 0.954,
+    "edu_reach": 0.982,
+    "edu_avail": 0.94,
+    "trn_rai": 0.991,
+    "trn_terminal": 0.874,
+    "enr_grid": 0.941,
+    "wtr_service": 0.414,
+    "ict_mobile": 0.747,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.78,
+    "edu_avail": 6.76
+   },
+   "sectors": {
+    "ENR": 0.941,
+    "WTR": 0.414,
+    "ICT": 0.747,
+    "TRN": 0.933,
+    "EDU": 0.961,
+    "HLT": 0.966,
+    "SWM": 0
+   },
+   "overall": 0.709
+  },
+  {
+   "slug": "ilocos-sur",
+   "name": "Ilocos Sur",
+   "region": "R01",
+   "people": 844398,
+   "rural": 153427,
+   "indicators": {
+    "hlt_reach": 0.899,
+    "hlt_avail": 0.768,
+    "edu_reach": 0.978,
+    "edu_avail": 0.92,
+    "trn_rai": 0.987,
+    "trn_terminal": 0.847,
+    "enr_grid": 0.913,
+    "wtr_service": 0.115,
+    "ict_mobile": 0.689,
+    "swm_collection": 0,
+    "swm_disposal": 0.229
+   },
+   "ratios": {
+    "hlt_avail": 0.47,
+    "edu_avail": 7.32
+   },
+   "sectors": {
+    "ENR": 0.913,
+    "WTR": 0.115,
+    "ICT": 0.689,
+    "TRN": 0.917,
+    "EDU": 0.949,
+    "HLT": 0.834,
+    "SWM": 0.115
+   },
+   "overall": 0.647
+  },
+  {
+   "slug": "iloilo",
+   "name": "Iloilo",
+   "region": "R06",
+   "people": 2947156,
+   "rural": 233218,
+   "indicators": {
+    "hlt_reach": 0.942,
+    "hlt_avail": 0.836,
+    "edu_reach": 0.983,
+    "edu_avail": 0.832,
+    "trn_rai": 0.882,
+    "trn_terminal": 0.927,
+    "enr_grid": 0.746,
+    "wtr_service": 0.299,
+    "ict_mobile": 0.554,
+    "swm_collection": 0.472,
+    "swm_disposal": 0.933
+   },
+   "ratios": {
+    "hlt_avail": 0.56,
+    "edu_avail": 4.82
+   },
+   "sectors": {
+    "ENR": 0.746,
+    "WTR": 0.299,
+    "ICT": 0.554,
+    "TRN": 0.905,
+    "EDU": 0.908,
+    "HLT": 0.889,
+    "SWM": 0.703
+   },
+   "overall": 0.715
+  },
+  {
+   "slug": "isabela",
+   "name": "Isabela",
+   "region": "R02",
+   "people": 1996878,
+   "rural": 425507,
+   "indicators": {
+    "hlt_reach": 0.857,
+    "hlt_avail": 0.608,
+    "edu_reach": 0.979,
+    "edu_avail": 0.904,
+    "trn_rai": 0.972,
+    "trn_terminal": 0.782,
+    "enr_grid": 0.696,
+    "wtr_service": 0.221,
+    "ict_mobile": 0.406,
+    "swm_collection": 0.484,
+    "swm_disposal": 0.607
+   },
+   "ratios": {
+    "hlt_avail": 0.32,
+    "edu_avail": 6.2
+   },
+   "sectors": {
+    "ENR": 0.696,
+    "WTR": 0.221,
+    "ICT": 0.406,
+    "TRN": 0.877,
+    "EDU": 0.942,
+    "HLT": 0.732,
+    "SWM": 0.546
+   },
+   "overall": 0.631
+  },
+  {
+   "slug": "kalinga",
+   "name": "Kalinga",
+   "region": "CAR",
+   "people": 286190,
+   "rural": 115584,
+   "indicators": {
+    "hlt_reach": 0.707,
+    "hlt_avail": 0.552,
+    "edu_reach": 0.923,
+    "edu_avail": 0.856,
+    "trn_rai": 0.921,
+    "trn_terminal": 0.502,
+    "enr_grid": 0.107,
+    "wtr_service": 0,
+    "ict_mobile": 0.357,
+    "swm_collection": 0,
+    "swm_disposal": 0.02
+   },
+   "ratios": {
+    "hlt_avail": 0.3,
+    "edu_avail": 9.09
+   },
+   "sectors": {
+    "ENR": 0.107,
+    "WTR": 0,
+    "ICT": 0.357,
+    "TRN": 0.712,
+    "EDU": 0.89,
+    "HLT": 0.63,
+    "SWM": 0.01
+   },
+   "overall": 0.387
+  },
+  {
+   "slug": "la-union",
+   "name": "La Union",
+   "region": "R01",
+   "people": 914365,
+   "rural": 112541,
+   "indicators": {
+    "hlt_reach": 0.965,
+    "hlt_avail": 0.902,
+    "edu_reach": 0.986,
+    "edu_avail": 0.894,
+    "trn_rai": 1,
+    "trn_terminal": 0.895,
+    "enr_grid": 0.982,
+    "wtr_service": 0.315,
+    "ict_mobile": 0.879,
+    "swm_collection": 0.798,
+    "swm_disposal": 0.969
+   },
+   "ratios": {
+    "hlt_avail": 0.56,
+    "edu_avail": 5.33
+   },
+   "sectors": {
+    "ENR": 0.982,
+    "WTR": 0.315,
+    "ICT": 0.879,
+    "TRN": 0.948,
+    "EDU": 0.94,
+    "HLT": 0.934,
+    "SWM": 0.884
+   },
+   "overall": 0.84
+  },
+  {
+   "slug": "laguna",
+   "name": "Laguna",
+   "region": "R04A",
+   "people": 3721853,
+   "rural": 51641,
+   "indicators": {
+    "hlt_reach": 0.991,
+    "hlt_avail": 0.972,
+    "edu_reach": 0.991,
+    "edu_avail": 0.49,
+    "trn_rai": 0.985,
+    "trn_terminal": 0.984,
+    "enr_grid": 0.999,
+    "wtr_service": 0.891,
+    "ict_mobile": 0.984,
+    "swm_collection": 0.738,
+    "swm_disposal": 0.988
+   },
+   "ratios": {
+    "hlt_avail": 0.72,
+    "edu_avail": 2.2
+   },
+   "sectors": {
+    "ENR": 0.999,
+    "WTR": 0.891,
+    "ICT": 0.984,
+    "TRN": 0.984,
+    "EDU": 0.74,
+    "HLT": 0.982,
+    "SWM": 0.863
+   },
+   "overall": 0.92
+  },
+  {
+   "slug": "lanao-del-norte",
+   "name": "Lanao del Norte",
+   "region": "R10",
+   "people": 1077911,
+   "rural": 144897,
+   "indicators": {
+    "hlt_reach": 0.893,
+    "hlt_avail": 0.81,
+    "edu_reach": 0.94,
+    "edu_avail": 0.776,
+    "trn_rai": 0.939,
+    "trn_terminal": 0.818,
+    "enr_grid": 0.899,
+    "wtr_service": 0.343,
+    "ict_mobile": 0.438,
+    "swm_collection": 0.456,
+    "swm_disposal": 0.549
+   },
+   "ratios": {
+    "hlt_avail": 0.49,
+    "edu_avail": 4.28
+   },
+   "sectors": {
+    "ENR": 0.899,
+    "WTR": 0.343,
+    "ICT": 0.438,
+    "TRN": 0.879,
+    "EDU": 0.858,
+    "HLT": 0.852,
+    "SWM": 0.503
+   },
+   "overall": 0.682
+  },
+  {
+   "slug": "lanao-del-sur",
+   "name": "Lanao del Sur",
+   "region": "BARMM",
+   "people": 1123066,
+   "rural": 154547,
+   "indicators": {
+    "hlt_reach": 0.899,
+    "hlt_avail": 0.65,
+    "edu_reach": 0.898,
+    "edu_avail": 0.699,
+    "trn_rai": 0.912,
+    "trn_terminal": 0.692,
+    "enr_grid": 0.602,
+    "wtr_service": 0.047,
+    "ict_mobile": 0.604,
+    "swm_collection": 0,
+    "swm_disposal": 0.45
+   },
+   "ratios": {
+    "hlt_avail": 0.33,
+    "edu_avail": 6.21
+   },
+   "sectors": {
+    "ENR": 0.602,
+    "WTR": 0.047,
+    "ICT": 0.604,
+    "TRN": 0.802,
+    "EDU": 0.799,
+    "HLT": 0.775,
+    "SWM": 0.225
+   },
+   "overall": 0.551
+  },
+  {
+   "slug": "leyte",
+   "name": "Leyte",
+   "region": "R08",
+   "people": 2233735,
+   "rural": 362382,
+   "indicators": {
+    "hlt_reach": 0.959,
+    "hlt_avail": 0.926,
+    "edu_reach": 0.98,
+    "edu_avail": 0.908,
+    "trn_rai": 0.986,
+    "trn_terminal": 0.873,
+    "enr_grid": 0.938,
+    "wtr_service": 0.227,
+    "ict_mobile": 0.514,
+    "swm_collection": 0.512,
+    "swm_disposal": 0.883
+   },
+   "ratios": {
+    "hlt_avail": 0.87,
+    "edu_avail": 7.16
+   },
+   "sectors": {
+    "ENR": 0.938,
+    "WTR": 0.227,
+    "ICT": 0.514,
+    "TRN": 0.93,
+    "EDU": 0.944,
+    "HLT": 0.943,
+    "SWM": 0.698
+   },
+   "overall": 0.742
+  },
+  {
+   "slug": "maguindanao-del-norte",
+   "name": "Maguindanao del Norte",
+   "region": "BARMM",
+   "people": 978107,
+   "rural": 157877,
+   "indicators": {
+    "hlt_reach": 0.841,
+    "hlt_avail": 0.49,
+    "edu_reach": 0.858,
+    "edu_avail": 0.375,
+    "trn_rai": 0.928,
+    "trn_terminal": 0.736,
+    "enr_grid": 0.665,
+    "wtr_service": 0.092,
+    "ict_mobile": 0.579,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.24,
+    "edu_avail": 1.8
+   },
+   "sectors": {
+    "ENR": 0.665,
+    "WTR": 0.092,
+    "ICT": 0.579,
+    "TRN": 0.832,
+    "EDU": 0.617,
+    "HLT": 0.666,
+    "SWM": 0
+   },
+   "overall": 0.493
+  },
+  {
+   "slug": "maguindanao-del-sur",
+   "name": "Maguindanao del Sur",
+   "region": "BARMM",
+   "people": 826793,
+   "rural": 148561,
+   "indicators": {
+    "hlt_reach": 0.773,
+    "hlt_avail": 0.419,
+    "edu_reach": 0.856,
+    "edu_avail": 0.437,
+    "trn_rai": 0.945,
+    "trn_terminal": 0.587,
+    "enr_grid": 0.45,
+    "wtr_service": 0.093,
+    "ict_mobile": 0.107,
+    "swm_collection": 0,
+    "swm_disposal": 0.381
+   },
+   "ratios": {
+    "hlt_avail": 0.21,
+    "edu_avail": 1.97
+   },
+   "sectors": {
+    "ENR": 0.45,
+    "WTR": 0.093,
+    "ICT": 0.107,
+    "TRN": 0.766,
+    "EDU": 0.647,
+    "HLT": 0.596,
+    "SWM": 0.191
+   },
+   "overall": 0.407
+  },
+  {
+   "slug": "marinduque",
+   "name": "Marinduque",
+   "region": "MIM",
+   "people": 203783,
+   "rural": 70613,
+   "indicators": {
+    "hlt_reach": 0.89,
+    "hlt_avail": 0.898,
+    "edu_reach": 0.964,
+    "edu_avail": 0.944,
+    "trn_rai": 0.945,
+    "trn_terminal": 0.634,
+    "enr_grid": 0.516,
+    "wtr_service": 0.104,
+    "ict_mobile": 0.416,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.69,
+    "edu_avail": 10.89
+   },
+   "sectors": {
+    "ENR": 0.516,
+    "WTR": 0.104,
+    "ICT": 0.416,
+    "TRN": 0.79,
+    "EDU": 0.954,
+    "HLT": 0.894,
+    "SWM": 0
+   },
+   "overall": 0.525
+  },
+  {
+   "slug": "masbate",
+   "name": "Masbate",
+   "region": "R05",
+   "people": 1237294,
+   "rural": 435373,
+   "indicators": {
+    "hlt_reach": 0.472,
+    "hlt_avail": 0.416,
+    "edu_reach": 0.908,
+    "edu_avail": 0.825,
+    "trn_rai": 0.929,
+    "trn_terminal": 0.61,
+    "enr_grid": 0.121,
+    "wtr_service": 0,
+    "ict_mobile": 0.157,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.23,
+    "edu_avail": 5.69
+   },
+   "sectors": {
+    "ENR": 0.121,
+    "WTR": 0,
+    "ICT": 0.157,
+    "TRN": 0.77,
+    "EDU": 0.867,
+    "HLT": 0.444,
+    "SWM": 0
+   },
+   "overall": 0.337
+  },
+  {
+   "slug": "metro-manila",
+   "name": "Metro Manila",
+   "region": "NCR",
+   "people": 13883298,
+   "rural": 3059,
+   "indicators": {
+    "hlt_reach": 0.999,
+    "hlt_avail": 0.988,
+    "edu_reach": 0.991,
+    "edu_avail": 0.365,
+    "trn_rai": 0.987,
+    "trn_terminal": 0.997,
+    "enr_grid": 1,
+    "wtr_service": 0.999,
+    "ict_mobile": 1,
+    "swm_collection": 0.999,
+    "swm_disposal": 0.997
+   },
+   "ratios": {
+    "hlt_avail": 0.91,
+    "edu_avail": 1.59
+   },
+   "sectors": {
+    "ENR": 1,
+    "WTR": 0.999,
+    "ICT": 1,
+    "TRN": 0.992,
+    "EDU": 0.678,
+    "HLT": 0.994,
+    "SWM": 0.998
+   },
+   "overall": 0.952
+  },
+  {
+   "slug": "misamis-occidental",
+   "name": "Misamis Occidental",
+   "region": "R10",
+   "people": 619095,
+   "rural": 109758,
+   "indicators": {
+    "hlt_reach": 0.979,
+    "hlt_avail": 0.931,
+    "edu_reach": 0.987,
+    "edu_avail": 0.957,
+    "trn_rai": 0.988,
+    "trn_terminal": 0.96,
+    "enr_grid": 0.509,
+    "wtr_service": 0.116,
+    "ict_mobile": 0.573,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.64,
+    "edu_avail": 8.55
+   },
+   "sectors": {
+    "ENR": 0.509,
+    "WTR": 0.116,
+    "ICT": 0.573,
+    "TRN": 0.974,
+    "EDU": 0.972,
+    "HLT": 0.955,
+    "SWM": 0
+   },
+   "overall": 0.586
+  },
+  {
+   "slug": "misamis-oriental",
+   "name": "Misamis Oriental",
+   "region": "R10",
+   "people": 1656824,
+   "rural": 210579,
+   "indicators": {
+    "hlt_reach": 0.96,
+    "hlt_avail": 0.762,
+    "edu_reach": 0.982,
+    "edu_avail": 0.749,
+    "trn_rai": 0.996,
+    "trn_terminal": 0.922,
+    "enr_grid": 0.886,
+    "wtr_service": 0.542,
+    "ict_mobile": 0.611,
+    "swm_collection": 0.543,
+    "swm_disposal": 0.627
+   },
+   "ratios": {
+    "hlt_avail": 0.45,
+    "edu_avail": 4.42
+   },
+   "sectors": {
+    "ENR": 0.886,
+    "WTR": 0.542,
+    "ICT": 0.611,
+    "TRN": 0.959,
+    "EDU": 0.865,
+    "HLT": 0.861,
+    "SWM": 0.585
+   },
+   "overall": 0.758
+  },
+  {
+   "slug": "mountain-province",
+   "name": "Mountain Province",
+   "region": "CAR",
+   "people": 248562,
+   "rural": 121566,
+   "indicators": {
+    "hlt_reach": 0.78,
+    "hlt_avail": 0.848,
+    "edu_reach": 0.935,
+    "edu_avail": 0.923,
+    "trn_rai": 0.929,
+    "trn_terminal": 0.371,
+    "enr_grid": 0.059,
+    "wtr_service": 0,
+    "ict_mobile": 0.206,
+    "swm_collection": 0.161,
+    "swm_disposal": 0.518
+   },
+   "ratios": {
+    "hlt_avail": 0.94,
+    "edu_avail": 12.61
+   },
+   "sectors": {
+    "ENR": 0.059,
+    "WTR": 0,
+    "ICT": 0.206,
+    "TRN": 0.65,
+    "EDU": 0.929,
+    "HLT": 0.814,
+    "SWM": 0.34
+   },
+   "overall": 0.428
+  },
+  {
+   "slug": "negros-occidental",
+   "name": "Negros Occidental",
+   "region": "NIR",
+   "people": 3337474,
+   "rural": 577659,
+   "indicators": {
+    "hlt_reach": 0.892,
+    "hlt_avail": 0.459,
+    "edu_reach": 0.975,
+    "edu_avail": 0.722,
+    "trn_rai": 0.972,
+    "trn_terminal": 0.852,
+    "enr_grid": 0.852,
+    "wtr_service": 0.292,
+    "ict_mobile": 0.513,
+    "swm_collection": 0.313,
+    "swm_disposal": 0.681
+   },
+   "ratios": {
+    "hlt_avail": 0.23,
+    "edu_avail": 3.93
+   },
+   "sectors": {
+    "ENR": 0.852,
+    "WTR": 0.292,
+    "ICT": 0.513,
+    "TRN": 0.912,
+    "EDU": 0.849,
+    "HLT": 0.676,
+    "SWM": 0.497
+   },
+   "overall": 0.656
+  },
+  {
+   "slug": "negros-oriental",
+   "name": "Negros Oriental",
+   "region": "NIR",
+   "people": 1441977,
+   "rural": 399018,
+   "indicators": {
+    "hlt_reach": 0.848,
+    "hlt_avail": 0.654,
+    "edu_reach": 0.952,
+    "edu_avail": 0.898,
+    "trn_rai": 0.983,
+    "trn_terminal": 0.724,
+    "enr_grid": 0.684,
+    "wtr_service": 0.215,
+    "ict_mobile": 0.311,
+    "swm_collection": 0.239,
+    "swm_disposal": 0.458
+   },
+   "ratios": {
+    "hlt_avail": 0.44,
+    "edu_avail": 6.54
+   },
+   "sectors": {
+    "ENR": 0.684,
+    "WTR": 0.215,
+    "ICT": 0.311,
+    "TRN": 0.853,
+    "EDU": 0.925,
+    "HLT": 0.751,
+    "SWM": 0.349
+   },
+   "overall": 0.584
+  },
+  {
+   "slug": "northern-samar",
+   "name": "Northern Samar",
+   "region": "R08",
+   "people": 799743,
+   "rural": 201806,
+   "indicators": {
+    "hlt_reach": 0.687,
+    "hlt_avail": 0.582,
+    "edu_reach": 0.951,
+    "edu_avail": 0.841,
+    "trn_rai": 0.817,
+    "trn_terminal": 0.72,
+    "enr_grid": 0.481,
+    "wtr_service": 0.065,
+    "ict_mobile": 0.224,
+    "swm_collection": 0.001,
+    "swm_disposal": 0.412
+   },
+   "ratios": {
+    "hlt_avail": 0.45,
+    "edu_avail": 7.01
+   },
+   "sectors": {
+    "ENR": 0.481,
+    "WTR": 0.065,
+    "ICT": 0.224,
+    "TRN": 0.769,
+    "EDU": 0.896,
+    "HLT": 0.635,
+    "SWM": 0.207
+   },
+   "overall": 0.468
+  },
+  {
+   "slug": "nueva-ecija",
+   "name": "Nueva Ecija",
+   "region": "R03",
+   "people": 2563151,
+   "rural": 226685,
+   "indicators": {
+    "hlt_reach": 0.972,
+    "hlt_avail": 0.769,
+    "edu_reach": 0.982,
+    "edu_avail": 0.785,
+    "trn_rai": 0.989,
+    "trn_terminal": 0.857,
+    "enr_grid": 0.949,
+    "wtr_service": 0.476,
+    "ict_mobile": 0.778,
+    "swm_collection": 0.491,
+    "swm_disposal": 0.872
+   },
+   "ratios": {
+    "hlt_avail": 0.47,
+    "edu_avail": 3.98
+   },
+   "sectors": {
+    "ENR": 0.949,
+    "WTR": 0.476,
+    "ICT": 0.778,
+    "TRN": 0.923,
+    "EDU": 0.884,
+    "HLT": 0.871,
+    "SWM": 0.682
+   },
+   "overall": 0.795
+  },
+  {
+   "slug": "nueva-vizcaya",
+   "name": "Nueva Vizcaya",
+   "region": "R02",
+   "people": 581099,
+   "rural": 213108,
+   "indicators": {
+    "hlt_reach": 0.774,
+    "hlt_avail": 0.769,
+    "edu_reach": 0.949,
+    "edu_avail": 0.915,
+    "trn_rai": 0.987,
+    "trn_terminal": 0.651,
+    "enr_grid": 0.66,
+    "wtr_service": 0.191,
+    "ict_mobile": 0.482,
+    "swm_collection": 0,
+    "swm_disposal": 0.043
+   },
+   "ratios": {
+    "hlt_avail": 0.54,
+    "edu_avail": 7.46
+   },
+   "sectors": {
+    "ENR": 0.66,
+    "WTR": 0.191,
+    "ICT": 0.482,
+    "TRN": 0.819,
+    "EDU": 0.932,
+    "HLT": 0.772,
+    "SWM": 0.022
+   },
+   "overall": 0.554
+  },
+  {
+   "slug": "occidental-mindoro",
+   "name": "Occidental Mindoro",
+   "region": "MIM",
+   "people": 540244,
+   "rural": 223607,
+   "indicators": {
+    "hlt_reach": 0.694,
+    "hlt_avail": 0.688,
+    "edu_reach": 0.9,
+    "edu_avail": 0.812,
+    "trn_rai": 0.886,
+    "trn_terminal": 0.624,
+    "enr_grid": 0.759,
+    "wtr_service": 0.214,
+    "ict_mobile": 0.46,
+    "swm_collection": 0.105,
+    "swm_disposal": 0.237
+   },
+   "ratios": {
+    "hlt_avail": 0.52,
+    "edu_avail": 6.16
+   },
+   "sectors": {
+    "ENR": 0.759,
+    "WTR": 0.214,
+    "ICT": 0.46,
+    "TRN": 0.755,
+    "EDU": 0.856,
+    "HLT": 0.691,
+    "SWM": 0.171
+   },
+   "overall": 0.558
+  },
+  {
+   "slug": "oriental-mindoro",
+   "name": "Oriental Mindoro",
+   "region": "MIM",
+   "people": 868867,
+   "rural": 239181,
+   "indicators": {
+    "hlt_reach": 0.862,
+    "hlt_avail": 0.656,
+    "edu_reach": 0.957,
+    "edu_avail": 0.902,
+    "trn_rai": 0.967,
+    "trn_terminal": 0.766,
+    "enr_grid": 0.503,
+    "wtr_service": 0.028,
+    "ict_mobile": 0.457,
+    "swm_collection": 0.321,
+    "swm_disposal": 0.08
+   },
+   "ratios": {
+    "hlt_avail": 0.46,
+    "edu_avail": 6.63
+   },
+   "sectors": {
+    "ENR": 0.503,
+    "WTR": 0.028,
+    "ICT": 0.457,
+    "TRN": 0.867,
+    "EDU": 0.93,
+    "HLT": 0.759,
+    "SWM": 0.201
+   },
+   "overall": 0.535
+  },
+  {
+   "slug": "palawan",
+   "name": "Palawan",
+   "region": "MIM",
+   "people": 1316429,
+   "rural": 681656,
+   "indicators": {
+    "hlt_reach": 0.532,
+    "hlt_avail": 0.574,
+    "edu_reach": 0.85,
+    "edu_avail": 0.765,
+    "trn_rai": 0.85,
+    "trn_terminal": 0.515,
+    "enr_grid": 0.158,
+    "wtr_service": 0.236,
+    "ict_mobile": 0.204,
+    "swm_collection": 0.159,
+    "swm_disposal": 0.03
+   },
+   "ratios": {
+    "hlt_avail": 0.49,
+    "edu_avail": 5.9
+   },
+   "sectors": {
+    "ENR": 0.158,
+    "WTR": 0.236,
+    "ICT": 0.204,
+    "TRN": 0.683,
+    "EDU": 0.808,
+    "HLT": 0.553,
+    "SWM": 0.095
+   },
+   "overall": 0.391
+  },
+  {
+   "slug": "pampanga",
+   "name": "Pampanga",
+   "region": "R03",
+   "people": 2827413,
+   "rural": 62659,
+   "indicators": {
+    "hlt_reach": 0.981,
+    "hlt_avail": 0.974,
+    "edu_reach": 0.957,
+    "edu_avail": 0.678,
+    "trn_rai": 0.841,
+    "trn_terminal": 0.975,
+    "enr_grid": 0.991,
+    "wtr_service": 0.931,
+    "ict_mobile": 0.955,
+    "swm_collection": 0.938,
+    "swm_disposal": 0.984
+   },
+   "ratios": {
+    "hlt_avail": 1.54,
+    "edu_avail": 3.14
+   },
+   "sectors": {
+    "ENR": 0.991,
+    "WTR": 0.931,
+    "ICT": 0.955,
+    "TRN": 0.908,
+    "EDU": 0.818,
+    "HLT": 0.978,
+    "SWM": 0.961
+   },
+   "overall": 0.935
+  },
+  {
+   "slug": "pangasinan",
+   "name": "Pangasinan",
+   "region": "R01",
+   "people": 3601891,
+   "rural": 212765,
+   "indicators": {
+    "hlt_reach": 0.972,
+    "hlt_avail": 0.867,
+    "edu_reach": 0.992,
+    "edu_avail": 0.831,
+    "trn_rai": 0.986,
+    "trn_terminal": 0.937,
+    "enr_grid": 0.949,
+    "wtr_service": 0.501,
+    "ict_mobile": 0.867,
+    "swm_collection": 0.649,
+    "swm_disposal": 0.774
+   },
+   "ratios": {
+    "hlt_avail": 0.53,
+    "edu_avail": 4.42
+   },
+   "sectors": {
+    "ENR": 0.949,
+    "WTR": 0.501,
+    "ICT": 0.867,
+    "TRN": 0.962,
+    "EDU": 0.912,
+    "HLT": 0.92,
+    "SWM": 0.712
+   },
+   "overall": 0.832
+  },
+  {
+   "slug": "quezon",
+   "name": "Quezon",
+   "region": "R04A",
+   "people": 2656648,
+   "rural": 529514,
+   "indicators": {
+    "hlt_reach": 0.809,
+    "hlt_avail": 0.651,
+    "edu_reach": 0.958,
+    "edu_avail": 0.723,
+    "trn_rai": 0.935,
+    "trn_terminal": 0.823,
+    "enr_grid": 0.689,
+    "wtr_service": 0.417,
+    "ict_mobile": 0.549,
+    "swm_collection": 0.081,
+    "swm_disposal": 0.532
+   },
+   "ratios": {
+    "hlt_avail": 0.35,
+    "edu_avail": 4.08
+   },
+   "sectors": {
+    "ENR": 0.689,
+    "WTR": 0.417,
+    "ICT": 0.549,
+    "TRN": 0.879,
+    "EDU": 0.841,
+    "HLT": 0.73,
+    "SWM": 0.307
+   },
+   "overall": 0.63
+  },
+  {
+   "slug": "quirino",
+   "name": "Quirino",
+   "region": "R02",
+   "people": 253691,
+   "rural": 113618,
+   "indicators": {
+    "hlt_reach": 0.801,
+    "hlt_avail": 0.618,
+    "edu_reach": 0.944,
+    "edu_avail": 0.902,
+    "trn_rai": 0.977,
+    "trn_terminal": 0.465,
+    "enr_grid": 0.586,
+    "wtr_service": 0.279,
+    "ict_mobile": 0.274,
+    "swm_collection": 0.088,
+    "swm_disposal": 0.802
+   },
+   "ratios": {
+    "hlt_avail": 0.33,
+    "edu_avail": 7.24
+   },
+   "sectors": {
+    "ENR": 0.586,
+    "WTR": 0.279,
+    "ICT": 0.274,
+    "TRN": 0.721,
+    "EDU": 0.923,
+    "HLT": 0.71,
+    "SWM": 0.445
+   },
+   "overall": 0.563
+  },
+  {
+   "slug": "rizal",
+   "name": "Rizal",
+   "region": "R04A",
+   "people": 3607459,
+   "rural": 31538,
+   "indicators": {
+    "hlt_reach": 0.935,
+    "hlt_avail": 0.823,
+    "edu_reach": 0.959,
+    "edu_avail": 0.297,
+    "trn_rai": 0.959,
+    "trn_terminal": 0.93,
+    "enr_grid": 0.982,
+    "wtr_service": 0.913,
+    "ict_mobile": 0.913,
+    "swm_collection": 0.892,
+    "swm_disposal": 0.962
+   },
+   "ratios": {
+    "hlt_avail": 0.53,
+    "edu_avail": 1.35
+   },
+   "sectors": {
+    "ENR": 0.982,
+    "WTR": 0.913,
+    "ICT": 0.913,
+    "TRN": 0.945,
+    "EDU": 0.628,
+    "HLT": 0.879,
+    "SWM": 0.927
+   },
+   "overall": 0.884
+  },
+  {
+   "slug": "romblon",
+   "name": "Romblon",
+   "region": "MIM",
+   "people": 280899,
+   "rural": 124336,
+   "indicators": {
+    "hlt_reach": 0.68,
+    "hlt_avail": 0.679,
+    "edu_reach": 0.959,
+    "edu_avail": 0.951,
+    "trn_rai": 0.979,
+    "trn_terminal": 0.891,
+    "enr_grid": 0.006,
+    "wtr_service": 0.16,
+    "ict_mobile": 0.38,
+    "swm_collection": 0,
+    "swm_disposal": 0.013
+   },
+   "ratios": {
+    "hlt_avail": 0.61,
+    "edu_avail": 9.26
+   },
+   "sectors": {
+    "ENR": 0.006,
+    "WTR": 0.16,
+    "ICT": 0.38,
+    "TRN": 0.935,
+    "EDU": 0.955,
+    "HLT": 0.68,
+    "SWM": 0.007
+   },
+   "overall": 0.446
+  },
+  {
+   "slug": "samar",
+   "name": "Samar",
+   "region": "R08",
+   "people": 957765,
+   "rural": 287946,
+   "indicators": {
+    "hlt_reach": 0.653,
+    "hlt_avail": 0.605,
+    "edu_reach": 0.938,
+    "edu_avail": 0.848,
+    "trn_rai": 0.804,
+    "trn_terminal": 0.777,
+    "enr_grid": 0.832,
+    "wtr_service": 0.301,
+    "ict_mobile": 0.414,
+    "swm_collection": 0.296,
+    "swm_disposal": 0.731
+   },
+   "ratios": {
+    "hlt_avail": 0.34,
+    "edu_avail": 8.82
+   },
+   "sectors": {
+    "ENR": 0.832,
+    "WTR": 0.301,
+    "ICT": 0.414,
+    "TRN": 0.791,
+    "EDU": 0.893,
+    "HLT": 0.629,
+    "SWM": 0.514
+   },
+   "overall": 0.625
+  },
+  {
+   "slug": "sarangani",
+   "name": "Sarangani",
+   "region": "R12",
+   "people": 671649,
+   "rural": 197760,
+   "indicators": {
+    "hlt_reach": 0.681,
+    "hlt_avail": 0.497,
+    "edu_reach": 0.883,
+    "edu_avail": 0.691,
+    "trn_rai": 0.889,
+    "trn_terminal": 0.467,
+    "enr_grid": 0.53,
+    "wtr_service": 0,
+    "ict_mobile": 0.318,
+    "swm_collection": 0,
+    "swm_disposal": 0.369
+   },
+   "ratios": {
+    "hlt_avail": 0.27,
+    "edu_avail": 4.14
+   },
+   "sectors": {
+    "ENR": 0.53,
+    "WTR": 0,
+    "ICT": 0.318,
+    "TRN": 0.678,
+    "EDU": 0.787,
+    "HLT": 0.589,
+    "SWM": 0.185
+   },
+   "overall": 0.441
+  },
+  {
+   "slug": "siquijor",
+   "name": "Siquijor",
+   "region": "NIR",
+   "people": 98416,
+   "rural": 41467,
+   "indicators": {
+    "hlt_reach": 0.998,
+    "hlt_avail": 1,
+    "edu_reach": 0.964,
+    "edu_avail": 0.969,
+    "trn_rai": 1,
+    "trn_terminal": 0.977,
+    "enr_grid": 0.484,
+    "wtr_service": 0,
+    "ict_mobile": 0.272,
+    "swm_collection": 0.654,
+    "swm_disposal": 0.999
+   },
+   "ratios": {
+    "hlt_avail": 0.91,
+    "edu_avail": 8.64
+   },
+   "sectors": {
+    "ENR": 0.484,
+    "WTR": 0,
+    "ICT": 0.272,
+    "TRN": 0.988,
+    "EDU": 0.966,
+    "HLT": 0.999,
+    "SWM": 0.827
+   },
+   "overall": 0.648
+  },
+  {
+   "slug": "sorsogon",
+   "name": "Sorsogon",
+   "region": "R05",
+   "people": 966363,
+   "rural": 152835,
+   "indicators": {
+    "hlt_reach": 0.866,
+    "hlt_avail": 0.545,
+    "edu_reach": 0.974,
+    "edu_avail": 0.902,
+    "trn_rai": 0.968,
+    "trn_terminal": 0.751,
+    "enr_grid": 0.736,
+    "wtr_service": 0.154,
+    "ict_mobile": 0.375,
+    "swm_collection": 0.003,
+    "swm_disposal": 0.354
+   },
+   "ratios": {
+    "hlt_avail": 0.28,
+    "edu_avail": 6.21
+   },
+   "sectors": {
+    "ENR": 0.736,
+    "WTR": 0.154,
+    "ICT": 0.375,
+    "TRN": 0.859,
+    "EDU": 0.938,
+    "HLT": 0.706,
+    "SWM": 0.179
+   },
+   "overall": 0.564
+  },
+  {
+   "slug": "south-cotabato",
+   "name": "South Cotabato",
+   "region": "R12",
+   "people": 1804529,
+   "rural": 226163,
+   "indicators": {
+    "hlt_reach": 0.92,
+    "hlt_avail": 0.819,
+    "edu_reach": 0.948,
+    "edu_avail": 0.692,
+    "trn_rai": 0.95,
+    "trn_terminal": 0.866,
+    "enr_grid": 0.735,
+    "wtr_service": 0.459,
+    "ict_mobile": 0.59,
+    "swm_collection": 0.261,
+    "swm_disposal": 0.528
+   },
+   "ratios": {
+    "hlt_avail": 0.44,
+    "edu_avail": 3.37
+   },
+   "sectors": {
+    "ENR": 0.735,
+    "WTR": 0.459,
+    "ICT": 0.59,
+    "TRN": 0.908,
+    "EDU": 0.82,
+    "HLT": 0.869,
+    "SWM": 0.395
+   },
+   "overall": 0.682
+  },
+  {
+   "slug": "southern-leyte",
+   "name": "Southern Leyte",
+   "region": "R08",
+   "people": 463573,
+   "rural": 117392,
+   "indicators": {
+    "hlt_reach": 0.947,
+    "hlt_avail": 0.968,
+    "edu_reach": 0.971,
+    "edu_avail": 0.959,
+    "trn_rai": 0.987,
+    "trn_terminal": 0.917,
+    "enr_grid": 0.514,
+    "wtr_service": 0.067,
+    "ict_mobile": 0.292,
+    "swm_collection": 0.345,
+    "swm_disposal": 0.941
+   },
+   "ratios": {
+    "hlt_avail": 0.94,
+    "edu_avail": 10.03
+   },
+   "sectors": {
+    "ENR": 0.514,
+    "WTR": 0.067,
+    "ICT": 0.292,
+    "TRN": 0.952,
+    "EDU": 0.965,
+    "HLT": 0.958,
+    "SWM": 0.643
+   },
+   "overall": 0.627
+  },
+  {
+   "slug": "sultan-kudarat",
+   "name": "Sultan Kudarat",
+   "region": "R12",
+   "people": 1142919,
+   "rural": 197973,
+   "indicators": {
+    "hlt_reach": 0.795,
+    "hlt_avail": 0.471,
+    "edu_reach": 0.924,
+    "edu_avail": 0.702,
+    "trn_rai": 0.949,
+    "trn_terminal": 0.692,
+    "enr_grid": 0.474,
+    "wtr_service": 0.052,
+    "ict_mobile": 0.001,
+    "swm_collection": 0.086,
+    "swm_disposal": 0.063
+   },
+   "ratios": {
+    "hlt_avail": 0.24,
+    "edu_avail": 3.66
+   },
+   "sectors": {
+    "ENR": 0.474,
+    "WTR": 0.052,
+    "ICT": 0.001,
+    "TRN": 0.821,
+    "EDU": 0.813,
+    "HLT": 0.633,
+    "SWM": 0.075
+   },
+   "overall": 0.41
+  },
+  {
+   "slug": "sulu",
+   "name": "Sulu",
+   "region": "R09",
+   "people": 848988,
+   "rural": 142014,
+   "indicators": {
+    "hlt_reach": 0.57,
+    "hlt_avail": 0.212,
+    "edu_reach": 0.577,
+    "edu_avail": 0.249,
+    "trn_rai": 0.6,
+    "trn_terminal": 0.562,
+    "enr_grid": 0,
+    "wtr_service": 0,
+    "ict_mobile": 0.192,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.11,
+    "edu_avail": 1.24
+   },
+   "sectors": {
+    "ENR": 0,
+    "WTR": 0,
+    "ICT": 0.192,
+    "TRN": 0.581,
+    "EDU": 0.413,
+    "HLT": 0.391,
+    "SWM": 0
+   },
+   "overall": 0.225
+  },
+  {
+   "slug": "surigao-del-norte",
+   "name": "Surigao del Norte",
+   "region": "R13",
+   "people": 600959,
+   "rural": 126173,
+   "indicators": {
+    "hlt_reach": 0.87,
+    "hlt_avail": 0.819,
+    "edu_reach": 0.962,
+    "edu_avail": 0.878,
+    "trn_rai": 0.865,
+    "trn_terminal": 0.887,
+    "enr_grid": 0.744,
+    "wtr_service": 0.186,
+    "ict_mobile": 0.364,
+    "swm_collection": 0.313,
+    "swm_disposal": 0.658
+   },
+   "ratios": {
+    "hlt_avail": 0.73,
+    "edu_avail": 6.7
+   },
+   "sectors": {
+    "ENR": 0.744,
+    "WTR": 0.186,
+    "ICT": 0.364,
+    "TRN": 0.876,
+    "EDU": 0.92,
+    "HLT": 0.845,
+    "SWM": 0.486
+   },
+   "overall": 0.632
+  },
+  {
+   "slug": "surigao-del-sur",
+   "name": "Surigao del Sur",
+   "region": "R13",
+   "people": 701393,
+   "rural": 197880,
+   "indicators": {
+    "hlt_reach": 0.751,
+    "hlt_avail": 0.724,
+    "edu_reach": 0.95,
+    "edu_avail": 0.922,
+    "trn_rai": 0.972,
+    "trn_terminal": 0.809,
+    "enr_grid": 0.722,
+    "wtr_service": 0.135,
+    "ict_mobile": 0.287,
+    "swm_collection": 0,
+    "swm_disposal": 0.177
+   },
+   "ratios": {
+    "hlt_avail": 0.54,
+    "edu_avail": 7.83
+   },
+   "sectors": {
+    "ENR": 0.722,
+    "WTR": 0.135,
+    "ICT": 0.287,
+    "TRN": 0.891,
+    "EDU": 0.936,
+    "HLT": 0.738,
+    "SWM": 0.089
+   },
+   "overall": 0.543
+  },
+  {
+   "slug": "tarlac",
+   "name": "Tarlac",
+   "region": "R03",
+   "people": 1461422,
+   "rural": 112497,
+   "indicators": {
+    "hlt_reach": 0.969,
+    "hlt_avail": 0.934,
+    "edu_reach": 0.986,
+    "edu_avail": 0.826,
+    "trn_rai": 0.974,
+    "trn_terminal": 0.958,
+    "enr_grid": 0.874,
+    "wtr_service": 0.693,
+    "ict_mobile": 0.866,
+    "swm_collection": 0.895,
+    "swm_disposal": 0.753
+   },
+   "ratios": {
+    "hlt_avail": 0.76,
+    "edu_avail": 4.45
+   },
+   "sectors": {
+    "ENR": 0.874,
+    "WTR": 0.693,
+    "ICT": 0.866,
+    "TRN": 0.966,
+    "EDU": 0.906,
+    "HLT": 0.952,
+    "SWM": 0.824
+   },
+   "overall": 0.869
+  },
+  {
+   "slug": "tawi-tawi",
+   "name": "Tawi-Tawi",
+   "region": "BARMM",
+   "people": 369082,
+   "rural": 111289,
+   "indicators": {
+    "hlt_reach": 0.279,
+    "hlt_avail": 0.349,
+    "edu_reach": 0.869,
+    "edu_avail": 0.739,
+    "trn_rai": 0.667,
+    "trn_terminal": 0.762,
+    "enr_grid": 0,
+    "wtr_service": 0.039,
+    "ict_mobile": 0.329,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.19,
+    "edu_avail": 5.18
+   },
+   "sectors": {
+    "ENR": 0,
+    "WTR": 0.039,
+    "ICT": 0.329,
+    "TRN": 0.715,
+    "EDU": 0.804,
+    "HLT": 0.314,
+    "SWM": 0
+   },
+   "overall": 0.314
+  },
+  {
+   "slug": "zambales",
+   "name": "Zambales",
+   "region": "R03",
+   "people": 976502,
+   "rural": 107079,
+   "indicators": {
+    "hlt_reach": 0.952,
+    "hlt_avail": 0.83,
+    "edu_reach": 0.968,
+    "edu_avail": 0.781,
+    "trn_rai": 0.855,
+    "trn_terminal": 0.743,
+    "enr_grid": 0.985,
+    "wtr_service": 0.667,
+    "ict_mobile": 0.647,
+    "swm_collection": 0.53,
+    "swm_disposal": 0.619
+   },
+   "ratios": {
+    "hlt_avail": 0.51,
+    "edu_avail": 4.03
+   },
+   "sectors": {
+    "ENR": 0.985,
+    "WTR": 0.667,
+    "ICT": 0.647,
+    "TRN": 0.799,
+    "EDU": 0.875,
+    "HLT": 0.891,
+    "SWM": 0.575
+   },
+   "overall": 0.777
+  },
+  {
+   "slug": "zamboanga-del-norte",
+   "name": "Zamboanga del Norte",
+   "region": "R09",
+   "people": 1267293,
+   "rural": 444908,
+   "indicators": {
+    "hlt_reach": 0.723,
+    "hlt_avail": 0.578,
+    "edu_reach": 0.943,
+    "edu_avail": 0.876,
+    "trn_rai": 0.978,
+    "trn_terminal": 0.716,
+    "enr_grid": 0.338,
+    "wtr_service": 0.215,
+    "ict_mobile": 0.283,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.35,
+    "edu_avail": 6.68
+   },
+   "sectors": {
+    "ENR": 0.338,
+    "WTR": 0.215,
+    "ICT": 0.283,
+    "TRN": 0.847,
+    "EDU": 0.91,
+    "HLT": 0.651,
+    "SWM": 0
+   },
+   "overall": 0.463
+  },
+  {
+   "slug": "zamboanga-del-sur",
+   "name": "Zamboanga del Sur",
+   "region": "R09",
+   "people": 2290041,
+   "rural": 423250,
+   "indicators": {
+    "hlt_reach": 0.829,
+    "hlt_avail": 0.616,
+    "edu_reach": 0.962,
+    "edu_avail": 0.699,
+    "trn_rai": 0.961,
+    "trn_terminal": 0.732,
+    "enr_grid": 0.788,
+    "wtr_service": 0.262,
+    "ict_mobile": 0.477,
+    "swm_collection": 0.346,
+    "swm_disposal": 0.399
+   },
+   "ratios": {
+    "hlt_avail": 0.31,
+    "edu_avail": 4.91
+   },
+   "sectors": {
+    "ENR": 0.788,
+    "WTR": 0.262,
+    "ICT": 0.477,
+    "TRN": 0.847,
+    "EDU": 0.831,
+    "HLT": 0.722,
+    "SWM": 0.373
+   },
+   "overall": 0.614
+  },
+  {
+   "slug": "zamboanga-sibugay",
+   "name": "Zamboanga Sibugay",
+   "region": "R09",
+   "people": 814653,
+   "rural": 223477,
+   "indicators": {
+    "hlt_reach": 0.801,
+    "hlt_avail": 0.5,
+    "edu_reach": 0.941,
+    "edu_avail": 0.868,
+    "trn_rai": 0.977,
+    "trn_terminal": 0.671,
+    "enr_grid": 0.7,
+    "wtr_service": 0.041,
+    "ict_mobile": 0.173,
+    "swm_collection": 0,
+    "swm_disposal": 0
+   },
+   "ratios": {
+    "hlt_avail": 0.25,
+    "edu_avail": 6.2
+   },
+   "sectors": {
+    "ENR": 0.7,
+    "WTR": 0.041,
+    "ICT": 0.173,
+    "TRN": 0.824,
+    "EDU": 0.905,
+    "HLT": 0.651,
+    "SWM": 0
+   },
+   "overall": 0.471
+  }
+ ]
+}

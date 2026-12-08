@@ -13,7 +13,7 @@
 //   public/geolibre/hazard-<id>.geojson      hazard zones by class, from public/hazards/<id>.png
 //   public/infra/ridi-infrastructure.geolibre.json   the project (the address the dashboard links to)
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { cellToBoundary, cellToLatLng } from 'h3-js'
@@ -30,6 +30,20 @@ const HAZ = json('src/data/hazard-summary.json')
 const HDEFS = json('src/data/hazard-defs.json')
 const LAYERS = json('src/data/infra-layers.json')
 const CELLS = json('public/infra/population.json')
+// Access by sector (scripts/build-sector-access.mjs, docs/access-methods.md)
+const SA = json('src/data/sector-access-summary.json')
+const SA_CELLS = json('public/infra/sector-access.json')
+const SA_SECTORS = ['ENR', 'WTR', 'ICT', 'TRN', 'EDU', 'HLT', 'SWM']
+const SA_NAME = { ENR: 'Energy', WTR: 'Water', ICT: 'ICT', TRN: 'Transport', EDU: 'Education', HLT: 'Health', SWM: 'Solid waste' }
+const SA_MEASURED = SA.meta.indicators.filter((x) => x.kind !== 'gap')
+/** An area's sector access scores and indicators as percentages, for popups and charts */
+const saProps = (a) => ({
+  acc_overall: r1(a.overall * 100),
+  ...Object.fromEntries(SA_SECTORS.map((s) => [`acc_${s.toLowerCase()}`, a.sectors[s] === null ? null : r1(a.sectors[s] * 100)])),
+  ...Object.fromEntries(SA_MEASURED.map((x) => [`ai_${x.id}`, a.indicators[x.id] === null ? null : r1(a.indicators[x.id] * 100)])),
+  hlt_per_10k: a.ratios.hlt_avail,
+  edu_per_10k: a.ratios.edu_avail,
+})
 mkdirSync('public/geolibre', { recursive: true })
 const r1 = (v) => Math.round(v * 10) / 10
 const pct = (a, b) => (b ? r1((a / b) * 100) : 0)
@@ -121,6 +135,47 @@ CELLS.h3.forEach((h, i) => {
   }
 })
 writeFileSync('public/geolibre/travel.geojson', JSON.stringify({ type: 'FeatureCollection', features: travelFeatures }))
+
+// Access by sector, per cell: each sector's score (the mean of its measured indicators, 0-100) and
+// the mean of the seven; and per province, the summary's figures on the province lab outlines
+const saU8 = (s) => new Uint8Array(Buffer.from(s, 'base64'))
+const saScore = Object.fromEntries(SA_MEASURED.map((x) => [x.id, saU8(SA_CELLS.scores[x.id])]))
+const saRatio = Object.fromEntries(Object.entries(SA_CELLS.ratios).map(([k, v]) => [k, decU16(v)]))
+const saProv = (() => {
+  const b = Buffer.from(SA_CELLS.province, 'base64')
+  return new Int16Array(b.buffer, b.byteOffset, b.length / 2)
+})()
+const provName = Object.fromEntries(SA.provinces.map((p) => [p.slug, p.name]))
+const sectorCellFeatures = []
+CELLS.h3.forEach((h, i) => {
+  const people = CELLS.pop[i]
+  if (people < 1) return
+  const sec = Object.fromEntries(SA_SECTORS.map((s) => {
+    const xs = SA_MEASURED.filter((x) => x.sector === s)
+    return [s.toLowerCase(), Math.round(xs.reduce((a, x) => a + saScore[x.id][i], 0) / xs.length)]
+  }))
+  const ring = cellToBoundary(h, true).map(([x, y]) => [Math.round(x * 1e3) / 1e3, Math.round(y * 1e3) / 1e3])
+  sectorCellFeatures.push({
+    type: 'Feature',
+    properties: {
+      region: CELLS.regions[CELLS.r[i]], province: saProv[i] >= 0 ? provName[SA_CELLS.provinces[saProv[i]]] : '', people: Math.round(people),
+      overall: Math.round(Object.values(sec).reduce((a, b) => a + b, 0) / SA_SECTORS.length), ...sec,
+      hlt_per_10k: Math.round(saRatio.hlt_avail[i]) / 100, edu_per_10k: Math.round(saRatio.edu_avail[i]) / 100,
+    },
+    geometry: { type: 'Polygon', coordinates: [ring] },
+  })
+})
+writeFileSync('public/geolibre/sector-access-cells.geojson', JSON.stringify({ type: 'FeatureCollection', features: sectorCellFeatures }))
+const sectorProvinces = {
+  type: 'FeatureCollection',
+  features: SA.provinces.flatMap((p) => {
+    const f = `public/network/${p.slug}/outline.geojson`
+    const o = existsSync(f) ? json(f).features[0] : null
+    if (!o) return []
+    return [{ type: 'Feature', properties: { name: p.name, region: p.region, people: p.people, ...saProps(p) }, geometry: o.geometry }]
+  }),
+}
+writeFileSync('public/geolibre/sector-access-provinces.geojson', JSON.stringify(sectorProvinces))
 
 // ---------------------------------------------------------------------------------------------
 // Critical bridges (build-bridges.mjs): bridges on someone's fastest route, with the people
@@ -225,6 +280,7 @@ function regionProps(code) {
     landslide_pct: pct(H.landslide.pop, H.total.pop),
     fault_pct: pct(H.fault.pop, H.total.pop),
     wind_100yr_kmh: Math.round(H.windMean * 3.6),
+    ...saProps(SA.regions[code]),
   }
 }
 const rounded = (g) => {
@@ -417,6 +473,20 @@ const CHOROPLETHS = [
     abstract: `Strongest typhoon wind expected once in 100 years (10-minute sustained), averaged over where people live. ${HAZ.sources.wind}.`,
     license: 'CC0-1.0', attribution: HAZ.sources.wind,
   },
+  ...['overall', ...SA_SECTORS].map((s) => {
+    const key = s.toLowerCase()
+    const ind = s === 'overall' ? [] : SA.meta.indicators.filter((x) => x.sector === s)
+    return {
+      id: `map-acc-${key}`, name: s === 'overall' ? 'Access by sector: all seven sectors, score out of 100' : `Access by sector: ${SA_NAME[s]}, score out of 100`, field: `acc_${key}`, ramp: 'FlagBlue', unit: '',
+      popup: s === 'overall'
+        ? [num('acc_overall', 'All sectors', { decimals: 1 }), ...SA_SECTORS.map((k) => num(`acc_${k.toLowerCase()}`, SA_NAME[k], { decimals: 1 }))]
+        : [num(`acc_${key}`, `${SA_NAME[s]} access score`, { decimals: 1 }), ...ind.filter((x) => x.kind !== 'gap').map((x) => num(`ai_${x.id}`, x.kind === 'ratio' ? `${x.name}, score` : `${x.name}, % of people`, { decimals: 1 })), ...(s === 'HLT' ? [num('hlt_per_10k', 'Facilities per 10,000 within 60 min', { decimals: 2 })] : s === 'EDU' ? [num('edu_per_10k', 'Schools per 10,000 within 30 min', { decimals: 2 })] : [])],
+      abstract: s === 'overall'
+        ? `The Access dimension of the RIDI framework measured from the map: the mean of the seven sectors' access scores, each the mean of its measured indicators, weighted by people. Method: docs/access-methods.md in the dashboard's repository (scripts/build-sector-access.mjs). Higher is better.`
+        : `${SA_NAME[s]} access, out of 100: the mean of ${ind.map((x) => `${x.name.toLowerCase()} (${x.kind === 'gap' ? 'not measured' : x.what})`).join('; and ')}. Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).`,
+      license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+    }
+  }),
   {
     id: 'map-ridi', name: 'RIDI 2025 (illustrative panel)', field: 'ridi_2025', ramp: 'FlagBlue', unit: '',
     popup: [num('ridi_2025', 'RIDI 2025', { decimals: 3 }), num('ridi_rank', 'Rank of 18'), num('eidi_2025', 'EIDI 2025', { decimals: 3 }), num('sidi_2025', 'SIDI 2025', { decimals: 3 })],
@@ -669,6 +739,12 @@ const appParameters = [
     defaultValue: 'any', value: 'any',
   },
   { id: 'kind', type: 'select', label: 'Facility type', options: [{ value: 'All', label: 'All types' }, ...Object.keys(PLAN.facilities).map((k) => ({ value: k, label: k }))], defaultValue: 'Hospital', value: 'Hospital' },
+  {
+    id: 'sector', type: 'select', label: 'Access score for',
+    options: [{ value: 'overall', label: 'All seven sectors' }, ...SA_SECTORS.map((s) => ({ value: s, label: SA_NAME[s] }))],
+    defaultValue: 'overall', value: 'overall',
+  },
+  { id: 'below', type: 'number', label: 'Access score below', min: 10, max: 100, step: 10, unit: 'of 100', defaultValue: 50, value: 50 },
   { id: 'year', type: 'number', label: 'RIDI year', min: Math.min(...PANEL.map((r) => r.year)), max: Math.max(...PANEL.map((r) => r.year)), step: 1, unit: '', defaultValue: 2025, value: 2025 },
 ]
 
@@ -688,7 +764,31 @@ writeFileSync('public/geolibre/ridi-by-year.geojson', JSON.stringify(byYear))
 const SITES_ABSTRACT = `Where ${PLAN.sites.picked} new hospitals would bring the most people within ${PLAN.limit} minutes, picked one at a time (greedy maximal coverage) from ${PLAN.sites.candidates} municipal and city halls more than ${PLAN.limit} minutes from a hospital. Each pick counts only people not already covered by an existing hospital or an earlier pick. ${PLAN_ABSTRACT} A shortlist for site study, not a siting decision: land, staff, referral networks and hazards decide.`
 const RIDI_POPUP = [num('ridi', 'RIDI', { decimals: 3, thousands: false }), num('eidi', 'EIDI', { decimals: 3, thousands: false }), num('sidi', 'SIDI', { decimals: 3, thousands: false }), num('rank', 'Rank of 18', { thousands: false }), ...SECTORS.map((s) => num(s.key.toLowerCase(), s.name, { decimals: 3, thousands: false }))]
 
+const SA_ABSTRACT = `Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.`
+const SA_POPUP = [num('overall', 'All sectors, score of 100'), ...SA_SECTORS.map((s) => num(s.toLowerCase(), SA_NAME[s])), num('people', 'People'), num('hlt_per_10k', 'Health facilities per 10,000 within 60 min', { decimals: 2 }), num('edu_per_10k', 'Schools per 10,000 within 30 min', { decimals: 2 }), { field: 'province', label: 'Province' }]
+const scoreStops = (field) => ({
+  ...stops(field, 'FlagBlue', [0]), vectorStyleClassCount: 5,
+  vectorStyleStops: [
+    { value: 0, color: '#ce1126', label: 'Under 20' },
+    { value: 20, color: '#f08a7e', label: '20 to 40' },
+    { value: 40, color: '#f3e3b5', label: '40 to 60' },
+    { value: 60, color: RAMPS.FlagBlue[2], label: '60 to 80' },
+    { value: 80, color: RAMPS.FlagBlue[4], label: '80 or more' },
+  ],
+})
 const planningLayers = [
+  plan({
+    id: 'pl-sector-cells', name: 'Sector access cells', source: { type: 'geojson', data: `${SITE}geolibre/sector-access-cells.geojson` },
+    style: { ...cellStyle('#1d5bc6'), ...scoreStops('overall') },
+    popup: { click: true, hover: true, titleField: 'region', fields: SA_POPUP.map((f, i) => ({ ...f, hover: i < 1 })) },
+    ...meta('Sector access cells', `Every populated cell with its access score out of 100 for each sector and overall. ${SA_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+  plan({
+    id: 'acc-provinces', groupId: 'g-access', name: 'Access by sector: provinces', source: { type: 'geojson', data: `${SITE}geolibre/sector-access-provinces.geojson` },
+    style: { ...base, fillColor: '#1d5bc6', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0.8, circleRadius: 3, labels: labels(''), ...scoreStops('acc_overall') },
+    popup: { click: true, hover: true, titleField: 'name', fields: [num('acc_overall', 'All sectors, score of 100', { decimals: 1 }), ...SA_SECTORS.map((s) => num(`acc_${s.toLowerCase()}`, SA_NAME[s], { decimals: 1 })), num('people', 'People'), { field: 'region', label: 'Region' }].map((f, i) => ({ ...f, hover: i < 1 })) },
+    ...meta('Access by sector: provinces', `Each of the 83 provinces with its access score out of 100, overall and by sector. ${SA_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
   // Base layers the queries read. Hidden: the derived layers above them are what the map shows.
   plan({
     id: 'pl-travel', name: 'Travel cells', source: travelSource,
@@ -745,6 +845,20 @@ const planningLayers = [
       ['pl-travel'], ['facility', 'minutes', 'region'],
     ),
     ...meta('People beyond the travel time', `Populated cells farther than the chosen time from the chosen kind of facility, in the chosen region; set them under App Controls in the Layers panel. ${TRAVEL_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+  }),
+  derived({
+    id: 'pl-sector-low', name: 'People below the access score (controls)',
+    style: { ...cellStyle('#ce1126'), ...scoreStops('score') },
+    popup: { click: true, hover: true, titleField: 'region', fields: [num('score', 'Score for the chosen sector, of 100'), ...SA_POPUP].map((f, i) => ({ ...f, hover: i < 2 })) },
+    derivation: sql(
+      `SELECT * FROM (
+         SELECT *, CASE {{sector}} WHEN 'ENR' THEN enr WHEN 'WTR' THEN wtr WHEN 'ICT' THEN ict WHEN 'TRN' THEN trn
+                   WHEN 'EDU' THEN edu WHEN 'HLT' THEN hlt WHEN 'SWM' THEN swm ELSE overall END AS score
+         FROM sector_access_cells)
+       WHERE score < {{below}} AND ({{region}} = 'All' OR region = {{region}})`,
+      ['pl-sector-cells'], ['sector', 'below', 'region'],
+    ),
+    ...meta('People below the access score', `Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. ${SA_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
   }),
   derived({
     id: 'pl-reach', name: 'Radius around the new hospitals (controls)', opacity: 0.6,
@@ -815,6 +929,12 @@ const DEFAULT_OUTPUT = {
     features: travelFeatures.filter((f) => inRegion(f.properties.region) && minutesTo(f.properties) > DEF.minutes).map((f) => ({ ...f, properties: { ...f.properties, minutes: minutesTo(f.properties) } })),
   },
   'pl-sites-top': { file: 'default-sites', features: sitesTop },
+  'pl-sector-low': {
+    file: 'default-sector-low',
+    features: sectorCellFeatures
+      .map((f) => ({ ...f, properties: { ...f.properties, score: f.properties[DEF.sector === 'overall' ? 'overall' : DEF.sector.toLowerCase()] } }))
+      .filter((f) => f.properties.score < DEF.below && inRegion(f.properties.region)),
+  },
   'pl-reach': { file: 'default-reach', features: sitesTop.map((f) => ({ type: 'Feature', properties: f.properties, geometry: circle(f.geometry.coordinates, DEF.radius) })) },
   'pl-exposed-pick': { file: 'default-exposed', features: exposedAll.filter((f) => (DEF.kind === 'All' || f.properties.kind === DEF.kind) && inRegion(f.properties.region) && (DEF.hazard === 'any' ? f.properties.count >= 1 : f.properties[DEF.hazard] === 1)) },
 }
@@ -1043,6 +1163,10 @@ const planWidgets = [
   { id: 'w-year', layerId: 'pl-years-pick', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'ridi', title: 'RIDI in the chosen year (illustrative)', color: '#1d5bc6' },
   { id: 'w-scatter', layerId: 'map-hosp-30', type: 'scatter', xField: 'hosp_30min_pct', yField: 'ridi_2025', title: 'RIDI 2025 (y) against people more than 30 min from a hospital, % (x)', color: '#1d5bc6' },
   { id: 'w-island', layerId: 'map-hosp-30', type: 'selector', category: 'island', multiple: true, title: 'Island group', color: '#1d5bc6' },
+  { id: 'w-acc-low', layerId: 'pl-sector-low', type: 'indicator', field: 'people', indicatorAggregation: 'sum', suffix: ' people', title: 'People below the chosen access score for the chosen sector', color: '#ce1126' },
+  { id: 'w-acc-low-region', layerId: 'pl-sector-low', type: 'bar', category: 'region', aggregation: 'sum', valueField: 'people', title: 'People below the chosen access score, by region', color: '#ce1126' },
+  { id: 'w-acc-overall', layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: 'acc_overall', title: 'Access by sector, all seven, score of 100', color: '#1d5bc6' },
+  ...SA_SECTORS.map((s) => ({ id: `w-acc-${s.toLowerCase()}`, layerId: 'map-hosp-30', type: 'bar', category: 'code', aggregation: 'sum', valueField: `acc_${s.toLowerCase()}`, title: `Access: ${SA_NAME[s]}, score of 100`, color: '#1d5bc6' })),
 ]
 const widgets = [
   ...planWidgets,

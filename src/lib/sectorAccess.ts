@@ -1,0 +1,104 @@
+import type { FeatureCollection } from 'geojson'
+import summary from '../data/sector-access-summary.json'
+import type { SectorKey } from './data'
+import { hexRings } from './access'
+import { loadPopulation } from './infraData'
+
+/*
+ * Access by sector, measured from the map (scripts/build-sector-access.mjs, docs/access-methods.md):
+ * two indicators per RIDI sector, scored per populated cell and summed over provinces and regions
+ * weighted by people. Three indicators cannot be measured from the map yet and are null.
+ */
+
+export interface SectorAccessArea {
+  people: number
+  rural: number
+  indicators: Record<string, number | null>
+  ratios: { hlt_avail: number; edu_avail: number }
+  sectors: Record<SectorKey, number | null>
+  overall: number
+}
+export interface SectorAccessProvince extends SectorAccessArea {
+  slug: string
+  name: string
+  region: string
+}
+export interface SectorIndicator {
+  sector: SectorKey
+  id: string
+  name: string
+  kind: 'reach' | 'ratio' | 'gap'
+  what: string
+  ruralOnly?: boolean
+  bench?: number
+}
+
+const S = summary as unknown as {
+  meta: { built: string; benchmarks: Record<string, number>; facilities: Record<string, number>; indicators: SectorIndicator[]; sectorScore: string; ruralDensity: number }
+  national: SectorAccessArea
+  regions: Record<string, SectorAccessArea>
+  provinces: SectorAccessProvince[]
+}
+
+export const SECTOR_ACCESS = S
+export const SECTOR_INDICATORS = S.meta.indicators
+export const sectorAccessRegion = (code: string | null) => (code ? S.regions[code] : S.national)
+export const sectorAccessProvinces = (region?: string | null) => S.provinces.filter((p) => !region || p.region === region)
+export const indicatorsOf = (sector: SectorKey) => SECTOR_INDICATORS.filter((x) => x.sector === sector)
+
+// ---- Per cell: each measured indicator's score, 0-100 (public/infra/sector-access.json)
+
+interface SectorCellsFile {
+  indicators: string[]
+  scores: Record<string, string>
+  ratios: Record<string, string>
+}
+let cellsPromise: Promise<Record<string, Uint8Array>> | null = null
+/** The per-cell indicator scores, fetched once */
+export function loadSectorCells(): Promise<Record<string, Uint8Array>> {
+  cellsPromise ??= fetch(`${import.meta.env.BASE_URL}infra/sector-access.json`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`sector access: ${r.status}`)
+      return r.json() as Promise<SectorCellsFile>
+    })
+    .then((f) => Object.fromEntries(f.indicators.map((id) => [id, Uint8Array.from(atob(f.scores[id]), (c) => c.charCodeAt(0))])))
+  return cellsPromise
+}
+
+export type SectorChoice = SectorKey | 'overall'
+const SECTOR_KEYS: SectorKey[] = ['ENR', 'WTR', 'ICT', 'TRN', 'EDU', 'HLT', 'SWM']
+/** One cell's score for a sector (the mean of its measured indicators), or the mean of the seven */
+export function cellScore(scores: Record<string, Uint8Array>, i: number, s: SectorChoice): number {
+  const one = (k: SectorKey) => {
+    const xs = SECTOR_INDICATORS.filter((x) => x.sector === k && x.kind !== 'gap')
+    return xs.reduce((a, x) => a + scores[x.id][i], 0) / xs.length
+  }
+  return s === 'overall' ? SECTOR_KEYS.reduce((a, k) => a + one(k), 0) / SECTOR_KEYS.length : one(s)
+}
+
+/** Score classes, dark (low) to light (high), matching the access map's dark-is-worse */
+export const SCORE_CLASSES = [
+  { min: 0, color: '#5a2257', label: 'Under 20' },
+  { min: 20, color: '#8c4f8a', label: '20 to 40' },
+  { min: 40, color: '#b58fb8', label: '40 to 60' },
+  { min: 60, color: '#d9cfe2', label: '60 to 80' },
+  { min: 80, color: '#f1eef4', label: '80 or more' },
+]
+export const scorePaint = () => ({
+  'fill-color': ['step', ['get', 's'], SCORE_CLASSES[0].color, ...SCORE_CLASSES.slice(1).flatMap((c) => [c.min, c.color])],
+  'fill-opacity': 0.82,
+})
+
+/** The grid as hexagons carrying the chosen sector's score (s), people (p) and region (r) */
+export async function sectorGeoJSON(s: SectorChoice): Promise<FeatureCollection> {
+  const [pop, scores] = await Promise.all([loadPopulation(), loadSectorCells()])
+  const rings = await hexRings(pop)
+  return {
+    type: 'FeatureCollection',
+    features: rings.map((ring, i) => ({
+      type: 'Feature',
+      properties: { s: Math.round(cellScore(scores, i, s)), p: Math.round(pop.pop[i]), r: pop.regions[pop.region[i]] },
+      geometry: { type: 'Polygon', coordinates: [ring] },
+    })),
+  }
+}

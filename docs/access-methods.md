@@ -1,0 +1,132 @@
+# Measuring access by sector with GIS
+
+How the RIDI dashboard measures the **Access** dimension of each infrastructure sector from the map, why it uses
+these methods, where AI helps, and what the map cannot tell. The build is `scripts/build-sector-access.mjs`;
+its figures are in `src/data/sector-access-summary.json`, the cell scores in `public/infra/sector-access.json`,
+and GeoLibre shows them as the **Access by sector** layers and charts.
+
+## 1. What "access" means here
+
+Access is the ease with which people can reach or use a service. The geography literature measures it in four
+families (Geurs and van Wee 2004; ITF/OECD 2017):
+
+| Family | Question | Strength | Weakness |
+|---|---|---|---|
+| **Nearest facility** (distance or travel time to the closest) | How far is the closest one? | Simple, matches government standards ("within 30 minutes") | Ignores how many people share it and what else is in reach |
+| **Cumulative opportunities** (count within a threshold) | How many can I reach in *t* minutes? | Easy to explain | A hard cut-off: 29 minutes counts, 31 does not |
+| **Gravity** (Hansen 1959) | Opportunities weighted by distance decay | Smooth, no cut-off | Ignores competition; the decay parameter is hard to pick |
+| **Floating catchment** (2SFCA, Luo and Wang 2003; E2SFCA, Luo and Qi 2009) | Supply per person, counting everyone who competes for it | Captures crowding as well as distance | Needs travel times between every facility and every place in reach |
+
+No single family fits every sector. A service people **travel to** (health, schools, terminals, waste facilities)
+is best measured by **travel time over the road network**, and where facilities are shared and can be
+crowded (health, education) by a **floating catchment** as well. A **networked utility** (electricity, water,
+telecom) reaches people through a line or a signal, so its access is the **distance to the network**, and
+ideally the network's real service area (who is connected, who is covered).
+
+The result for each sector is two indicators, matching the two Access indicators of the RIDI framework
+(`src/lib/data.ts`), each scored 0 to 1 for every populated H3 cell (about 5 km², Kontur Population 2023) and
+summed over provinces and regions weighted by people.
+
+## 2. The travel-time model
+
+The national model (`scripts/road-graph.mjs`, `scripts/build-travel.mjs`) routes on every mapped road and ferry
+in OpenStreetMap at a set speed per road class (80 km/h on motorways down to 10–20 km/h on residential
+streets and 12 km/h on tracks), ferries at 20 km/h plus an hour's wait, and people walking to the road at
+5 km/h. It runs on Whitebox's network tools through `geolibre-wasm`, the engine GeoLibre runs, and agrees
+with its own Dijkstra check to the minute. There is no traffic, no road condition and no timetable, so
+real trips take longer; the figures are a best case. The province labs, routed separately, agree with these times to a median
+of 0.4 points per province (README, *Every province*).
+
+## 3. The indicators
+
+| Sector | Indicator | Measure | Threshold or benchmark | Basis |
+|---|---|---|---|---|
+| Health | Hospital and clinic reach | Travel time | Hospital or clinic ≤ 30 min **and** hospital ≤ 60 min | DOH AO 2020-0019 (Philippine Health Facility Development Plan): primary care within 30 minutes, a hospital within 1 hour |
+| Health | Health facility availability | E2SFCA, 60 min, Gaussian decay | 0.5 facilities per 10,000 people | DOH target of one primary care facility per 20,000 people |
+| Education | School reach | Travel time | School ≤ 15 min | The dashboard's default; DepEd sets no national travel-time standard |
+| Education | School facility availability | E2SFCA, 30 min, Gaussian decay | National ratio of mapped schools to people | Relative to the country's own supply |
+| Transport | Rural Access Index | Straight-line distance | Rural people ≤ 2 km from an all-season road | SDG 9.1.1 (World Bank custodian) |
+| Transport | Public transport terminal reach | Travel time | Bus terminal or passenger port ≤ 30 min | No national standard; GTFS timetables are not available for most of the country |
+| Energy | Grid and service area coverage | Straight-line distance | ≤ 10 km from a 69 kV+ line or a substation | Proxy: distribution lines (13.2 kV and below) are rarely mapped |
+| Energy | Household electrification | — | — | **Not measured** (section 5) |
+| Water | Piped water service area | Straight-line distance | ≤ 5 km from a water treatment works, water tower or reservoir | Proxy for a piped network |
+| Water | Safely managed water access | — | — | **Not measured**: water quality and use come from household surveys (SDG 6.1.1, JMP) |
+| ICT | Mobile coverage | Straight-line distance | ≤ 5 km from a mapped telecom tower | Proxy for SDG 9.c.1 (population covered by a mobile network) |
+| ICT | Internet availability | — | — | **Not measured** (section 5) |
+| Solid waste | Waste collection reach | Travel time | Materials recovery facility or transfer station ≤ 30 min | RA 9003 asks for a materials recovery facility in each barangay or cluster |
+| Solid waste | Disposal facility access | Travel time | Landfill ≤ 60 min | A truck's round trip in a working shift |
+
+A **reach** indicator scores a cell 1 if it meets the standard and 0 if not, so an area's figure is the
+share of its people who meet it. A **ratio** indicator scores min(1, ratio ÷ benchmark). The Rural Access
+Index counts rural cells only (fewer than 300 people per km², the Degree of Urbanisation's rural threshold).
+A **sector's access score** is the mean of its measured indicators; three sectors rest on one indicator
+until the second can be measured.
+
+### The floating catchment (E2SFCA)
+
+For each facility *j*, a Dijkstra search bounded at the catchment time *d₀* finds every cell *k* that
+reaches it and the time *t*. Then
+
+1. **Supply ratio of each facility:** Rⱼ = Sⱼ ÷ Σₖ Pₖ · W(tₖⱼ), its supply shared among the people who can
+   reach it, nearer people weighing more;
+2. **Access of each cell:** Aᵢ = Σⱼ Rⱼ · W(tᵢⱼ), the sum of the shares it can reach.
+
+W is the Gaussian decay of Dai (2010), W(t) = (e^(−½(t/d₀)²) − e^(−½)) ÷ (1 − e^(−½)), equal to 1 at the door and 0
+at *d₀*; it answers McGrail's (2012) objection that a flat catchment treats a 5-minute and a 55-minute trip
+alike. Every facility has a supply of 1 because OpenStreetMap carries no bed or classroom counts: the
+result is facilities per 10,000 people, adjusted for competition. With DOH bed counts (the National Health
+Facility Registry) or DepEd classrooms (the Basic Education Information System), Sⱼ becomes beds or
+classrooms and nothing else changes.
+
+## 4. Where AI applies
+
+AI does not compute access: once the places, the people and the network are known, travel times and
+catchments are exact algorithms. AI helps where the **inputs** are missing, which in the Philippines is often:
+
+| Gap | AI-derived data | How it is made | Status here |
+|---|---|---|---|
+| Where people live | Kontur Population (in use), Meta High Resolution Settlement Layer, WorldPop | Building footprints and settlements detected in satellite images by deep learning, fused with census counts | **In use**: Kontur fuses GHSL, Meta's settlement layer and machine-learned building footprints |
+| Unmapped roads | Microsoft Road Detections, Meta's AI-assisted mapping in RapiD | Roads segmented from satellite images | Could fill gaps; the network labs show where roads are missing |
+| Unmapped schools | UNICEF Giga school mapping | Weakly supervised deep learning on satellite images (AUPRC above 0.96 in pilots) | Not yet available for the Philippines in open form |
+| Distribution grid | gridfinder (Arderne et al. 2020) | Night-light filtering and road-following least-cost paths; about 75% accurate on a 15 km grid | Download needed (CC BY 4.0) |
+| Household electrification | High Resolution Electricity Access (HREA, University of Michigan) | Statistical models on daily VIIRS night lights per settlement | Download needed |
+| Internet and mobile | Ookla open data (quarterly speed tests on ~600 m tiles) | Crowdsourced, not AI, but the only open coverage signal | Download needed (CC BY-NC-SA 4.0) |
+| Facility type and level | Large language models reading names and tags | An LLM reached 93% accuracy classifying OpenStreetMap points of interest (arXiv 2405.11715) | Rule-based for now; the place for an LLM pass is grading hospitals by level from their names |
+| Reading the results | The dashboard's assistant (Claude) | Answers questions on the figures through tools that read the same data | **In use**: its `sector_access` tool reads these figures |
+
+The three unmeasured indicators are exactly where AI-derived data exist (HREA for electrification, Ookla for
+internet, gridfinder for the grid's reach). Each needs a download and a short build step; they are left out
+until the downloads are approved.
+
+## 5. Limits
+
+- **The map is not an inventory.** OpenStreetMap has 2,117 hospitals, 4,767 clinics and health centres,
+  50,991 schools and 4,142 telecom towers. The DOH registry lists far more primary care facilities
+  (rural health units and some 20,000 barangay health stations), and the country has tens of thousands of
+  towers. Undercounts make access look worse than it is, most in the least-mapped provinces.
+- **Proxies are not service.** Living near a power line, a water tower or a cell tower is not being
+  connected or covered. The energy, water and ICT figures say where service is *possible*, not where it is.
+- **No traffic, condition or timetable**, so travel times are a best case; and flooded or closed roads are
+  handled only in the network labs (README, *Network lab*).
+- **Thresholds are choices.** Each is stated with its source so another can be set; the dashboard's Access
+  tab already lets the threshold move for the reach indicators.
+
+## Sources
+
+- Luo, W. and Wang, F. (2003). Measures of spatial accessibility to health care in a GIS environment. *Environment and Planning B*. [Two-step floating catchment area method](https://en.wikipedia.org/wiki/Two-step_floating_catchment_area_method)
+- Luo, W. and Qi, Y. (2009). An enhanced two-step floating catchment area (E2SFCA) method. *Health & Place* 15(4).
+- Dai, D. (2010). Black residential segregation, disparities in spatial access to health care facilities, and late-stage breast cancer diagnosis in metropolitan Detroit. *Health & Place* 16(5) (the Gaussian 2SFCA).
+- McGrail, M. R. (2012). Spatial accessibility of primary health care utilising the two step floating catchment area method: an assessment of recent improvements. *International Journal of Health Geographics* 11:50. [link](https://link.springer.com/article/10.1186/1476-072X-11-50)
+- Integrated catchment approach to healthcare accessibility. [PMC6164298](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6164298/)
+- E2SFCA applied in the Philippines (outpatient and inpatient care). [GeoJournal, 2024](https://link.springer.com/article/10.1007/s10708-024-11098-3); bed capacity in Cavite. [IRSPSD](https://www.jstage.jst.go.jp/article/irspsd/14/4/14_8/_article)
+- Geurs and van Wee (2004), via ITF/OECD, *Measuring accessibility: methods and issues*. [ITF](https://www.itf-oecd.org/sites/default/files/docs/measuring-accessibility-methods-issues_1.pdf)
+- SDG 9.1.1 metadata (Rural Access Index). [UN Stats](https://unstats.un.org/sdgs/metadata/files/Metadata-09-01-01.pdf); [World Bank](https://worldbank.github.io/sdg-metadata/metadata/en/9-1-1)
+- SDG 9.c.1 metadata (mobile network coverage). [World Bank](https://worldbank.github.io/sdg-metadata/metadata/en/9-c-1); [ITU](https://www.itu.int/en/ITU-D/Statistics/Pages/SDGs-ITU-ICT-indicators.aspx)
+- JMP service ladder, basic water within a 30-minute round trip. [Our World in Data](https://ourworldindata.org/grapher/population-using-at-least-basic-drinking-water)
+- DOH Administrative Order 2020-0019 (Philippine Health Facility Development Plan). [UP Law](https://law.upd.edu.ph/wp-content/uploads/2020/05/DOH-AO-No-2020-0019.pdf); the plan. [PHFDP 2020–2040](https://washinhcf.org/wp-content/uploads/2025/04/DOH_PHILIPPINE-HEALTH-FACILITY-DEVELOPMENT-PLAN-2020_2040.pdf)
+- RA 9003, Ecological Solid Waste Management Act. [ADB](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf)
+- Arderne, C. et al. (2020). Predictive mapping of the global power system using open data. *Scientific Data* 7. [link](https://link.springer.com/article/10.1038/s41597-019-0347-4); [World Bank blog](https://blogs.worldbank.org/energy/using-night-lights-map-electrical-grid-infrastructure)
+- High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html)
+- UNICEF Giga school mapping. [arXiv 2412.14870](https://arxiv.org/pdf/2412.14870); [UNICEF](https://www.unicef.org/innovation/school-mapping)
+- Kontur Population. [Kontur](https://kontur.io/?p=546); [BTAA catalog](https://geo.btaa.org/catalog/38f46aa9-00dd-4ac9-98c9-5ecaea384c9f)
+- LLM classification of OpenStreetMap points of interest. [arXiv 2405.11715](https://arxiv.org/pdf/2405.11715)

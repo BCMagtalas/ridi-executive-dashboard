@@ -318,7 +318,7 @@ export function gaps(a: Access, threshold: number, code: string | null, limit = 
 let hexCache: Promise<number[][][]> | null = null
 
 /** Hexagon rings of the population grid, built once */
-async function hexRings(pop: Population) {
+export async function hexRings(pop: Population) {
   hexCache ??= import('h3-js').then((h3) =>
     pop.h3.map((h) => {
       const ring = h3.cellToBoundary(h, true)

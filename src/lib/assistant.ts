@@ -7,6 +7,7 @@ import { lengthKm, projectKind, type Impact, type Project } from './projects'
 import { HAZARDS, HAZARDHUNTER_URL, HAZARD_LAYERS, describeHazards, exposedShare, hazardsAt, isExposed, regionHazards } from './hazards'
 import { fmtDetour, loadBridges, rankBridges, summariseBridges, type BridgeTarget } from './bridges'
 import { FUEL_LABEL, POWER, RESOURCE, installed, mwPer100k, regionPower, renewableShare } from './power'
+import { SECTOR_ACCESS, SECTOR_INDICATORS, sectorAccessProvinces, sectorAccessRegion } from './sectorAccess'
 
 /*
  * The planning assistant: Claude, called straight from the browser with the
@@ -61,6 +62,7 @@ What the data is, and its limits, which you state when they bear on an answer:
 - Hazards (the hazards tool) come from open global models on a 1 km grid: Aqueduct river and coastal floods (100-year), NASA landslide susceptibility, STORM typhoon wind (100-year, 10-minute sustained) and GEM active faults. They show likely exposure, not what will happen at a site; for a site decision, point to HazardHunterPH, the government's tool with the PHIVOLCS, MGB and PAGASA maps.
 - Bridge criticality (the bridges tool) uses the same travel-time model: the people whose fastest route to a hospital or town centre crosses each bridge, and the detour if it closes. A road or ferry missing from OpenStreetMap makes a bridge look more critical than it is.
 - Distances are straight-line, which understates travel across water and mountains; the access tool can also give travel time by road and ferry (measure min), modelled at set speeds by road class with no traffic or road condition.
+- Access by sector (the sector_access tool) is measured from the map with stated standards and methods (DOH travel-time standard, E2SFCA catchments, the Rural Access Index); unlike the index panel it is not illustrative, but energy, water and ICT are proxies and three indicators are not measured. When asked about access in a sector, use it and name the indicator.
 - The RIDI, EIDI and SIDI index scores in this prototype are an illustrative panel, not official statistics; treat trends in them as illustrative.
 - Projections carry a stated assumption (growth rate held, ratio held, straight-line trend); say which.
 
@@ -137,6 +139,15 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
     input_schema: {
       type: 'object',
       properties: { region: regionProp, trips: { type: 'string', enum: ['hospitals', 'town_centres'] }, limit: { type: 'number', description: 'How many bridges to list, up to 25 (default 10)' } },
+    },
+  },
+  {
+    name: 'sector_access',
+    description:
+      "Access by infrastructure sector, measured from the map: for each RIDI sector (ENR energy, WTR water, ICT, TRN transport, EDU education, HLT health, SWM solid waste) two indicators scored 0 to 1 and the sector's access score (their mean), for the country, a region, or a region's provinces. Reach indicators are the share of people meeting a standard (e.g. the DOH standard of a hospital or clinic within 30 minutes and a hospital within 1 hour by road; the Rural Access Index, SDG 9.1.1); availability indicators are facilities per 10,000 people within a travel-time catchment, shared among everyone who can reach them (E2SFCA), against a benchmark. Energy, water and ICT are proxies (distance to the mapped network) and each has one indicator that cannot be measured from the map (household electrification, safely managed water, internet). Returns each indicator's definition, the region's rank of 18 per sector, and national figures to compare.",
+    input_schema: {
+      type: 'object',
+      properties: { region: { ...regionProp, description: 'Region code; omit for the country and all regions' }, provinces: { type: 'boolean', description: "With a region, also list its provinces" } },
     },
   },
   {
@@ -384,6 +395,29 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
               lon: b.lon,
               lat: b.lat,
             })),
+          }),
+        }
+      }
+      case 'sector_access': {
+        const code = input.region === undefined || input.region === null || input.region === '' ? null : asRegion(input.region)
+        const area = sectorAccessRegion(code)
+        const sectors = Object.keys(area.sectors) as (keyof typeof area.sectors)[]
+        const rank = code
+          ? Object.fromEntries(sectors.map((s) => [s, rankAmong(code, (c) => SECTOR_ACCESS.regions[c].sectors[s] ?? 0)]))
+          : undefined
+        return {
+          note: code ? `Read ${code}'s access by sector` : 'Read access by sector for the country',
+          content: JSON.stringify({
+            area: code ?? 'Philippines',
+            method: 'docs/access-methods.md; scores 0-1; a sector score is the mean of its measured indicators',
+            indicators: SECTOR_INDICATORS.map((x) => ({ sector: x.sector, id: x.id, name: x.name, kind: x.kind, definition: x.what, value: x.kind === 'gap' ? 'not measured' : area.indicators[x.id], national: x.kind === 'gap' ? undefined : SECTOR_ACCESS.national.indicators[x.id] })),
+            facilities_per_10k_within_catchment: { health_60min: area.ratios.hlt_avail, schools_30min: area.ratios.edu_avail, national: SECTOR_ACCESS.national.ratios },
+            sector_scores: area.sectors,
+            national_sector_scores: SECTOR_ACCESS.national.sectors,
+            rank_of_18_by_sector: rank,
+            regions: code ? undefined : Object.fromEntries(Object.entries(SECTOR_ACCESS.regions).map(([c, r]) => [c, { sectors: r.sectors, overall: r.overall }])),
+            provinces: code && input.provinces ? sectorAccessProvinces(code).map((p) => ({ name: p.name, people: p.people, sectors: p.sectors, overall: p.overall })) : undefined,
+            caveats: 'Facilities are what OpenStreetMap has mapped (an undercount of clinics and telecom towers especially); travel times have no traffic or road condition; energy, water and ICT measure nearness to the mapped network, not connection.',
           }),
         }
       }
