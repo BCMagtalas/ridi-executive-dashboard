@@ -96,6 +96,17 @@ so Negros is inside VI and VII and NIR has none; MIMAROPA is included. Each row 
 (`scripts/data/dpwh-road-condition-vci.tsv`). The 2021 write-up gives that year's bad share as 5.65% in its
 figure and first sentence and 5.60% later; 5.65 sums to 100.
 
+National road length by surface type per region is shown for 2020 to 2023 and bridges per region for 2007, 2022
+and 2023 (`scripts/prep-dpwh-assets.mjs`). Each year is as that year's write-up published it, per region as it then
+was: BARMM has a row from 2022, Negros is inside VI and VII throughout. The 2020 and 2021 road lengths are the data
+labels of a chart and the 2022 ones an image table, about four significant figures, so the regions add up to the
+national surface table within 10 km (exactly in 2023); the 2022 surface table and the 2023 bridge table are images,
+read at full size. Every bridge row is checked against its total and every column against the national row. DPWH
+later revised the national length (2021: 33,213 km in the 2021 edition, 34,251 km in the 2023 one), and lengths
+grow as local roads are converted to national, so a change in a region's length or paved share is not only
+construction. The write-ups give no regional bridge figures for 2020 and 2021 (those are in the Atlas's Table 1)
+and no bridge condition by region in any year.
+
 ### The floating catchment (E2SFCA)
 
 For each facility *j*, a Dijkstra search bounded at the catchment time *d₀* finds every cell *k* that
@@ -218,6 +229,7 @@ tests showed, not from a change of method.
 - High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html); [data](https://hrea.isr.umich.edu/data.html). Stewart, B. and Sánchez-Andrade Nuño, B. (2024). Lost in the Dark. *Joule*.
 - DPWH Atlas 2025, Roads, Table 9: length by IRI condition per region and district office, CY 2023. [DPWH](https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html); DPWH Atlas 2023 write-up, Table K: average IRI per region, CY 2023 (the website's Table 8 shifts Regions V to IX one row).
 - DPWH Atlas 2021 road write-up, Table O: 2019 road roughness index by region, by length and percent distribution (NRRIP III); also in the 2020 write-up.
+- DPWH Atlas road write-ups 2020 to 2023: national road length by surface type per region (2020 and 2021, Figure G; 2022, Figure 11; 2023, Table I). DPWH Atlas bridge write-ups 2020, 2022 and 2023: summary of existing national bridges by type per region, as of 2007, 2022 and 2023.
 - DPWH Atlas road write-ups 2020 to 2023: visual road condition of national roads, 2019 to 2023 (2020 and 2021, Figure K; 2023, Figures 12 and 13, regions for 2023).
 - Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. [AWS Open Data Registry](https://registry.opendata.aws/speedtest-global-performance/) (CC BY-NC-SA 4.0)
 - gridfinder data, v1.1.1. [Zenodo 3628142](https://zenodo.org/records/3628142)

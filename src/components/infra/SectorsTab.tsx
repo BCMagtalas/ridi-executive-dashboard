@@ -6,6 +6,7 @@ import type { Dashboard } from '../../lib/state'
 import { fmtPeople } from '../../lib/access'
 import { SECTOR_ACCESS, SECTOR_SENSITIVITY as SENS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
 import { SERIES_LIGHTS, SectorTrend, sectorChanges } from './SectorTrend'
+import { BRIDGE_YEARS, DPWH_ASSETS as DA, ROAD_YEARS, bridgesIn, pavedPct, roadsIn } from '../../lib/dpwhAssets'
 import { CONDITION_YEARS, ROAD_CONDITION as RC, ROAD_ROUGHNESS as RR, conditionPoor, conditionRegion, poorShare, roughness2019, roughnessOffices, roughnessRegion } from '../../lib/roadRoughness'
 
 const METHOD_URL = 'https://github.com/BCMagtalas/ridi-executive-dashboard/blob/main/docs/access-methods.md'
@@ -96,6 +97,7 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
                       ))}
                       {k === 'TRN' && <Roughness code={code} />}
                       {k === 'TRN' && <Condition code={code} />}
+                      {k === 'TRN' && <Assets code={code} />}
                     </ul>
                   )}
                 </li>
@@ -240,6 +242,39 @@ function Condition({ code }: { code: string | null }) {
   )
 }
 
+/** DPWH's national road length, paved share and bridges over the years, per region as each year had them */
+function Assets({ code }: { code: string | null }) {
+  const NIR = 'DPWH reports Negros within Regions VI and VII.'
+  const roads = ROAD_YEARS.map((y) => ({ y, r: roadsIn(code, y) })).filter((x) => x.r !== null)
+  const bridges = BRIDGE_YEARS.map((y) => ({ y, b: bridgesIn(code, y) })).filter((x) => x.b !== null)
+  const first = roads[0]
+  const last = roads[roads.length - 1]
+  return (
+    <>
+      <li>
+        <span className="text-muted">Road · </span>
+        <span className="font-[550] text-ink">National roads, paved</span>{' '}
+        <span className="num">{last ? `${pavedPct(last.r!)} of ${km(last.r!.total)} km` : 'no figures'}</span>
+        <span className="block text-muted">
+          {last
+            ? `${first.y === last.y ? '' : `From ${pavedPct(first.r!)} of ${km(first.r!.total)} km in ${first.y}; `}DPWH's length of national roads with concrete or asphalt, ${last.y}${first.y === last.y ? ', its first year with a row here' : ''}. Each year as published then, so part of a change is roads newly converted to national. A reference, not scored.`
+            : NIR}
+        </span>
+      </li>
+      <li>
+        <span className="text-muted">Road · </span>
+        <span className="font-[550] text-ink">National bridges</span>{' '}
+        <span className="num">{bridges.length ? `${bridges[bridges.length - 1].b!.number.toLocaleString()} in ${bridges[bridges.length - 1].y}` : 'no figures'}</span>
+        <span className="block text-muted">
+          {bridges.length
+            ? `${bridges.map(({ y, b }) => `${b!.number.toLocaleString()} bridges, ${km(b!.metres / 1000)} km, ${b!.temporary === 0 ? 'none' : b!.temporary} temporary in ${y}`).join('; ')}. Temporary is Bailey or timber. DPWH gives no regional figures for 2020 and 2021 in its write-ups.`
+            : NIR}
+        </span>
+      </li>
+    </>
+  )
+}
+
 /** The 2019 round in a sentence: other roads, so beside 2023, not a trend */
 function earlier(code: string | null) {
   if (code === 'NIR') return 'In 2019 Negros was surveyed within Regions VI and VII.'
@@ -273,6 +308,23 @@ function RoughnessTable({ code }: { code: string | null }) {
           </p>
         </div>
       )}
+      <div>
+        <MiniTable
+          caption={`National roads and bridges by region, ${ROAD_YEARS[0]} to ${ROAD_YEARS[ROAD_YEARS.length - 1]}`}
+          head={['Region', `Km ${ROAD_YEARS[0]}`, `Km ${ROAD_YEARS[ROAD_YEARS.length - 1]}`, `Paved ${ROAD_YEARS[0]}`, `Paved ${ROAD_YEARS[ROAD_YEARS.length - 1]}`, `Bridges ${BRIDGE_YEARS[0]}`, `Bridges ${BRIDGE_YEARS[BRIDGE_YEARS.length - 1]}`]}
+          rows={Object.keys(DA.roads.years[ROAD_YEARS[ROAD_YEARS.length - 1]].regions).map((c) => {
+            const a = roadsIn(c, ROAD_YEARS[0])
+            const b = roadsIn(c, ROAD_YEARS[ROAD_YEARS.length - 1])!
+            const ba = bridgesIn(c, BRIDGE_YEARS[0])
+            const bb = bridgesIn(c, BRIDGE_YEARS[BRIDGE_YEARS.length - 1])
+            return { key: c, strong: c === code, cells: [c, a ? km(a.total) : '—', km(b.total), a ? pavedPct(a) : '—', pavedPct(b), ba ? ba.number.toLocaleString() : '—', bb ? bb.number.toLocaleString() : '—'] }
+          })}
+        />
+        <p className={cx('mt-1', note)}>
+          DPWH Atlas write-ups, each year as published then; regions as they were, so BARMM starts in 2022 and Negros is inside VI and VII. Paved is concrete or asphalt. The 2020 to 2022 road lengths come from chart labels and add up to
+          the national tables within 10 km. Bridges are counted for {BRIDGE_YEARS.join(', ')}; the write-ups give no regional bridge figures for other years, and none on bridge condition.
+        </p>
+      </div>
       <div>
         <MiniTable
           caption="Road condition of national roads, visual survey (% of length)"

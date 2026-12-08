@@ -8,6 +8,7 @@ import { HAZARDS, HAZARDHUNTER_URL, HAZARD_LAYERS, describeHazards, exposedShare
 import { fmtDetour, loadBridges, rankBridges, summariseBridges, type BridgeTarget } from './bridges'
 import { FUEL_LABEL, POWER, RESOURCE, installed, mwPer100k, regionPower, renewableShare } from './power'
 import { SECTOR_ACCESS, SECTOR_INDICATORS, SECTOR_SENSITIVITY, sectorAccessProvinces, sectorAccessRegion } from './sectorAccess'
+import { BRIDGE_YEARS, DPWH_ASSETS, ROAD_YEARS, pavedShare, roadsIn, bridgesIn } from './dpwhAssets'
 import { ROAD_CONDITION, ROAD_ROUGHNESS, ROUGHNESS_2019, poorShare, roughness2019, roughnessOffices, roughnessRegion } from './roadRoughness'
 
 /*
@@ -432,6 +433,12 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
               }))(code === 'NIR' ? null : roughness2019(code)),
               district_offices: code ? roughnessOffices(code).map((o) => ({ name: o.name, surveyed_km: o.total, share_poor_or_bad: Math.round(poorShare(o) * 1000) / 1000 })) : undefined,
             }))(roughnessRegion(code)),
+            dpwh_roads_and_bridges: {
+              source: DPWH_ASSETS.source,
+              note: `A reference beside transport, not scored. ${DPWH_ASSETS.roads.what}. ${DPWH_ASSETS.roads.notes} Bridges: ${DPWH_ASSETS.bridges.what}. ${DPWH_ASSETS.bridges.notes}`,
+              roads_by_year: Object.fromEntries(ROAD_YEARS.map((y) => [y, ((r) => (r ? { km: Math.round(r.total), paved_share: Math.round(pavedShare(r) * 1000) / 1000, ...r } : null))(roadsIn(code, y))])),
+              bridges_by_year: Object.fromEntries(BRIDGE_YEARS.map((y) => [y, bridgesIn(code, y)])),
+            },
             road_condition_visual: {
               source: ROAD_CONDITION.source,
               note: `A reference beside transport, not scored. ${ROAD_CONDITION.classes}. ${ROAD_CONDITION.notes} The same survey every year, so the national years can be read as a trend.`,
@@ -440,7 +447,7 @@ export async function runTool(name: string, input: Record<string, unknown>, ctx:
             },
             regions: code ? undefined : Object.fromEntries(Object.entries(SECTOR_ACCESS.regions).map(([c, r]) => [c, { sectors: r.sectors, overall: r.overall }])),
             provinces: code && input.provinces ? sectorAccessProvinces(code).map((p) => ({ name: p.name, people: p.people, sectors: p.sectors, overall: p.overall })) : undefined,
-            caveats: 'Facilities are what OpenStreetMap has mapped (an undercount of clinics especially); travel times have no traffic or road condition (road_roughness_2023 and road_condition_visual are DPWH surveys of national roads, references only); electrification from night lights reads dim or intermittent light as unlit; speed tests are missing where few people live; water is a province-level model for 2020, not a map of connections.',
+            caveats: 'Facilities are what OpenStreetMap has mapped (an undercount of clinics especially); travel times have no traffic or road condition (road_roughness_2023, road_condition_visual and dpwh_roads_and_bridges are DPWH figures for national roads, references only); electrification from night lights reads dim or intermittent light as unlit; speed tests are missing where few people live; water is a province-level model for 2020, not a map of connections.',
           }),
         }
       }

@@ -1,0 +1,1010 @@
+{
+ "source": "DPWH Atlas road and bridge write-ups, 2020 to 2023 editions",
+ "roads": {
+  "what": "National road length (km) by surface type; paved is concrete and asphalt",
+  "notes": "Each year as that year’s write-up published it. 2020 to 2022 are chart labels of about four significant figures. BARMM appears from 2022; Negros is inside VI and VII. The national total was revised later (2021: 33,213 km here, 34,251 km in the 2023 edition), so small year-to-year changes in a region can be reclassification as much as construction.",
+  "years": {
+   "2020": {
+    "national": {
+     "concrete": 21651.3,
+     "asphalt": 10875.74,
+     "gravel": 553.91,
+     "earth": 38.62,
+     "total": 33119.57
+    },
+    "regions": {
+     "CAR": {
+      "concrete": 1942.7,
+      "asphalt": 225.64,
+      "gravel": 101.07,
+      "earth": 0.04,
+      "total": 2269.45
+     },
+     "NCR": {
+      "concrete": 435.72,
+      "asphalt": 730.52,
+      "gravel": 0,
+      "earth": 0,
+      "total": 1166.24
+     },
+     "R01": {
+      "concrete": 760.32,
+      "asphalt": 938.6,
+      "gravel": 0.34,
+      "earth": 0,
+      "total": 1699.26
+     },
+     "R02": {
+      "concrete": 1458.8,
+      "asphalt": 513.98,
+      "gravel": 44.4,
+      "earth": 1.33,
+      "total": 2018.51
+     },
+     "R03": {
+      "concrete": 1137.3,
+      "asphalt": 1206.5,
+      "gravel": 0.53,
+      "earth": 0,
+      "total": 2344.33
+     },
+     "R04A": {
+      "concrete": 905.95,
+      "asphalt": 1636.5,
+      "gravel": 0,
+      "earth": 0,
+      "total": 2542.45
+     },
+     "MIM": {
+      "concrete": 2108,
+      "asphalt": 160.15,
+      "gravel": 28.01,
+      "earth": 1.8,
+      "total": 2297.96
+     },
+     "R05": {
+      "concrete": 1454,
+      "asphalt": 936.63,
+      "gravel": 23.77,
+      "earth": 3.23,
+      "total": 2417.63
+     },
+     "R06": {
+      "concrete": 2300.3,
+      "asphalt": 760.49,
+      "gravel": 0.76,
+      "earth": 0,
+      "total": 3061.55
+     },
+     "R07": {
+      "concrete": 1474.7,
+      "asphalt": 848.51,
+      "gravel": 7.16,
+      "earth": 0.49,
+      "total": 2330.86
+     },
+     "R08": {
+      "concrete": 1497.8,
+      "asphalt": 1052.8,
+      "gravel": 9.69,
+      "earth": 0,
+      "total": 2560.29
+     },
+     "R09": {
+      "concrete": 1167.1,
+      "asphalt": 343.16,
+      "gravel": 118.93,
+      "earth": 22.42,
+      "total": 1651.61
+     },
+     "R10": {
+      "concrete": 1411.3,
+      "asphalt": 500.12,
+      "gravel": 56.74,
+      "earth": 9.3,
+      "total": 1977.46
+     },
+     "R11": {
+      "concrete": 1245.4,
+      "asphalt": 384.05,
+      "gravel": 74.78,
+      "earth": 0,
+      "total": 1704.23
+     },
+     "R12": {
+      "concrete": 1140.2,
+      "asphalt": 357.53,
+      "gravel": 58.22,
+      "earth": 0,
+      "total": 1555.95
+     },
+     "R13": {
+      "concrete": 1211.1,
+      "asphalt": 280.43,
+      "gravel": 29.51,
+      "earth": 0,
+      "total": 1521.04
+     }
+    }
+   },
+   "2021": {
+    "national": {
+     "concrete": 21666.53,
+     "asphalt": 11100.92,
+     "gravel": 414.41,
+     "earth": 30.75,
+     "total": 33212.61
+    },
+    "regions": {
+     "CAR": {
+      "concrete": 1930,
+      "asphalt": 264.2,
+      "gravel": 70.04,
+      "earth": 0.04,
+      "total": 2264.28
+     },
+     "NCR": {
+      "concrete": 430.6,
+      "asphalt": 735.6,
+      "gravel": 0,
+      "earth": 0,
+      "total": 1166.2
+     },
+     "R01": {
+      "concrete": 755.6,
+      "asphalt": 955.3,
+      "gravel": 0.32,
+      "earth": 0,
+      "total": 1711.22
+     },
+     "R02": {
+      "concrete": 1479,
+      "asphalt": 510.1,
+      "gravel": 27.99,
+      "earth": 0.92,
+      "total": 2018.01
+     },
+     "R03": {
+      "concrete": 1190,
+      "asphalt": 1197,
+      "gravel": 0.91,
+      "earth": 0,
+      "total": 2387.91
+     },
+     "R04A": {
+      "concrete": 895.1,
+      "asphalt": 1647,
+      "gravel": 0,
+      "earth": 0,
+      "total": 2542.1
+     },
+     "MIM": {
+      "concrete": 2097,
+      "asphalt": 180.6,
+      "gravel": 18.54,
+      "earth": 1.38,
+      "total": 2297.52
+     },
+     "R05": {
+      "concrete": 1463,
+      "asphalt": 959.8,
+      "gravel": 22.25,
+      "earth": 3.23,
+      "total": 2448.28
+     },
+     "R06": {
+      "concrete": 2256,
+      "asphalt": 806.7,
+      "gravel": 0.76,
+      "earth": 0,
+      "total": 3063.46
+     },
+     "R07": {
+      "concrete": 1496,
+      "asphalt": 854.8,
+      "gravel": 7.07,
+      "earth": 0.49,
+      "total": 2358.36
+     },
+     "R08": {
+      "concrete": 1429,
+      "asphalt": 1125,
+      "gravel": 4.96,
+      "earth": 0,
+      "total": 2558.96
+     },
+     "R09": {
+      "concrete": 1191,
+      "asphalt": 346.4,
+      "gravel": 98.22,
+      "earth": 15.94,
+      "total": 1651.56
+     },
+     "R10": {
+      "concrete": 1403,
+      "asphalt": 520.4,
+      "gravel": 45.87,
+      "earth": 8.14,
+      "total": 1977.41
+     },
+     "R11": {
+      "concrete": 1278,
+      "asphalt": 378.1,
+      "gravel": 47.11,
+      "earth": 0,
+      "total": 1703.21
+     },
+     "R12": {
+      "concrete": 1160,
+      "asphalt": 331.8,
+      "gravel": 36.78,
+      "earth": 0.61,
+      "total": 1529.19
+     },
+     "R13": {
+      "concrete": 1206,
+      "asphalt": 285.9,
+      "gravel": 33.6,
+      "earth": 0,
+      "total": 1525.5
+     }
+    }
+   },
+   "2022": {
+    "national": {
+     "concrete": 22343.02,
+     "asphalt": 11654.17,
+     "gravel": 334.08,
+     "earth": 21.12,
+     "total": 34352.39
+    },
+    "regions": {
+     "BARMM": {
+      "concrete": 1002,
+      "asphalt": 50.69,
+      "gravel": 10.94,
+      "earth": 0.02,
+      "total": 1063.65
+     },
+     "CAR": {
+      "concrete": 1933,
+      "asphalt": 312.8,
+      "gravel": 60.26,
+      "earth": 2.85,
+      "total": 2308.91
+     },
+     "NCR": {
+      "concrete": 426.9,
+      "asphalt": 739.2,
+      "gravel": 0,
+      "earth": 0,
+      "total": 1166.1
+     },
+     "R01": {
+      "concrete": 761.7,
+      "asphalt": 966.3,
+      "gravel": 0.32,
+      "earth": 0,
+      "total": 1728.32
+     },
+     "R02": {
+      "concrete": 1478,
+      "asphalt": 518.9,
+      "gravel": 23.21,
+      "earth": 0.35,
+      "total": 2020.46
+     },
+     "R03": {
+      "concrete": 1170,
+      "asphalt": 1236,
+      "gravel": 0.1,
+      "earth": 0,
+      "total": 2406.1
+     },
+     "R04A": {
+      "concrete": 883,
+      "asphalt": 1660,
+      "gravel": 0,
+      "earth": 0,
+      "total": 2543
+     },
+     "MIM": {
+      "concrete": 2080,
+      "asphalt": 200.7,
+      "gravel": 14.59,
+      "earth": 1.38,
+      "total": 2296.67
+     },
+     "R05": {
+      "concrete": 1442,
+      "asphalt": 998,
+      "gravel": 6.55,
+      "earth": 0,
+      "total": 2446.55
+     },
+     "R06": {
+      "concrete": 2160,
+      "asphalt": 903.4,
+      "gravel": 0.76,
+      "earth": 0,
+      "total": 3064.16
+     },
+     "R07": {
+      "concrete": 1495,
+      "asphalt": 875.2,
+      "gravel": 5.49,
+      "earth": 0.43,
+      "total": 2376.12
+     },
+     "R08": {
+      "concrete": 1349,
+      "asphalt": 1206,
+      "gravel": 4.63,
+      "earth": 0,
+      "total": 2559.63
+     },
+     "R09": {
+      "concrete": 1223,
+      "asphalt": 344.9,
+      "gravel": 75.72,
+      "earth": 7.86,
+      "total": 1651.48
+     },
+     "R10": {
+      "concrete": 1368,
+      "asphalt": 562.9,
+      "gravel": 37.62,
+      "earth": 8.14,
+      "total": 1976.66
+     },
+     "R11": {
+      "concrete": 1208,
+      "asphalt": 456,
+      "gravel": 39.29,
+      "earth": 0,
+      "total": 1703.29
+     },
+     "R12": {
+      "concrete": 1149,
+      "asphalt": 327.2,
+      "gravel": 26.66,
+      "earth": 0.08,
+      "total": 1502.94
+     },
+     "R13": {
+      "concrete": 1208,
+      "asphalt": 293.8,
+      "gravel": 27.95,
+      "earth": 0,
+      "total": 1529.75
+     }
+    }
+   },
+   "2023": {
+    "national": {
+     "concrete": 22337.26,
+     "asphalt": 12459.96,
+     "gravel": 342.02,
+     "earth": 24.89,
+     "total": 35164.13
+    },
+    "regions": {
+     "BARMM": {
+      "concrete": 1007.78,
+      "asphalt": 52.21,
+      "gravel": 4.53,
+      "earth": 0.01,
+      "total": 1064.53
+     },
+     "CAR": {
+      "concrete": 1726.33,
+      "asphalt": 556.98,
+      "gravel": 44.26,
+      "earth": 2.85,
+      "total": 2330.42
+     },
+     "NCR": {
+      "concrete": 433.38,
+      "asphalt": 734.56,
+      "gravel": 0,
+      "earth": 0,
+      "total": 1167.94
+     },
+     "R01": {
+      "concrete": 769.13,
+      "asphalt": 993.36,
+      "gravel": 5.53,
+      "earth": 3.52,
+      "total": 1771.54
+     },
+     "R02": {
+      "concrete": 1468.24,
+      "asphalt": 546.2,
+      "gravel": 14.78,
+      "earth": 0.27,
+      "total": 2029.49
+     },
+     "R03": {
+      "concrete": 1105.32,
+      "asphalt": 1318.22,
+      "gravel": 0,
+      "earth": 0,
+      "total": 2423.54
+     },
+     "R04A": {
+      "concrete": 912.86,
+      "asphalt": 1687.2,
+      "gravel": 17.93,
+      "earth": 0,
+      "total": 2617.99
+     },
+     "MIM": {
+      "concrete": 1991.71,
+      "asphalt": 288.51,
+      "gravel": 15.32,
+      "earth": 1.38,
+      "total": 2296.92
+     },
+     "R05": {
+      "concrete": 1580.76,
+      "asphalt": 1010.42,
+      "gravel": 40.91,
+      "earth": 0.59,
+      "total": 2632.68
+     },
+     "R06": {
+      "concrete": 2083.62,
+      "asphalt": 1020.08,
+      "gravel": 3.37,
+      "earth": 0,
+      "total": 3107.07
+     },
+     "R07": {
+      "concrete": 1456.95,
+      "asphalt": 914.54,
+      "gravel": 4.81,
+      "earth": 0,
+      "total": 2376.3
+     },
+     "R08": {
+      "concrete": 1388.22,
+      "asphalt": 1222.55,
+      "gravel": 5.92,
+      "earth": 0,
+      "total": 2616.69
+     },
+     "R09": {
+      "concrete": 1445.39,
+      "asphalt": 355.86,
+      "gravel": 82.24,
+      "earth": 8.19,
+      "total": 1891.68
+     },
+     "R10": {
+      "concrete": 1377.58,
+      "asphalt": 610.57,
+      "gravel": 30.5,
+      "earth": 8,
+      "total": 2026.65
+     },
+     "R11": {
+      "concrete": 1202.41,
+      "asphalt": 485.66,
+      "gravel": 20.45,
+      "earth": 0,
+      "total": 1708.52
+     },
+     "R12": {
+      "concrete": 1194.07,
+      "asphalt": 353.19,
+      "gravel": 23.91,
+      "earth": 0.08,
+      "total": 1571.25
+     },
+     "R13": {
+      "concrete": 1193.51,
+      "asphalt": 309.86,
+      "gravel": 27.55,
+      "earth": 0,
+      "total": 1530.92
+     }
+    }
+   }
+  }
+ },
+ "bridges": {
+  "what": "National bridges: number, total length (linear metres), and number by type; temporary is Bailey and timber",
+  "notes": "2007 is DPWH’s base year; 2020 and 2021 regional figures are not in the write-ups. BARMM appears from 2022.",
+  "years": {
+   "2007": {
+    "national": {
+     "number": 7743,
+     "metres": 314453,
+     "temporary": 859,
+     "concrete": 6324,
+     "steel": 560,
+     "bailey": 667,
+     "timber": 192
+    },
+    "regions": {
+     "CAR": {
+      "number": 305,
+      "metres": 10669,
+      "temporary": 85,
+      "concrete": 187,
+      "steel": 33,
+      "bailey": 83,
+      "timber": 2
+     },
+     "NCR": {
+      "number": 269,
+      "metres": 19313,
+      "temporary": 0,
+      "concrete": 264,
+      "steel": 5,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R01": {
+      "number": 518,
+      "metres": 30077,
+      "temporary": 19,
+      "concrete": 441,
+      "steel": 58,
+      "bailey": 19,
+      "timber": 0
+     },
+     "R02": {
+      "number": 429,
+      "metres": 22693,
+      "temporary": 25,
+      "concrete": 381,
+      "steel": 23,
+      "bailey": 20,
+      "timber": 5
+     },
+     "R03": {
+      "number": 614,
+      "metres": 28871,
+      "temporary": 8,
+      "concrete": 569,
+      "steel": 37,
+      "bailey": 1,
+      "timber": 7
+     },
+     "R04A": {
+      "number": 625,
+      "metres": 16707,
+      "temporary": 36,
+      "concrete": 562,
+      "steel": 27,
+      "bailey": 34,
+      "timber": 2
+     },
+     "MIM": {
+      "number": 627,
+      "metres": 20544,
+      "temporary": 174,
+      "concrete": 408,
+      "steel": 45,
+      "bailey": 128,
+      "timber": 46
+     },
+     "R05": {
+      "number": 603,
+      "metres": 22152,
+      "temporary": 50,
+      "concrete": 519,
+      "steel": 34,
+      "bailey": 50,
+      "timber": 0
+     },
+     "R06": {
+      "number": 713,
+      "metres": 28777,
+      "temporary": 72,
+      "concrete": 573,
+      "steel": 68,
+      "bailey": 69,
+      "timber": 3
+     },
+     "R07": {
+      "number": 524,
+      "metres": 18045,
+      "temporary": 39,
+      "concrete": 460,
+      "steel": 25,
+      "bailey": 36,
+      "timber": 3
+     },
+     "R08": {
+      "number": 910,
+      "metres": 33030,
+      "temporary": 135,
+      "concrete": 717,
+      "steel": 58,
+      "bailey": 72,
+      "timber": 63
+     },
+     "R09": {
+      "number": 255,
+      "metres": 10688,
+      "temporary": 5,
+      "concrete": 224,
+      "steel": 26,
+      "bailey": 4,
+      "timber": 1
+     },
+     "R10": {
+      "number": 366,
+      "metres": 14673,
+      "temporary": 14,
+      "concrete": 303,
+      "steel": 49,
+      "bailey": 13,
+      "timber": 1
+     },
+     "R11": {
+      "number": 252,
+      "metres": 12205,
+      "temporary": 14,
+      "concrete": 224,
+      "steel": 14,
+      "bailey": 14,
+      "timber": 0
+     },
+     "R12": {
+      "number": 282,
+      "metres": 10685,
+      "temporary": 24,
+      "concrete": 239,
+      "steel": 19,
+      "bailey": 24,
+      "timber": 0
+     },
+     "R13": {
+      "number": 451,
+      "metres": 15325,
+      "temporary": 159,
+      "concrete": 253,
+      "steel": 39,
+      "bailey": 100,
+      "timber": 59
+     }
+    }
+   },
+   "2022": {
+    "national": {
+     "number": 8752,
+     "metres": 401771,
+     "temporary": 22,
+     "concrete": 7173,
+     "steel": 1557,
+     "bailey": 20,
+     "timber": 2
+    },
+    "regions": {
+     "BARMM": {
+      "number": 154,
+      "metres": 6249,
+      "temporary": 1,
+      "concrete": 127,
+      "steel": 26,
+      "bailey": 1,
+      "timber": 0
+     },
+     "CAR": {
+      "number": 348,
+      "metres": 14617,
+      "temporary": 2,
+      "concrete": 228,
+      "steel": 118,
+      "bailey": 2,
+      "timber": 0
+     },
+     "NCR": {
+      "number": 308,
+      "metres": 30971,
+      "temporary": 0,
+      "concrete": 294,
+      "steel": 14,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R01": {
+      "number": 567,
+      "metres": 35064,
+      "temporary": 0,
+      "concrete": 480,
+      "steel": 87,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R02": {
+      "number": 507,
+      "metres": 29242,
+      "temporary": 3,
+      "concrete": 417,
+      "steel": 87,
+      "bailey": 3,
+      "timber": 0
+     },
+     "R03": {
+      "number": 732,
+      "metres": 37727,
+      "temporary": 0,
+      "concrete": 614,
+      "steel": 118,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R04A": {
+      "number": 673,
+      "metres": 19842,
+      "temporary": 0,
+      "concrete": 596,
+      "steel": 77,
+      "bailey": 0,
+      "timber": 0
+     },
+     "MIM": {
+      "number": 639,
+      "metres": 23370,
+      "temporary": 8,
+      "concrete": 545,
+      "steel": 86,
+      "bailey": 6,
+      "timber": 2
+     },
+     "R05": {
+      "number": 698,
+      "metres": 22910,
+      "temporary": 0,
+      "concrete": 603,
+      "steel": 95,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R06": {
+      "number": 786,
+      "metres": 36537,
+      "temporary": 1,
+      "concrete": 613,
+      "steel": 172,
+      "bailey": 1,
+      "timber": 0
+     },
+     "R07": {
+      "number": 579,
+      "metres": 25836,
+      "temporary": 0,
+      "concrete": 475,
+      "steel": 104,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R08": {
+      "number": 903,
+      "metres": 36175,
+      "temporary": 3,
+      "concrete": 709,
+      "steel": 191,
+      "bailey": 3,
+      "timber": 0
+     },
+     "R09": {
+      "number": 326,
+      "metres": 14253,
+      "temporary": 0,
+      "concrete": 245,
+      "steel": 81,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R10": {
+      "number": 437,
+      "metres": 18443,
+      "temporary": 0,
+      "concrete": 344,
+      "steel": 93,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R11": {
+      "number": 311,
+      "metres": 16304,
+      "temporary": 3,
+      "concrete": 250,
+      "steel": 58,
+      "bailey": 3,
+      "timber": 0
+     },
+     "R12": {
+      "number": 327,
+      "metres": 13278,
+      "temporary": 1,
+      "concrete": 283,
+      "steel": 43,
+      "bailey": 1,
+      "timber": 0
+     },
+     "R13": {
+      "number": 457,
+      "metres": 20952,
+      "temporary": 0,
+      "concrete": 350,
+      "steel": 107,
+      "bailey": 0,
+      "timber": 0
+     }
+    }
+   },
+   "2023": {
+    "national": {
+     "number": 8899,
+     "metres": 409496,
+     "temporary": 6,
+     "concrete": 7338,
+     "steel": 1555,
+     "bailey": 6,
+     "timber": 0
+    },
+    "regions": {
+     "BARMM": {
+      "number": 180,
+      "metres": 7022,
+      "temporary": 1,
+      "concrete": 151,
+      "steel": 28,
+      "bailey": 1,
+      "timber": 0
+     },
+     "CAR": {
+      "number": 352,
+      "metres": 14732,
+      "temporary": 2,
+      "concrete": 232,
+      "steel": 118,
+      "bailey": 2,
+      "timber": 0
+     },
+     "NCR": {
+      "number": 308,
+      "metres": 30971,
+      "temporary": 0,
+      "concrete": 289,
+      "steel": 19,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R01": {
+      "number": 579,
+      "metres": 35598,
+      "temporary": 0,
+      "concrete": 489,
+      "steel": 90,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R02": {
+      "number": 518,
+      "metres": 30336,
+      "temporary": 0,
+      "concrete": 434,
+      "steel": 84,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R03": {
+      "number": 752,
+      "metres": 38923,
+      "temporary": 0,
+      "concrete": 638,
+      "steel": 114,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R04A": {
+      "number": 677,
+      "metres": 20056,
+      "temporary": 0,
+      "concrete": 592,
+      "steel": 85,
+      "bailey": 0,
+      "timber": 0
+     },
+     "MIM": {
+      "number": 653,
+      "metres": 23960,
+      "temporary": 0,
+      "concrete": 583,
+      "steel": 70,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R05": {
+      "number": 722,
+      "metres": 24488,
+      "temporary": 0,
+      "concrete": 627,
+      "steel": 95,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R06": {
+      "number": 793,
+      "metres": 35839,
+      "temporary": 1,
+      "concrete": 623,
+      "steel": 169,
+      "bailey": 1,
+      "timber": 0
+     },
+     "R07": {
+      "number": 583,
+      "metres": 26087,
+      "temporary": 0,
+      "concrete": 480,
+      "steel": 103,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R08": {
+      "number": 920,
+      "metres": 37448,
+      "temporary": 2,
+      "concrete": 724,
+      "steel": 194,
+      "bailey": 2,
+      "timber": 0
+     },
+     "R09": {
+      "number": 332,
+      "metres": 14453,
+      "temporary": 0,
+      "concrete": 253,
+      "steel": 79,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R10": {
+      "number": 438,
+      "metres": 18515,
+      "temporary": 0,
+      "concrete": 344,
+      "steel": 94,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R11": {
+      "number": 306,
+      "metres": 16183,
+      "temporary": 0,
+      "concrete": 251,
+      "steel": 55,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R12": {
+      "number": 324,
+      "metres": 13132,
+      "temporary": 0,
+      "concrete": 276,
+      "steel": 48,
+      "bailey": 0,
+      "timber": 0
+     },
+     "R13": {
+      "number": 462,
+      "metres": 21752,
+      "temporary": 0,
+      "concrete": 352,
+      "steel": 110,
+      "bailey": 0,
+      "timber": 0
+     }
+    }
+   }
+  }
+ }
+}
