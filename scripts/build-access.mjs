@@ -21,10 +21,11 @@ import { createInterface } from 'node:readline'
 import { cellToLatLng } from 'h3-js'
 import { ALL_SEASON } from './road-graph.mjs'
 import { initTools, runTool } from '../node_modules/geolibre-wasm/tools.mjs'
+const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
 const args = process.argv.slice(2)
 const [roadsPath, ...only] = args.filter((a) => !a.startsWith('--'))
-const outPath = args.find((a) => a.startsWith('--out='))?.slice(6) ?? 'public/infra/access.json'
+const outPath = args.find((a) => a.startsWith('--out='))?.slice(6) ?? `${INFRA}/access.json`
 if (!roadsPath) throw new Error('usage: node scripts/build-access.mjs roads.geojsonl [--out=path]')
 const MAX_KM = 600
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
@@ -49,7 +50,7 @@ const TARGETS = [
 ]
 
 // Cells
-const POP = json('public/infra/population.json')
+const POP = json(`${INFRA}/population.json`)
 const M = POP.h3.length
 const cells = POP.h3.map((h) => {
   const [la, lo] = cellToLatLng(h)
@@ -66,7 +67,7 @@ function features(T) {
   if (T.layers) {
     const out = []
     for (const id of T.layers)
-      for (const f of json(`public/infra/${id}.geojson`).features) {
+      for (const f of json(`${INFRA}/${id}.geojson`).features) {
         if (f.geometry?.type !== 'Point') continue
         if (T.kinds && !T.kinds.includes(f.properties.kind)) continue
         out.push(f.geometry)
@@ -74,7 +75,7 @@ function features(T) {
     return out
   }
   if (T.line)
-    return json(`public/infra/${T.line}.geojson`).features.filter((f) => {
+    return json(`${INFRA}/${T.line}.geojson`).features.filter((f) => {
       const kv = Number(f.properties?.kv)
       // As the app: untagged voltage counts as 69 kV and up only
       return f.geometry && !(T.minKv && (kv ? kv < T.minKv : T.minKv > 69))

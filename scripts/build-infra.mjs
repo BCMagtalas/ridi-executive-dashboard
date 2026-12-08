@@ -10,7 +10,8 @@
 // Needs GDAL (ogr2ogr) 3.8 or later with the OSM and SQLite drivers.
 //
 // Writes:
-//   public/infra/<layer>.geojson        one file per layer, slim properties
+//   public/infra/<layer>.geojson        one file per layer, slim properties (INFRA_DIR=dir to write
+//                                       them, and the summary, elsewhere: the yearly series does)
 //   src/data/infra-summary.json         counts and lengths per region
 
 import { execFileSync } from 'node:child_process'
@@ -18,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } 
 import { join, resolve } from 'node:path'
 import { geoDistance } from 'd3-geo'
 import { regions, regionOf } from './regions.mjs'
+const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
 const pbf = process.argv[2]
 if (!pbf) {
@@ -26,7 +28,7 @@ if (!pbf) {
 }
 const work = resolve(process.argv[3] ?? join(pbf, '..', 'infra-work'))
 mkdirSync(work, { recursive: true })
-mkdirSync('public/infra', { recursive: true })
+mkdirSync(INFRA, { recursive: true })
 
 const gpkg = join(work, 'osm.gpkg')
 if (!existsSync(gpkg)) {
@@ -262,7 +264,7 @@ for (const L of BUILD) {
       })
     }
   }
-  const out = `public/infra/${L.id}.geojson`
+  const out = `${INFRA}/${L.id}.geojson`
   writeFileSync(out, JSON.stringify({ type: 'FeatureCollection', features }))
   totals[L.id] = L.geom === 'line' ? Math.round(total) : total
   meta.push({ id: L.id, group: L.group, geom: L.geom, features: features.length, bytes: statSync(out).size })
@@ -277,7 +279,7 @@ for (const code of Object.keys(summary))
 
 const extractDate = process.env.OSM_DATE ?? new Date(statSync(pbf).mtime).toISOString().slice(0, 10)
 writeFileSync(
-  'src/data/infra-summary.json',
+  INFRA === 'public/infra' ? 'src/data/infra-summary.json' : `${INFRA}/infra-summary.json`,
   JSON.stringify({ extract: extractDate, layers: LAYERS.map((l) => meta.find((m) => m.id === l.id)).filter(Boolean), totals, regions: summary }, null, 1),
 )
 

@@ -1,5 +1,6 @@
 import type { FeatureCollection } from 'geojson'
 import summary from '../data/sector-access-summary.json'
+import series from '../data/sector-access-series.json'
 import type { SectorKey } from './data'
 import { hexRings } from './access'
 import { loadPopulation } from './infraData'
@@ -110,3 +111,30 @@ export async function sectorGeoJSON(s: SectorChoice): Promise<FeatureCollection>
     })),
   }
 }
+
+// ---- Five years: the same measures for the end of 2021 to 2025 (scripts/build-sector-series.mjs)
+
+interface SeriesArea {
+  people: number
+  overall: number
+  sectors: Record<SectorKey, number | null>
+  indicators?: Record<string, number | null>
+}
+interface SeriesYear {
+  osm: string
+  electrification: string
+  facilities: Record<string, number>
+  national: SeriesArea
+  regions: Record<string, SeriesArea>
+  provinces: Record<string, { overall: number; sectors: Record<SectorKey, number | null> }>
+}
+const SERIES = series as unknown as { built: string; method: string; years: Record<string, SeriesYear> }
+export const SERIES_YEARS = Object.keys(SERIES.years).map(Number).sort((a, b) => a - b)
+export const seriesYear = (y: number) => SERIES.years[y]
+const valueIn = (a: { overall: number; sectors: Record<SectorKey, number | null> } | undefined, s: SectorChoice) => (a ? (s === 'overall' ? a.overall : a.sectors[s]) : null)
+/** The chosen score of the country (code null) or a region for each year */
+export const seriesOf = (code: string | null, s: SectorChoice) => SERIES_YEARS.map((y) => ({ year: y, v: valueIn(code ? SERIES.years[y].regions[code] : SERIES.years[y].national, s) }))
+/** A province's chosen score in the first and last years of the series */
+export const provinceSeries = (slug: string, s: SectorChoice) => SERIES_YEARS.map((y) => valueIn(SERIES.years[y].provinces[slug], s))
+/** Whether every year's electrification comes from that year's night lights */
+export const SERIES_LIGHTS = SERIES_YEARS.every((y) => SERIES.years[y].electrification?.startsWith('night lights'))

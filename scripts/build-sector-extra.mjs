@@ -31,14 +31,15 @@
 //   mobileTests  Uint16  mobile speed tests in the cell and the ring around it (capped)
 //   gridKm       Uint16  km x 100 to the nearest gridfinder line (65535 beyond 100 km)
 
-import { readFileSync, writeFileSync, createReadStream } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, createReadStream } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { cellToLatLng, gridDisk, latLngToCell } from 'h3-js'
 import { Grid } from './road-graph.mjs'
+const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
 const dir = process.argv[2]
 if (!dir) throw new Error('usage: node scripts/build-sector-extra.mjs <dir>')
-const POP = JSON.parse(readFileSync('public/infra/population.json', 'utf8'))
+const POP = JSON.parse(readFileSync(`${INFRA}/population.json`, 'utf8'))
 const M = POP.h3.length
 const idx = new Map(POP.h3.map((h, i) => [h, i]))
 const RES = POP.res
@@ -51,11 +52,21 @@ const f32 = (p) => {
   const b = readFileSync(p)
   return new Float32Array(b.buffer, b.byteOffset, b.length / 4)
 }
-const lsSum = f32(`${dir}/ls_sum.bin`)
-const nSum = f32(`${dir}/n_sum.bin`)
+// For the yearly series (build-sector-series.mjs) the dir holds rad.bin, that year's VIIRS night
+// lights on the same grid (prep-series.py viirs), and $INFRA_DIR/wp_sum.bin that year's people
+// (build-population-year.mjs): a pixel's people count as electrified where its light is above LIT
+// nW/cm²/sr, the threshold that makes the 2020 lights give the HREA 2020 national figure.
+const VIIRS = existsSync(`${dir}/rad.bin`)
+const LIT = Number(process.env.LIT ?? 1)
+const lsSum = VIIRS ? null : f32(`${dir}/ls_sum.bin`)
+const nSum = VIIRS ? f32(`${INFRA}/wp_sum.bin`) : f32(`${dir}/n_sum.bin`)
+const rad = VIIRS ? f32(`${dir}/rad.bin`) : null
 const cellLs = new Float64Array(M)
 const cellN = new Float64Array(M)
 let pixels = 0
+const LITS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5]
+const litPeople = new Float64Array(LITS.length)
+let allPeople = 0
 for (let y = 0; y < H; y++)
   for (let x = 0; x < W; x++) {
     const k = y * W + x
@@ -64,9 +75,15 @@ for (let y = 0; y < H; y++)
     const i = idx.get(latLngToCell(22 - (y + 0.5) * C, 114 + (x + 0.5) * C, RES))
     if (i === undefined) continue
     cellN[i] += n
-    cellLs[i] += Math.max(0, lsSum[k])
+    if (VIIRS) {
+      const r = rad[k]
+      cellLs[i] += r >= LIT ? n : 0
+      allPeople += n
+      LITS.forEach((t, j) => (litPeople[j] += r >= t ? n : 0))
+    } else cellLs[i] += Math.max(0, lsSum[k])
     pixels++
   }
+if (VIIRS) console.log('people in lit pixels by threshold: ' + LITS.map((t, j) => `${t}: ${((litPeople[j] / allPeople) * 100).toFixed(1)}%`).join(', '))
 const electrified = new Uint8Array(M).fill(255)
 let fromRing = 0
 let none = 0
@@ -89,7 +106,7 @@ for (let i = 0; i < M; i++) {
     fromRing++
   } else none++
 }
-console.log(`HREA: ${pixels} coarse pixels; ${M - fromRing - none} cells with settled pixels, ${fromRing} from the cells around, ${none} with none near`)
+console.log(`${VIIRS ? `VIIRS (lit at ${LIT})` : 'HREA'}: ${pixels} coarse pixels; ${M - fromRing - none} cells with settled pixels, ${fromRing} from the cells around, ${none} with none near`)
 
 // 2. Speed tests: per cell, tests and test-weighted download, fixed and mobile
 const tests = { mobile: new Float64Array(M), fixed: new Float64Array(M) }
@@ -134,7 +151,7 @@ for (let i = 0; i < M; i++) {
 const gx = []
 const gy = []
 let lines = 0
-for await (const line of createInterface({ input: createReadStream(`${dir}/grid_ph.geojsonl`) })) {
+for await (const line of createInterface({ input: createReadStream(process.env.GRID ?? `${dir}/grid_ph.geojsonl`) })) {
   if (!line.trim()) continue
   const g = JSON.parse(line).geometry
   const parts = g.type === 'LineString' ? [g.coordinates] : g.coordinates
@@ -156,11 +173,11 @@ console.log(`gridfinder: ${lines} lines, ${gx.length} points`)
 
 const b64 = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64')
 writeFileSync(
-  'public/infra/sector-extra.json',
+  `${INFRA}/sector-extra.json`,
   JSON.stringify({
     sources: {
-      electrified: 'HREA v1.1 set_lightscore 2020 (University of Michigan), mean over settled pixels',
-      internet: 'Ookla Speedtest open data, fixed and mobile, 2024 Q4 (CC BY-NC-SA 4.0)',
+      electrified: VIIRS ? `NASA Black Marble VNP46A4 yearly night lights, people in pixels at ${LIT} nW/cm²/sr or more (WorldPop)` : 'HREA v1.1 set_lightscore 2020 (University of Michigan), mean over settled pixels',
+      internet: `Ookla Speedtest open data, fixed and mobile, ${process.env.YEAR ?? 2024} Q4 (CC BY-NC-SA 4.0)`,
       gridKm: 'gridfinder v1.1.1 (Arderne et al. 2020, CC BY 4.0)',
     },
     electrified: b64(electrified),

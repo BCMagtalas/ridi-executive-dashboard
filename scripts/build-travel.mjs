@@ -30,6 +30,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { cellToLatLng } from 'h3-js'
 import { CAP, FERRY, FERRY_WAIT, Grid, SPEED, WALK, loadGraph, makeDijkstra } from './road-graph.mjs'
 import { ENGINE, routeWhitebox } from './travel-whitebox.mjs'
+const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
 const TARGETS = [
   { id: 'hospitals', layers: ['hospitals'] },
@@ -46,7 +47,7 @@ const args = process.argv.slice(2)
 const path = args.find((a) => !a.startsWith('--'))
 const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d
 const engine = opt('engine', 'whitebox')
-const outPath = opt('out', 'public/infra/travel.json')
+const outPath = opt('out', `${INFRA}/travel.json`)
 if (!path || !['whitebox', 'dijkstra'].includes(engine)) throw new Error('usage: node scripts/build-travel.mjs roads.geojsonl [--engine=whitebox|dijkstra] [--out=path]')
 
 // 1. The road graph (road-graph.mjs)
@@ -54,7 +55,7 @@ const g = await loadGraph(path, { allSeason: true })
 const { snaps } = g
 
 // 2. Grid cells and their nearest road node
-const POP = JSON.parse(readFileSync('public/infra/population.json', 'utf8'))
+const POP = JSON.parse(readFileSync(`${INFRA}/population.json`, 'utf8'))
 const M = POP.h3.length
 const cLon = new Float64Array(M)
 const cLat = new Float64Array(M)
@@ -76,7 +77,7 @@ for (let i = 0; i < M; i++) {
 const targets = TARGETS.map((T) => {
   const pts = []
   for (const id of T.layers)
-    for (const f of JSON.parse(readFileSync(`public/infra/${id}.geojson`, 'utf8')).features) {
+    for (const f of JSON.parse(readFileSync(`${INFRA}/${id}.geojson`, 'utf8')).features) {
       if (T.kinds && !T.kinds.includes(f.properties.kind)) continue
       pts.push(f.geometry.coordinates)
     }

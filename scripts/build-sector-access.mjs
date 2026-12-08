@@ -40,11 +40,12 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cellToLatLng, latLngToCell } from 'h3-js'
 import { CAP, Grid, WALK, km, loadGraph, makeDijkstra } from './road-graph.mjs'
+const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
 const path = process.argv[2]
 if (!path) throw new Error('usage: node scripts/build-sector-access.mjs roads.geojsonl')
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
-const layer = (id) => json(`public/infra/${id}.geojson`).features
+const layer = (id) => json(`${INFRA}/${id}.geojson`).features
 const pts = (ids, kinds) => ids.flatMap((id) => layer(id).filter((f) => !kinds || kinds.includes(f.properties.kind)).map((f) => f.geometry.coordinates))
 const dec16 = (s) => {
   const b = Buffer.from(s, 'base64')
@@ -54,7 +55,7 @@ const dec16 = (s) => {
 // ---------------------------------------------------------------------------------------------
 // Cells, people, regions, provinces
 
-const POP = json('public/infra/population.json')
+const POP = json(`${INFRA}/population.json`)
 const M = POP.h3.length
 const cLon = new Float64Array(M)
 const cLat = new Float64Array(M)
@@ -90,12 +91,12 @@ console.log(`${provinces.length} provinces; ${prov.filter((x) => x < 0).length} 
 // ---------------------------------------------------------------------------------------------
 // Travel times already built (build-travel.mjs) and straight-line distances (build-access.mjs)
 
-const TRAVEL = json('public/infra/travel.json')
-const ACCESS = json('public/infra/access.json')
+const TRAVEL = json(`${INFRA}/travel.json`)
+const ACCESS = json(`${INFRA}/access.json`)
 const tmin = (id) => dec16(TRAVEL.targets[id])
 const akm = (id) => Float64Array.from(dec16(ACCESS.targets[id]), (v) => (v === 65535 ? Infinity : v / 100))
 // Night lights, speed tests and the predicted grid (build-sector-extra.mjs)
-const EXTRA = json('public/infra/sector-extra.json')
+const EXTRA = json(`${INFRA}/sector-extra.json`)
 const u8 = (s) => new Uint8Array(Buffer.from(s, 'base64'))
 const electrified = u8(EXTRA.electrified)
 const internetMbps = Float64Array.from(dec16(EXTRA.internet), (v) => v / 10)
@@ -464,12 +465,12 @@ const meta = {
   indicators: INDICATORS.map(({ sector, id, subsector, name, kind, what, ruralOnly, bench }) => ({ sector, id, ...(subsector ? { subsector } : {}), name, kind, what, ...(ruralOnly ? { ruralOnly } : {}), ...(bench ? { bench: Math.round(bench * 100) / 100 } : {}) })),
   sectorScore: 'The mean of the sector’s measured indicators; a sector with one indicator not measured rests on the other.',
 }
-writeFileSync('src/data/sector-access-summary.json', JSON.stringify({ meta, national, regions, provinces: provinceRows }, null, 1))
+writeFileSync(INFRA === 'public/infra' ? 'src/data/sector-access-summary.json' : `${INFRA}/sector-access-summary.json`, JSON.stringify({ meta, national, regions, provinces: provinceRows }, null, 1))
 
 const b64 = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64')
 const ratio16 = (a) => Uint16Array.from(a, (v) => Math.min(65535, Math.round(v * 100)))
 writeFileSync(
-  'public/infra/sector-access.json',
+  `${INFRA}/sector-access.json`,
   JSON.stringify({
     unit: 'score 0-100 per cell; ratios per 10,000 people x 100',
     indicators: MEASURED.map((x) => x.id),

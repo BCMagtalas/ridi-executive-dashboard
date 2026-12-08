@@ -4,12 +4,14 @@ import { cx } from '../../lib/cx'
 import { SECTORS, type SectorKey } from '../../lib/data'
 import type { Dashboard } from '../../lib/state'
 import { fmtPeople } from '../../lib/access'
-import { SECTOR_ACCESS, indicatorsOf, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
+import { SECTOR_ACCESS, SERIES_YEARS, indicatorsOf, provinceSeries, sectorAccessProvinces, sectorAccessRegion, type SectorChoice } from '../../lib/sectorAccess'
+import { SERIES_LIGHTS, SectorTrend, sectorChanges } from './SectorTrend'
 
 const METHOD_URL = 'https://github.com/BCMagtalas/ridi-executive-dashboard/blob/main/docs/access-methods.md'
 const score = (v: number | null) => (v === null ? '—' : String(Math.round(v * 100)))
 const pct = (v: number | null) => (v === null ? 'not measured' : `${Math.round(v * 100)}%`)
 const sectorName = (k: SectorKey) => SECTORS.find((s) => s.key === k)!.name
+const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0')
 
 function Bar({ v, nat, on }: { v: number | null; nat: number | null; on: boolean }) {
   return (
@@ -97,11 +99,28 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
           </ul>
         </div>
 
+        {SERIES_YEARS.length > 1 && (
+          <>
+            <SectorTrend code={code} name={d.selected.name} sector={sector} />
+            <MiniTable
+              caption={`By sector, ${SERIES_YEARS[0]} and ${SERIES_YEARS[SERIES_YEARS.length - 1]}`}
+              head={['Sector', String(SERIES_YEARS[0]), String(SERIES_YEARS[SERIES_YEARS.length - 1]), 'Change']}
+              rows={sectorChanges(code).map((r) => ({ key: r.key, strong: r.key === sector, cells: [r.name, score(r.first), score(r.last), r.change === null ? '—' : sign(r.change)] }))}
+            />
+          </>
+        )}
+
         {provinces.length > 0 && (
           <MiniTable
             caption={`Provinces of ${d.selected.name}, lowest first`}
-            head={['Province', 'Score', 'People']}
-            rows={provinces.map((p) => ({ key: p.slug, cells: [p.name, score(valueOf(p)), fmtPeople(p.people)] }))}
+            head={SERIES_YEARS.length > 1 ? ['Province', 'Score', `Since ${SERIES_YEARS[0]}`, 'People'] : ['Province', 'Score', 'People']}
+            rows={provinces.map((p) => {
+              const ys = provinceSeries(p.slug, sector)
+              const a = ys[0]
+              const b = ys[ys.length - 1]
+              const ch = a != null && b != null ? sign(Math.round((b - a) * 100)) : '—'
+              return { key: p.slug, cells: SERIES_YEARS.length > 1 ? [p.name, score(valueOf(p)), ch, fmtPeople(p.people)] : [p.name, score(valueOf(p)), fmtPeople(p.people)] }
+            })}
           />
         )}
 
@@ -129,6 +148,12 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
           Measured from the map, not the illustrative index panel: each indicator per populated grid cell of about 5 km², weighted by people. Health and education use the DOH travel-time standard and floating catchments
           (E2SFCA) that share each facility among everyone who can reach it; transport uses the Rural Access Index (SDG 9.1.1); electrification uses night lights (HREA, 2020), internet speed tests (Ookla, late 2024) and the grid gridfinder&apos;s predicted lines. Water measures nearness to mapped works, not connection, and safely managed water is not
           measured. Facilities are what OpenStreetMap has mapped, an undercount of clinics. {fmtPeople(N.people)} people.{' '}
+          {SERIES_YEARS.length > 1 && (
+            <>
+              The {SERIES_YEARS[0]} to {SERIES_YEARS[SERIES_YEARS.length - 1]} series rebuilds every measure from the map as it stood at the end of each year, WorldPop&apos;s people for that year, that year&apos;s fourth-quarter speed tests and{' '}
+              {SERIES_LIGHTS ? 'its night lights (NASA Black Marble)' : 'electrification held at 2020'}; its people differ from Kontur&apos;s, so the last year and today&apos;s figures above differ slightly. Some of the change is mapping catching up, not building.{' '}
+            </>
+          )}
           <a href={METHOD_URL} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
             Method and sources
           </a>

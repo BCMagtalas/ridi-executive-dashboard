@@ -119,6 +119,25 @@ Philippines. Only safely managed water is left unmeasured: no open dataset maps 
 - **Thresholds are choices.** Each is stated with its source so another can be set; the dashboard's Access
   tab already lets the threshold move for the reach indicators.
 
+## 6. Five years, 2021 to 2025
+
+Every indicator is rebuilt for 31 December of each year (`scripts/build-sector-series.mjs`): the map as it
+stood that day, cut from OpenStreetMap's full history; WorldPop Global2's people for that year (top-down
+estimates from census totals, 100 m) on the same cells, regions and provinces; the fourth quarter's speed
+tests; and the same road model, catchments, thresholds and benchmarks, except the school benchmark, which is
+each year's own national ratio. So a change comes from what was mapped, where people lived and what the
+tests showed, not from a change of method.
+
+- **Mapping catches up with building.** A port, landfill or clinic that appears between two years may have
+  been built, or only mapped. The gains are an upper bound on new infrastructure, largest where mapping
+  campaigns ran.
+- **Electrification** needs a measure that exists every year. HREA stops in 2020, so the series uses NASA's
+  Black Marble yearly night lights (VNP46A4): a pixel's people count as electrified where its light is
+  above a threshold, set so the 2020 lights give HREA's 2020 national figure and then held. Until those
+  files are in, the indicator is held at HREA 2020 and the energy sector moves only with the grid.
+- **People differ from today's figures,** which use Kontur's 2023 grid; WorldPop places people a little
+  differently, so the series' last year and the figures above it do not match exactly.
+
 ## Sources
 
 - Luo, W. and Wang, F. (2003). Measures of spatial accessibility to health care in a GIS environment. *Environment and Planning B*. [Two-step floating catchment area method](https://en.wikipedia.org/wiki/Two-step_floating_catchment_area_method)
