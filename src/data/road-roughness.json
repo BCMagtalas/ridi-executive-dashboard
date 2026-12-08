@@ -1,0 +1,1693 @@
+{
+ "source": "DPWH Atlas 2025, Roads, Tables 8 and 9 (CY 2023)",
+ "url": "https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html",
+ "year": 2023,
+ "classes": "IRI (m/km): good 1 to 3, fair over 3 to 5, poor over 5 to 7, bad over 7",
+ "notes": "National roads only; 13,084 km surveyed, about 38% of the network; no MIMAROPA. Offices regrouped into 2025 regions (Negros to NIR); the average IRI is per 2023 region, so VI and VII include Negros and NIR has none.",
+ "national": {
+  "iri": 4.69,
+  "good": 3713.1,
+  "fair": 3782.16,
+  "poor": 3575.41,
+  "bad": 2013.77,
+  "total": 13084.44
+ },
+ "regions": {
+  "CAR": {
+   "iri": 6.77,
+   "good": 49.5,
+   "fair": 144.38,
+   "poor": 432.18,
+   "bad": 484.16,
+   "total": 1110.22,
+   "offices": 11
+  },
+  "NCR": {
+   "iri": 5.15,
+   "good": 33.75,
+   "fair": 52.63,
+   "poor": 49.53,
+   "bad": 33.78,
+   "total": 169.69,
+   "offices": 8
+  },
+  "R01": {
+   "iri": 3.92,
+   "good": 451.3,
+   "fair": 424.56,
+   "poor": 205.56,
+   "bad": 78.07,
+   "total": 1159.5,
+   "offices": 10
+  },
+  "R02": {
+   "iri": 5.05,
+   "good": 140.43,
+   "fair": 343.88,
+   "poor": 352.16,
+   "bad": 141.71,
+   "total": 978.19,
+   "offices": 10
+  },
+  "R03": {
+   "iri": 3.87,
+   "good": 589.33,
+   "fair": 351.75,
+   "poor": 262.03,
+   "bad": 117.9,
+   "total": 1321,
+   "offices": 16
+  },
+  "R04A": {
+   "iri": 4.11,
+   "good": 661.56,
+   "fair": 577.76,
+   "poor": 350.54,
+   "bad": 168.81,
+   "total": 1758.63,
+   "offices": 16
+  },
+  "R05": {
+   "iri": 4.93,
+   "good": 390.15,
+   "fair": 403.32,
+   "poor": 431.34,
+   "bad": 358.28,
+   "total": 1583.04,
+   "offices": 16
+  },
+  "NIR": {
+   "iri": null,
+   "good": 211.71,
+   "fair": 197.18,
+   "poor": 190.18,
+   "bad": 73.15,
+   "total": 672.23,
+   "offices": 9
+  },
+  "R06": {
+   "iri": 5.13,
+   "good": 51.84,
+   "fair": 28.64,
+   "poor": 36.02,
+   "bad": 5.06,
+   "total": 121.55,
+   "offices": 5
+  },
+  "R07": {
+   "iri": 4.56,
+   "good": 75.61,
+   "fair": 108.32,
+   "poor": 66.15,
+   "bad": 26.85,
+   "total": 276.92,
+   "offices": 6
+  },
+  "R08": {
+   "iri": 4.22,
+   "good": 255.19,
+   "fair": 183.93,
+   "poor": 77.21,
+   "bad": 43.9,
+   "total": 560.18,
+   "offices": 9
+  },
+  "R09": {
+   "iri": 3.75,
+   "good": 92.17,
+   "fair": 247.18,
+   "poor": 245.36,
+   "bad": 64.68,
+   "total": 649.35,
+   "offices": 9
+  },
+  "R10": {
+   "iri": 4.1,
+   "good": 270.07,
+   "fair": 213.1,
+   "poor": 193.07,
+   "bad": 54.72,
+   "total": 730.97,
+   "offices": 13
+  },
+  "R11": {
+   "iri": 4.42,
+   "good": 151.56,
+   "fair": 127.51,
+   "poor": 146.65,
+   "bad": 46.7,
+   "total": 472.4,
+   "offices": 9
+  },
+  "R12": {
+   "iri": 4.42,
+   "good": 100.87,
+   "fair": 118.39,
+   "poor": 107.57,
+   "bad": 31.57,
+   "total": 358.4,
+   "offices": 8
+  },
+  "R13": {
+   "iri": 3.96,
+   "good": 163.75,
+   "fair": 81.01,
+   "poor": 73.66,
+   "bad": 39.86,
+   "total": 358.25,
+   "offices": 6
+  },
+  "BARMM": {
+   "iri": 6.22,
+   "good": 24.45,
+   "fair": 178.69,
+   "poor": 356.31,
+   "bad": 244.64,
+   "total": 804.06,
+   "offices": 8
+  }
+ },
+ "offices": [
+  {
+   "name": "Abra DEO",
+   "region": "CAR",
+   "good": 27.33,
+   "fair": 32.83,
+   "poor": 14.03,
+   "bad": 24,
+   "total": 98.19
+  },
+  {
+   "name": "Apayao 1st DEO",
+   "region": "CAR",
+   "good": 0.4,
+   "fair": 5.69,
+   "poor": 53.96,
+   "bad": 30.29,
+   "total": 90.34
+  },
+  {
+   "name": "Apayao 2nd DEO",
+   "region": "CAR",
+   "good": 0.31,
+   "fair": 7.11,
+   "poor": 27.51,
+   "bad": 17.39,
+   "total": 52.31
+  },
+  {
+   "name": "Baguio City DEO",
+   "region": "CAR",
+   "good": 0,
+   "fair": 5.22,
+   "poor": 20.11,
+   "bad": 30.79,
+   "total": 56.12
+  },
+  {
+   "name": "Benguet 1st DEO",
+   "region": "CAR",
+   "good": 8.7,
+   "fair": 38.24,
+   "poor": 90.52,
+   "bad": 39.28,
+   "total": 176.73
+  },
+  {
+   "name": "Benguet 2nd DEO",
+   "region": "CAR",
+   "good": 0,
+   "fair": 5.13,
+   "poor": 42.84,
+   "bad": 53.41,
+   "total": 101.39
+  },
+  {
+   "name": "Ifugao 1st DEO",
+   "region": "CAR",
+   "good": 0.2,
+   "fair": 11.1,
+   "poor": 15,
+   "bad": 18.17,
+   "total": 44.47
+  },
+  {
+   "name": "Ifugao 2nd DEO",
+   "region": "CAR",
+   "good": 0,
+   "fair": 7.84,
+   "poor": 46.94,
+   "bad": 61.2,
+   "total": 115.99
+  },
+  {
+   "name": "Lower Kalinga DEO",
+   "region": "CAR",
+   "good": 10.56,
+   "fair": 18.11,
+   "poor": 43.15,
+   "bad": 25.3,
+   "total": 97.11
+  },
+  {
+   "name": "Mountain Province 1st DEO",
+   "region": "CAR",
+   "good": 0,
+   "fair": 1.3,
+   "poor": 47.91,
+   "bad": 122.48,
+   "total": 171.7
+  },
+  {
+   "name": "Upper Kalinga DEO",
+   "region": "CAR",
+   "good": 2,
+   "fair": 11.81,
+   "poor": 30.21,
+   "bad": 61.85,
+   "total": 105.87
+  },
+  {
+   "name": "Las Piñas-Muntinlupa DEO",
+   "region": "NCR",
+   "good": 3.7,
+   "fair": 5,
+   "poor": 0.6,
+   "bad": 0.2,
+   "total": 9.5
+  },
+  {
+   "name": "Malabon-Navotas DEO",
+   "region": "NCR",
+   "good": 0,
+   "fair": 0,
+   "poor": 1.3,
+   "bad": 0.92,
+   "total": 2.22
+  },
+  {
+   "name": "Metro Manila 1st DEO",
+   "region": "NCR",
+   "good": 18.15,
+   "fair": 14.95,
+   "poor": 9.16,
+   "bad": 6.27,
+   "total": 48.53
+  },
+  {
+   "name": "Metro Manila 2nd DEO",
+   "region": "NCR",
+   "good": 8.5,
+   "fair": 16.3,
+   "poor": 10.93,
+   "bad": 8.07,
+   "total": 43.81
+  },
+  {
+   "name": "Metro Manila 3rd DEO",
+   "region": "NCR",
+   "good": 0.1,
+   "fair": 3.5,
+   "poor": 5.58,
+   "bad": 1.81,
+   "total": 10.99
+  },
+  {
+   "name": "Quezon City 1st DEO",
+   "region": "NCR",
+   "good": 0,
+   "fair": 1.4,
+   "poor": 7.03,
+   "bad": 2.76,
+   "total": 11.19
+  },
+  {
+   "name": "Quezon City 2nd DEO",
+   "region": "NCR",
+   "good": 2.9,
+   "fair": 9.96,
+   "poor": 12.44,
+   "bad": 13.08,
+   "total": 38.37
+  },
+  {
+   "name": "South Manila DEO",
+   "region": "NCR",
+   "good": 0.4,
+   "fair": 1.52,
+   "poor": 2.49,
+   "bad": 0.67,
+   "total": 5.08
+  },
+  {
+   "name": "Ilocos Norte 1st DEO",
+   "region": "R01",
+   "good": 28.2,
+   "fair": 52.45,
+   "poor": 34.91,
+   "bad": 10.19,
+   "total": 125.75
+  },
+  {
+   "name": "Ilocos Norte 2nd DEO",
+   "region": "R01",
+   "good": 27.9,
+   "fair": 20.78,
+   "poor": 10.53,
+   "bad": 1.41,
+   "total": 60.61
+  },
+  {
+   "name": "Ilocos Sur 1st DEO",
+   "region": "R01",
+   "good": 25.59,
+   "fair": 29.54,
+   "poor": 4.23,
+   "bad": 0.52,
+   "total": 59.89
+  },
+  {
+   "name": "Ilocos Sur 2nd DEO",
+   "region": "R01",
+   "good": 54.28,
+   "fair": 50.76,
+   "poor": 39.3,
+   "bad": 34.5,
+   "total": 178.85
+  },
+  {
+   "name": "La Union 1st DEO",
+   "region": "R01",
+   "good": 41.72,
+   "fair": 13.89,
+   "poor": 6.18,
+   "bad": 2.62,
+   "total": 64.42
+  },
+  {
+   "name": "La Union 2nd DEO",
+   "region": "R01",
+   "good": 43.56,
+   "fair": 31.59,
+   "poor": 30.34,
+   "bad": 12.84,
+   "total": 118.33
+  },
+  {
+   "name": "Pangasinan 1st DEO",
+   "region": "R01",
+   "good": 64.5,
+   "fair": 44.16,
+   "poor": 7.97,
+   "bad": 1,
+   "total": 117.63
+  },
+  {
+   "name": "Pangasinan 2nd DEO",
+   "region": "R01",
+   "good": 65.31,
+   "fair": 65.74,
+   "poor": 11.08,
+   "bad": 0.85,
+   "total": 142.98
+  },
+  {
+   "name": "Pangasinan 3rd DEO",
+   "region": "R01",
+   "good": 46.64,
+   "fair": 78.15,
+   "poor": 52.85,
+   "bad": 13.23,
+   "total": 190.87
+  },
+  {
+   "name": "Pangasinan 4th DEO",
+   "region": "R01",
+   "good": 53.6,
+   "fair": 37.5,
+   "poor": 8.17,
+   "bad": 0.91,
+   "total": 100.17
+  },
+  {
+   "name": "Cagayan 1st DEO",
+   "region": "R02",
+   "good": 4.82,
+   "fair": 69.25,
+   "poor": 97.08,
+   "bad": 23.77,
+   "total": 194.91
+  },
+  {
+   "name": "Cagayan 2nd DEO",
+   "region": "R02",
+   "good": 6.23,
+   "fair": 66.14,
+   "poor": 59.15,
+   "bad": 13.85,
+   "total": 145.38
+  },
+  {
+   "name": "Cagayan 3rd DEO",
+   "region": "R02",
+   "good": 19.4,
+   "fair": 32.26,
+   "poor": 23.91,
+   "bad": 13.12,
+   "total": 88.69
+  },
+  {
+   "name": "Isabela 1st DEO",
+   "region": "R02",
+   "good": 36.1,
+   "fair": 35,
+   "poor": 17.91,
+   "bad": 9.11,
+   "total": 98.12
+  },
+  {
+   "name": "Isabela 2nd DEO",
+   "region": "R02",
+   "good": 14.03,
+   "fair": 25.75,
+   "poor": 15.09,
+   "bad": 3.88,
+   "total": 58.76
+  },
+  {
+   "name": "Isabela 3rd DEO",
+   "region": "R02",
+   "good": 14.32,
+   "fair": 29.44,
+   "poor": 26.29,
+   "bad": 5.41,
+   "total": 75.46
+  },
+  {
+   "name": "Isabela 4th DEO",
+   "region": "R02",
+   "good": 15.39,
+   "fair": 23.79,
+   "poor": 20.67,
+   "bad": 6.69,
+   "total": 66.54
+  },
+  {
+   "name": "Nueva Vizcaya 2nd DEO",
+   "region": "R02",
+   "good": 8.38,
+   "fair": 11.65,
+   "poor": 37.95,
+   "bad": 28.46,
+   "total": 86.43
+  },
+  {
+   "name": "Nueva Vizcaya DEO",
+   "region": "R02",
+   "good": 9.73,
+   "fair": 25.59,
+   "poor": 26.08,
+   "bad": 14.32,
+   "total": 75.72
+  },
+  {
+   "name": "Quirino DEO",
+   "region": "R02",
+   "good": 12.03,
+   "fair": 25.01,
+   "poor": 28.03,
+   "bad": 23.1,
+   "total": 88.18
+  },
+  {
+   "name": "Aurora DEO",
+   "region": "R03",
+   "good": 30.81,
+   "fair": 40.99,
+   "poor": 76.98,
+   "bad": 53.32,
+   "total": 202.1
+  },
+  {
+   "name": "Bataan 1st DEO",
+   "region": "R03",
+   "good": 12.33,
+   "fair": 6.6,
+   "poor": 1.84,
+   "bad": 0,
+   "total": 20.77
+  },
+  {
+   "name": "Bataan 2nd DEO",
+   "region": "R03",
+   "good": 8.02,
+   "fair": 12.34,
+   "poor": 15.02,
+   "bad": 6.32,
+   "total": 41.7
+  },
+  {
+   "name": "Bataan Sub-DEO",
+   "region": "R03",
+   "good": 24.53,
+   "fair": 22.42,
+   "poor": 23.2,
+   "bad": 17.92,
+   "total": 88.07
+  },
+  {
+   "name": "Bulacan 1st DEO",
+   "region": "R03",
+   "good": 14.58,
+   "fair": 34.98,
+   "poor": 17.49,
+   "bad": 3.82,
+   "total": 70.87
+  },
+  {
+   "name": "Bulacan 2nd DEO",
+   "region": "R03",
+   "good": 1.2,
+   "fair": 3.95,
+   "poor": 2.5,
+   "bad": 0.4,
+   "total": 8.06
+  },
+  {
+   "name": "Bulacan Sub-DEO",
+   "region": "R03",
+   "good": 25.76,
+   "fair": 10.73,
+   "poor": 4.71,
+   "bad": 0.9,
+   "total": 42.1
+  },
+  {
+   "name": "Nueva Ecija 1st DEO",
+   "region": "R03",
+   "good": 118.55,
+   "fair": 35.98,
+   "poor": 14.53,
+   "bad": 4.4,
+   "total": 173.46
+  },
+  {
+   "name": "Nueva Ecija 2nd DEO",
+   "region": "R03",
+   "good": 72.33,
+   "fair": 34.6,
+   "poor": 41.88,
+   "bad": 18.11,
+   "total": 166.91
+  },
+  {
+   "name": "Pampanga 1st DEO",
+   "region": "R03",
+   "good": 19.48,
+   "fair": 28.63,
+   "poor": 14.43,
+   "bad": 4.09,
+   "total": 66.63
+  },
+  {
+   "name": "Pampanga 2nd DEO",
+   "region": "R03",
+   "good": 26.91,
+   "fair": 14.31,
+   "poor": 11.59,
+   "bad": 1.64,
+   "total": 54.46
+  },
+  {
+   "name": "Pampanga 3rd DEO",
+   "region": "R03",
+   "good": 33.37,
+   "fair": 7.04,
+   "poor": 1.78,
+   "bad": 0.51,
+   "total": 42.7
+  },
+  {
+   "name": "Tarlac 2nd DEO",
+   "region": "R03",
+   "good": 36.17,
+   "fair": 9.87,
+   "poor": 2,
+   "bad": 0.39,
+   "total": 48.43
+  },
+  {
+   "name": "Tarlac DEO",
+   "region": "R03",
+   "good": 83.53,
+   "fair": 45.37,
+   "poor": 12.44,
+   "bad": 2.24,
+   "total": 143.58
+  },
+  {
+   "name": "Zambales 1st DEO",
+   "region": "R03",
+   "good": 65.32,
+   "fair": 31.05,
+   "poor": 13.82,
+   "bad": 2.21,
+   "total": 112.39
+  },
+  {
+   "name": "Zambales 2nd DEO",
+   "region": "R03",
+   "good": 16.44,
+   "fair": 12.89,
+   "poor": 7.82,
+   "bad": 1.63,
+   "total": 38.77
+  },
+  {
+   "name": "Batangas 1st DEO",
+   "region": "R04A",
+   "good": 79.32,
+   "fair": 54.85,
+   "poor": 17.29,
+   "bad": 2.5,
+   "total": 153.96
+  },
+  {
+   "name": "Batangas 2nd DEO",
+   "region": "R04A",
+   "good": 42.39,
+   "fair": 31.59,
+   "poor": 19.98,
+   "bad": 11.05,
+   "total": 105.02
+  },
+  {
+   "name": "Batangas 3rd DEO",
+   "region": "R04A",
+   "good": 33.74,
+   "fair": 18.25,
+   "poor": 10.84,
+   "bad": 4.75,
+   "total": 67.57
+  },
+  {
+   "name": "Batangas 4th DEO",
+   "region": "R04A",
+   "good": 69.26,
+   "fair": 25.34,
+   "poor": 4.23,
+   "bad": 2.31,
+   "total": 101.13
+  },
+  {
+   "name": "Cavite 1st DEO",
+   "region": "R04A",
+   "good": 51.19,
+   "fair": 32.95,
+   "poor": 12.82,
+   "bad": 2.74,
+   "total": 99.69
+  },
+  {
+   "name": "Cavite 2nd DEO",
+   "region": "R04A",
+   "good": 26.75,
+   "fair": 50.98,
+   "poor": 36.68,
+   "bad": 13.02,
+   "total": 127.43
+  },
+  {
+   "name": "Cavite 3rd DEO",
+   "region": "R04A",
+   "good": 24.39,
+   "fair": 28.84,
+   "poor": 11.67,
+   "bad": 4.42,
+   "total": 69.31
+  },
+  {
+   "name": "Laguna 1st DEO",
+   "region": "R04A",
+   "good": 34.04,
+   "fair": 33.78,
+   "poor": 12.91,
+   "bad": 4.16,
+   "total": 84.89
+  },
+  {
+   "name": "Laguna 2nd DEO",
+   "region": "R04A",
+   "good": 44.19,
+   "fair": 14.29,
+   "poor": 1.78,
+   "bad": 0.22,
+   "total": 60.48
+  },
+  {
+   "name": "Laguna 3rd DEO",
+   "region": "R04A",
+   "good": 36.65,
+   "fair": 12.32,
+   "poor": 2.68,
+   "bad": 0.9,
+   "total": 52.55
+  },
+  {
+   "name": "Quezon 1st DEO",
+   "region": "R04A",
+   "good": 38.01,
+   "fair": 75.58,
+   "poor": 44.27,
+   "bad": 21.24,
+   "total": 179.09
+  },
+  {
+   "name": "Quezon 2nd DEO",
+   "region": "R04A",
+   "good": 45.97,
+   "fair": 35.64,
+   "poor": 34.71,
+   "bad": 7.51,
+   "total": 123.84
+  },
+  {
+   "name": "Quezon 3rd DEO",
+   "region": "R04A",
+   "good": 48.69,
+   "fair": 91.7,
+   "poor": 96.93,
+   "bad": 54.17,
+   "total": 291.48
+  },
+  {
+   "name": "Quezon 4th DEO",
+   "region": "R04A",
+   "good": 37.5,
+   "fair": 47.13,
+   "poor": 38.03,
+   "bad": 38.46,
+   "total": 161.12
+  },
+  {
+   "name": "Rizal 1st DEO",
+   "region": "R04A",
+   "good": 33.62,
+   "fair": 12.81,
+   "poor": 3.52,
+   "bad": 1.26,
+   "total": 51.2
+  },
+  {
+   "name": "Rizal 2nd DEO",
+   "region": "R04A",
+   "good": 15.85,
+   "fair": 11.71,
+   "poor": 2.2,
+   "bad": 0.1,
+   "total": 29.87
+  },
+  {
+   "name": "Albay 1st DEO",
+   "region": "R05",
+   "good": 33.08,
+   "fair": 18.22,
+   "poor": 7.25,
+   "bad": 2.74,
+   "total": 61.29
+  },
+  {
+   "name": "Albay 2nd DEO",
+   "region": "R05",
+   "good": 23.72,
+   "fair": 47.22,
+   "poor": 23.96,
+   "bad": 13.75,
+   "total": 108.64
+  },
+  {
+   "name": "Albay 3rd DEO",
+   "region": "R05",
+   "good": 34.23,
+   "fair": 39.92,
+   "poor": 47.83,
+   "bad": 46.15,
+   "total": 168.13
+  },
+  {
+   "name": "Camarines Norte DEO",
+   "region": "R05",
+   "good": 32.01,
+   "fair": 44.47,
+   "poor": 19.06,
+   "bad": 11.18,
+   "total": 106.71
+  },
+  {
+   "name": "Camarines Norte Sub-DEO",
+   "region": "R05",
+   "good": 11.66,
+   "fair": 30.41,
+   "poor": 5.23,
+   "bad": 0.7,
+   "total": 48
+  },
+  {
+   "name": "Camarines Sur 1st DEO",
+   "region": "R05",
+   "good": 30.89,
+   "fair": 22.84,
+   "poor": 23.62,
+   "bad": 10.02,
+   "total": 87.36
+  },
+  {
+   "name": "Camarines Sur 2nd DEO",
+   "region": "R05",
+   "good": 33.13,
+   "fair": 5.59,
+   "poor": 4.2,
+   "bad": 1.9,
+   "total": 44.83
+  },
+  {
+   "name": "Camarines Sur 3rd DEO",
+   "region": "R05",
+   "good": 17.56,
+   "fair": 16.88,
+   "poor": 11.13,
+   "bad": 1.67,
+   "total": 47.24
+  },
+  {
+   "name": "Camarines Sur 4th DEO",
+   "region": "R05",
+   "good": 10.82,
+   "fair": 31.18,
+   "poor": 24.75,
+   "bad": 68.53,
+   "total": 135.27
+  },
+  {
+   "name": "Camarines Sur 5th DEO",
+   "region": "R05",
+   "good": 28.02,
+   "fair": 16.12,
+   "poor": 12.27,
+   "bad": 13.22,
+   "total": 69.63
+  },
+  {
+   "name": "Catanduanes DEO",
+   "region": "R05",
+   "good": 12.98,
+   "fair": 44.07,
+   "poor": 100.78,
+   "bad": 62.57,
+   "total": 220.39
+  },
+  {
+   "name": "Masbate 1st DEO",
+   "region": "R05",
+   "good": 0,
+   "fair": 0.5,
+   "poor": 5.4,
+   "bad": 1.67,
+   "total": 7.57
+  },
+  {
+   "name": "Masbate 2nd DEO",
+   "region": "R05",
+   "good": 3.02,
+   "fair": 17.07,
+   "poor": 76.2,
+   "bad": 92.61,
+   "total": 188.89
+  },
+  {
+   "name": "Masbate 3rd DEO",
+   "region": "R05",
+   "good": 27.01,
+   "fair": 21.36,
+   "poor": 43.23,
+   "bad": 18.02,
+   "total": 109.62
+  },
+  {
+   "name": "Sorsogon 2nd DEO",
+   "region": "R05",
+   "good": 37.59,
+   "fair": 14.92,
+   "poor": 6.04,
+   "bad": 1.6,
+   "total": 60.15
+  },
+  {
+   "name": "Sorsogon DEO",
+   "region": "R05",
+   "good": 54.43,
+   "fair": 32.55,
+   "poor": 20.39,
+   "bad": 11.95,
+   "total": 119.32
+  },
+  {
+   "name": "Bacolod City DEO",
+   "region": "NIR",
+   "good": 15.54,
+   "fair": 11.67,
+   "poor": 2.91,
+   "bad": 0.49,
+   "total": 30.61
+  },
+  {
+   "name": "Capiz 1st DEO",
+   "region": "R06",
+   "good": 6.33,
+   "fair": 3.82,
+   "poor": 0.3,
+   "bad": 0.1,
+   "total": 10.56
+  },
+  {
+   "name": "Capiz 2nd DEO",
+   "region": "R06",
+   "good": 22.53,
+   "fair": 9.3,
+   "poor": 8.15,
+   "bad": 2.12,
+   "total": 42.09
+  },
+  {
+   "name": "Iloilo 2nd DEO",
+   "region": "R06",
+   "good": 9.5,
+   "fair": 9.7,
+   "poor": 20.19,
+   "bad": 1.8,
+   "total": 41.18
+  },
+  {
+   "name": "Iloilo 4th DEO",
+   "region": "R06",
+   "good": 8.36,
+   "fair": 2.42,
+   "poor": 1.5,
+   "bad": 0.3,
+   "total": 12.58
+  },
+  {
+   "name": "Iloilo City DEO",
+   "region": "R06",
+   "good": 5.12,
+   "fair": 3.4,
+   "poor": 5.88,
+   "bad": 0.74,
+   "total": 15.14
+  },
+  {
+   "name": "Negros Occidental 1st DEO",
+   "region": "NIR",
+   "good": 51.49,
+   "fair": 21.51,
+   "poor": 28.79,
+   "bad": 12.72,
+   "total": 114.52
+  },
+  {
+   "name": "Negros Occidental 2nd DEO",
+   "region": "NIR",
+   "good": 8.74,
+   "fair": 14.28,
+   "poor": 14.97,
+   "bad": 2.11,
+   "total": 40.1
+  },
+  {
+   "name": "Negros Occidental 3rd DEO",
+   "region": "NIR",
+   "good": 8.83,
+   "fair": 10.64,
+   "poor": 9.03,
+   "bad": 1.1,
+   "total": 29.6
+  },
+  {
+   "name": "Negros Occidental 4th DEO",
+   "region": "NIR",
+   "good": 12.93,
+   "fair": 16.54,
+   "poor": 4.44,
+   "bad": 1.13,
+   "total": 35.04
+  },
+  {
+   "name": "Negros Occidental Sub-DEO",
+   "region": "NIR",
+   "good": 7.33,
+   "fair": 19.47,
+   "poor": 51.25,
+   "bad": 42.2,
+   "total": 120.25
+  },
+  {
+   "name": "Cebu 2nd DEO",
+   "region": "R07",
+   "good": 24.64,
+   "fair": 26.46,
+   "poor": 15.67,
+   "bad": 6.64,
+   "total": 73.41
+  },
+  {
+   "name": "Cebu 3rd DEO",
+   "region": "R07",
+   "good": 16.37,
+   "fair": 18.57,
+   "poor": 15.26,
+   "bad": 8.37,
+   "total": 58.57
+  },
+  {
+   "name": "Cebu 4th DEO",
+   "region": "R07",
+   "good": 9.69,
+   "fair": 38.01,
+   "poor": 27.56,
+   "bad": 9.76,
+   "total": 85.01
+  },
+  {
+   "name": "Cebu 5th DEO",
+   "region": "R07",
+   "good": 7.41,
+   "fair": 8.49,
+   "poor": 3,
+   "bad": 0.96,
+   "total": 19.87
+  },
+  {
+   "name": "Cebu 6th DEO",
+   "region": "R07",
+   "good": 9,
+   "fair": 8.84,
+   "poor": 2,
+   "bad": 0.48,
+   "total": 20.32
+  },
+  {
+   "name": "Cebu City DEO",
+   "region": "R07",
+   "good": 8.5,
+   "fair": 7.95,
+   "poor": 2.66,
+   "bad": 0.64,
+   "total": 19.74
+  },
+  {
+   "name": "Negros Oriental 1st DEO",
+   "region": "NIR",
+   "good": 21.32,
+   "fair": 37.47,
+   "poor": 35.64,
+   "bad": 5.46,
+   "total": 99.89
+  },
+  {
+   "name": "Negros Oriental 2nd DEO",
+   "region": "NIR",
+   "good": 37.85,
+   "fair": 32.36,
+   "poor": 29.7,
+   "bad": 6.83,
+   "total": 106.74
+  },
+  {
+   "name": "Negros Oriental 3rd DEO",
+   "region": "NIR",
+   "good": 47.68,
+   "fair": 33.24,
+   "poor": 13.45,
+   "bad": 1.11,
+   "total": 95.48
+  },
+  {
+   "name": "Leyte 1st DEO",
+   "region": "R08",
+   "good": 39.7,
+   "fair": 6.26,
+   "poor": 0.4,
+   "bad": 0.1,
+   "total": 46.46
+  },
+  {
+   "name": "Leyte 2nd DEO",
+   "region": "R08",
+   "good": 36.33,
+   "fair": 24.78,
+   "poor": 6.47,
+   "bad": 2.53,
+   "total": 70.1
+  },
+  {
+   "name": "Leyte 4th DEO",
+   "region": "R08",
+   "good": 35.92,
+   "fair": 11.06,
+   "poor": 5.31,
+   "bad": 0.7,
+   "total": 52.99
+  },
+  {
+   "name": "Leyte 5th DEO",
+   "region": "R08",
+   "good": 28.02,
+   "fair": 32.79,
+   "poor": 17.18,
+   "bad": 12.8,
+   "total": 90.78
+  },
+  {
+   "name": "Northern Samar 1st DEO",
+   "region": "R08",
+   "good": 13.23,
+   "fair": 7.43,
+   "poor": 4.45,
+   "bad": 3.77,
+   "total": 28.87
+  },
+  {
+   "name": "Samar 1st DEO",
+   "region": "R08",
+   "good": 46.9,
+   "fair": 33.46,
+   "poor": 9.05,
+   "bad": 6.33,
+   "total": 95.74
+  },
+  {
+   "name": "Samar 2nd DEO",
+   "region": "R08",
+   "good": 34.04,
+   "fair": 48.29,
+   "poor": 16.61,
+   "bad": 9.77,
+   "total": 108.7
+  },
+  {
+   "name": "Southern Leyte Sub-DEO",
+   "region": "R08",
+   "good": 16.54,
+   "fair": 13.45,
+   "poor": 14.54,
+   "bad": 6.52,
+   "total": 51.04
+  },
+  {
+   "name": "Tacloban City DEO",
+   "region": "R08",
+   "good": 4.51,
+   "fair": 6.41,
+   "poor": 3.2,
+   "bad": 1.38,
+   "total": 15.5
+  },
+  {
+   "name": "Zamboanga City DEO",
+   "region": "R09",
+   "good": 5.38,
+   "fair": 27.48,
+   "poor": 34.95,
+   "bad": 12.15,
+   "total": 79.97
+  },
+  {
+   "name": "Zamboanga City Sub-DEO",
+   "region": "R09",
+   "good": 0.1,
+   "fair": 1.1,
+   "poor": 0.4,
+   "bad": 0.61,
+   "total": 2.2
+  },
+  {
+   "name": "Zamboanga del Norte 1st DEO",
+   "region": "R09",
+   "good": 21.25,
+   "fair": 34.43,
+   "poor": 15.48,
+   "bad": 1.73,
+   "total": 72.88
+  },
+  {
+   "name": "Zamboanga del Norte 2nd DEO",
+   "region": "R09",
+   "good": 33.21,
+   "fair": 33.28,
+   "poor": 33.43,
+   "bad": 7.64,
+   "total": 107.55
+  },
+  {
+   "name": "Zamboanga del Norte 3rd DEO",
+   "region": "R09",
+   "good": 2.1,
+   "fair": 25.27,
+   "poor": 32.78,
+   "bad": 5.6,
+   "total": 65.74
+  },
+  {
+   "name": "Zamboanga del Sur 1st DEO",
+   "region": "R09",
+   "good": 4.9,
+   "fair": 36.26,
+   "poor": 64.27,
+   "bad": 21.34,
+   "total": 126.76
+  },
+  {
+   "name": "Zamboanga del Sur 2nd DEO",
+   "region": "R09",
+   "good": 5.09,
+   "fair": 18.17,
+   "poor": 19.97,
+   "bad": 5.51,
+   "total": 48.74
+  },
+  {
+   "name": "Zamboanga Sibugay 1st DEO",
+   "region": "R09",
+   "good": 11.07,
+   "fair": 13.96,
+   "poor": 4.96,
+   "bad": 2.79,
+   "total": 32.78
+  },
+  {
+   "name": "Zamboanga Sibugay 2nd DEO",
+   "region": "R09",
+   "good": 9.07,
+   "fair": 57.23,
+   "poor": 39.12,
+   "bad": 7.31,
+   "total": 112.73
+  },
+  {
+   "name": "Bukidnon 1st DEO",
+   "region": "R10",
+   "good": 28.38,
+   "fair": 8.97,
+   "poor": 11,
+   "bad": 1.74,
+   "total": 50.09
+  },
+  {
+   "name": "Bukidnon 2nd DEO",
+   "region": "R10",
+   "good": 38.68,
+   "fair": 11.74,
+   "poor": 25.38,
+   "bad": 4.8,
+   "total": 80.6
+  },
+  {
+   "name": "Bukidnon 3rd DEO",
+   "region": "R10",
+   "good": 12.34,
+   "fair": 7.02,
+   "poor": 11.92,
+   "bad": 6.27,
+   "total": 37.54
+  },
+  {
+   "name": "Bukidnon Sub-DEO",
+   "region": "R10",
+   "good": 0.8,
+   "fair": 8.95,
+   "poor": 4.55,
+   "bad": 0.1,
+   "total": 14.4
+  },
+  {
+   "name": "Cagayan de Oro City 1st DEO",
+   "region": "R10",
+   "good": 5.38,
+   "fair": 3.16,
+   "poor": 0.4,
+   "bad": 0,
+   "total": 8.93
+  },
+  {
+   "name": "Cagayan de Oro City 2nd DEO",
+   "region": "R10",
+   "good": 13.84,
+   "fair": 3.99,
+   "poor": 6.8,
+   "bad": 3.51,
+   "total": 28.15
+  },
+  {
+   "name": "Iligan City DEO",
+   "region": "R10",
+   "good": 16.6,
+   "fair": 7.82,
+   "poor": 3.28,
+   "bad": 1,
+   "total": 28.71
+  },
+  {
+   "name": "Lanao del Norte 1st DEO",
+   "region": "R10",
+   "good": 20.97,
+   "fair": 27.27,
+   "poor": 17.76,
+   "bad": 8.86,
+   "total": 74.86
+  },
+  {
+   "name": "Lanao del Norte 2nd DEO",
+   "region": "R10",
+   "good": 18.16,
+   "fair": 23.3,
+   "poor": 16.81,
+   "bad": 4.3,
+   "total": 62.57
+  },
+  {
+   "name": "Misamis Occidental 1st DEO",
+   "region": "R10",
+   "good": 14.97,
+   "fair": 31.55,
+   "poor": 21.39,
+   "bad": 4.27,
+   "total": 72.18
+  },
+  {
+   "name": "Misamis Occidental 2nd DEO",
+   "region": "R10",
+   "good": 9.48,
+   "fair": 24.63,
+   "poor": 22.47,
+   "bad": 3.99,
+   "total": 60.58
+  },
+  {
+   "name": "Misamis Oriental 1st DEO",
+   "region": "R10",
+   "good": 42.29,
+   "fair": 32.48,
+   "poor": 33.44,
+   "bad": 11.49,
+   "total": 119.7
+  },
+  {
+   "name": "Misamis Oriental 2nd DEO",
+   "region": "R10",
+   "good": 48.18,
+   "fair": 22.22,
+   "poor": 17.87,
+   "bad": 4.39,
+   "total": 92.66
+  },
+  {
+   "name": "Davao City 2nd DEO",
+   "region": "R11",
+   "good": 11.52,
+   "fair": 21.03,
+   "poor": 39.64,
+   "bad": 13.31,
+   "total": 85.5
+  },
+  {
+   "name": "Davao City DEO",
+   "region": "R11",
+   "good": 10.15,
+   "fair": 8.18,
+   "poor": 5.36,
+   "bad": 0.7,
+   "total": 24.39
+  },
+  {
+   "name": "Davao City Sub-DEO",
+   "region": "R11",
+   "good": 15.1,
+   "fair": 6.22,
+   "poor": 5.01,
+   "bad": 0.91,
+   "total": 27.24
+  },
+  {
+   "name": "Davao de Oro 1st DEO",
+   "region": "R11",
+   "good": 47.73,
+   "fair": 11.39,
+   "poor": 8.22,
+   "bad": 1.91,
+   "total": 69.25
+  },
+  {
+   "name": "Davao de Oro 2nd DEO",
+   "region": "R11",
+   "good": 20.4,
+   "fair": 8.7,
+   "poor": 9.8,
+   "bad": 2.2,
+   "total": 41.1
+  },
+  {
+   "name": "Davao del Norte DEO",
+   "region": "R11",
+   "good": 12.42,
+   "fair": 11.32,
+   "poor": 9.39,
+   "bad": 2.85,
+   "total": 35.98
+  },
+  {
+   "name": "Davao del Norte Sub-DEO",
+   "region": "R11",
+   "good": 11.81,
+   "fair": 11.64,
+   "poor": 4.19,
+   "bad": 0.47,
+   "total": 28.1
+  },
+  {
+   "name": "Davao del Sur DEO",
+   "region": "R11",
+   "good": 11.82,
+   "fair": 21.66,
+   "poor": 36.45,
+   "bad": 20.84,
+   "total": 90.77
+  },
+  {
+   "name": "Davao Oriental 2nd DEO",
+   "region": "R11",
+   "good": 10.61,
+   "fair": 27.37,
+   "poor": 28.59,
+   "bad": 3.51,
+   "total": 70.07
+  },
+  {
+   "name": "Cotabato 1st DEO",
+   "region": "R12",
+   "good": 2.19,
+   "fair": 20.9,
+   "poor": 20.42,
+   "bad": 1.71,
+   "total": 45.23
+  },
+  {
+   "name": "Cotabato 2nd DEO",
+   "region": "R12",
+   "good": 2.71,
+   "fair": 12.83,
+   "poor": 26.45,
+   "bad": 12.3,
+   "total": 54.29
+  },
+  {
+   "name": "Cotabato 3rd DEO",
+   "region": "R12",
+   "good": 11.21,
+   "fair": 11.01,
+   "poor": 16.83,
+   "bad": 4.25,
+   "total": 43.3
+  },
+  {
+   "name": "Sarangani DEO",
+   "region": "R12",
+   "good": 2.7,
+   "fair": 14.08,
+   "poor": 15.77,
+   "bad": 6.59,
+   "total": 39.13
+  },
+  {
+   "name": "South Cotabato 1st DEO",
+   "region": "R12",
+   "good": 17.89,
+   "fair": 24.23,
+   "poor": 18.62,
+   "bad": 5.04,
+   "total": 65.78
+  },
+  {
+   "name": "South Cotabato 2nd DEO",
+   "region": "R12",
+   "good": 40.21,
+   "fair": 23.03,
+   "poor": 3.75,
+   "bad": 0.3,
+   "total": 67.29
+  },
+  {
+   "name": "Sultan Kudarat 1st DEO",
+   "region": "R12",
+   "good": 17.31,
+   "fair": 12.21,
+   "poor": 5.73,
+   "bad": 1.38,
+   "total": 36.63
+  },
+  {
+   "name": "Sultan Kudarat 2nd DEO",
+   "region": "R12",
+   "good": 6.65,
+   "fair": 0.1,
+   "poor": 0,
+   "bad": 0,
+   "total": 6.75
+  },
+  {
+   "name": "Agusan del Norte DEO",
+   "region": "R13",
+   "good": 50.36,
+   "fair": 18.53,
+   "poor": 12.3,
+   "bad": 4.1,
+   "total": 85.28
+  },
+  {
+   "name": "Agusan del Sur 1st DEO",
+   "region": "R13",
+   "good": 29.47,
+   "fair": 13.46,
+   "poor": 13.62,
+   "bad": 6.82,
+   "total": 63.37
+  },
+  {
+   "name": "Agusan del Sur 2nd DEO",
+   "region": "R13",
+   "good": 11.1,
+   "fair": 31.22,
+   "poor": 38.78,
+   "bad": 24.74,
+   "total": 105.83
+  },
+  {
+   "name": "Butuan City DEO",
+   "region": "R13",
+   "good": 28.95,
+   "fair": 6.32,
+   "poor": 0.7,
+   "bad": 0.4,
+   "total": 36.36
+  },
+  {
+   "name": "Surigao del Norte 2nd DEO",
+   "region": "R13",
+   "good": 43.87,
+   "fair": 8.19,
+   "poor": 1.6,
+   "bad": 0.29,
+   "total": 53.95
+  },
+  {
+   "name": "Surigao del Sur 2nd DEO",
+   "region": "R13",
+   "good": 0,
+   "fair": 3.29,
+   "poor": 6.66,
+   "bad": 3.51,
+   "total": 13.46
+  },
+  {
+   "name": "Basilan DEO",
+   "region": "BARMM",
+   "good": 1.8,
+   "fair": 41.11,
+   "poor": 50.58,
+   "bad": 16.79,
+   "total": 110.28
+  },
+  {
+   "name": "Cotabato City DEO",
+   "region": "BARMM",
+   "good": 2.41,
+   "fair": 3.1,
+   "poor": 0.6,
+   "bad": 0.7,
+   "total": 6.8
+  },
+  {
+   "name": "Lanao del Sur 1st DEO",
+   "region": "BARMM",
+   "good": 0,
+   "fair": 14.65,
+   "poor": 65.38,
+   "bad": 35.69,
+   "total": 115.72
+  },
+  {
+   "name": "Lanao del Sur 2nd DEO",
+   "region": "BARMM",
+   "good": 1.31,
+   "fair": 26.06,
+   "poor": 70.67,
+   "bad": 52.14,
+   "total": 150.17
+  },
+  {
+   "name": "Maguindanao 1st DEO",
+   "region": "BARMM",
+   "good": 5.46,
+   "fair": 33.6,
+   "poor": 49.94,
+   "bad": 43.63,
+   "total": 132.62
+  },
+  {
+   "name": "Maguindanao 2nd DEO",
+   "region": "BARMM",
+   "good": 13.47,
+   "fair": 48.05,
+   "poor": 53.8,
+   "bad": 39.65,
+   "total": 154.97
+  },
+  {
+   "name": "Sulu 1st DEO",
+   "region": "BARMM",
+   "good": 0,
+   "fair": 7.21,
+   "poor": 42.64,
+   "bad": 38.8,
+   "total": 88.65
+  },
+  {
+   "name": "Sulu 2nd DEO",
+   "region": "BARMM",
+   "good": 0,
+   "fair": 4.91,
+   "poor": 22.7,
+   "bad": 17.24,
+   "total": 44.85
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+# DPWH Atlas 2025, Roads, Table 9: National Road Length by Condition Based on International Roughness Index per Region and DEO (CY 2023), km
+# https://www.dpwh.gov.ph/dpwh/dpwhatlas2025/road.html (road_table9.html), read 2026-12-09. IRI 1-3 good, >3-5 fair, >5-7 poor, >7 bad.
+# Region rows are as published (2023 regions); "-" is zero.
+name	good	fair	poor	bad	total
+Cordillera Administrative Region	49.49	144.38	432.18	484.15	1110.20
+Abra District Engineering Office	27.33	32.83	14.03	24.00	98.19
+Apayao 1st District Engineering Office	0.40	5.69	53.96	30.29	90.34
+Apayao 2nd District Engineering Office	0.31	7.11	27.51	17.39	52.31
+Baguio City District Engineering Office	-	5.22	20.11	30.79	56.12
+Benguet 1st District Engineering Office	8.70	38.24	90.52	39.28	176.73
+Benguet 2nd District Engineering Office	-	5.13	42.84	53.41	101.39
+Ifugao 1st District Engineering Office	0.20	11.10	15.00	18.17	44.47
+Ifugao 2nd District Engineering Office	-	7.84	46.94	61.20	115.99
+Lower Kalinga District Engineering Office	10.56	18.11	43.15	25.30	97.11
+Mountain Province 1st District Engineering Office	-	1.30	47.91	122.48	171.70
+Upper Kalinga District Engineering Office	2.00	11.81	30.21	61.85	105.87
+National Capital Region	33.75	52.64	49.53	33.77	169.69
+Las Piñas-Muntinlupa District Engineering Office	3.70	5.00	0.60	0.20	9.50
+Malabon-Navotas District Engineering Office	-	-	1.30	0.92	2.22
+Metro Manila 1st District Engineering Office	18.15	14.95	9.16	6.27	48.53
+Metro Manila 2nd District Engineering Office	8.50	16.30	10.93	8.07	43.81
+Metro Manila 3rd District Engineering Office	0.10	3.50	5.58	1.81	10.99
+Quezon City 1st District Engineering Office	-	1.40	7.03	2.76	11.19
+Quezon City 2nd District Engineering Office	2.90	9.96	12.44	13.08	38.37
+South Manila District Engineering Office	0.40	1.52	2.49	0.67	5.08
+Region I	451.29	424.55	205.57	78.07	1159.48
+Ilocos Norte 1st District Engineering Office	28.20	52.45	34.91	10.19	125.75
+Ilocos Norte 2nd District Engineering Office	27.90	20.78	10.53	1.41	60.61
+Ilocos Sur 1st District Engineering Office	25.59	29.54	4.23	0.52	59.89
+Ilocos Sur 2nd District Engineering Office	54.28	50.76	39.30	34.50	178.85
+La Union 1st District Engineering Office	41.72	13.89	6.18	2.62	64.42
+La Union 2nd District Engineering Office	43.56	31.59	30.34	12.84	118.33
+Pangasinan 1st District Engineering Office	64.50	44.16	7.97	1.00	117.63
+Pangasinan 2nd District Engineering Office	65.31	65.74	11.08	0.85	142.98
+Pangasinan 3rd District Engineering Office	46.64	78.15	52.85	13.23	190.87
+Pangasinan 4th District Engineering Office	53.60	37.50	8.17	0.91	100.17
+Region II	140.43	343.87	352.16	141.71	978.17
+Cagayan 1st District Engineering Office	4.82	69.25	97.08	23.77	194.91
+Cagayan 2nd District Engineering Office	6.23	66.14	59.15	13.85	145.38
+Cagayan 3rd District Engineering Office	19.40	32.26	23.91	13.12	88.69
+Isabela 1st District Engineering Office	36.10	35.00	17.91	9.11	98.12
+Isabela 2nd District Engineering Office	14.03	25.75	15.09	3.88	58.76
+Isabela 3rd District Engineering Office	14.32	29.44	26.29	5.41	75.46
+Isabela 4th District Engineering Office	15.39	23.79	20.67	6.69	66.54
+Nueva Vizcaya 2nd District Engineering Office	8.38	11.65	37.95	28.46	86.43
+Nueva Vizcaya District Engineering Office	9.73	25.59	26.08	14.32	75.72
+Quirino District Engineering Office	12.03	25.01	28.03	23.10	88.18
+Region III	589.32	351.76	262.02	117.89	1320.99
+Aurora District Engineering Office	30.81	40.99	76.98	53.32	202.10
+Bataan 1st District Engineering Office	12.33	6.60	1.84	-	20.77
+Bataan 2nd District Engineering Office	8.02	12.34	15.02	6.32	41.70
+Bataan Sub-District Engineering Office	24.53	22.42	23.20	17.92	88.07
+Bulacan 1st District Engineering Office	14.58	34.98	17.49	3.82	70.87
+Bulacan 2nd District Engineering Office	1.20	3.95	2.50	0.40	8.06
+Bulacan Sub-District Engineering Office	25.76	10.73	4.71	0.90	42.10
+Nueva Ecija 1st District Engineering Office	118.55	35.98	14.53	4.40	173.46
+Nueva Ecija 2nd District Engineering Office	72.33	34.60	41.88	18.11	166.91
+Pampanga 1st District Engineering Office	19.48	28.63	14.43	4.09	66.63
+Pampanga 2nd District Engineering Office	26.91	14.31	11.59	1.64	54.46
+Pampanga 3rd District Engineering Office	33.37	7.04	1.78	0.51	42.70
+Tarlac 2nd District Engineering Office	36.17	9.87	2.00	0.39	48.43
+Tarlac District Engineering Office	83.53	45.37	12.44	2.24	143.58
+Zambales 1st District Engineering Office	65.32	31.05	13.82	2.21	112.39
+Zambales 2nd District Engineering Office	16.44	12.89	7.82	1.63	38.77
+Region IV-A	661.54	577.76	350.52	168.81	1758.62
+Batangas 1st District Engineering Office	79.32	54.85	17.29	2.50	153.96
+Batangas 2nd District Engineering Office	42.39	31.59	19.98	11.05	105.02
+Batangas 3rd District Engineering Office	33.74	18.25	10.84	4.75	67.57
+Batangas 4th District Engineering Office	69.26	25.34	4.23	2.31	101.13
+Cavite 1st District Engineering Office	51.19	32.95	12.82	2.74	99.69
+Cavite 2nd District Engineering Office	26.75	50.98	36.68	13.02	127.43
+Cavite 3rd District Engineering Office	24.39	28.84	11.67	4.42	69.31
+Laguna 1st District Engineering Office	34.04	33.78	12.91	4.16	84.89
+Laguna 2nd District Engineering Office	44.19	14.29	1.78	0.22	60.48
+Laguna 3rd District Engineering Office	36.65	12.32	2.68	0.90	52.55
+Quezon 1st District Engineering Office	38.01	75.58	44.27	21.24	179.09
+Quezon 2nd District Engineering Office	45.97	35.64	34.71	7.51	123.84
+Quezon 3rd District Engineering Office	48.69	91.70	96.93	54.17	291.48
+Quezon 4th District Engineering Office	37.50	47.13	38.03	38.46	161.12
+Rizal 1st District Engineering Office	33.62	12.81	3.52	1.26	51.20
+Rizal 2nd District Engineering Office	15.85	11.71	2.20	0.10	29.87
+Region V	390.12	403.32	431.32	358.27	1583.03
+Albay 1st District Engineering Office	33.08	18.22	7.25	2.74	61.29
+Albay 2nd District Engineering Office	23.72	47.22	23.96	13.75	108.64
+Albay 3rd District Engineering Office	34.23	39.92	47.83	46.15	168.13
+Camarines Norte District Engineering Office	32.01	44.47	19.06	11.18	106.71
+Camarines Norte Sub-District Engineering Office	11.66	30.41	5.23	0.70	48.00
+Camarines Sur 1st District Engineering Office	30.89	22.84	23.62	10.02	87.36
+Camarines Sur 2nd District Engineering Office	33.13	5.59	4.20	1.90	44.83
+Camarines Sur 3rd District Engineering Office	17.56	16.88	11.13	1.67	47.24
+Camarines Sur 4th District Engineering Office	10.82	31.18	24.75	68.53	135.27
+Camarines Sur 5th District Engineering Office	28.02	16.12	12.27	13.22	69.63
+Catanduanes District Engineering Office	12.98	44.07	100.78	62.57	220.39
+Masbate 1st District Engineering Office	-	0.50	5.40	1.67	7.57
+Masbate 2nd District Engineering Office	3.02	17.07	76.20	92.61	188.89
+Masbate 3rd District Engineering Office	27.01	21.36	43.23	18.02	109.62
+Sorsogon 2nd District Engineering Office	37.59	14.92	6.04	1.60	60.15
+Sorsogon District Engineering Office	54.43	32.55	20.39	11.95	119.32
+Region VI	156.69	122.74	147.42	64.81	491.65
+Bacolod City District Engineering Office	15.54	11.67	2.91	0.49	30.61
+Capiz 1st District Engineering Office	6.33	3.82	0.30	0.10	10.56
+Capiz 2nd District Engineering Office	22.53	9.30	8.15	2.12	42.09
+Iloilo 2nd District Engineering Office	9.50	9.70	20.19	1.80	41.18
+Iloilo 4th District Engineering Office	8.36	2.42	1.50	0.30	12.58
+Iloilo City District Engineering Office	5.12	3.40	5.88	0.74	15.14
+Negros Occidental 1st District Engineering Office	51.49	21.51	28.79	12.72	114.52
+Negros Occidental 2nd District Engineering Office	8.74	14.28	14.97	2.11	40.10
+Negros Occidental 3rd District Engineering Office	8.83	10.64	9.03	1.10	29.60
+Negros Occidental 4th District Engineering Office	12.93	16.54	4.44	1.13	35.04
+Negros Occidental Sub-District Engineering Office	7.33	19.47	51.25	42.20	120.25
+Region VII	182.46	211.38	144.93	40.25	579.02
+Cebu 2nd District Engineering Office	24.64	26.46	15.67	6.64	73.41
+Cebu 3rd District Engineering Office	16.37	18.57	15.26	8.37	58.57
+Cebu 4th District Engineering Office	9.69	38.01	27.56	9.76	85.01
+Cebu 5th District Engineering Office	7.41	8.49	3.00	0.96	19.87
+Cebu 6th District Engineering Office	9.00	8.84	2.00	0.48	20.32
+Cebu City District Engineering Office	8.50	7.95	2.66	0.64	19.74
+Negros Oriental 1st District Engineering Office	21.32	37.47	35.64	5.46	99.89
+Negros Oriental 2nd District Engineering Office	37.85	32.36	29.70	6.83	106.74
+Negros Oriental 3rd District Engineering Office	47.68	33.24	13.45	1.11	95.48
+Region VIII	255.19	183.92	77.19	43.89	560.19
+Leyte 1st District Engineering Office	39.70	6.26	0.40	0.10	46.46
+Leyte 2nd District Engineering Office	36.33	24.78	6.47	2.53	70.10
+Leyte 4th District Engineering Office	35.92	11.06	5.31	0.70	52.99
+Leyte 5th District Engineering Office	28.02	32.79	17.18	12.80	90.78
+Northern Samar 1st District Engineering Office	13.23	7.43	4.45	3.77	28.87
+Samar 1st District Engineering Office	46.90	33.46	9.05	6.33	95.74
+Samar 2nd District Engineering Office	34.04	48.29	16.61	9.77	108.70
+Southern Leyte Sub-District Engineering Office	16.54	13.45	14.54	6.52	51.04
+Tacloban City District Engineering Office	4.51	6.41	3.20	1.38	15.50
+Region IX	92.15	247.18	245.34	64.67	649.34
+Zamboanga City District Engineering Office	5.38	27.48	34.95	12.15	79.97
+Zamboanga City Sub-District Engineering Office	0.10	1.10	0.40	0.61	2.20
+Zamboanga del Norte 1st District Engineering Office	21.25	34.43	15.48	1.73	72.88
+Zamboanga del Norte 2nd District Engineering Office	33.21	33.28	33.43	7.64	107.55
+Zamboanga del Norte 3rd District Engineering Office	2.10	25.27	32.78	5.60	65.74
+Zamboanga del Sur 1st District Engineering Office	4.90	36.26	64.27	21.34	126.76
+Zamboanga del Sur 2nd District Engineering Office	5.09	18.17	19.97	5.51	48.74
+Zamboanga Sibugay 1st District Engineering Office	11.07	13.96	4.96	2.79	32.78
+Zamboanga Sibugay 2nd District Engineering Office	9.07	57.23	39.12	7.31	112.73
+Region X	270.06	213.10	193.07	54.74	730.96
+Bukidnon 1st District Engineering Office	28.38	8.97	11.00	1.74	50.09
+Bukidnon 2nd District Engineering Office	38.68	11.74	25.38	4.80	80.60
+Bukidnon 3rd District Engineering Office	12.34	7.02	11.92	6.27	37.54
+Bukidnon Sub-District Engineering Office	0.80	8.95	4.55	0.10	14.40
+Cagayan de Oro City 1st District Engineering Office	5.38	3.16	0.40	-	8.93
+Cagayan de Oro City 2nd District Engineering Office	13.84	3.99	6.80	3.51	28.15
+Iligan City District Engineering Office	16.60	7.82	3.28	1.00	28.71
+Lanao del Norte 1st District Engineering Office	20.97	27.27	17.76	8.86	74.86
+Lanao del Norte 2nd District Engineering Office	18.16	23.30	16.81	4.30	62.57
+Misamis Occidental 1st District Engineering Office	14.97	31.55	21.39	4.27	72.18
+Misamis Occidental 2nd District Engineering Office	9.48	24.63	22.47	3.99	60.58
+Misamis Oriental 1st District Engineering Office	42.29	32.48	33.44	11.49	119.70
+Misamis Oriental 2nd District Engineering Office	48.18	22.22	17.87	4.39	92.66
+Region XI	151.55	127.51	146.65	46.69	472.40
+Davao City 2nd District Engineering Office	11.52	21.03	39.64	13.31	85.50
+Davao City District Engineering Office	10.15	8.18	5.36	0.70	24.39
+Davao City Sub-District Engineering Office	15.10	6.22	5.01	0.91	27.24
+Davao de Oro 1st District Engineering Office	47.73	11.39	8.22	1.91	69.25
+Davao de Oro 2nd District Engineering Office	20.40	8.70	9.80	2.20	41.10
+Davao del Norte District Engineering Office	12.42	11.32	9.39	2.85	35.98
+Davao del Norte Sub-District Engineering Office	11.81	11.64	4.19	0.47	28.10
+Davao del Sur District Engineering Office	11.82	21.66	36.45	20.84	90.77
+Davao Oriental 2nd District Engineering Office	10.61	27.37	28.59	3.51	70.07
+Region XII	100.87	118.39	107.57	31.57	358.40
+Cotabato 1st District Engineering Office	2.19	20.90	20.42	1.71	45.23
+Cotabato 2nd District Engineering Office	2.71	12.83	26.45	12.30	54.29
+Cotabato 3rd District Engineering Office	11.21	11.01	16.83	4.25	43.30
+Sarangani District Engineering Office	2.70	14.08	15.77	6.59	39.13
+South Cotabato 1st District Engineering Office	17.89	24.23	18.62	5.04	65.78
+South Cotabato 2nd District Engineering Office	40.21	23.03	3.75	0.30	67.29
+Sultan Kudarat 1st District Engineering Office	17.31	12.21	5.73	1.38	36.63
+Sultan Kudarat 2nd District Engineering Office	6.65	0.10	-	-	6.75
+Region XIII	163.74	81.00	73.65	39.85	358.24
+Agusan del Norte District Engineering Office	50.36	18.53	12.30	4.10	85.28
+Agusan del Sur 1st District Engineering Office	29.47	13.46	13.62	6.82	63.37
+Agusan del Sur 2nd District Engineering Office	11.10	31.22	38.78	24.74	105.83
+Butuan City District Engineering Office	28.95	6.32	0.70	0.40	36.36
+Surigao del Norte 2nd District Engineering Office	43.87	8.19	1.60	0.29	53.95
+Surigao del Sur 2nd District Engineering Office	-	3.29	6.66	3.51	13.46
+Bangsamoro Autonomous Region in Muslim Mindanao	24.44	178.68	356.31	244.64	804.06
+Basilan District Engineering Office	1.80	41.11	50.58	16.79	110.28
+Cotabato City District Engineering Office	2.41	3.10	0.60	0.70	6.80
+Lanao del Sur 1st District Engineering Office	-	14.65	65.38	35.69	115.72
+Lanao del Sur 2nd District Engineering Office	1.31	26.06	70.67	52.14	150.17
+Maguindanao 1st District Engineering Office	5.46	33.60	49.94	43.63	132.62
+Maguindanao 2nd District Engineering Office	13.47	48.05	53.80	39.65	154.97
+Sulu 1st District Engineering Office	-	7.21	42.64	38.80	88.65
+Sulu 2nd District Engineering Office	-	4.91	22.70	17.24	44.85
+Grand Total	3713.10	3782.16	3575.41	2013.77	13084.44
