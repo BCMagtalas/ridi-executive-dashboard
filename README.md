@@ -86,7 +86,7 @@ The **Risk** tab shows five natural hazards from open global datasets and counts
 
 It reports the share and number of people exposed, the count or length of each kind of infrastructure exposed (29 of the 31 layers; ferry routes and lighthouses are left out), and every region ranked by the share of people exposed; for typhoon wind, also the average 100-year wind where people live. The map shades the hazard's classes, or draws the faults. Compare carries the same shares, and the assistant can read them, or the hazards at any point.
 
-The **Sectors** tab measures the **Access** dimension of each of the seven RIDI sectors from the map, with two to four indicators per sector scored for every populated grid cell and weighted by people. The method, its sources, where AI applies and what the map cannot tell are in [docs/access-methods.md](docs/access-methods.md):
+The **Sectors** tab measures the **Access** dimension of each of the seven RIDI sectors from the map, with two to four indicators per sector scored for every populated grid cell and weighted by people. The method, its sources, where AI applies and what the map cannot tell are in [docs/access-methods.md](docs/access-methods.md); every threshold is checked against the literature in [docs/access-literature-review.md](docs/access-literature-review.md):
 
 | Sector | Indicators | National |
 | --- | --- | --- |

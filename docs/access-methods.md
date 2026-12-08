@@ -116,7 +116,9 @@ Philippines. Only safely managed water is left unmeasured: no open dataset maps 
   gridfinder's lines are predictions, about 75% right on a 15 km grid.
 - **No traffic, condition or timetable**, so travel times are a best case; and flooded or closed roads are
   handled only in the network labs (README, *Network lab*).
-- **Thresholds are choices.** Each is stated with its source so another can be set; the dashboard's Access
+- **Thresholds are choices.** Each is checked against the published literature in
+  [access-literature-review.md](access-literature-review.md), which marks each as supported, partly
+  supported, not supported or contradicted. Each is stated with its source so another can be set; the dashboard's Access
   tab already lets the threshold move for the reach indicators.
 
 ## 6. Five years, 2021 to 2025
