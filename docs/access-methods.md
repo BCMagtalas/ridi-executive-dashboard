@@ -24,7 +24,8 @@ telecom) reaches people through a line or a signal, so its access is the **dista
 ideally the network's real service area (who is connected, who is covered).
 
 The result for each sector is two indicators, matching the two Access indicators of the RIDI framework
-(`src/lib/data.ts`), each scored 0 to 1 for every populated H3 cell (about 5 km², Kontur Population 2023) and
+(`src/lib/data.ts`), and for transport and education more, one or two per subsector (transport by road, sea
+and air; education basic and higher), each scored 0 to 1 for every populated H3 cell (about 5 km², Kontur Population 2023) and
 summed over provinces and regions weighted by people.
 
 ## 2. The travel-time model
@@ -45,8 +46,11 @@ of 0.4 points per province (README, *Every province*).
 | Health | Health facility availability | E2SFCA, 60 min, Gaussian decay | 0.5 facilities per 10,000 people | DOH target of one primary care facility per 20,000 people |
 | Education | School reach | Travel time | School ≤ 15 min | The dashboard's default; DepEd sets no national travel-time standard |
 | Education | School facility availability | E2SFCA, 30 min, Gaussian decay | National ratio of mapped schools to people | Relative to the country's own supply |
+| Education (higher) | University or college reach | Travel time | University or college ≤ 60 min | The dashboard's default; 752 universities and 1,881 colleges are mapped |
 | Transport | Rural Access Index | Straight-line distance | Rural people ≤ 2 km from an all-season road | SDG 9.1.1 (World Bank custodian) |
-| Transport | Public transport terminal reach | Travel time | Bus terminal or passenger port ≤ 30 min | No national standard; GTFS timetables are not available for most of the country |
+| Transport (road) | Bus terminal reach | Travel time | Bus terminal ≤ 30 min | No national standard; GTFS timetables are not available for most of the country |
+| Transport (sea) | Seaport reach | Travel time | Port or ferry terminal ≤ 60 min | The dashboard's default for ports |
+| Transport (air) | Airport reach | Travel time | Airport or airstrip ≤ 2 hours | The dashboard's default; every mapped aerodrome counts, small airstrips included, so it overstates reach to scheduled flights |
 | Energy | Grid and service area coverage | Straight-line distance | ≤ 5 km from the distribution grid as gridfinder predicts it, or ≤ 10 km from a 69 kV+ line or a substation | Distribution lines are rarely mapped; gridfinder predicts them from night lights and roads (section 4) |
 | Energy | Household electrification | Night lights | The mean probability that the cell's settlements are electrified | High Resolution Electricity Access (HREA), 2020, on Meta's settlement layer (section 4) |
 | Water | Piped water service area | Straight-line distance | ≤ 5 km from a water treatment works, water tower or reservoir | Proxy for a piped network |
@@ -59,7 +63,8 @@ of 0.4 points per province (README, *Every province*).
 A **reach** indicator scores a cell 1 if it meets the standard and 0 if not, so an area's figure is the
 share of its people who meet it. A **ratio** indicator scores min(1, ratio ÷ benchmark). The Rural Access
 Index counts rural cells only (fewer than 300 people per km², the Degree of Urbanisation's rural threshold).
-A **sector's access score** is the mean of its measured indicators; water rests on its one measured indicator.
+A **sector's access score** is the mean of its measured indicators, each counting the same, so road is two of
+transport's four and higher education one of education's three; water rests on its one measured indicator.
 
 ### The floating catchment (E2SFCA)
 

@@ -2325,27 +2325,27 @@
      {
       "value": 54,
       "color": "#e8eefa",
-      "label": "54 to 65"
+      "label": "54 to 64"
      },
      {
-      "value": 65,
+      "value": 64,
       "color": "#b3c7ee",
-      "label": "65 to 69"
+      "label": "64 to 68"
      },
      {
-      "value": 69,
+      "value": 68,
       "color": "#6f94dc",
-      "label": "69 to 73"
+      "label": "68 to 72"
      },
      {
-      "value": 73,
+      "value": 72,
       "color": "#1d5bc6",
-      "label": "73 to 82"
+      "label": "72 to 83"
      },
      {
-      "value": 82,
+      "value": 83,
       "color": "#002b82",
-      "label": "82 or more"
+      "label": "83 or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -3003,29 +3003,29 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 75,
+      "value": 68,
       "color": "#e8eefa",
-      "label": "75 to 81"
+      "label": "68 to 78"
      },
      {
-      "value": 81,
+      "value": 78,
       "color": "#b3c7ee",
-      "label": "81 to 86"
+      "label": "78 to 85"
      },
      {
-      "value": 86,
+      "value": 85,
       "color": "#6f94dc",
-      "label": "86 to 90"
+      "label": "85 to 90"
      },
      {
       "value": 90,
       "color": "#1d5bc6",
-      "label": "90 to 95"
+      "label": "90 to 92"
      },
      {
-      "value": 95,
+      "value": 92,
       "color": "#002b82",
-      "label": "95 or more"
+      "label": "92 or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -3057,7 +3057,27 @@
      },
      {
       "field": "ai_trn_terminal",
-      "label": "Public transport terminal reach, % of people",
+      "label": "Bus terminal reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_trn_port",
+      "label": "Seaport reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_trn_airport",
+      "label": "Airport reach, % of people",
       "kind": "number",
       "format": {
        "thousands": true,
@@ -3087,7 +3107,7 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: Transport, score out of 100",
-    "abstract": "Transport access, out of 100: the mean of rural access index (Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²); and public transport terminal reach (People with a bus terminal or passenger port within 30 minutes by road). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "abstract": "Transport access, out of 100: the mean of rural access index (Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²); and bus terminal reach (People with a bus terminal within 30 minutes by road); and seaport reach (People with a port or ferry terminal within 60 minutes by road and ferry); and airport reach (People with an airport or airstrip within 2 hours by road and ferry; OpenStreetMap maps every aerodrome, small airstrips included, so this overstates reach to scheduled flights). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
     "keywords": [
@@ -3163,29 +3183,29 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 68,
+      "value": 75,
       "color": "#e8eefa",
-      "label": "68 to 80"
+      "label": "75 to 83"
      },
      {
-      "value": 80,
+      "value": 83,
       "color": "#b3c7ee",
-      "label": "80 to 84"
+      "label": "83 to 86"
      },
      {
-      "value": 84,
+      "value": 86,
       "color": "#6f94dc",
-      "label": "84 to 89"
+      "label": "86 to 89"
      },
      {
       "value": 89,
       "color": "#1d5bc6",
-      "label": "89 to 91"
+      "label": "89 to 92"
      },
      {
-      "value": 91,
+      "value": 92,
       "color": "#002b82",
-      "label": "91 or more"
+      "label": "92 or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -3208,6 +3228,16 @@
      {
       "field": "ai_edu_reach",
       "label": "School reach, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
+      "field": "ai_edu_university",
+      "label": "University or college reach, % of people",
       "kind": "number",
       "format": {
        "thousands": true,
@@ -3257,7 +3287,7 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: Education, score out of 100",
-    "abstract": "Education access, out of 100: the mean of school reach (People with a school within 15 minutes by road); and school facility availability (Schools per 10,000 people within 30 minutes (E2SFCA, Gaussian decay), against the national ratio of mapped schools to people (4.35 per 10,000)). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "abstract": "Education access, out of 100: the mean of school reach (People with a school within 15 minutes by road); and university or college reach (People with a university or college within 60 minutes by road and ferry); and school facility availability (Schools per 10,000 people within 30 minutes (E2SFCA, Gaussian decay), against the national ratio of mapped schools to people (4.35 per 10,000)). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
     "keywords": [
@@ -8593,7 +8623,7 @@
    },
    "descriptiveMetadata": {
     "title": "Sector access cells",
-    "abstract": "Every populated cell with its access score out of 100 for each sector and overall. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
+    "abstract": "Every populated cell with its access score out of 100 for each sector and overall. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two or more indicators (transport by road, sea and air; education basic and higher), scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min and schools per 10,000 within 30 min (E2SFCA), and a university or college within 60 min. Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal within 30 min (road), a port or ferry terminal within 60 min (sea) and an airport or airstrip within 2 h (air). Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
     "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)"
    }
@@ -8790,7 +8820,7 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: provinces",
-    "abstract": "Each of the 83 provinces with its access score out of 100, overall and by sector. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
+    "abstract": "Each of the 83 provinces with its access score out of 100, overall and by sector. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two or more indicators (transport by road, sea and air; education basic and higher), scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min and schools per 10,000 within 30 min (E2SFCA), and a university or college within 60 min. Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal within 30 min (road), a port or ferry terminal within 60 min (sea) and an airport or airstrip within 2 h (air). Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
     "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)"
    }
@@ -10124,7 +10154,7 @@
    },
    "descriptiveMetadata": {
     "title": "People below the access score",
-    "abstract": "Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
+    "abstract": "Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two or more indicators (transport by road, sea and air; education basic and higher), scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min and schools per 10,000 within 30 min (E2SFCA), and a university or college within 60 min. Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal within 30 min (road), a port or ferry terminal within 60 min (sea) and an airport or airstrip within 2 h (air). Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
     "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)"
    },

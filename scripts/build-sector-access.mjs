@@ -1,5 +1,6 @@
 // Access by sector: the Access dimension of each RIDI sector, measured from the map instead of
-// assumed. For every populated H3 cell it scores two indicators per sector, then sums them over
+// assumed. For every populated H3 cell it scores two or more indicators per sector (transport and
+// education by subsector), then sums them over
 // provinces and regions, weighted by people. Method and sources: docs/access-methods.md.
 //
 //   Health      reach         DOH standard (AO 2020-0019): a hospital or clinic within 30 min and a
@@ -8,10 +9,13 @@
 //                             hospitals and clinics per 10,000 people within 60 min, Gaussian decay,
 //                             each facility shared among the people who can reach it
 //   Education   reach         a school within 15 min by road
+//               university    a university or college within 60 min (higher education)
 //               availability  E2SFCA, schools per 10,000 people within 30 min
 //   Transport   rural access  Rural Access Index (SDG 9.1.1): rural people within 2 km of an
 //                             all-season road
-//               terminals     a bus terminal or passenger port within 30 min by road
+//               bus           a bus terminal within 30 min by road
+//               seaport       a port or ferry terminal within 60 min
+//               airport       an airport or airstrip within 2 hours
 //   Energy      grid          within 5 km of the gridfinder grid, or 10 km of a 69 kV+ line or substation
 //               household     the HREA night-light probability of electrification of the cell's settlements
 //   Water       service area  within 5 km of a water treatment works or a water tower or reservoir
@@ -279,7 +283,7 @@ const L = {
   hospitals: pts(['hospitals']),
   health: pts(['hospitals', 'health_centres']),
   schools: pts(['schools']),
-  terminals: pts(['bus_terminals', 'ports']),
+  terminals: pts(['bus_terminals']),
   grid: pts(['substations']),
   water: [...pts(['water_works'], ['Water treatment']), ...pts(['water_storage'])],
   telecom: pts(['telecom']),
@@ -293,6 +297,9 @@ console.time('indicators')
 const hosp = tmin('hospitals')
 const health = tmin('health')
 const school = tmin('schools')
+const university = tmin('universities')
+const port = tmin('ports')
+const airport = tmin('airports')
 console.log('E2SFCA, health facilities')
 const healthRatio = e2sfca(L.health, 60)
 console.log('E2SFCA, schools')
@@ -327,25 +334,40 @@ const INDICATORS = [
     score: (i) => Math.min(1, healthRatio[i] / HEALTH_BENCH),
   },
   {
-    sector: 'EDU', id: 'edu_reach', name: 'School reach', kind: 'reach',
+    sector: 'EDU', id: 'edu_reach', subsector: 'Basic education', name: 'School reach', kind: 'reach',
     what: 'People with a school within 15 minutes by road',
     score: (i) => ok(u16(school[i]), 15),
   },
   {
-    sector: 'EDU', id: 'edu_avail', name: 'School facility availability', kind: 'ratio',
+    sector: 'EDU', id: 'edu_university', subsector: 'Higher education', name: 'University or college reach', kind: 'reach',
+    what: 'People with a university or college within 60 minutes by road and ferry',
+    score: (i) => ok(u16(university[i]), 60),
+  },
+  {
+    sector: 'EDU', id: 'edu_avail', subsector: 'Basic education', name: 'School facility availability', kind: 'ratio',
     what: `Schools per 10,000 people within 30 minutes (E2SFCA, Gaussian decay), against the national ratio of mapped schools to people (${SCHOOL_BENCH.toFixed(2)} per 10,000)`,
     ratio: schoolRatio, bench: SCHOOL_BENCH,
     score: (i) => Math.min(1, schoolRatio[i] / SCHOOL_BENCH),
   },
   {
-    sector: 'TRN', id: 'trn_rai', name: 'Rural Access Index', kind: 'reach', ruralOnly: true,
+    sector: 'TRN', id: 'trn_rai', subsector: 'Road', name: 'Rural Access Index', kind: 'reach', ruralOnly: true,
     what: 'Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²',
     score: (i) => ok(roadKm[i], 2),
   },
   {
-    sector: 'TRN', id: 'trn_terminal', name: 'Public transport terminal reach', kind: 'reach',
-    what: 'People with a bus terminal or passenger port within 30 minutes by road',
+    sector: 'TRN', id: 'trn_terminal', subsector: 'Road', name: 'Bus terminal reach', kind: 'reach',
+    what: 'People with a bus terminal within 30 minutes by road',
     score: (i) => ok(terminals[i], 30),
+  },
+  {
+    sector: 'TRN', id: 'trn_port', subsector: 'Sea', name: 'Seaport reach', kind: 'reach',
+    what: 'People with a port or ferry terminal within 60 minutes by road and ferry',
+    score: (i) => ok(u16(port[i]), 60),
+  },
+  {
+    sector: 'TRN', id: 'trn_airport', subsector: 'Air', name: 'Airport reach', kind: 'reach',
+    what: 'People with an airport or airstrip within 2 hours by road and ferry; OpenStreetMap maps every aerodrome, small airstrips included, so this overstates reach to scheduled flights',
+    score: (i) => ok(u16(airport[i]), 120),
   },
   {
     sector: 'ENR', id: 'enr_grid', name: 'Grid and service area coverage', kind: 'reach',
@@ -439,7 +461,7 @@ const meta = {
   ruralDensity: RURAL_DENSITY,
   benchmarks: { hlt_avail: HEALTH_BENCH, edu_avail: Math.round(SCHOOL_BENCH * 100) / 100 },
   facilities: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.length])),
-  indicators: INDICATORS.map(({ sector, id, name, kind, what, ruralOnly, bench }) => ({ sector, id, name, kind, what, ...(ruralOnly ? { ruralOnly } : {}), ...(bench ? { bench: Math.round(bench * 100) / 100 } : {}) })),
+  indicators: INDICATORS.map(({ sector, id, subsector, name, kind, what, ruralOnly, bench }) => ({ sector, id, ...(subsector ? { subsector } : {}), name, kind, what, ...(ruralOnly ? { ruralOnly } : {}), ...(bench ? { bench: Math.round(bench * 100) / 100 } : {}) })),
   sectorScore: 'The mean of the sector’s measured indicators; a sector with one indicator not measured rests on the other.',
 }
 writeFileSync('src/data/sector-access-summary.json', JSON.stringify({ meta, national, regions, provinces: provinceRows }, null, 1))

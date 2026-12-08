@@ -6,7 +6,7 @@ import { loadPopulation } from './infraData'
 
 /*
  * Access by sector, measured from the map (scripts/build-sector-access.mjs, docs/access-methods.md):
- * two indicators per RIDI sector, scored per populated cell and summed over provinces and regions
+ * two to four indicators per RIDI sector, scored per populated cell and summed over provinces and regions
  * weighted by people. Electrification uses night lights (HREA), ICT speed tests (Ookla) and the grid gridfinder's
  * predicted lines; safely managed water cannot be measured from the map and is null.
  */
@@ -27,6 +27,8 @@ export interface SectorAccessProvince extends SectorAccessArea {
 export interface SectorIndicator {
   sector: SectorKey
   id: string
+  /** transport and education indicators name their subsector */
+  subsector?: string
   name: string
   kind: 'reach' | 'ratio' | 'gap'
   what: string
@@ -45,7 +47,12 @@ export const SECTOR_ACCESS = S
 export const SECTOR_INDICATORS = S.meta.indicators
 export const sectorAccessRegion = (code: string | null) => (code ? S.regions[code] : S.national)
 export const sectorAccessProvinces = (region?: string | null) => S.provinces.filter((p) => !region || p.region === region)
-export const indicatorsOf = (sector: SectorKey) => SECTOR_INDICATORS.filter((x) => x.sector === sector)
+/** A sector's indicators, those of one subsector together in the order the subsectors first appear */
+export const indicatorsOf = (sector: SectorKey) => {
+  const xs = SECTOR_INDICATORS.filter((x) => x.sector === sector)
+  const order = [...new Set(xs.map((x) => x.subsector ?? ''))]
+  return xs.map((x, i) => ({ x, i })).sort((a, b) => order.indexOf(a.x.subsector ?? '') - order.indexOf(b.x.subsector ?? '') || a.i - b.i).map(({ x }) => x)
+}
 
 // ---- Per cell: each measured indicator's score, 0-100 (public/infra/sector-access.json)
 

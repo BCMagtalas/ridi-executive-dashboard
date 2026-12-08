@@ -76,6 +76,7 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
                     <ul className="mb-1.5 space-y-1 pl-1 text-[11.5px] leading-4 text-ink-2">
                       {indicatorsOf(k).map((x) => (
                         <li key={x.id}>
+                          {x.subsector && <span className="text-muted">{x.subsector} · </span>}
                           <span className="font-[550] text-ink">{x.name}</span>{' '}
                           <span className="num">
                             {x.kind === 'gap' ? 'not measured' : x.kind === 'ratio' ? `${score(R.indicators[x.id])} of 100` : pct(R.indicators[x.id])}
