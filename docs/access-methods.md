@@ -47,20 +47,19 @@ of 0.4 points per province (README, *Every province*).
 | Education | School facility availability | E2SFCA, 30 min, Gaussian decay | National ratio of mapped schools to people | Relative to the country's own supply |
 | Transport | Rural Access Index | Straight-line distance | Rural people ≤ 2 km from an all-season road | SDG 9.1.1 (World Bank custodian) |
 | Transport | Public transport terminal reach | Travel time | Bus terminal or passenger port ≤ 30 min | No national standard; GTFS timetables are not available for most of the country |
-| Energy | Grid and service area coverage | Straight-line distance | ≤ 10 km from a 69 kV+ line or a substation | Proxy: distribution lines (13.2 kV and below) are rarely mapped |
-| Energy | Household electrification | — | — | **Not measured** (section 5) |
+| Energy | Grid and service area coverage | Straight-line distance | ≤ 5 km from the distribution grid as gridfinder predicts it, or ≤ 10 km from a 69 kV+ line or a substation | Distribution lines are rarely mapped; gridfinder predicts them from night lights and roads (section 4) |
+| Energy | Household electrification | Night lights | The mean probability that the cell's settlements are electrified | High Resolution Electricity Access (HREA), 2020, on Meta's settlement layer (section 4) |
 | Water | Piped water service area | Straight-line distance | ≤ 5 km from a water treatment works, water tower or reservoir | Proxy for a piped network |
 | Water | Safely managed water access | — | — | **Not measured**: water quality and use come from household surveys (SDG 6.1.1, JMP) |
-| ICT | Mobile coverage | Straight-line distance | ≤ 5 km from a mapped telecom tower | Proxy for SDG 9.c.1 (population covered by a mobile network) |
-| ICT | Internet availability | — | — | **Not measured** (section 5) |
+| ICT | Mobile coverage | Speed tests, distance | Mobile speed tests in or around the cell, or a mapped telecom tower ≤ 5 km | Proxy for SDG 9.c.1 (population covered by a mobile network) |
+| ICT | Internet availability | Speed tests | Fixed and mobile tests in or around the cell averaging ≥ 25 Mbps download | Ookla open data, 2024 Q4; 25 Mbps is the long-standing broadband benchmark for download |
 | Solid waste | Waste collection reach | Travel time | Materials recovery facility or transfer station ≤ 30 min | RA 9003 asks for a materials recovery facility in each barangay or cluster |
 | Solid waste | Disposal facility access | Travel time | Landfill ≤ 60 min | A truck's round trip in a working shift |
 
 A **reach** indicator scores a cell 1 if it meets the standard and 0 if not, so an area's figure is the
 share of its people who meet it. A **ratio** indicator scores min(1, ratio ÷ benchmark). The Rural Access
 Index counts rural cells only (fewer than 300 people per km², the Degree of Urbanisation's rural threshold).
-A **sector's access score** is the mean of its measured indicators; three sectors rest on one indicator
-until the second can be measured.
+A **sector's access score** is the mean of its measured indicators; water rests on its one measured indicator.
 
 ### The floating catchment (E2SFCA)
 
@@ -88,15 +87,15 @@ catchments are exact algorithms. AI helps where the **inputs** are missing, whic
 | Where people live | Kontur Population (in use), Meta High Resolution Settlement Layer, WorldPop | Building footprints and settlements detected in satellite images by deep learning, fused with census counts | **In use**: Kontur fuses GHSL, Meta's settlement layer and machine-learned building footprints |
 | Unmapped roads | Microsoft Road Detections, Meta's AI-assisted mapping in RapiD | Roads segmented from satellite images | Could fill gaps; the network labs show where roads are missing |
 | Unmapped schools | UNICEF Giga school mapping | Weakly supervised deep learning on satellite images (AUPRC above 0.96 in pilots) | Not yet available for the Philippines in open form |
-| Distribution grid | gridfinder (Arderne et al. 2020) | Night-light filtering and road-following least-cost paths; about 75% accurate on a 15 km grid | Download needed (CC BY 4.0) |
-| Household electrification | High Resolution Electricity Access (HREA, University of Michigan) | Statistical models on daily VIIRS night lights per settlement | Download needed |
-| Internet and mobile | Ookla open data (quarterly speed tests on ~600 m tiles) | Crowdsourced, not AI, but the only open coverage signal | Download needed (CC BY-NC-SA 4.0) |
+| Distribution grid | gridfinder (Arderne et al. 2020) | Night-light filtering and road-following least-cost paths; about 75% accurate on a 15 km grid | **In use**: grid coverage (v1.1.1, CC BY 4.0) |
+| Household electrification | High Resolution Electricity Access (HREA, University of Michigan) | Statistical models on daily VIIRS night lights per settlement, on Meta's machine-learned settlement layer | **In use**: household electrification (v1.1, 2020) |
+| Internet and mobile | Ookla open data (quarterly speed tests on ~600 m tiles) | Crowdsourced, not AI, but the only open coverage signal | **In use**: mobile coverage and internet (2024 Q4, CC BY-NC-SA 4.0) |
 | Facility type and level | Large language models reading names and tags | An LLM reached 93% accuracy classifying OpenStreetMap points of interest (arXiv 2405.11715) | Rule-based for now; the place for an LLM pass is grading hospitals by level from their names |
 | Reading the results | The dashboard's assistant (Claude) | Answers questions on the figures through tools that read the same data | **In use**: its `sector_access` tool reads these figures |
 
-The three unmeasured indicators are exactly where AI-derived data exist (HREA for electrification, Ookla for
-internet, gridfinder for the grid's reach). Each needs a download and a short build step; they are left out
-until the downloads are approved.
+`scripts/build-sector-extra.mjs` turns the downloaded HREA, Ookla and gridfinder files into per-cell values
+(`public/infra/sector-extra.json`); its header gives the files and the GDAL and Python steps that cut them to the
+Philippines. Only safely managed water is left unmeasured: no open dataset maps water quality and use.
 
 ## 5. Limits
 
@@ -104,8 +103,12 @@ until the downloads are approved.
   50,991 schools and 4,142 telecom towers. The DOH registry lists far more primary care facilities
   (rural health units and some 20,000 barangay health stations), and the country has tens of thousands of
   towers. Undercounts make access look worse than it is, most in the least-mapped provinces.
-- **Proxies are not service.** Living near a power line, a water tower or a cell tower is not being
-  connected or covered. The energy, water and ICT figures say where service is *possible*, not where it is.
+- **Proxies are not service.** Living near a power line or a water tower is not being connected. The water
+  figure and the grid figure say where service is *possible*, not where it is.
+- **Remote sensing has its own errors.** HREA reads dim or intermittent light as unlit, so it understates
+  small solar systems and rural service; it is from 2020. Speed tests are run where people use the internet,
+  so thinly peopled places with no tests count as unserved; they are from the last quarter of 2024.
+  gridfinder's lines are predictions, about 75% right on a 15 km grid.
 - **No traffic, condition or timetable**, so travel times are a best case; and flooded or closed roads are
   handled only in the network labs (README, *Network lab*).
 - **Thresholds are choices.** Each is stated with its source so another can be set; the dashboard's Access
@@ -126,7 +129,9 @@ until the downloads are approved.
 - DOH Administrative Order 2020-0019 (Philippine Health Facility Development Plan). [UP Law](https://law.upd.edu.ph/wp-content/uploads/2020/05/DOH-AO-No-2020-0019.pdf); the plan. [PHFDP 2020–2040](https://washinhcf.org/wp-content/uploads/2025/04/DOH_PHILIPPINE-HEALTH-FACILITY-DEVELOPMENT-PLAN-2020_2040.pdf)
 - RA 9003, Ecological Solid Waste Management Act. [ADB](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf)
 - Arderne, C. et al. (2020). Predictive mapping of the global power system using open data. *Scientific Data* 7. [link](https://link.springer.com/article/10.1038/s41597-019-0347-4); [World Bank blog](https://blogs.worldbank.org/energy/using-night-lights-map-electrical-grid-infrastructure)
-- High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html)
+- High Resolution Electricity Access. [HREA methods](https://hrea.isr.umich.edu/methods.html); [data](https://hrea.isr.umich.edu/data.html). Stewart, B. and Sánchez-Andrade Nuño, B. (2024). Lost in the Dark. *Joule*.
+- Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. [AWS Open Data Registry](https://registry.opendata.aws/speedtest-global-performance/) (CC BY-NC-SA 4.0)
+- gridfinder data, v1.1.1. [Zenodo 3628142](https://zenodo.org/records/3628142)
 - UNICEF Giga school mapping. [arXiv 2412.14870](https://arxiv.org/pdf/2412.14870); [UNICEF](https://www.unicef.org/innovation/school-mapping)
 - Kontur Population. [Kontur](https://kontur.io/?p=546); [BTAA catalog](https://geo.btaa.org/catalog/38f46aa9-00dd-4ac9-98c9-5ecaea384c9f)
 - LLM classification of OpenStreetMap points of interest. [arXiv 2405.11715](https://arxiv.org/pdf/2405.11715)

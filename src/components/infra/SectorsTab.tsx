@@ -126,8 +126,8 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
 
         <p className="text-[11.5px] leading-4 text-muted">
           Measured from the map, not the illustrative index panel: each indicator per populated grid cell of about 5 km², weighted by people. Health and education use the DOH travel-time standard and floating catchments
-          (E2SFCA) that share each facility among everyone who can reach it; transport uses the Rural Access Index (SDG 9.1.1). Energy, water and ICT measure nearness to the mapped network, not connection, and household electrification, safely managed water and internet are not
-          measured yet. Facilities are what OpenStreetMap has mapped, an undercount of clinics and towers. {fmtPeople(N.people)} people.{' '}
+          (E2SFCA) that share each facility among everyone who can reach it; transport uses the Rural Access Index (SDG 9.1.1); electrification uses night lights (HREA, 2020), internet speed tests (Ookla, late 2024) and the grid gridfinder&apos;s predicted lines. Water measures nearness to mapped works, not connection, and safely managed water is not
+          measured. Facilities are what OpenStreetMap has mapped, an undercount of clinics. {fmtPeople(N.people)} people.{' '}
           <a href={METHOD_URL} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
             Method and sources
           </a>

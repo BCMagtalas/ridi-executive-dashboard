@@ -12,12 +12,12 @@
 //   Transport   rural access  Rural Access Index (SDG 9.1.1): rural people within 2 km of an
 //                             all-season road
 //               terminals     a bus terminal or passenger port within 30 min by road
-//   Energy      grid          within 10 km of a 69 kV+ line or a substation (straight line)
-//               household     not measured: needs night lights (VIIRS), see docs
+//   Energy      grid          within 5 km of the gridfinder grid, or 10 km of a 69 kV+ line or substation
+//               household     the HREA night-light probability of electrification of the cell's settlements
 //   Water       service area  within 5 km of a water treatment works or a water tower or reservoir
 //               safely managed not measured: needs household surveys, see docs
-//   ICT         mobile        within 5 km of a mapped telecom tower
-//               internet      not measured: needs speed tests or operator coverage, see docs
+//   ICT         mobile        mobile speed tests in or around the cell, or a mapped tower within 5 km
+//               internet      speed tests in or around the cell averaging 25 Mbps or more
 //   Solid waste collection    a materials recovery facility or transfer station within 30 min
 //               disposal      a landfill within 60 min by road
 //
@@ -27,7 +27,7 @@
 // Usage:
 //   node --max-old-space-size=16000 scripts/build-sector-access.mjs <roads.geojsonl>
 //
-// Reads public/infra/{population,travel,access}.json, the facility layers in public/infra/ and the
+// Reads public/infra/{population,travel,access,sector-extra}.json (build-sector-extra.mjs first), the facility layers in public/infra/ and the
 // province cells in public/network/*/cells.geojson. Writes:
 //   public/infra/sector-access.json        per cell: each indicator's score 0-100 (Uint8, base64),
 //                                          and the E2SFCA ratios (per 10,000 people x 100, Uint16)
@@ -90,6 +90,14 @@ const TRAVEL = json('public/infra/travel.json')
 const ACCESS = json('public/infra/access.json')
 const tmin = (id) => dec16(TRAVEL.targets[id])
 const akm = (id) => Float64Array.from(dec16(ACCESS.targets[id]), (v) => (v === 65535 ? Infinity : v / 100))
+// Night lights, speed tests and the predicted grid (build-sector-extra.mjs)
+const EXTRA = json('public/infra/sector-extra.json')
+const u8 = (s) => new Uint8Array(Buffer.from(s, 'base64'))
+const electrified = u8(EXTRA.electrified)
+const internetMbps = Float64Array.from(dec16(EXTRA.internet), (v) => v / 10)
+const mobileTests = dec16(EXTRA.mobileTests)
+const gridfinderKm = Float64Array.from(dec16(EXTRA.gridKm), (v) => (v === 65535 ? Infinity : v / 100))
+const INTERNET_MBPS = 25
 const roadKm = (() => {
   const r = dec16(TRAVEL.road)
   return Float64Array.from(r, (v) => (v === 65535 ? Infinity : v / 10))
@@ -341,12 +349,13 @@ const INDICATORS = [
   },
   {
     sector: 'ENR', id: 'enr_grid', name: 'Grid and service area coverage', kind: 'reach',
-    what: 'People within 10 km in a straight line of a 69 kV or higher power line or a substation, a proxy for the reach of distribution lines, which are rarely mapped',
-    score: (i) => ok(Math.min(gridLine[i], substation[i]), 10),
+    what: 'People within 5 km in a straight line of the distribution grid as gridfinder predicts it from night lights and roads (with the mapped lines), or within 10 km of a 69 kV or higher line or a substation',
+    score: (i) => (gridfinderKm[i] <= 5 || Math.min(gridLine[i], substation[i]) <= 10 ? 1 : 0),
   },
   {
-    sector: 'ENR', id: 'enr_household', name: 'Household electrification', kind: 'gap',
-    what: 'Not measured: needs settlement-level night lights (VIIRS), as in the High Resolution Electricity Access data, or the household electrification reported by distribution utilities',
+    sector: 'ENR', id: 'enr_household', name: 'Household electrification', kind: 'reach',
+    what: 'Estimated share of people electrified: the mean, over the settled 30 m pixels of each cell, of the probability that a settlement is electrified given its night lights (High Resolution Electricity Access, 2020); dim or intermittent light reads as unlit, so it understates use of small solar systems',
+    score: (i) => (electrified[i] === 255 ? 0 : electrified[i] / 100),
   },
   {
     sector: 'WTR', id: 'wtr_service', name: 'Piped water service area', kind: 'reach',
@@ -359,12 +368,13 @@ const INDICATORS = [
   },
   {
     sector: 'ICT', id: 'ict_mobile', name: 'Mobile coverage', kind: 'reach',
-    what: 'People within 5 km in a straight line of a mapped telecom tower; OpenStreetMap holds a fraction of the towers, so this understates coverage',
-    score: (i) => ok(telecom[i], 5),
+    what: 'People in a cell where mobile speed tests were run, in it or the cells around it (Ookla, 2024 Q4), or within 5 km of a mapped telecom tower',
+    score: (i) => (mobileTests[i] > 0 || telecom[i] <= 5 ? 1 : 0),
   },
   {
-    sector: 'ICT', id: 'ict_internet', name: 'Internet availability', kind: 'gap',
-    what: 'Not measured: needs crowdsourced speed tests (Ookla open data) or operator coverage maps',
+    sector: 'ICT', id: 'ict_internet', name: 'Internet availability', kind: 'reach',
+    what: `People where fixed and mobile speed tests in the cell and the cells around it average ${INTERNET_MBPS} Mbps download or more (Ookla, 2024 Q4); no tests counts as no service, which understates thinly peopled places`,
+    score: (i) => (internetMbps[i] >= INTERNET_MBPS ? 1 : 0),
   },
   {
     sector: 'SWM', id: 'swm_collection', name: 'Waste collection reach', kind: 'reach',

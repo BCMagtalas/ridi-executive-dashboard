@@ -484,7 +484,7 @@ const CHOROPLETHS = [
       abstract: s === 'overall'
         ? `The Access dimension of the RIDI framework measured from the map: the mean of the seven sectors' access scores, each the mean of its measured indicators, weighted by people. Method: docs/access-methods.md in the dashboard's repository (scripts/build-sector-access.mjs). Higher is better.`
         : `${SA_NAME[s]} access, out of 100: the mean of ${ind.map((x) => `${x.name.toLowerCase()} (${x.kind === 'gap' ? 'not measured' : x.what})`).join('; and ')}. Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).`,
-      license: 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)`,
+      license: s === 'ICT' || s === 'overall' ? 'ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)' : 'ODbL-1.0', attribution: `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0)${s === 'ENR' || s === 'overall' ? '; HREA, University of Michigan; gridfinder (CC BY 4.0)' : ''}${s === 'ICT' || s === 'overall' ? '; Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)' : ''}`,
     }
   }),
   {
@@ -764,7 +764,9 @@ writeFileSync('public/geolibre/ridi-by-year.geojson', JSON.stringify(byYear))
 const SITES_ABSTRACT = `Where ${PLAN.sites.picked} new hospitals would bring the most people within ${PLAN.limit} minutes, picked one at a time (greedy maximal coverage) from ${PLAN.sites.candidates} municipal and city halls more than ${PLAN.limit} minutes from a hospital. Each pick counts only people not already covered by an existing hospital or an earlier pick. ${PLAN_ABSTRACT} A shortlist for site study, not a siting decision: land, staff, referral networks and hazards decide.`
 const RIDI_POPUP = [num('ridi', 'RIDI', { decimals: 3, thousands: false }), num('eidi', 'EIDI', { decimals: 3, thousands: false }), num('sidi', 'SIDI', { decimals: 3, thousands: false }), num('rank', 'Rank of 18', { thousands: false }), ...SECTORS.map((s) => num(s.key.toLowerCase(), s.name, { decimals: 3, thousands: false }))]
 
-const SA_ABSTRACT = `Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.`
+const SA_LICENSE = 'ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)'
+const SA_ATTR = `${ATTR_OSM}; Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)`
+const SA_ABSTRACT = `Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.`
 const SA_POPUP = [num('overall', 'All sectors, score of 100'), ...SA_SECTORS.map((s) => num(s.toLowerCase(), SA_NAME[s])), num('people', 'People'), num('hlt_per_10k', 'Health facilities per 10,000 within 60 min', { decimals: 2 }), num('edu_per_10k', 'Schools per 10,000 within 30 min', { decimals: 2 }), { field: 'province', label: 'Province' }]
 const scoreStops = (field) => ({
   ...stops(field, 'FlagBlue', [0]), vectorStyleClassCount: 5,
@@ -781,13 +783,13 @@ const planningLayers = [
     id: 'pl-sector-cells', name: 'Sector access cells', source: { type: 'geojson', data: `${SITE}geolibre/sector-access-cells.geojson` },
     style: { ...cellStyle('#1d5bc6'), ...scoreStops('overall') },
     popup: { click: true, hover: true, titleField: 'region', fields: SA_POPUP.map((f, i) => ({ ...f, hover: i < 1 })) },
-    ...meta('Sector access cells', `Every populated cell with its access score out of 100 for each sector and overall. ${SA_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+    ...meta('Sector access cells', `Every populated cell with its access score out of 100 for each sector and overall. ${SA_ABSTRACT}`, SA_LICENSE, SA_ATTR),
   }),
   plan({
     id: 'acc-provinces', groupId: 'g-access', name: 'Access by sector: provinces', source: { type: 'geojson', data: `${SITE}geolibre/sector-access-provinces.geojson` },
     style: { ...base, fillColor: '#1d5bc6', fillOpacity: 0.8, strokeColor: '#ffffff', strokeWidth: 0.8, circleRadius: 3, labels: labels(''), ...scoreStops('acc_overall') },
     popup: { click: true, hover: true, titleField: 'name', fields: [num('acc_overall', 'All sectors, score of 100', { decimals: 1 }), ...SA_SECTORS.map((s) => num(`acc_${s.toLowerCase()}`, SA_NAME[s], { decimals: 1 })), num('people', 'People'), { field: 'region', label: 'Region' }].map((f, i) => ({ ...f, hover: i < 1 })) },
-    ...meta('Access by sector: provinces', `Each of the 83 provinces with its access score out of 100, overall and by sector. ${SA_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+    ...meta('Access by sector: provinces', `Each of the 83 provinces with its access score out of 100, overall and by sector. ${SA_ABSTRACT}`, SA_LICENSE, SA_ATTR),
   }),
   // Base layers the queries read. Hidden: the derived layers above them are what the map shows.
   plan({
@@ -858,7 +860,7 @@ const planningLayers = [
        WHERE score < {{below}} AND ({{region}} = 'All' OR region = {{region}})`,
       ['pl-sector-cells'], ['sector', 'below', 'region'],
     ),
-    ...meta('People below the access score', `Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. ${SA_ABSTRACT}`, 'ODbL-1.0', ATTR_POP),
+    ...meta('People below the access score', `Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. ${SA_ABSTRACT}`, SA_LICENSE, SA_ATTR),
   }),
   derived({
     id: 'pl-reach', name: 'Radius around the new hospitals (controls)', opacity: 0.6,

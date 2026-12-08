@@ -70,14 +70,14 @@
     "id": "enr_grid",
     "name": "Grid and service area coverage",
     "kind": "reach",
-    "what": "People within 10 km in a straight line of a 69 kV or higher power line or a substation, a proxy for the reach of distribution lines, which are rarely mapped"
+    "what": "People within 5 km in a straight line of the distribution grid as gridfinder predicts it from night lights and roads (with the mapped lines), or within 10 km of a 69 kV or higher line or a substation"
    },
    {
     "sector": "ENR",
     "id": "enr_household",
     "name": "Household electrification",
-    "kind": "gap",
-    "what": "Not measured: needs settlement-level night lights (VIIRS), as in the High Resolution Electricity Access data, or the household electrification reported by distribution utilities"
+    "kind": "reach",
+    "what": "Estimated share of people electrified: the mean, over the settled 30 m pixels of each cell, of the probability that a settlement is electrified given its night lights (High Resolution Electricity Access, 2020); dim or intermittent light reads as unlit, so it understates use of small solar systems"
    },
    {
     "sector": "WTR",
@@ -98,14 +98,14 @@
     "id": "ict_mobile",
     "name": "Mobile coverage",
     "kind": "reach",
-    "what": "People within 5 km in a straight line of a mapped telecom tower; OpenStreetMap holds a fraction of the towers, so this understates coverage"
+    "what": "People in a cell where mobile speed tests were run, in it or the cells around it (Ookla, 2024 Q4), or within 5 km of a mapped telecom tower"
    },
    {
     "sector": "ICT",
     "id": "ict_internet",
     "name": "Internet availability",
-    "kind": "gap",
-    "what": "Not measured: needs crowdsourced speed tests (Ookla open data) or operator coverage maps"
+    "kind": "reach",
+    "what": "People where fixed and mobile speed tests in the cell and the cells around it average 25 Mbps download or more (Ookla, 2024 Q4); no tests counts as no service, which understates thinly peopled places"
    },
    {
     "sector": "SWM",
@@ -134,9 +134,11 @@
    "edu_avail": 0.687,
    "trn_rai": 0.936,
    "trn_terminal": 0.86,
-   "enr_grid": 0.796,
+   "enr_grid": 0.959,
+   "enr_household": 0.819,
    "wtr_service": 0.491,
-   "ict_mobile": 0.629,
+   "ict_mobile": 0.908,
+   "ict_internet": 0.921,
    "swm_collection": 0.48,
    "swm_disposal": 0.672
   },
@@ -145,15 +147,15 @@
    "edu_avail": 4.26
   },
   "sectors": {
-   "ENR": 0.796,
+   "ENR": 0.889,
    "WTR": 0.491,
-   "ICT": 0.629,
+   "ICT": 0.915,
    "TRN": 0.898,
    "EDU": 0.826,
    "HLT": 0.838,
    "SWM": 0.576
   },
-  "overall": 0.722
+  "overall": 0.776
  },
  "regions": {
   "R01": {
@@ -166,9 +168,11 @@
     "edu_avail": 0.865,
     "trn_rai": 0.986,
     "trn_terminal": 0.908,
-    "enr_grid": 0.946,
+    "enr_grid": 0.99,
+    "enr_household": 0.889,
     "wtr_service": 0.409,
-    "ict_mobile": 0.825,
+    "ict_mobile": 0.981,
+    "ict_internet": 0.986,
     "swm_collection": 0.504,
     "swm_disposal": 0.635
    },
@@ -177,15 +181,15 @@
     "edu_avail": 5.26
    },
    "sectors": {
-    "ENR": 0.946,
+    "ENR": 0.94,
     "WTR": 0.409,
-    "ICT": 0.825,
+    "ICT": 0.984,
     "TRN": 0.947,
     "EDU": 0.926,
     "HLT": 0.912,
     "SWM": 0.57
    },
-   "overall": 0.791
+   "overall": 0.813
   },
   "R02": {
    "people": 4432617,
@@ -197,9 +201,11 @@
     "edu_avail": 0.898,
     "trn_rai": 0.967,
     "trn_terminal": 0.697,
-    "enr_grid": 0.64,
+    "enr_grid": 0.93,
+    "enr_household": 0.678,
     "wtr_service": 0.21,
-    "ict_mobile": 0.391,
+    "ict_mobile": 0.886,
+    "ict_internet": 0.905,
     "swm_collection": 0.246,
     "swm_disposal": 0.483
    },
@@ -208,15 +214,15 @@
     "edu_avail": 6.5
    },
    "sectors": {
-    "ENR": 0.64,
+    "ENR": 0.804,
     "WTR": 0.21,
-    "ICT": 0.391,
+    "ICT": 0.896,
     "TRN": 0.832,
     "EDU": 0.929,
     "HLT": 0.754,
     "SWM": 0.365
    },
-   "overall": 0.589
+   "overall": 0.684
   },
   "R03": {
    "people": 13836822,
@@ -228,9 +234,11 @@
     "edu_avail": 0.631,
     "trn_rai": 0.927,
     "trn_terminal": 0.932,
-    "enr_grid": 0.959,
+    "enr_grid": 0.995,
+    "enr_household": 0.958,
     "wtr_service": 0.779,
-    "ict_mobile": 0.865,
+    "ict_mobile": 0.984,
+    "ict_internet": 0.991,
     "swm_collection": 0.777,
     "swm_disposal": 0.885
    },
@@ -239,15 +247,15 @@
     "edu_avail": 3.1
    },
    "sectors": {
-    "ENR": 0.959,
+    "ENR": 0.976,
     "WTR": 0.779,
-    "ICT": 0.865,
+    "ICT": 0.988,
     "TRN": 0.93,
     "EDU": 0.799,
     "HLT": 0.932,
     "SWM": 0.831
    },
-   "overall": 0.871
+   "overall": 0.891
   },
   "R04A": {
    "people": 16647123,
@@ -259,9 +267,11 @@
     "edu_avail": 0.538,
     "trn_rai": 0.944,
     "trn_terminal": 0.947,
-    "enr_grid": 0.943,
+    "enr_grid": 0.991,
+    "enr_household": 0.951,
     "wtr_service": 0.827,
-    "ict_mobile": 0.856,
+    "ict_mobile": 0.959,
+    "ict_internet": 0.977,
     "swm_collection": 0.714,
     "swm_disposal": 0.875
    },
@@ -270,15 +280,15 @@
     "edu_avail": 2.6
    },
    "sectors": {
-    "ENR": 0.943,
+    "ENR": 0.971,
     "WTR": 0.827,
-    "ICT": 0.856,
+    "ICT": 0.968,
     "TRN": 0.946,
     "EDU": 0.759,
     "HLT": 0.913,
     "SWM": 0.795
    },
-   "overall": 0.863
+   "overall": 0.883
   },
   "R05": {
    "people": 7412065,
@@ -290,9 +300,11 @@
     "edu_avail": 0.84,
     "trn_rai": 0.925,
     "trn_terminal": 0.774,
-    "enr_grid": 0.603,
+    "enr_grid": 0.933,
+    "enr_household": 0.72,
     "wtr_service": 0.138,
-    "ict_mobile": 0.409,
+    "ict_mobile": 0.847,
+    "ict_internet": 0.917,
     "swm_collection": 0.077,
     "swm_disposal": 0.434
    },
@@ -301,15 +313,15 @@
     "edu_avail": 5.26
    },
    "sectors": {
-    "ENR": 0.603,
+    "ENR": 0.827,
     "WTR": 0.138,
-    "ICT": 0.409,
+    "ICT": 0.882,
     "TRN": 0.85,
     "EDU": 0.902,
     "HLT": 0.691,
     "SWM": 0.256
    },
-   "overall": 0.55
+   "overall": 0.649
   },
   "R06": {
    "people": 5730992,
@@ -321,9 +333,11 @@
     "edu_avail": 0.831,
     "trn_rai": 0.901,
     "trn_terminal": 0.841,
-    "enr_grid": 0.738,
+    "enr_grid": 0.966,
+    "enr_household": 0.788,
     "wtr_service": 0.324,
-    "ict_mobile": 0.517,
+    "ict_mobile": 0.919,
+    "ict_internet": 0.946,
     "swm_collection": 0.322,
     "swm_disposal": 0.726
    },
@@ -332,15 +346,15 @@
     "edu_avail": 5.3
    },
    "sectors": {
-    "ENR": 0.738,
+    "ENR": 0.877,
     "WTR": 0.324,
-    "ICT": 0.517,
+    "ICT": 0.933,
     "TRN": 0.871,
     "EDU": 0.904,
     "HLT": 0.878,
     "SWM": 0.524
    },
-   "overall": 0.679
+   "overall": 0.759
   },
   "R07": {
    "people": 6737102,
@@ -352,9 +366,11 @@
     "edu_avail": 0.695,
     "trn_rai": 0.966,
     "trn_terminal": 0.946,
-    "enr_grid": 0.856,
+    "enr_grid": 0.986,
+    "enr_household": 0.89,
     "wtr_service": 0.512,
-    "ict_mobile": 0.648,
+    "ict_mobile": 0.965,
+    "ict_internet": 0.964,
     "swm_collection": 0.488,
     "swm_disposal": 0.795
    },
@@ -363,15 +379,15 @@
     "edu_avail": 4.56
    },
    "sectors": {
-    "ENR": 0.856,
+    "ENR": 0.938,
     "WTR": 0.512,
-    "ICT": 0.648,
+    "ICT": 0.964,
     "TRN": 0.956,
     "EDU": 0.839,
     "HLT": 0.899,
     "SWM": 0.642
    },
-   "overall": 0.765
+   "overall": 0.821
   },
   "R08": {
    "people": 5069645,
@@ -383,9 +399,11 @@
     "edu_avail": 0.887,
     "trn_rai": 0.882,
     "trn_terminal": 0.823,
-    "enr_grid": 0.745,
+    "enr_grid": 0.958,
+    "enr_household": 0.735,
     "wtr_service": 0.168,
-    "ict_mobile": 0.418,
+    "ict_mobile": 0.834,
+    "ict_internet": 0.831,
     "swm_collection": 0.332,
     "swm_disposal": 0.728
    },
@@ -394,15 +412,15 @@
     "edu_avail": 7.94
    },
    "sectors": {
-    "ENR": 0.745,
+    "ENR": 0.847,
     "WTR": 0.168,
-    "ICT": 0.418,
+    "ICT": 0.833,
     "TRN": 0.853,
     "EDU": 0.924,
     "HLT": 0.805,
     "SWM": 0.53
    },
-   "overall": 0.635
+   "overall": 0.709
   },
   "R09": {
    "people": 5402073,
@@ -414,9 +432,11 @@
     "edu_avail": 0.697,
     "trn_rai": 0.918,
     "trn_terminal": 0.694,
-    "enr_grid": 0.544,
+    "enr_grid": 0.794,
+    "enr_household": 0.57,
     "wtr_service": 0.185,
-    "ict_mobile": 0.346,
+    "ict_mobile": 0.752,
+    "ict_internet": 0.788,
     "swm_collection": 0.147,
     "swm_disposal": 0.169
    },
@@ -425,15 +445,15 @@
     "edu_avail": 4.93
    },
    "sectors": {
-    "ENR": 0.544,
+    "ENR": 0.682,
     "WTR": 0.185,
-    "ICT": 0.346,
+    "ICT": 0.77,
     "TRN": 0.806,
     "EDU": 0.795,
     "HLT": 0.643,
     "SWM": 0.158
    },
-   "overall": 0.497
+   "overall": 0.577
   },
   "R10": {
    "people": 5047913,
@@ -445,9 +465,11 @@
     "edu_avail": 0.806,
     "trn_rai": 0.982,
     "trn_terminal": 0.853,
-    "enr_grid": 0.771,
+    "enr_grid": 0.964,
+    "enr_household": 0.732,
     "wtr_service": 0.311,
-    "ict_mobile": 0.47,
+    "ict_mobile": 0.878,
+    "ict_internet": 0.881,
     "swm_collection": 0.31,
     "swm_disposal": 0.459
    },
@@ -456,15 +478,15 @@
     "edu_avail": 5.15
    },
    "sectors": {
-    "ENR": 0.771,
+    "ENR": 0.848,
     "WTR": 0.311,
-    "ICT": 0.47,
+    "ICT": 0.88,
     "TRN": 0.918,
     "EDU": 0.885,
     "HLT": 0.854,
     "SWM": 0.385
    },
-   "overall": 0.656
+   "overall": 0.726
   },
   "R11": {
    "people": 6381788,
@@ -476,9 +498,11 @@
     "edu_avail": 0.668,
     "trn_rai": 0.966,
     "trn_terminal": 0.863,
-    "enr_grid": 0.723,
+    "enr_grid": 0.969,
+    "enr_household": 0.776,
     "wtr_service": 0.475,
-    "ict_mobile": 0.513,
+    "ict_mobile": 0.875,
+    "ict_internet": 0.893,
     "swm_collection": 0.472,
     "swm_disposal": 0.74
    },
@@ -487,15 +511,15 @@
     "edu_avail": 3.59
    },
    "sectors": {
-    "ENR": 0.723,
+    "ENR": 0.873,
     "WTR": 0.475,
-    "ICT": 0.513,
+    "ICT": 0.884,
     "TRN": 0.915,
     "EDU": 0.817,
     "HLT": 0.786,
     "SWM": 0.606
    },
-   "overall": 0.691
+   "overall": 0.765
   },
   "R12": {
    "people": 5172089,
@@ -507,9 +531,11 @@
     "edu_avail": 0.738,
     "trn_rai": 0.953,
     "trn_terminal": 0.768,
-    "enr_grid": 0.671,
+    "enr_grid": 0.983,
+    "enr_household": 0.68,
     "wtr_service": 0.172,
-    "ict_mobile": 0.289,
+    "ict_mobile": 0.816,
+    "ict_internet": 0.824,
     "swm_collection": 0.111,
     "swm_disposal": 0.413
    },
@@ -518,15 +544,15 @@
     "edu_avail": 4.04
    },
    "sectors": {
-    "ENR": 0.671,
+    "ENR": 0.832,
     "WTR": 0.172,
-    "ICT": 0.289,
+    "ICT": 0.82,
     "TRN": 0.861,
     "EDU": 0.838,
     "HLT": 0.728,
     "SWM": 0.262
    },
-   "overall": 0.546
+   "overall": 0.645
   },
   "NCR": {
    "people": 12798993,
@@ -539,8 +565,10 @@
     "trn_rai": 1,
     "trn_terminal": 0.997,
     "enr_grid": 1,
+    "enr_household": 1,
     "wtr_service": 1,
     "ict_mobile": 1,
+    "ict_internet": 1,
     "swm_collection": 1,
     "swm_disposal": 0.997
    },
@@ -569,9 +597,11 @@
     "edu_avail": 0.863,
     "trn_rai": 0.913,
     "trn_terminal": 0.603,
-    "enr_grid": 0.522,
+    "enr_grid": 0.862,
+    "enr_household": 0.586,
     "wtr_service": 0.34,
-    "ict_mobile": 0.532,
+    "ict_mobile": 0.794,
+    "ict_internet": 0.857,
     "swm_collection": 0.432,
     "swm_disposal": 0.543
    },
@@ -580,15 +610,15 @@
     "edu_avail": 8.21
    },
    "sectors": {
-    "ENR": 0.522,
+    "ENR": 0.724,
     "WTR": 0.34,
-    "ICT": 0.532,
+    "ICT": 0.826,
     "TRN": 0.758,
     "EDU": 0.903,
     "HLT": 0.756,
     "SWM": 0.488
    },
-   "overall": 0.614
+   "overall": 0.685
   },
   "R13": {
    "people": 3147921,
@@ -600,9 +630,11 @@
     "edu_avail": 0.865,
     "trn_rai": 0.933,
     "trn_terminal": 0.843,
-    "enr_grid": 0.719,
+    "enr_grid": 0.975,
+    "enr_household": 0.689,
     "wtr_service": 0.172,
-    "ict_mobile": 0.268,
+    "ict_mobile": 0.819,
+    "ict_internet": 0.877,
     "swm_collection": 0.206,
     "swm_disposal": 0.553
    },
@@ -611,15 +643,15 @@
     "edu_avail": 6.31
    },
    "sectors": {
-    "ENR": 0.719,
+    "ENR": 0.832,
     "WTR": 0.172,
-    "ICT": 0.268,
+    "ICT": 0.848,
     "TRN": 0.888,
     "EDU": 0.91,
     "HLT": 0.793,
     "SWM": 0.38
    },
-   "overall": 0.59
+   "overall": 0.689
   },
   "MIM": {
    "people": 3205055,
@@ -631,9 +663,11 @@
     "edu_avail": 0.83,
     "trn_rai": 0.888,
     "trn_terminal": 0.635,
-    "enr_grid": 0.358,
+    "enr_grid": 0.758,
+    "enr_household": 0.559,
     "wtr_service": 0.159,
-    "ict_mobile": 0.34,
+    "ict_mobile": 0.805,
+    "ict_internet": 0.848,
     "swm_collection": 0.17,
     "swm_disposal": 0.069
    },
@@ -642,15 +676,15 @@
     "edu_avail": 6.68
    },
    "sectors": {
-    "ENR": 0.358,
+    "ENR": 0.659,
     "WTR": 0.159,
-    "ICT": 0.34,
+    "ICT": 0.827,
     "TRN": 0.762,
     "EDU": 0.864,
     "HLT": 0.657,
     "SWM": 0.12
    },
-   "overall": 0.466
+   "overall": 0.578
   },
   "NIR": {
    "people": 4584645,
@@ -662,9 +696,11 @@
     "edu_avail": 0.8,
     "trn_rai": 0.98,
     "trn_terminal": 0.811,
-    "enr_grid": 0.79,
+    "enr_grid": 0.972,
+    "enr_household": 0.748,
     "wtr_service": 0.257,
-    "ict_mobile": 0.44,
+    "ict_mobile": 0.903,
+    "ict_internet": 0.908,
     "swm_collection": 0.293,
     "swm_disposal": 0.611
    },
@@ -673,15 +709,15 @@
     "edu_avail": 4.96
    },
    "sectors": {
-    "ENR": 0.79,
+    "ENR": 0.86,
     "WTR": 0.257,
-    "ICT": 0.44,
+    "ICT": 0.906,
     "TRN": 0.896,
     "EDU": 0.885,
     "HLT": 0.705,
     "SWM": 0.452
    },
-   "overall": 0.632
+   "overall": 0.709
   },
   "BARMM": {
    "people": 3601286,
@@ -693,9 +729,11 @@
     "edu_avail": 0.555,
     "trn_rai": 0.888,
     "trn_terminal": 0.696,
-    "enr_grid": 0.5,
+    "enr_grid": 0.886,
+    "enr_household": 0.669,
     "wtr_service": 0.065,
-    "ict_mobile": 0.416,
+    "ict_mobile": 0.77,
+    "ict_internet": 0.64,
     "swm_collection": 0,
     "swm_disposal": 0.242
    },
@@ -704,15 +742,15 @@
     "edu_avail": 3.97
    },
    "sectors": {
-    "ENR": 0.5,
+    "ENR": 0.778,
     "WTR": 0.065,
-    "ICT": 0.416,
+    "ICT": 0.705,
     "TRN": 0.792,
     "EDU": 0.714,
     "HLT": 0.656,
     "SWM": 0.121
    },
-   "overall": 0.466
+   "overall": 0.547
   }
  },
  "provinces": [
@@ -729,9 +767,11 @@
     "edu_avail": 0.941,
     "trn_rai": 0.947,
     "trn_terminal": 0.472,
-    "enr_grid": 0.018,
+    "enr_grid": 0.94,
+    "enr_household": 0.546,
     "wtr_service": 0.202,
-    "ict_mobile": 0.304,
+    "ict_mobile": 0.78,
+    "ict_internet": 0.853,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -740,15 +780,15 @@
     "edu_avail": 10.98
    },
    "sectors": {
-    "ENR": 0.018,
+    "ENR": 0.743,
     "WTR": 0.202,
-    "ICT": 0.304,
+    "ICT": 0.817,
     "TRN": 0.71,
     "EDU": 0.942,
     "HLT": 0.476,
     "SWM": 0
    },
-   "overall": 0.379
+   "overall": 0.556
   },
   {
    "slug": "agusan-del-norte",
@@ -763,9 +803,11 @@
     "edu_avail": 0.82,
     "trn_rai": 0.958,
     "trn_terminal": 0.894,
-    "enr_grid": 0.946,
+    "enr_grid": 1,
+    "enr_household": 0.84,
     "wtr_service": 0.354,
-    "ict_mobile": 0.346,
+    "ict_mobile": 0.913,
+    "ict_internet": 0.937,
     "swm_collection": 0.53,
     "swm_disposal": 0.81
    },
@@ -774,15 +816,15 @@
     "edu_avail": 4.59
    },
    "sectors": {
-    "ENR": 0.946,
+    "ENR": 0.92,
     "WTR": 0.354,
-    "ICT": 0.346,
+    "ICT": 0.925,
     "TRN": 0.926,
     "EDU": 0.895,
     "HLT": 0.855,
     "SWM": 0.67
    },
-   "overall": 0.713
+   "overall": 0.792
   },
   {
    "slug": "agusan-del-sur",
@@ -797,9 +839,11 @@
     "edu_avail": 0.838,
     "trn_rai": 0.924,
     "trn_terminal": 0.782,
-    "enr_grid": 0.59,
+    "enr_grid": 0.955,
+    "enr_household": 0.551,
     "wtr_service": 0.035,
-    "ict_mobile": 0.15,
+    "ict_mobile": 0.759,
+    "ict_internet": 0.83,
     "swm_collection": 0.027,
     "swm_disposal": 0.618
    },
@@ -808,15 +852,15 @@
     "edu_avail": 6.02
    },
    "sectors": {
-    "ENR": 0.59,
+    "ENR": 0.753,
     "WTR": 0.035,
-    "ICT": 0.15,
+    "ICT": 0.795,
     "TRN": 0.853,
     "EDU": 0.889,
     "HLT": 0.733,
     "SWM": 0.323
    },
-   "overall": 0.51
+   "overall": 0.626
   },
   {
    "slug": "aklan",
@@ -831,9 +875,11 @@
     "edu_avail": 0.814,
     "trn_rai": 0.945,
     "trn_terminal": 0.831,
-    "enr_grid": 0.913,
+    "enr_grid": 0.999,
+    "enr_household": 0.822,
     "wtr_service": 0.522,
-    "ict_mobile": 0.546,
+    "ict_mobile": 0.933,
+    "ict_internet": 0.958,
     "swm_collection": 0.326,
     "swm_disposal": 0.556
    },
@@ -842,15 +888,15 @@
     "edu_avail": 5.23
    },
    "sectors": {
-    "ENR": 0.913,
+    "ENR": 0.911,
     "WTR": 0.522,
-    "ICT": 0.546,
+    "ICT": 0.946,
     "TRN": 0.888,
     "EDU": 0.893,
     "HLT": 0.921,
     "SWM": 0.441
    },
-   "overall": 0.732
+   "overall": 0.789
   },
   {
    "slug": "albay",
@@ -865,9 +911,11 @@
     "edu_avail": 0.849,
     "trn_rai": 0.943,
     "trn_terminal": 0.853,
-    "enr_grid": 0.832,
+    "enr_grid": 0.926,
+    "enr_household": 0.819,
     "wtr_service": 0.217,
-    "ict_mobile": 0.604,
+    "ict_mobile": 0.935,
+    "ict_internet": 0.954,
     "swm_collection": 0.345,
     "swm_disposal": 0.818
    },
@@ -876,15 +924,15 @@
     "edu_avail": 4.94
    },
    "sectors": {
-    "ENR": 0.832,
+    "ENR": 0.873,
     "WTR": 0.217,
-    "ICT": 0.604,
+    "ICT": 0.945,
     "TRN": 0.898,
     "EDU": 0.915,
     "HLT": 0.889,
     "SWM": 0.581
    },
-   "overall": 0.705
+   "overall": 0.76
   },
   {
    "slug": "antique",
@@ -899,9 +947,11 @@
     "edu_avail": 0.888,
     "trn_rai": 0.885,
     "trn_terminal": 0.512,
-    "enr_grid": 0.488,
+    "enr_grid": 0.909,
+    "enr_household": 0.714,
     "wtr_service": 0.159,
-    "ict_mobile": 0.338,
+    "ict_mobile": 0.859,
+    "ict_internet": 0.92,
     "swm_collection": 0.111,
     "swm_disposal": 0
    },
@@ -910,15 +960,15 @@
     "edu_avail": 7.4
    },
    "sectors": {
-    "ENR": 0.488,
+    "ENR": 0.812,
     "WTR": 0.159,
-    "ICT": 0.338,
+    "ICT": 0.89,
     "TRN": 0.699,
     "EDU": 0.915,
     "HLT": 0.826,
     "SWM": 0.056
    },
-   "overall": 0.497
+   "overall": 0.622
   },
   {
    "slug": "apayao",
@@ -933,9 +983,11 @@
     "edu_avail": 0.801,
     "trn_rai": 0.825,
     "trn_terminal": 0.236,
-    "enr_grid": 0.026,
+    "enr_grid": 0.515,
+    "enr_household": 0.223,
     "wtr_service": 0.038,
-    "ict_mobile": 0.218,
+    "ict_mobile": 0.47,
+    "ict_internet": 0.555,
     "swm_collection": 0,
     "swm_disposal": 0.126
    },
@@ -944,15 +996,15 @@
     "edu_avail": 10.85
    },
    "sectors": {
-    "ENR": 0.026,
+    "ENR": 0.369,
     "WTR": 0.038,
-    "ICT": 0.218,
+    "ICT": 0.513,
     "TRN": 0.531,
     "EDU": 0.793,
     "HLT": 0.443,
     "SWM": 0.063
    },
-   "overall": 0.302
+   "overall": 0.393
   },
   {
    "slug": "aurora",
@@ -967,9 +1019,11 @@
     "edu_avail": 0.882,
     "trn_rai": 0.902,
     "trn_terminal": 0.719,
-    "enr_grid": 0.537,
+    "enr_grid": 0.914,
+    "enr_household": 0.538,
     "wtr_service": 0.08,
-    "ict_mobile": 0.471,
+    "ict_mobile": 0.848,
+    "ict_internet": 0.905,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -978,15 +1032,15 @@
     "edu_avail": 6.77
    },
    "sectors": {
-    "ENR": 0.537,
+    "ENR": 0.726,
     "WTR": 0.08,
-    "ICT": 0.471,
+    "ICT": 0.877,
     "TRN": 0.811,
     "EDU": 0.912,
     "HLT": 0.771,
     "SWM": 0
    },
-   "overall": 0.512
+   "overall": 0.597
   },
   {
    "slug": "basilan",
@@ -1001,9 +1055,11 @@
     "edu_avail": 0.823,
     "trn_rai": 0.864,
     "trn_terminal": 0.78,
-    "enr_grid": 0.379,
+    "enr_grid": 0.842,
+    "enr_household": 0.537,
     "wtr_service": 0.268,
-    "ict_mobile": 0.423,
+    "ict_mobile": 0.753,
+    "ict_internet": 0.649,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -1012,15 +1068,15 @@
     "edu_avail": 7.45
    },
    "sectors": {
-    "ENR": 0.379,
+    "ENR": 0.69,
     "WTR": 0.268,
-    "ICT": 0.423,
+    "ICT": 0.701,
     "TRN": 0.822,
     "EDU": 0.88,
     "HLT": 0.816,
     "SWM": 0
    },
-   "overall": 0.513
+   "overall": 0.597
   },
   {
    "slug": "bataan",
@@ -1036,8 +1092,10 @@
     "trn_rai": 0.989,
     "trn_terminal": 0.986,
     "enr_grid": 1,
+    "enr_household": 0.989,
     "wtr_service": 0.847,
-    "ict_mobile": 0.894,
+    "ict_mobile": 0.995,
+    "ict_internet": 0.999,
     "swm_collection": 0.681,
     "swm_disposal": 0.936
    },
@@ -1046,15 +1104,15 @@
     "edu_avail": 3.05
    },
    "sectors": {
-    "ENR": 1,
+    "ENR": 0.994,
     "WTR": 0.847,
-    "ICT": 0.894,
+    "ICT": 0.997,
     "TRN": 0.988,
     "EDU": 0.821,
     "HLT": 0.965,
     "SWM": 0.809
    },
-   "overall": 0.903
+   "overall": 0.917
   },
   {
    "slug": "batanes",
@@ -1070,8 +1128,10 @@
     "trn_rai": 0.999,
     "trn_terminal": 0.987,
     "enr_grid": 0,
+    "enr_household": 0.663,
     "wtr_service": 0,
-    "ict_mobile": 0.774,
+    "ict_mobile": 0.908,
+    "ict_internet": 0.893,
     "swm_collection": 0,
     "swm_disposal": 0.143
    },
@@ -1080,15 +1140,15 @@
     "edu_avail": 12.93
    },
    "sectors": {
-    "ENR": 0,
+    "ENR": 0.332,
     "WTR": 0,
-    "ICT": 0.774,
+    "ICT": 0.901,
     "TRN": 0.993,
     "EDU": 0.982,
     "HLT": 0.884,
     "SWM": 0.072
    },
-   "overall": 0.529
+   "overall": 0.595
   },
   {
    "slug": "batangas",
@@ -1103,9 +1163,11 @@
     "edu_avail": 0.79,
     "trn_rai": 0.945,
     "trn_terminal": 0.975,
-    "enr_grid": 0.979,
+    "enr_grid": 0.992,
+    "enr_household": 0.971,
     "wtr_service": 0.821,
-    "ict_mobile": 0.757,
+    "ict_mobile": 0.996,
+    "ict_internet": 0.993,
     "swm_collection": 0.742,
     "swm_disposal": 0.8
    },
@@ -1114,15 +1176,15 @@
     "edu_avail": 3.79
    },
    "sectors": {
-    "ENR": 0.979,
+    "ENR": 0.982,
     "WTR": 0.821,
-    "ICT": 0.757,
+    "ICT": 0.994,
     "TRN": 0.96,
     "EDU": 0.891,
     "HLT": 0.942,
     "SWM": 0.771
    },
-   "overall": 0.874
+   "overall": 0.909
   },
   {
    "slug": "benguet",
@@ -1137,9 +1199,11 @@
     "edu_avail": 0.839,
     "trn_rai": 0.973,
     "trn_terminal": 0.812,
-    "enr_grid": 0.948,
+    "enr_grid": 0.997,
+    "enr_household": 0.806,
     "wtr_service": 0.634,
-    "ict_mobile": 0.799,
+    "ict_mobile": 0.932,
+    "ict_internet": 0.953,
     "swm_collection": 0.791,
     "swm_disposal": 0.906
    },
@@ -1148,15 +1212,15 @@
     "edu_avail": 5.57
    },
    "sectors": {
-    "ENR": 0.948,
+    "ENR": 0.902,
     "WTR": 0.634,
-    "ICT": 0.799,
+    "ICT": 0.943,
     "TRN": 0.893,
     "EDU": 0.908,
     "HLT": 0.925,
     "SWM": 0.849
    },
-   "overall": 0.851
+   "overall": 0.865
   },
   {
    "slug": "biliran",
@@ -1171,9 +1235,11 @@
     "edu_avail": 0.932,
     "trn_rai": 0.987,
     "trn_terminal": 0.807,
-    "enr_grid": 0.163,
+    "enr_grid": 0.972,
+    "enr_household": 0.857,
     "wtr_service": 0,
-    "ict_mobile": 0.382,
+    "ict_mobile": 0.952,
+    "ict_internet": 0.82,
     "swm_collection": 0.509,
     "swm_disposal": 0.968
    },
@@ -1182,15 +1248,15 @@
     "edu_avail": 6.41
    },
    "sectors": {
-    "ENR": 0.163,
+    "ENR": 0.915,
     "WTR": 0,
-    "ICT": 0.382,
+    "ICT": 0.886,
     "TRN": 0.897,
     "EDU": 0.953,
     "HLT": 0.506,
     "SWM": 0.738
    },
-   "overall": 0.52
+   "overall": 0.699
   },
   {
    "slug": "bohol",
@@ -1205,9 +1271,11 @@
     "edu_avail": 0.935,
     "trn_rai": 0.96,
     "trn_terminal": 0.882,
-    "enr_grid": 0.657,
+    "enr_grid": 0.976,
+    "enr_household": 0.702,
     "wtr_service": 0.11,
-    "ict_mobile": 0.342,
+    "ict_mobile": 0.939,
+    "ict_internet": 0.923,
     "swm_collection": 0.013,
     "swm_disposal": 0.34
    },
@@ -1216,15 +1284,15 @@
     "edu_avail": 9.02
    },
    "sectors": {
-    "ENR": 0.657,
+    "ENR": 0.839,
     "WTR": 0.11,
-    "ICT": 0.342,
+    "ICT": 0.931,
     "TRN": 0.921,
     "EDU": 0.958,
     "HLT": 0.92,
     "SWM": 0.177
    },
-   "overall": 0.584
+   "overall": 0.694
   },
   {
    "slug": "bukidnon",
@@ -1239,9 +1307,11 @@
     "edu_avail": 0.817,
     "trn_rai": 0.987,
     "trn_terminal": 0.761,
-    "enr_grid": 0.71,
+    "enr_grid": 0.94,
+    "enr_household": 0.618,
     "wtr_service": 0.145,
-    "ict_mobile": 0.317,
+    "ict_mobile": 0.834,
+    "ict_internet": 0.785,
     "swm_collection": 0.109,
     "swm_disposal": 0.42
    },
@@ -1250,15 +1320,15 @@
     "edu_avail": 5.1
    },
    "sectors": {
-    "ENR": 0.71,
+    "ENR": 0.779,
     "WTR": 0.145,
-    "ICT": 0.317,
+    "ICT": 0.81,
     "TRN": 0.874,
     "EDU": 0.884,
     "HLT": 0.809,
     "SWM": 0.265
    },
-   "overall": 0.572
+   "overall": 0.652
   },
   {
    "slug": "bulacan",
@@ -1273,9 +1343,11 @@
     "edu_avail": 0.486,
     "trn_rai": 0.817,
     "trn_terminal": 0.973,
-    "enr_grid": 0.987,
+    "enr_grid": 0.998,
+    "enr_household": 0.991,
     "wtr_service": 0.913,
-    "ict_mobile": 0.893,
+    "ict_mobile": 0.989,
+    "ict_internet": 0.99,
     "swm_collection": 0.879,
     "swm_disposal": 0.964
    },
@@ -1284,15 +1356,15 @@
     "edu_avail": 2.15
    },
    "sectors": {
-    "ENR": 0.987,
+    "ENR": 0.994,
     "WTR": 0.913,
-    "ICT": 0.893,
+    "ICT": 0.99,
     "TRN": 0.895,
     "EDU": 0.73,
     "HLT": 0.938,
     "SWM": 0.922
    },
-   "overall": 0.897
+   "overall": 0.912
   },
   {
    "slug": "cagayan",
@@ -1307,9 +1379,11 @@
     "edu_avail": 0.887,
     "trn_rai": 0.949,
     "trn_terminal": 0.642,
-    "enr_grid": 0.606,
+    "enr_grid": 0.944,
+    "enr_household": 0.675,
     "wtr_service": 0.201,
-    "ict_mobile": 0.353,
+    "ict_mobile": 0.909,
+    "ict_internet": 0.88,
     "swm_collection": 0.068,
     "swm_disposal": 0.457
    },
@@ -1318,15 +1392,15 @@
     "edu_avail": 6.44
    },
    "sectors": {
-    "ENR": 0.606,
+    "ENR": 0.81,
     "WTR": 0.201,
-    "ICT": 0.353,
+    "ICT": 0.895,
     "TRN": 0.796,
     "EDU": 0.914,
     "HLT": 0.785,
     "SWM": 0.263
    },
-   "overall": 0.56
+   "overall": 0.666
   },
   {
    "slug": "camarines-norte",
@@ -1341,9 +1415,11 @@
     "edu_avail": 0.784,
     "trn_rai": 0.921,
     "trn_terminal": 0.842,
-    "enr_grid": 0.493,
+    "enr_grid": 0.961,
+    "enr_household": 0.71,
     "wtr_service": 0,
-    "ict_mobile": 0.378,
+    "ict_mobile": 0.889,
+    "ict_internet": 0.951,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -1352,15 +1428,15 @@
     "edu_avail": 4.46
    },
    "sectors": {
-    "ENR": 0.493,
+    "ENR": 0.835,
     "WTR": 0,
-    "ICT": 0.378,
+    "ICT": 0.92,
     "TRN": 0.882,
     "EDU": 0.879,
     "HLT": 0.728,
     "SWM": 0
    },
-   "overall": 0.48
+   "overall": 0.606
   },
   {
    "slug": "camarines-sur",
@@ -1375,9 +1451,11 @@
     "edu_avail": 0.823,
     "trn_rai": 0.905,
     "trn_terminal": 0.828,
-    "enr_grid": 0.706,
+    "enr_grid": 0.973,
+    "enr_household": 0.79,
     "wtr_service": 0.208,
-    "ict_mobile": 0.414,
+    "ict_mobile": 0.909,
+    "ict_internet": 0.933,
     "swm_collection": 0.011,
     "swm_disposal": 0.627
    },
@@ -1386,15 +1464,15 @@
     "edu_avail": 4.73
    },
    "sectors": {
-    "ENR": 0.706,
+    "ENR": 0.882,
     "WTR": 0.208,
-    "ICT": 0.414,
+    "ICT": 0.921,
     "TRN": 0.867,
     "EDU": 0.9,
     "HLT": 0.678,
     "SWM": 0.319
    },
-   "overall": 0.585
+   "overall": 0.682
   },
   {
    "slug": "camiguin",
@@ -1409,9 +1487,11 @@
     "edu_avail": 0.96,
     "trn_rai": 1,
     "trn_terminal": 0.989,
-    "enr_grid": 0,
+    "enr_grid": 0.999,
+    "enr_household": 0.68,
     "wtr_service": 0,
-    "ict_mobile": 0.393,
+    "ict_mobile": 0.986,
+    "ict_internet": 0.997,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -1420,15 +1500,15 @@
     "edu_avail": 6.45
    },
    "sectors": {
-    "ENR": 0,
+    "ENR": 0.84,
     "WTR": 0,
-    "ICT": 0.393,
+    "ICT": 0.992,
     "TRN": 0.994,
     "EDU": 0.964,
     "HLT": 0.84,
     "SWM": 0
    },
-   "overall": 0.456
+   "overall": 0.661
   },
   {
    "slug": "capiz",
@@ -1443,9 +1523,11 @@
     "edu_avail": 0.875,
     "trn_rai": 0.898,
     "trn_terminal": 0.758,
-    "enr_grid": 0.717,
+    "enr_grid": 0.958,
+    "enr_household": 0.704,
     "wtr_service": 0.393,
-    "ict_mobile": 0.438,
+    "ict_mobile": 0.882,
+    "ict_internet": 0.95,
     "swm_collection": 0,
     "swm_disposal": 0.92
    },
@@ -1454,15 +1536,15 @@
     "edu_avail": 5.95
    },
    "sectors": {
-    "ENR": 0.717,
+    "ENR": 0.831,
     "WTR": 0.393,
-    "ICT": 0.438,
+    "ICT": 0.916,
     "TRN": 0.828,
     "EDU": 0.923,
     "HLT": 0.881,
     "SWM": 0.46
    },
-   "overall": 0.663
+   "overall": 0.747
   },
   {
    "slug": "catanduanes",
@@ -1477,9 +1559,11 @@
     "edu_avail": 0.924,
     "trn_rai": 0.92,
     "trn_terminal": 0.557,
-    "enr_grid": 0.445,
+    "enr_grid": 0.952,
+    "enr_household": 0.65,
     "wtr_service": 0,
-    "ict_mobile": 0.631,
+    "ict_mobile": 0.896,
+    "ict_internet": 0.939,
     "swm_collection": 0.047,
     "swm_disposal": 0
    },
@@ -1488,15 +1572,15 @@
     "edu_avail": 8.05
    },
    "sectors": {
-    "ENR": 0.445,
+    "ENR": 0.801,
     "WTR": 0,
-    "ICT": 0.631,
+    "ICT": 0.918,
     "TRN": 0.739,
     "EDU": 0.945,
     "HLT": 0.754,
     "SWM": 0.024
    },
-   "overall": 0.505
+   "overall": 0.597
   },
   {
    "slug": "cavite",
@@ -1511,9 +1595,11 @@
     "edu_avail": 0.45,
     "trn_rai": 0.99,
     "trn_terminal": 0.999,
-    "enr_grid": 0.998,
+    "enr_grid": 1,
+    "enr_household": 0.998,
     "wtr_service": 0.99,
-    "ict_mobile": 0.988,
+    "ict_mobile": 1,
+    "ict_internet": 0.999,
     "swm_collection": 0.975,
     "swm_disposal": 0.995
    },
@@ -1522,15 +1608,15 @@
     "edu_avail": 2.03
    },
    "sectors": {
-    "ENR": 0.998,
+    "ENR": 0.999,
     "WTR": 0.99,
-    "ICT": 0.988,
+    "ICT": 1,
     "TRN": 0.994,
     "EDU": 0.724,
     "HLT": 0.977,
     "SWM": 0.985
    },
-   "overall": 0.951
+   "overall": 0.953
   },
   {
    "slug": "cebu",
@@ -1545,9 +1631,11 @@
     "edu_avail": 0.634,
     "trn_rai": 0.986,
     "trn_terminal": 0.964,
-    "enr_grid": 0.909,
+    "enr_grid": 0.991,
+    "enr_household": 0.937,
     "wtr_service": 0.618,
-    "ict_mobile": 0.73,
+    "ict_mobile": 0.973,
+    "ict_internet": 0.976,
     "swm_collection": 0.605,
     "swm_disposal": 0.909
    },
@@ -1556,15 +1644,15 @@
     "edu_avail": 3.49
    },
    "sectors": {
-    "ENR": 0.909,
+    "ENR": 0.964,
     "WTR": 0.618,
-    "ICT": 0.73,
+    "ICT": 0.974,
     "TRN": 0.975,
     "EDU": 0.811,
     "HLT": 0.9,
     "SWM": 0.757
    },
-   "overall": 0.814
+   "overall": 0.857
   },
   {
    "slug": "cotabato",
@@ -1579,9 +1667,11 @@
     "edu_avail": 0.793,
     "trn_rai": 0.992,
     "trn_terminal": 0.828,
-    "enr_grid": 0.801,
+    "enr_grid": 0.993,
+    "enr_household": 0.576,
     "wtr_service": 0.023,
-    "ict_mobile": 0.163,
+    "ict_mobile": 0.784,
+    "ict_internet": 0.792,
     "swm_collection": 0.004,
     "swm_disposal": 0.55
    },
@@ -1590,15 +1680,15 @@
     "edu_avail": 4.68
    },
    "sectors": {
-    "ENR": 0.801,
+    "ENR": 0.785,
     "WTR": 0.023,
-    "ICT": 0.163,
+    "ICT": 0.788,
     "TRN": 0.91,
     "EDU": 0.875,
     "HLT": 0.69,
     "SWM": 0.277
    },
-   "overall": 0.534
+   "overall": 0.621
   },
   {
    "slug": "davao-de-oro",
@@ -1613,9 +1703,11 @@
     "edu_avail": 0.745,
     "trn_rai": 0.993,
     "trn_terminal": 0.871,
-    "enr_grid": 0.506,
+    "enr_grid": 0.957,
+    "enr_household": 0.666,
     "wtr_service": 0.131,
-    "ict_mobile": 0.263,
+    "ict_mobile": 0.84,
+    "ict_internet": 0.871,
     "swm_collection": 0.124,
     "swm_disposal": 0.616
    },
@@ -1624,15 +1716,15 @@
     "edu_avail": 4.08
    },
    "sectors": {
-    "ENR": 0.506,
+    "ENR": 0.812,
     "WTR": 0.131,
-    "ICT": 0.263,
+    "ICT": 0.855,
     "TRN": 0.932,
     "EDU": 0.857,
     "HLT": 0.603,
     "SWM": 0.37
    },
-   "overall": 0.523
+   "overall": 0.651
   },
   {
    "slug": "davao-del-norte",
@@ -1647,9 +1739,11 @@
     "edu_avail": 0.629,
     "trn_rai": 0.965,
     "trn_terminal": 0.919,
-    "enr_grid": 0.682,
+    "enr_grid": 0.977,
+    "enr_household": 0.836,
     "wtr_service": 0.472,
-    "ict_mobile": 0.502,
+    "ict_mobile": 0.922,
+    "ict_internet": 0.931,
     "swm_collection": 0.378,
     "swm_disposal": 0.958
    },
@@ -1658,15 +1752,15 @@
     "edu_avail": 3.01
    },
    "sectors": {
-    "ENR": 0.682,
+    "ENR": 0.907,
     "WTR": 0.472,
-    "ICT": 0.502,
+    "ICT": 0.927,
     "TRN": 0.942,
     "EDU": 0.804,
     "HLT": 0.838,
     "SWM": 0.668
    },
-   "overall": 0.701
+   "overall": 0.794
   },
   {
    "slug": "davao-del-sur",
@@ -1681,9 +1775,11 @@
     "edu_avail": 0.622,
     "trn_rai": 0.978,
     "trn_terminal": 0.937,
-    "enr_grid": 0.963,
+    "enr_grid": 0.994,
+    "enr_household": 0.902,
     "wtr_service": 0.746,
-    "ict_mobile": 0.774,
+    "ict_mobile": 0.963,
+    "ict_internet": 0.96,
     "swm_collection": 0.865,
     "swm_disposal": 0.976
    },
@@ -1692,15 +1788,15 @@
     "edu_avail": 3.25
    },
    "sectors": {
-    "ENR": 0.963,
+    "ENR": 0.948,
     "WTR": 0.746,
-    "ICT": 0.774,
+    "ICT": 0.962,
     "TRN": 0.958,
     "EDU": 0.806,
     "HLT": 0.968,
     "SWM": 0.921
    },
-   "overall": 0.877
+   "overall": 0.901
   },
   {
    "slug": "davao-occidental",
@@ -1715,9 +1811,11 @@
     "edu_avail": 0.678,
     "trn_rai": 0.89,
     "trn_terminal": 0.452,
-    "enr_grid": 0.3,
+    "enr_grid": 0.863,
+    "enr_household": 0.346,
     "wtr_service": 0,
-    "ict_mobile": 0.051,
+    "ict_mobile": 0.451,
+    "ict_internet": 0.564,
     "swm_collection": 0,
     "swm_disposal": 0.004
    },
@@ -1726,15 +1824,15 @@
     "edu_avail": 3.94
    },
    "sectors": {
-    "ENR": 0.3,
+    "ENR": 0.605,
     "WTR": 0,
-    "ICT": 0.051,
+    "ICT": 0.507,
     "TRN": 0.671,
     "EDU": 0.751,
     "HLT": 0.265,
     "SWM": 0.002
    },
-   "overall": 0.291
+   "overall": 0.4
   },
   {
    "slug": "davao-oriental",
@@ -1749,9 +1847,11 @@
     "edu_avail": 0.831,
     "trn_rai": 0.98,
     "trn_terminal": 0.733,
-    "enr_grid": 0.426,
+    "enr_grid": 0.926,
+    "enr_household": 0.57,
     "wtr_service": 0.218,
-    "ict_mobile": 0.142,
+    "ict_mobile": 0.724,
+    "ict_internet": 0.779,
     "swm_collection": 0,
     "swm_disposal": 0.004
    },
@@ -1760,15 +1860,15 @@
     "edu_avail": 5.42
    },
    "sectors": {
-    "ENR": 0.426,
+    "ENR": 0.748,
     "WTR": 0.218,
-    "ICT": 0.142,
+    "ICT": 0.752,
     "TRN": 0.857,
     "EDU": 0.881,
     "HLT": 0.547,
     "SWM": 0.002
    },
-   "overall": 0.439
+   "overall": 0.572
   },
   {
    "slug": "dinagat-islands",
@@ -1783,9 +1883,11 @@
     "edu_avail": 0.867,
     "trn_rai": 0.852,
     "trn_terminal": 0.95,
-    "enr_grid": 0,
+    "enr_grid": 0.918,
+    "enr_household": 0.548,
     "wtr_service": 0.062,
-    "ict_mobile": 0,
+    "ict_mobile": 0.674,
+    "ict_internet": 0.641,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -1794,15 +1896,15 @@
     "edu_avail": 7.66
    },
    "sectors": {
-    "ENR": 0,
+    "ENR": 0.733,
     "WTR": 0.062,
-    "ICT": 0,
+    "ICT": 0.658,
     "TRN": 0.901,
     "EDU": 0.907,
     "HLT": 0.795,
     "SWM": 0
    },
-   "overall": 0.381
+   "overall": 0.579
   },
   {
    "slug": "eastern-samar",
@@ -1817,9 +1919,11 @@
     "edu_avail": 0.86,
     "trn_rai": 0.818,
     "trn_terminal": 0.761,
-    "enr_grid": 0.696,
+    "enr_grid": 0.947,
+    "enr_household": 0.699,
     "wtr_service": 0.035,
-    "ict_mobile": 0.485,
+    "ict_mobile": 0.725,
+    "ict_internet": 0.848,
     "swm_collection": 0.121,
     "swm_disposal": 0.27
    },
@@ -1828,15 +1932,15 @@
     "edu_avail": 9.1
    },
    "sectors": {
-    "ENR": 0.696,
+    "ENR": 0.823,
     "WTR": 0.035,
-    "ICT": 0.485,
+    "ICT": 0.787,
     "TRN": 0.79,
     "EDU": 0.891,
     "HLT": 0.772,
     "SWM": 0.196
    },
-   "overall": 0.552
+   "overall": 0.613
   },
   {
    "slug": "guimaras",
@@ -1851,9 +1955,11 @@
     "edu_avail": 0.875,
     "trn_rai": 0.938,
     "trn_terminal": 0.946,
-    "enr_grid": 0.669,
+    "enr_grid": 0.961,
+    "enr_household": 0.659,
     "wtr_service": 0.094,
-    "ict_mobile": 0.588,
+    "ict_mobile": 0.944,
+    "ict_internet": 0.997,
     "swm_collection": 0.023,
     "swm_disposal": 0.023
    },
@@ -1862,15 +1968,15 @@
     "edu_avail": 5.2
    },
    "sectors": {
-    "ENR": 0.669,
+    "ENR": 0.81,
     "WTR": 0.094,
-    "ICT": 0.588,
+    "ICT": 0.97,
     "TRN": 0.942,
     "EDU": 0.92,
     "HLT": 0.792,
     "SWM": 0.023
    },
-   "overall": 0.575
+   "overall": 0.65
   },
   {
    "slug": "ifugao",
@@ -1885,9 +1991,11 @@
     "edu_avail": 0.801,
     "trn_rai": 0.859,
     "trn_terminal": 0.348,
-    "enr_grid": 0.386,
+    "enr_grid": 0.608,
+    "enr_household": 0.282,
     "wtr_service": 0,
-    "ict_mobile": 0.213,
+    "ict_mobile": 0.569,
+    "ict_internet": 0.793,
     "swm_collection": 0.27,
     "swm_disposal": 0.314
    },
@@ -1896,15 +2004,15 @@
     "edu_avail": 8.46
    },
    "sectors": {
-    "ENR": 0.386,
+    "ENR": 0.445,
     "WTR": 0,
-    "ICT": 0.213,
+    "ICT": 0.681,
     "TRN": 0.603,
     "EDU": 0.845,
     "HLT": 0.48,
     "SWM": 0.292
    },
-   "overall": 0.403
+   "overall": 0.478
   },
   {
    "slug": "ilocos-norte",
@@ -1919,9 +2027,11 @@
     "edu_avail": 0.94,
     "trn_rai": 0.991,
     "trn_terminal": 0.874,
-    "enr_grid": 0.941,
+    "enr_grid": 0.982,
+    "enr_household": 0.792,
     "wtr_service": 0.414,
-    "ict_mobile": 0.747,
+    "ict_mobile": 0.979,
+    "ict_internet": 0.978,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -1930,15 +2040,15 @@
     "edu_avail": 6.76
    },
    "sectors": {
-    "ENR": 0.941,
+    "ENR": 0.887,
     "WTR": 0.414,
-    "ICT": 0.747,
+    "ICT": 0.978,
     "TRN": 0.933,
     "EDU": 0.961,
     "HLT": 0.966,
     "SWM": 0
    },
-   "overall": 0.709
+   "overall": 0.734
   },
   {
    "slug": "ilocos-sur",
@@ -1953,9 +2063,11 @@
     "edu_avail": 0.92,
     "trn_rai": 0.987,
     "trn_terminal": 0.847,
-    "enr_grid": 0.913,
+    "enr_grid": 0.982,
+    "enr_household": 0.843,
     "wtr_service": 0.115,
-    "ict_mobile": 0.689,
+    "ict_mobile": 0.947,
+    "ict_internet": 0.97,
     "swm_collection": 0,
     "swm_disposal": 0.229
    },
@@ -1966,13 +2078,13 @@
    "sectors": {
     "ENR": 0.913,
     "WTR": 0.115,
-    "ICT": 0.689,
+    "ICT": 0.958,
     "TRN": 0.917,
     "EDU": 0.949,
     "HLT": 0.834,
     "SWM": 0.115
    },
-   "overall": 0.647
+   "overall": 0.686
   },
   {
    "slug": "iloilo",
@@ -1987,9 +2099,11 @@
     "edu_avail": 0.832,
     "trn_rai": 0.882,
     "trn_terminal": 0.927,
-    "enr_grid": 0.746,
+    "enr_grid": 0.966,
+    "enr_household": 0.816,
     "wtr_service": 0.299,
-    "ict_mobile": 0.554,
+    "ict_mobile": 0.928,
+    "ict_internet": 0.942,
     "swm_collection": 0.472,
     "swm_disposal": 0.933
    },
@@ -1998,15 +2112,15 @@
     "edu_avail": 4.82
    },
    "sectors": {
-    "ENR": 0.746,
+    "ENR": 0.891,
     "WTR": 0.299,
-    "ICT": 0.554,
+    "ICT": 0.935,
     "TRN": 0.905,
     "EDU": 0.908,
     "HLT": 0.889,
     "SWM": 0.703
    },
-   "overall": 0.715
+   "overall": 0.79
   },
   {
    "slug": "isabela",
@@ -2021,9 +2135,11 @@
     "edu_avail": 0.904,
     "trn_rai": 0.972,
     "trn_terminal": 0.782,
-    "enr_grid": 0.696,
+    "enr_grid": 0.954,
+    "enr_household": 0.747,
     "wtr_service": 0.221,
-    "ict_mobile": 0.406,
+    "ict_mobile": 0.923,
+    "ict_internet": 0.938,
     "swm_collection": 0.484,
     "swm_disposal": 0.607
    },
@@ -2032,15 +2148,15 @@
     "edu_avail": 6.2
    },
    "sectors": {
-    "ENR": 0.696,
+    "ENR": 0.851,
     "WTR": 0.221,
-    "ICT": 0.406,
+    "ICT": 0.931,
     "TRN": 0.877,
     "EDU": 0.942,
     "HLT": 0.732,
     "SWM": 0.546
    },
-   "overall": 0.631
+   "overall": 0.729
   },
   {
    "slug": "kalinga",
@@ -2055,9 +2171,11 @@
     "edu_avail": 0.856,
     "trn_rai": 0.921,
     "trn_terminal": 0.502,
-    "enr_grid": 0.107,
+    "enr_grid": 0.732,
+    "enr_household": 0.427,
     "wtr_service": 0,
-    "ict_mobile": 0.357,
+    "ict_mobile": 0.644,
+    "ict_internet": 0.827,
     "swm_collection": 0,
     "swm_disposal": 0.02
    },
@@ -2066,15 +2184,15 @@
     "edu_avail": 9.09
    },
    "sectors": {
-    "ENR": 0.107,
+    "ENR": 0.58,
     "WTR": 0,
-    "ICT": 0.357,
+    "ICT": 0.736,
     "TRN": 0.712,
     "EDU": 0.89,
     "HLT": 0.63,
     "SWM": 0.01
    },
-   "overall": 0.387
+   "overall": 0.508
   },
   {
    "slug": "la-union",
@@ -2089,9 +2207,11 @@
     "edu_avail": 0.894,
     "trn_rai": 1,
     "trn_terminal": 0.895,
-    "enr_grid": 0.982,
+    "enr_grid": 0.99,
+    "enr_household": 0.874,
     "wtr_service": 0.315,
-    "ict_mobile": 0.879,
+    "ict_mobile": 0.986,
+    "ict_internet": 0.982,
     "swm_collection": 0.798,
     "swm_disposal": 0.969
    },
@@ -2100,15 +2220,15 @@
     "edu_avail": 5.33
    },
    "sectors": {
-    "ENR": 0.982,
+    "ENR": 0.932,
     "WTR": 0.315,
-    "ICT": 0.879,
+    "ICT": 0.984,
     "TRN": 0.948,
     "EDU": 0.94,
     "HLT": 0.934,
     "SWM": 0.884
    },
-   "overall": 0.84
+   "overall": 0.848
   },
   {
    "slug": "laguna",
@@ -2123,9 +2243,11 @@
     "edu_avail": 0.49,
     "trn_rai": 0.985,
     "trn_terminal": 0.984,
-    "enr_grid": 0.999,
+    "enr_grid": 1,
+    "enr_household": 0.994,
     "wtr_service": 0.891,
-    "ict_mobile": 0.984,
+    "ict_mobile": 0.994,
+    "ict_internet": 1,
     "swm_collection": 0.738,
     "swm_disposal": 0.988
    },
@@ -2134,15 +2256,15 @@
     "edu_avail": 2.2
    },
    "sectors": {
-    "ENR": 0.999,
+    "ENR": 0.997,
     "WTR": 0.891,
-    "ICT": 0.984,
+    "ICT": 0.997,
     "TRN": 0.984,
     "EDU": 0.74,
     "HLT": 0.982,
     "SWM": 0.863
    },
-   "overall": 0.92
+   "overall": 0.922
   },
   {
    "slug": "lanao-del-norte",
@@ -2157,9 +2279,11 @@
     "edu_avail": 0.776,
     "trn_rai": 0.939,
     "trn_terminal": 0.818,
-    "enr_grid": 0.899,
+    "enr_grid": 0.942,
+    "enr_household": 0.689,
     "wtr_service": 0.343,
-    "ict_mobile": 0.438,
+    "ict_mobile": 0.792,
+    "ict_internet": 0.819,
     "swm_collection": 0.456,
     "swm_disposal": 0.549
    },
@@ -2168,15 +2292,15 @@
     "edu_avail": 4.28
    },
    "sectors": {
-    "ENR": 0.899,
+    "ENR": 0.815,
     "WTR": 0.343,
-    "ICT": 0.438,
+    "ICT": 0.806,
     "TRN": 0.879,
     "EDU": 0.858,
     "HLT": 0.852,
     "SWM": 0.503
    },
-   "overall": 0.682
+   "overall": 0.722
   },
   {
    "slug": "lanao-del-sur",
@@ -2191,9 +2315,11 @@
     "edu_avail": 0.699,
     "trn_rai": 0.912,
     "trn_terminal": 0.692,
-    "enr_grid": 0.602,
+    "enr_grid": 0.95,
+    "enr_household": 0.776,
     "wtr_service": 0.047,
-    "ict_mobile": 0.604,
+    "ict_mobile": 0.836,
+    "ict_internet": 0.664,
     "swm_collection": 0,
     "swm_disposal": 0.45
    },
@@ -2202,15 +2328,15 @@
     "edu_avail": 6.21
    },
    "sectors": {
-    "ENR": 0.602,
+    "ENR": 0.863,
     "WTR": 0.047,
-    "ICT": 0.604,
+    "ICT": 0.75,
     "TRN": 0.802,
     "EDU": 0.799,
     "HLT": 0.775,
     "SWM": 0.225
    },
-   "overall": 0.551
+   "overall": 0.609
   },
   {
    "slug": "leyte",
@@ -2225,9 +2351,11 @@
     "edu_avail": 0.908,
     "trn_rai": 0.986,
     "trn_terminal": 0.873,
-    "enr_grid": 0.938,
+    "enr_grid": 0.996,
+    "enr_household": 0.812,
     "wtr_service": 0.227,
-    "ict_mobile": 0.514,
+    "ict_mobile": 0.918,
+    "ict_internet": 0.91,
     "swm_collection": 0.512,
     "swm_disposal": 0.883
    },
@@ -2236,15 +2364,15 @@
     "edu_avail": 7.16
    },
    "sectors": {
-    "ENR": 0.938,
+    "ENR": 0.904,
     "WTR": 0.227,
-    "ICT": 0.514,
+    "ICT": 0.914,
     "TRN": 0.93,
     "EDU": 0.944,
     "HLT": 0.943,
     "SWM": 0.698
    },
-   "overall": 0.742
+   "overall": 0.794
   },
   {
    "slug": "maguindanao-del-norte",
@@ -2259,9 +2387,11 @@
     "edu_avail": 0.375,
     "trn_rai": 0.928,
     "trn_terminal": 0.736,
-    "enr_grid": 0.665,
+    "enr_grid": 0.954,
+    "enr_household": 0.729,
     "wtr_service": 0.092,
-    "ict_mobile": 0.579,
+    "ict_mobile": 0.846,
+    "ict_internet": 0.832,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -2270,15 +2400,15 @@
     "edu_avail": 1.8
    },
    "sectors": {
-    "ENR": 0.665,
+    "ENR": 0.841,
     "WTR": 0.092,
-    "ICT": 0.579,
+    "ICT": 0.839,
     "TRN": 0.832,
     "EDU": 0.617,
     "HLT": 0.666,
     "SWM": 0
    },
-   "overall": 0.493
+   "overall": 0.555
   },
   {
    "slug": "maguindanao-del-sur",
@@ -2293,9 +2423,11 @@
     "edu_avail": 0.437,
     "trn_rai": 0.945,
     "trn_terminal": 0.587,
-    "enr_grid": 0.45,
+    "enr_grid": 0.958,
+    "enr_household": 0.633,
     "wtr_service": 0.093,
-    "ict_mobile": 0.107,
+    "ict_mobile": 0.755,
+    "ict_internet": 0.533,
     "swm_collection": 0,
     "swm_disposal": 0.381
    },
@@ -2304,15 +2436,15 @@
     "edu_avail": 1.97
    },
    "sectors": {
-    "ENR": 0.45,
+    "ENR": 0.796,
     "WTR": 0.093,
-    "ICT": 0.107,
+    "ICT": 0.644,
     "TRN": 0.766,
     "EDU": 0.647,
     "HLT": 0.596,
     "SWM": 0.191
    },
-   "overall": 0.407
+   "overall": 0.533
   },
   {
    "slug": "marinduque",
@@ -2327,9 +2459,11 @@
     "edu_avail": 0.944,
     "trn_rai": 0.945,
     "trn_terminal": 0.634,
-    "enr_grid": 0.516,
+    "enr_grid": 0.95,
+    "enr_household": 0.635,
     "wtr_service": 0.104,
-    "ict_mobile": 0.416,
+    "ict_mobile": 0.937,
+    "ict_internet": 0.949,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -2338,15 +2472,15 @@
     "edu_avail": 10.89
    },
    "sectors": {
-    "ENR": 0.516,
+    "ENR": 0.793,
     "WTR": 0.104,
-    "ICT": 0.416,
+    "ICT": 0.943,
     "TRN": 0.79,
     "EDU": 0.954,
     "HLT": 0.894,
     "SWM": 0
    },
-   "overall": 0.525
+   "overall": 0.64
   },
   {
    "slug": "masbate",
@@ -2361,9 +2495,11 @@
     "edu_avail": 0.825,
     "trn_rai": 0.929,
     "trn_terminal": 0.61,
-    "enr_grid": 0.121,
+    "enr_grid": 0.83,
+    "enr_household": 0.466,
     "wtr_service": 0,
-    "ict_mobile": 0.157,
+    "ict_mobile": 0.559,
+    "ict_internet": 0.792,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -2372,15 +2508,15 @@
     "edu_avail": 5.69
    },
    "sectors": {
-    "ENR": 0.121,
+    "ENR": 0.648,
     "WTR": 0,
-    "ICT": 0.157,
+    "ICT": 0.676,
     "TRN": 0.77,
     "EDU": 0.867,
     "HLT": 0.444,
     "SWM": 0
    },
-   "overall": 0.337
+   "overall": 0.486
   },
   {
    "slug": "metro-manila",
@@ -2396,8 +2532,10 @@
     "trn_rai": 0.987,
     "trn_terminal": 0.997,
     "enr_grid": 1,
+    "enr_household": 1,
     "wtr_service": 0.999,
     "ict_mobile": 1,
+    "ict_internet": 1,
     "swm_collection": 0.999,
     "swm_disposal": 0.997
    },
@@ -2429,9 +2567,11 @@
     "edu_avail": 0.957,
     "trn_rai": 0.988,
     "trn_terminal": 0.96,
-    "enr_grid": 0.509,
+    "enr_grid": 0.98,
+    "enr_household": 0.706,
     "wtr_service": 0.116,
-    "ict_mobile": 0.573,
+    "ict_mobile": 0.939,
+    "ict_internet": 0.959,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -2440,15 +2580,15 @@
     "edu_avail": 8.55
    },
    "sectors": {
-    "ENR": 0.509,
+    "ENR": 0.843,
     "WTR": 0.116,
-    "ICT": 0.573,
+    "ICT": 0.949,
     "TRN": 0.974,
     "EDU": 0.972,
     "HLT": 0.955,
     "SWM": 0
    },
-   "overall": 0.586
+   "overall": 0.687
   },
   {
    "slug": "misamis-oriental",
@@ -2463,9 +2603,11 @@
     "edu_avail": 0.749,
     "trn_rai": 0.996,
     "trn_terminal": 0.922,
-    "enr_grid": 0.886,
+    "enr_grid": 0.996,
+    "enr_household": 0.881,
     "wtr_service": 0.542,
-    "ict_mobile": 0.611,
+    "ict_mobile": 0.953,
+    "ict_internet": 0.977,
     "swm_collection": 0.543,
     "swm_disposal": 0.627
    },
@@ -2474,15 +2616,15 @@
     "edu_avail": 4.42
    },
    "sectors": {
-    "ENR": 0.886,
+    "ENR": 0.939,
     "WTR": 0.542,
-    "ICT": 0.611,
+    "ICT": 0.965,
     "TRN": 0.959,
     "EDU": 0.865,
     "HLT": 0.861,
     "SWM": 0.585
    },
-   "overall": 0.758
+   "overall": 0.817
   },
   {
    "slug": "mountain-province",
@@ -2497,9 +2639,11 @@
     "edu_avail": 0.923,
     "trn_rai": 0.929,
     "trn_terminal": 0.371,
-    "enr_grid": 0.059,
+    "enr_grid": 0.698,
+    "enr_household": 0.256,
     "wtr_service": 0,
-    "ict_mobile": 0.206,
+    "ict_mobile": 0.705,
+    "ict_internet": 0.708,
     "swm_collection": 0.161,
     "swm_disposal": 0.518
    },
@@ -2508,15 +2652,15 @@
     "edu_avail": 12.61
    },
    "sectors": {
-    "ENR": 0.059,
+    "ENR": 0.477,
     "WTR": 0,
-    "ICT": 0.206,
+    "ICT": 0.706,
     "TRN": 0.65,
     "EDU": 0.929,
     "HLT": 0.814,
     "SWM": 0.34
    },
-   "overall": 0.428
+   "overall": 0.559
   },
   {
    "slug": "negros-occidental",
@@ -2531,9 +2675,11 @@
     "edu_avail": 0.722,
     "trn_rai": 0.972,
     "trn_terminal": 0.852,
-    "enr_grid": 0.852,
+    "enr_grid": 0.983,
+    "enr_household": 0.814,
     "wtr_service": 0.292,
-    "ict_mobile": 0.513,
+    "ict_mobile": 0.937,
+    "ict_internet": 0.932,
     "swm_collection": 0.313,
     "swm_disposal": 0.681
    },
@@ -2542,15 +2688,15 @@
     "edu_avail": 3.93
    },
    "sectors": {
-    "ENR": 0.852,
+    "ENR": 0.899,
     "WTR": 0.292,
-    "ICT": 0.513,
+    "ICT": 0.935,
     "TRN": 0.912,
     "EDU": 0.849,
     "HLT": 0.676,
     "SWM": 0.497
    },
-   "overall": 0.656
+   "overall": 0.723
   },
   {
    "slug": "negros-oriental",
@@ -2565,9 +2711,11 @@
     "edu_avail": 0.898,
     "trn_rai": 0.983,
     "trn_terminal": 0.724,
-    "enr_grid": 0.684,
+    "enr_grid": 0.948,
+    "enr_household": 0.638,
     "wtr_service": 0.215,
-    "ict_mobile": 0.311,
+    "ict_mobile": 0.835,
+    "ict_internet": 0.855,
     "swm_collection": 0.239,
     "swm_disposal": 0.458
    },
@@ -2576,15 +2724,15 @@
     "edu_avail": 6.54
    },
    "sectors": {
-    "ENR": 0.684,
+    "ENR": 0.793,
     "WTR": 0.215,
-    "ICT": 0.311,
+    "ICT": 0.845,
     "TRN": 0.853,
     "EDU": 0.925,
     "HLT": 0.751,
     "SWM": 0.349
    },
-   "overall": 0.584
+   "overall": 0.676
   },
   {
    "slug": "northern-samar",
@@ -2599,9 +2747,11 @@
     "edu_avail": 0.841,
     "trn_rai": 0.817,
     "trn_terminal": 0.72,
-    "enr_grid": 0.481,
+    "enr_grid": 0.875,
+    "enr_household": 0.635,
     "wtr_service": 0.065,
-    "ict_mobile": 0.224,
+    "ict_mobile": 0.743,
+    "ict_internet": 0.672,
     "swm_collection": 0.001,
     "swm_disposal": 0.412
    },
@@ -2610,15 +2760,15 @@
     "edu_avail": 7.01
    },
    "sectors": {
-    "ENR": 0.481,
+    "ENR": 0.755,
     "WTR": 0.065,
-    "ICT": 0.224,
+    "ICT": 0.708,
     "TRN": 0.769,
     "EDU": 0.896,
     "HLT": 0.635,
     "SWM": 0.207
    },
-   "overall": 0.468
+   "overall": 0.576
   },
   {
    "slug": "nueva-ecija",
@@ -2633,9 +2783,11 @@
     "edu_avail": 0.785,
     "trn_rai": 0.989,
     "trn_terminal": 0.857,
-    "enr_grid": 0.949,
+    "enr_grid": 0.999,
+    "enr_household": 0.915,
     "wtr_service": 0.476,
-    "ict_mobile": 0.778,
+    "ict_mobile": 0.982,
+    "ict_internet": 0.993,
     "swm_collection": 0.491,
     "swm_disposal": 0.872
    },
@@ -2644,15 +2796,15 @@
     "edu_avail": 3.98
    },
    "sectors": {
-    "ENR": 0.949,
+    "ENR": 0.957,
     "WTR": 0.476,
-    "ICT": 0.778,
+    "ICT": 0.988,
     "TRN": 0.923,
     "EDU": 0.884,
     "HLT": 0.871,
     "SWM": 0.682
    },
-   "overall": 0.795
+   "overall": 0.826
   },
   {
    "slug": "nueva-vizcaya",
@@ -2667,9 +2819,11 @@
     "edu_avail": 0.915,
     "trn_rai": 0.987,
     "trn_terminal": 0.651,
-    "enr_grid": 0.66,
+    "enr_grid": 0.902,
+    "enr_household": 0.593,
     "wtr_service": 0.191,
-    "ict_mobile": 0.482,
+    "ict_mobile": 0.757,
+    "ict_internet": 0.877,
     "swm_collection": 0,
     "swm_disposal": 0.043
    },
@@ -2678,15 +2832,15 @@
     "edu_avail": 7.46
    },
    "sectors": {
-    "ENR": 0.66,
+    "ENR": 0.748,
     "WTR": 0.191,
-    "ICT": 0.482,
+    "ICT": 0.817,
     "TRN": 0.819,
     "EDU": 0.932,
     "HLT": 0.772,
     "SWM": 0.022
    },
-   "overall": 0.554
+   "overall": 0.614
   },
   {
    "slug": "occidental-mindoro",
@@ -2701,9 +2855,11 @@
     "edu_avail": 0.812,
     "trn_rai": 0.886,
     "trn_terminal": 0.624,
-    "enr_grid": 0.759,
+    "enr_grid": 0.93,
+    "enr_household": 0.558,
     "wtr_service": 0.214,
-    "ict_mobile": 0.46,
+    "ict_mobile": 0.873,
+    "ict_internet": 0.85,
     "swm_collection": 0.105,
     "swm_disposal": 0.237
    },
@@ -2712,15 +2868,15 @@
     "edu_avail": 6.16
    },
    "sectors": {
-    "ENR": 0.759,
+    "ENR": 0.744,
     "WTR": 0.214,
-    "ICT": 0.46,
+    "ICT": 0.861,
     "TRN": 0.755,
     "EDU": 0.856,
     "HLT": 0.691,
     "SWM": 0.171
    },
-   "overall": 0.558
+   "overall": 0.613
   },
   {
    "slug": "oriental-mindoro",
@@ -2735,9 +2891,11 @@
     "edu_avail": 0.902,
     "trn_rai": 0.967,
     "trn_terminal": 0.766,
-    "enr_grid": 0.503,
+    "enr_grid": 0.977,
+    "enr_household": 0.717,
     "wtr_service": 0.028,
-    "ict_mobile": 0.457,
+    "ict_mobile": 0.92,
+    "ict_internet": 0.958,
     "swm_collection": 0.321,
     "swm_disposal": 0.08
    },
@@ -2746,15 +2904,15 @@
     "edu_avail": 6.63
    },
    "sectors": {
-    "ENR": 0.503,
+    "ENR": 0.847,
     "WTR": 0.028,
-    "ICT": 0.457,
+    "ICT": 0.939,
     "TRN": 0.867,
     "EDU": 0.93,
     "HLT": 0.759,
     "SWM": 0.201
    },
-   "overall": 0.535
+   "overall": 0.653
   },
   {
    "slug": "palawan",
@@ -2769,9 +2927,11 @@
     "edu_avail": 0.765,
     "trn_rai": 0.85,
     "trn_terminal": 0.515,
-    "enr_grid": 0.158,
+    "enr_grid": 0.495,
+    "enr_household": 0.455,
     "wtr_service": 0.236,
-    "ict_mobile": 0.204,
+    "ict_mobile": 0.67,
+    "ict_internet": 0.756,
     "swm_collection": 0.159,
     "swm_disposal": 0.03
    },
@@ -2780,15 +2940,15 @@
     "edu_avail": 5.9
    },
    "sectors": {
-    "ENR": 0.158,
+    "ENR": 0.475,
     "WTR": 0.236,
-    "ICT": 0.204,
+    "ICT": 0.713,
     "TRN": 0.683,
     "EDU": 0.808,
     "HLT": 0.553,
     "SWM": 0.095
    },
-   "overall": 0.391
+   "overall": 0.509
   },
   {
    "slug": "pampanga",
@@ -2803,9 +2963,11 @@
     "edu_avail": 0.678,
     "trn_rai": 0.841,
     "trn_terminal": 0.975,
-    "enr_grid": 0.991,
+    "enr_grid": 0.998,
+    "enr_household": 0.988,
     "wtr_service": 0.931,
-    "ict_mobile": 0.955,
+    "ict_mobile": 0.989,
+    "ict_internet": 0.996,
     "swm_collection": 0.938,
     "swm_disposal": 0.984
    },
@@ -2814,15 +2976,15 @@
     "edu_avail": 3.14
    },
    "sectors": {
-    "ENR": 0.991,
+    "ENR": 0.993,
     "WTR": 0.931,
-    "ICT": 0.955,
+    "ICT": 0.992,
     "TRN": 0.908,
     "EDU": 0.818,
     "HLT": 0.978,
     "SWM": 0.961
    },
-   "overall": 0.935
+   "overall": 0.94
   },
   {
    "slug": "pangasinan",
@@ -2837,9 +2999,11 @@
     "edu_avail": 0.831,
     "trn_rai": 0.986,
     "trn_terminal": 0.937,
-    "enr_grid": 0.949,
+    "enr_grid": 0.995,
+    "enr_household": 0.927,
     "wtr_service": 0.501,
-    "ict_mobile": 0.867,
+    "ict_mobile": 0.992,
+    "ict_internet": 0.996,
     "swm_collection": 0.649,
     "swm_disposal": 0.774
    },
@@ -2848,15 +3012,15 @@
     "edu_avail": 4.42
    },
    "sectors": {
-    "ENR": 0.949,
+    "ENR": 0.961,
     "WTR": 0.501,
-    "ICT": 0.867,
+    "ICT": 0.994,
     "TRN": 0.962,
     "EDU": 0.912,
     "HLT": 0.92,
     "SWM": 0.712
    },
-   "overall": 0.832
+   "overall": 0.852
   },
   {
    "slug": "quezon",
@@ -2871,9 +3035,11 @@
     "edu_avail": 0.723,
     "trn_rai": 0.935,
     "trn_terminal": 0.823,
-    "enr_grid": 0.689,
+    "enr_grid": 0.947,
+    "enr_household": 0.754,
     "wtr_service": 0.417,
-    "ict_mobile": 0.549,
+    "ict_mobile": 0.829,
+    "ict_internet": 0.921,
     "swm_collection": 0.081,
     "swm_disposal": 0.532
    },
@@ -2882,15 +3048,15 @@
     "edu_avail": 4.08
    },
    "sectors": {
-    "ENR": 0.689,
+    "ENR": 0.851,
     "WTR": 0.417,
-    "ICT": 0.549,
+    "ICT": 0.875,
     "TRN": 0.879,
     "EDU": 0.841,
     "HLT": 0.73,
     "SWM": 0.307
    },
-   "overall": 0.63
+   "overall": 0.7
   },
   {
    "slug": "quirino",
@@ -2905,9 +3071,11 @@
     "edu_avail": 0.902,
     "trn_rai": 0.977,
     "trn_terminal": 0.465,
-    "enr_grid": 0.586,
+    "enr_grid": 0.876,
+    "enr_household": 0.433,
     "wtr_service": 0.279,
-    "ict_mobile": 0.274,
+    "ict_mobile": 0.8,
+    "ict_internet": 0.856,
     "swm_collection": 0.088,
     "swm_disposal": 0.802
    },
@@ -2916,15 +3084,15 @@
     "edu_avail": 7.24
    },
    "sectors": {
-    "ENR": 0.586,
+    "ENR": 0.655,
     "WTR": 0.279,
-    "ICT": 0.274,
+    "ICT": 0.828,
     "TRN": 0.721,
     "EDU": 0.923,
     "HLT": 0.71,
     "SWM": 0.445
    },
-   "overall": 0.563
+   "overall": 0.652
   },
   {
    "slug": "rizal",
@@ -2939,9 +3107,11 @@
     "edu_avail": 0.297,
     "trn_rai": 0.959,
     "trn_terminal": 0.93,
-    "enr_grid": 0.982,
+    "enr_grid": 1,
+    "enr_household": 0.986,
     "wtr_service": 0.913,
-    "ict_mobile": 0.913,
+    "ict_mobile": 0.947,
+    "ict_internet": 0.959,
     "swm_collection": 0.892,
     "swm_disposal": 0.962
    },
@@ -2950,15 +3120,15 @@
     "edu_avail": 1.35
    },
    "sectors": {
-    "ENR": 0.982,
+    "ENR": 0.993,
     "WTR": 0.913,
-    "ICT": 0.913,
+    "ICT": 0.953,
     "TRN": 0.945,
     "EDU": 0.628,
     "HLT": 0.879,
     "SWM": 0.927
    },
-   "overall": 0.884
+   "overall": 0.891
   },
   {
    "slug": "romblon",
@@ -2973,9 +3143,11 @@
     "edu_avail": 0.951,
     "trn_rai": 0.979,
     "trn_terminal": 0.891,
-    "enr_grid": 0.006,
+    "enr_grid": 0.927,
+    "enr_household": 0.541,
     "wtr_service": 0.16,
-    "ict_mobile": 0.38,
+    "ict_mobile": 0.928,
+    "ict_internet": 0.861,
     "swm_collection": 0,
     "swm_disposal": 0.013
    },
@@ -2984,15 +3156,15 @@
     "edu_avail": 9.26
    },
    "sectors": {
-    "ENR": 0.006,
+    "ENR": 0.734,
     "WTR": 0.16,
-    "ICT": 0.38,
+    "ICT": 0.895,
     "TRN": 0.935,
     "EDU": 0.955,
     "HLT": 0.68,
     "SWM": 0.007
    },
-   "overall": 0.446
+   "overall": 0.624
   },
   {
    "slug": "samar",
@@ -3007,9 +3179,11 @@
     "edu_avail": 0.848,
     "trn_rai": 0.804,
     "trn_terminal": 0.777,
-    "enr_grid": 0.832,
+    "enr_grid": 0.913,
+    "enr_household": 0.651,
     "wtr_service": 0.301,
-    "ict_mobile": 0.414,
+    "ict_mobile": 0.735,
+    "ict_internet": 0.807,
     "swm_collection": 0.296,
     "swm_disposal": 0.731
    },
@@ -3018,15 +3192,15 @@
     "edu_avail": 8.82
    },
    "sectors": {
-    "ENR": 0.832,
+    "ENR": 0.782,
     "WTR": 0.301,
-    "ICT": 0.414,
+    "ICT": 0.771,
     "TRN": 0.791,
     "EDU": 0.893,
     "HLT": 0.629,
     "SWM": 0.514
    },
-   "overall": 0.625
+   "overall": 0.669
   },
   {
    "slug": "sarangani",
@@ -3041,9 +3215,11 @@
     "edu_avail": 0.691,
     "trn_rai": 0.889,
     "trn_terminal": 0.467,
-    "enr_grid": 0.53,
+    "enr_grid": 0.972,
+    "enr_household": 0.621,
     "wtr_service": 0,
-    "ict_mobile": 0.318,
+    "ict_mobile": 0.685,
+    "ict_internet": 0.665,
     "swm_collection": 0,
     "swm_disposal": 0.369
    },
@@ -3052,15 +3228,15 @@
     "edu_avail": 4.14
    },
    "sectors": {
-    "ENR": 0.53,
+    "ENR": 0.797,
     "WTR": 0,
-    "ICT": 0.318,
+    "ICT": 0.675,
     "TRN": 0.678,
     "EDU": 0.787,
     "HLT": 0.589,
     "SWM": 0.185
    },
-   "overall": 0.441
+   "overall": 0.53
   },
   {
    "slug": "siquijor",
@@ -3075,9 +3251,11 @@
     "edu_avail": 0.969,
     "trn_rai": 1,
     "trn_terminal": 0.977,
-    "enr_grid": 0.484,
+    "enr_grid": 1,
+    "enr_household": 0.672,
     "wtr_service": 0,
-    "ict_mobile": 0.272,
+    "ict_mobile": 0.966,
+    "ict_internet": 1,
     "swm_collection": 0.654,
     "swm_disposal": 0.999
    },
@@ -3086,15 +3264,15 @@
     "edu_avail": 8.64
    },
    "sectors": {
-    "ENR": 0.484,
+    "ENR": 0.836,
     "WTR": 0,
-    "ICT": 0.272,
+    "ICT": 0.983,
     "TRN": 0.988,
     "EDU": 0.966,
     "HLT": 0.999,
     "SWM": 0.827
    },
-   "overall": 0.648
+   "overall": 0.8
   },
   {
    "slug": "sorsogon",
@@ -3109,9 +3287,11 @@
     "edu_avail": 0.902,
     "trn_rai": 0.968,
     "trn_terminal": 0.751,
-    "enr_grid": 0.736,
+    "enr_grid": 0.988,
+    "enr_household": 0.753,
     "wtr_service": 0.154,
-    "ict_mobile": 0.375,
+    "ict_mobile": 0.868,
+    "ict_internet": 0.954,
     "swm_collection": 0.003,
     "swm_disposal": 0.354
    },
@@ -3120,15 +3300,15 @@
     "edu_avail": 6.21
    },
    "sectors": {
-    "ENR": 0.736,
+    "ENR": 0.871,
     "WTR": 0.154,
-    "ICT": 0.375,
+    "ICT": 0.911,
     "TRN": 0.859,
     "EDU": 0.938,
     "HLT": 0.706,
     "SWM": 0.179
    },
-   "overall": 0.564
+   "overall": 0.66
   },
   {
    "slug": "south-cotabato",
@@ -3143,9 +3323,11 @@
     "edu_avail": 0.692,
     "trn_rai": 0.95,
     "trn_terminal": 0.866,
-    "enr_grid": 0.735,
+    "enr_grid": 0.975,
+    "enr_household": 0.825,
     "wtr_service": 0.459,
-    "ict_mobile": 0.59,
+    "ict_mobile": 0.921,
+    "ict_internet": 0.923,
     "swm_collection": 0.261,
     "swm_disposal": 0.528
    },
@@ -3154,15 +3336,15 @@
     "edu_avail": 3.37
    },
    "sectors": {
-    "ENR": 0.735,
+    "ENR": 0.9,
     "WTR": 0.459,
-    "ICT": 0.59,
+    "ICT": 0.922,
     "TRN": 0.908,
     "EDU": 0.82,
     "HLT": 0.869,
     "SWM": 0.395
    },
-   "overall": 0.682
+   "overall": 0.753
   },
   {
    "slug": "southern-leyte",
@@ -3177,9 +3359,11 @@
     "edu_avail": 0.959,
     "trn_rai": 0.987,
     "trn_terminal": 0.917,
-    "enr_grid": 0.514,
+    "enr_grid": 0.982,
+    "enr_household": 0.723,
     "wtr_service": 0.067,
-    "ict_mobile": 0.292,
+    "ict_mobile": 0.914,
+    "ict_internet": 0.836,
     "swm_collection": 0.345,
     "swm_disposal": 0.941
    },
@@ -3188,15 +3372,15 @@
     "edu_avail": 10.03
    },
    "sectors": {
-    "ENR": 0.514,
+    "ENR": 0.853,
     "WTR": 0.067,
-    "ICT": 0.292,
+    "ICT": 0.875,
     "TRN": 0.952,
     "EDU": 0.965,
     "HLT": 0.958,
     "SWM": 0.643
    },
-   "overall": 0.627
+   "overall": 0.759
   },
   {
    "slug": "sultan-kudarat",
@@ -3211,9 +3395,11 @@
     "edu_avail": 0.702,
     "trn_rai": 0.949,
     "trn_terminal": 0.692,
-    "enr_grid": 0.474,
+    "enr_grid": 0.996,
+    "enr_household": 0.62,
     "wtr_service": 0.052,
-    "ict_mobile": 0.001,
+    "ict_mobile": 0.758,
+    "ict_internet": 0.765,
     "swm_collection": 0.086,
     "swm_disposal": 0.063
    },
@@ -3222,15 +3408,15 @@
     "edu_avail": 3.66
    },
    "sectors": {
-    "ENR": 0.474,
+    "ENR": 0.808,
     "WTR": 0.052,
-    "ICT": 0.001,
+    "ICT": 0.762,
     "TRN": 0.821,
     "EDU": 0.813,
     "HLT": 0.633,
     "SWM": 0.075
    },
-   "overall": 0.41
+   "overall": 0.566
   },
   {
    "slug": "sulu",
@@ -3246,8 +3432,10 @@
     "trn_rai": 0.6,
     "trn_terminal": 0.562,
     "enr_grid": 0,
+    "enr_household": 0.358,
     "wtr_service": 0,
-    "ict_mobile": 0.192,
+    "ict_mobile": 0.522,
+    "ict_internet": 0.443,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -3256,15 +3444,15 @@
     "edu_avail": 1.24
    },
    "sectors": {
-    "ENR": 0,
+    "ENR": 0.179,
     "WTR": 0,
-    "ICT": 0.192,
+    "ICT": 0.483,
     "TRN": 0.581,
     "EDU": 0.413,
     "HLT": 0.391,
     "SWM": 0
    },
-   "overall": 0.225
+   "overall": 0.292
   },
   {
    "slug": "surigao-del-norte",
@@ -3279,9 +3467,11 @@
     "edu_avail": 0.878,
     "trn_rai": 0.865,
     "trn_terminal": 0.887,
-    "enr_grid": 0.744,
+    "enr_grid": 0.963,
+    "enr_household": 0.799,
     "wtr_service": 0.186,
-    "ict_mobile": 0.364,
+    "ict_mobile": 0.866,
+    "ict_internet": 0.935,
     "swm_collection": 0.313,
     "swm_disposal": 0.658
    },
@@ -3290,15 +3480,15 @@
     "edu_avail": 6.7
    },
    "sectors": {
-    "ENR": 0.744,
+    "ENR": 0.881,
     "WTR": 0.186,
-    "ICT": 0.364,
+    "ICT": 0.901,
     "TRN": 0.876,
     "EDU": 0.92,
     "HLT": 0.845,
     "SWM": 0.486
    },
-   "overall": 0.632
+   "overall": 0.728
   },
   {
    "slug": "surigao-del-sur",
@@ -3313,9 +3503,11 @@
     "edu_avail": 0.922,
     "trn_rai": 0.972,
     "trn_terminal": 0.809,
-    "enr_grid": 0.722,
+    "enr_grid": 0.986,
+    "enr_household": 0.631,
     "wtr_service": 0.135,
-    "ict_mobile": 0.287,
+    "ict_mobile": 0.772,
+    "ict_internet": 0.853,
     "swm_collection": 0,
     "swm_disposal": 0.177
    },
@@ -3324,15 +3516,15 @@
     "edu_avail": 7.83
    },
    "sectors": {
-    "ENR": 0.722,
+    "ENR": 0.809,
     "WTR": 0.135,
-    "ICT": 0.287,
+    "ICT": 0.813,
     "TRN": 0.891,
     "EDU": 0.936,
     "HLT": 0.738,
     "SWM": 0.089
    },
-   "overall": 0.543
+   "overall": 0.63
   },
   {
    "slug": "tarlac",
@@ -3347,9 +3539,11 @@
     "edu_avail": 0.826,
     "trn_rai": 0.974,
     "trn_terminal": 0.958,
-    "enr_grid": 0.874,
+    "enr_grid": 0.995,
+    "enr_household": 0.949,
     "wtr_service": 0.693,
-    "ict_mobile": 0.866,
+    "ict_mobile": 0.991,
+    "ict_internet": 0.995,
     "swm_collection": 0.895,
     "swm_disposal": 0.753
    },
@@ -3358,15 +3552,15 @@
     "edu_avail": 4.45
    },
    "sectors": {
-    "ENR": 0.874,
+    "ENR": 0.972,
     "WTR": 0.693,
-    "ICT": 0.866,
+    "ICT": 0.993,
     "TRN": 0.966,
     "EDU": 0.906,
     "HLT": 0.952,
     "SWM": 0.824
    },
-   "overall": 0.869
+   "overall": 0.901
   },
   {
    "slug": "tawi-tawi",
@@ -3381,9 +3575,11 @@
     "edu_avail": 0.739,
     "trn_rai": 0.667,
     "trn_terminal": 0.762,
-    "enr_grid": 0,
+    "enr_grid": 0.331,
+    "enr_household": 0.485,
     "wtr_service": 0.039,
-    "ict_mobile": 0.329,
+    "ict_mobile": 0.513,
+    "ict_internet": 0.485,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -3392,15 +3588,15 @@
     "edu_avail": 5.18
    },
    "sectors": {
-    "ENR": 0,
+    "ENR": 0.408,
     "WTR": 0.039,
-    "ICT": 0.329,
+    "ICT": 0.499,
     "TRN": 0.715,
     "EDU": 0.804,
     "HLT": 0.314,
     "SWM": 0
    },
-   "overall": 0.314
+   "overall": 0.397
   },
   {
    "slug": "zambales",
@@ -3415,9 +3611,11 @@
     "edu_avail": 0.781,
     "trn_rai": 0.855,
     "trn_terminal": 0.743,
-    "enr_grid": 0.985,
+    "enr_grid": 0.99,
+    "enr_household": 0.924,
     "wtr_service": 0.667,
-    "ict_mobile": 0.647,
+    "ict_mobile": 0.968,
+    "ict_internet": 0.982,
     "swm_collection": 0.53,
     "swm_disposal": 0.619
    },
@@ -3426,15 +3624,15 @@
     "edu_avail": 4.03
    },
    "sectors": {
-    "ENR": 0.985,
+    "ENR": 0.957,
     "WTR": 0.667,
-    "ICT": 0.647,
+    "ICT": 0.975,
     "TRN": 0.799,
     "EDU": 0.875,
     "HLT": 0.891,
     "SWM": 0.575
    },
-   "overall": 0.777
+   "overall": 0.82
   },
   {
    "slug": "zamboanga-del-norte",
@@ -3449,9 +3647,11 @@
     "edu_avail": 0.876,
     "trn_rai": 0.978,
     "trn_terminal": 0.716,
-    "enr_grid": 0.338,
+    "enr_grid": 0.877,
+    "enr_household": 0.516,
     "wtr_service": 0.215,
-    "ict_mobile": 0.283,
+    "ict_mobile": 0.667,
+    "ict_internet": 0.778,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -3460,15 +3660,15 @@
     "edu_avail": 6.68
    },
    "sectors": {
-    "ENR": 0.338,
+    "ENR": 0.697,
     "WTR": 0.215,
-    "ICT": 0.283,
+    "ICT": 0.723,
     "TRN": 0.847,
     "EDU": 0.91,
     "HLT": 0.651,
     "SWM": 0
    },
-   "overall": 0.463
+   "overall": 0.578
   },
   {
    "slug": "zamboanga-del-sur",
@@ -3483,9 +3683,11 @@
     "edu_avail": 0.699,
     "trn_rai": 0.961,
     "trn_terminal": 0.732,
-    "enr_grid": 0.788,
+    "enr_grid": 0.971,
+    "enr_household": 0.703,
     "wtr_service": 0.262,
-    "ict_mobile": 0.477,
+    "ict_mobile": 0.873,
+    "ict_internet": 0.912,
     "swm_collection": 0.346,
     "swm_disposal": 0.399
    },
@@ -3494,15 +3696,15 @@
     "edu_avail": 4.91
    },
    "sectors": {
-    "ENR": 0.788,
+    "ENR": 0.837,
     "WTR": 0.262,
-    "ICT": 0.477,
+    "ICT": 0.893,
     "TRN": 0.847,
     "EDU": 0.831,
     "HLT": 0.722,
     "SWM": 0.373
    },
-   "overall": 0.614
+   "overall": 0.681
   },
   {
    "slug": "zamboanga-sibugay",
@@ -3517,9 +3719,11 @@
     "edu_avail": 0.868,
     "trn_rai": 0.977,
     "trn_terminal": 0.671,
-    "enr_grid": 0.7,
+    "enr_grid": 0.98,
+    "enr_household": 0.489,
     "wtr_service": 0.041,
-    "ict_mobile": 0.173,
+    "ict_mobile": 0.774,
+    "ict_internet": 0.812,
     "swm_collection": 0,
     "swm_disposal": 0
    },
@@ -3528,15 +3732,15 @@
     "edu_avail": 6.2
    },
    "sectors": {
-    "ENR": 0.7,
+    "ENR": 0.734,
     "WTR": 0.041,
-    "ICT": 0.173,
+    "ICT": 0.793,
     "TRN": 0.824,
     "EDU": 0.905,
     "HLT": 0.651,
     "SWM": 0
    },
-   "overall": 0.471
+   "overall": 0.564
   }
  ]
 }

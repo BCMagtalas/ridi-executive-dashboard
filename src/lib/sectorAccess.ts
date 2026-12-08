@@ -7,7 +7,8 @@ import { loadPopulation } from './infraData'
 /*
  * Access by sector, measured from the map (scripts/build-sector-access.mjs, docs/access-methods.md):
  * two indicators per RIDI sector, scored per populated cell and summed over provinces and regions
- * weighted by people. Three indicators cannot be measured from the map yet and are null.
+ * weighted by people. Electrification uses night lights (HREA), ICT speed tests (Ookla) and the grid gridfinder's
+ * predicted lines; safely managed water cannot be measured from the map and is null.
  */
 
 export interface SectorAccessArea {

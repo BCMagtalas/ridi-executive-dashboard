@@ -2323,29 +2323,29 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 46,
+      "value": 54,
       "color": "#e8eefa",
-      "label": "46 to 55"
+      "label": "54 to 65"
      },
      {
-      "value": 55,
+      "value": 65,
       "color": "#b3c7ee",
-      "label": "55 to 61"
+      "label": "65 to 69"
      },
      {
-      "value": 61,
+      "value": 69,
       "color": "#6f94dc",
-      "label": "61 to 66"
+      "label": "69 to 73"
      },
      {
-      "value": 66,
+      "value": 73,
       "color": "#1d5bc6",
-      "label": "66 to 79"
+      "label": "73 to 82"
      },
      {
-      "value": 79,
+      "value": 82,
       "color": "#002b82",
-      "label": "79 or more"
+      "label": "82 or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -2458,8 +2458,8 @@
    "descriptiveMetadata": {
     "title": "Access by sector: all seven sectors, score out of 100",
     "abstract": "The Access dimension of the RIDI framework measured from the map: the mean of the seven sectors' access scores, each the mean of its measured indicators, weighted by people. Method: docs/access-methods.md in the dashboard's repository (scripts/build-sector-access.mjs). Higher is better.",
-    "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); HREA, University of Michigan; gridfinder (CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)",
     "keywords": [
      "Philippines",
      "regions",
@@ -2533,24 +2533,24 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 35,
+      "value": 65,
       "color": "#e8eefa",
-      "label": "35 to 54"
+      "label": "65 to 78"
      },
      {
-      "value": 54,
+      "value": 78,
       "color": "#b3c7ee",
-      "label": "54 to 72"
+      "label": "78 to 83"
      },
      {
-      "value": 72,
+      "value": 83,
       "color": "#6f94dc",
-      "label": "72 to 75"
+      "label": "83 to 86"
      },
      {
-      "value": 75,
+      "value": 86,
       "color": "#1d5bc6",
-      "label": "75 to 94"
+      "label": "86 to 94"
      },
      {
       "value": 94,
@@ -2586,6 +2586,16 @@
       "hover": false
      },
      {
+      "field": "ai_enr_household",
+      "label": "Household electrification, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
       "field": "pop_2023",
       "label": "People, 2023",
       "kind": "number",
@@ -2607,9 +2617,9 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: Energy, score out of 100",
-    "abstract": "Energy access, out of 100: the mean of grid and service area coverage (People within 10 km in a straight line of a 69 kV or higher power line or a substation, a proxy for the reach of distribution lines, which are rarely mapped); and household electrification (not measured). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "abstract": "Energy access, out of 100: the mean of grid and service area coverage (People within 5 km in a straight line of the distribution grid as gridfinder predicts it from night lights and roads (with the mapped lines), or within 10 km of a 69 kV or higher line or a substation); and household electrification (Estimated share of people electrified: the mean, over the settled 30 m pixels of each cell, of the probability that a settlement is electrified given its night lights (High Resolution Electricity Access, 2020); dim or intermittent light reads as unlit, so it understates use of small solar systems). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
     "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); HREA, University of Michigan; gridfinder (CC BY 4.0)",
     "keywords": [
      "Philippines",
      "regions",
@@ -2833,29 +2843,29 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 26,
+      "value": 70,
       "color": "#e8eefa",
-      "label": "26 to 35"
-     },
-     {
-      "value": 35,
-      "color": "#b3c7ee",
-      "label": "35 to 42"
-     },
-     {
-      "value": 42,
-      "color": "#6f94dc",
-      "label": "42 to 51"
-     },
-     {
-      "value": 51,
-      "color": "#1d5bc6",
-      "label": "51 to 83"
+      "label": "70 to 83"
      },
      {
       "value": 83,
+      "color": "#b3c7ee",
+      "label": "83 to 88"
+     },
+     {
+      "value": 88,
+      "color": "#6f94dc",
+      "label": "88 to 90"
+     },
+     {
+      "value": 90,
+      "color": "#1d5bc6",
+      "label": "90 to 97"
+     },
+     {
+      "value": 97,
       "color": "#002b82",
-      "label": "83 or more"
+      "label": "97 or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -2886,6 +2896,16 @@
       "hover": false
      },
      {
+      "field": "ai_ict_internet",
+      "label": "Internet availability, % of people",
+      "kind": "number",
+      "format": {
+       "thousands": true,
+       "decimals": 1
+      },
+      "hover": false
+     },
+     {
       "field": "pop_2023",
       "label": "People, 2023",
       "kind": "number",
@@ -2907,9 +2927,9 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: ICT, score out of 100",
-    "abstract": "ICT access, out of 100: the mean of mobile coverage (People within 5 km in a straight line of a mapped telecom tower; OpenStreetMap holds a fraction of the towers, so this understates coverage); and internet availability (not measured). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
-    "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
+    "abstract": "ICT access, out of 100: the mean of mobile coverage (People in a cell where mobile speed tests were run, in it or the cells around it (Ookla, 2024 Q4), or within 5 km of a mapped telecom tower); and internet availability (People where fixed and mobile speed tests in the cell and the cells around it average 25 Mbps download or more (Ookla, 2024 Q4); no tests counts as no service, which understates thinly peopled places). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)",
     "keywords": [
      "Philippines",
      "regions",
@@ -8573,9 +8593,9 @@
    },
    "descriptiveMetadata": {
     "title": "Sector access cells",
-    "abstract": "Every populated cell with its access score out of 100 for each sector and overall. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.",
-    "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+    "abstract": "Every populated cell with its access score out of 100 for each sector and overall. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
+    "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)"
    }
   },
   {
@@ -8770,9 +8790,9 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: provinces",
-    "abstract": "Each of the 83 provinces with its access score out of 100, overall and by sector. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.",
-    "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+    "abstract": "Each of the 83 provinces with its access score out of 100, overall and by sector. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
+    "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)"
    }
   },
   {
@@ -10104,9 +10124,9 @@
    },
    "descriptiveMetadata": {
     "title": "People below the access score",
-    "abstract": "Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 10 km of a 69 kV+ line or substation. Water: within 5 km of a water works, tower or reservoir. ICT: within 5 km of a mapped telecom tower. Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Energy, water and ICT are proxies, nearness to the mapped network, and household electrification, safely managed water and internet are not measured. Facilities are what OpenStreetMap has mapped.",
-    "license": "ODbL-1.0",
-    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)"
+    "abstract": "Populated cells whose access score for the chosen sector (or all seven) is below the chosen score, in the chosen region; set them under App Controls. Access by sector, measured from the map (scripts/build-sector-access.mjs; method in docs/access-methods.md): for each RIDI sector two indicators, scored per populated H3 cell (about 5 km²) and weighted by people. Health: a hospital or clinic within 30 min and a hospital within 1 h by road (DOH AO 2020-0019), and facilities per 10,000 people within 60 min shared among all who reach them (E2SFCA). Education: a school within 15 min, and schools per 10,000 within 30 min (E2SFCA). Transport: the Rural Access Index (SDG 9.1.1) and a bus terminal or port within 30 min. Energy: within 5 km of the grid as gridfinder predicts it (or 10 km of a 69 kV+ line or substation), and the electrification of settlements from night lights (HREA, 2020). Water: within 5 km of a water works, tower or reservoir. ICT: mobile speed tests nearby or a mapped tower within 5 km, and speed tests averaging 25 Mbps or more (Ookla, 2024 Q4). Solid waste: a materials recovery facility or transfer station within 30 min and a landfill within 60 min. Water is a proxy and safely managed water is not measured. Facilities are what OpenStreetMap has mapped.",
+    "license": "ODbL-1.0; CC-BY-NC-SA-4.0 (Ookla speed tests)",
+    "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0); High Resolution Electricity Access, University of Michigan; gridfinder (Arderne et al. 2020, CC BY 4.0); Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (CC BY-NC-SA 4.0)"
    },
    "source": {
     "type": "geojson",
