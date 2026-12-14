@@ -2323,24 +2323,24 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 60,
+      "value": 59,
       "color": "#e8eefa",
-      "label": "60 to 68"
+      "label": "59 to 67"
      },
      {
-      "value": 68,
+      "value": 67,
       "color": "#b3c7ee",
-      "label": "68 to 72"
+      "label": "67 to 71"
      },
      {
-      "value": 72,
+      "value": 71,
       "color": "#6f94dc",
-      "label": "72 to 75"
+      "label": "71 to 74"
      },
      {
-      "value": 75,
+      "value": 74,
       "color": "#1d5bc6",
-      "label": "75 to 82"
+      "label": "74 to 82"
      },
      {
       "value": 82,
@@ -3013,29 +3013,29 @@
     "vectorStyleClassificationScheme": "manual",
     "vectorStyleStops": [
      {
-      "value": 68,
+      "value": 59,
       "color": "#e8eefa",
-      "label": "68 to 78"
+      "label": "59 to 70"
      },
      {
-      "value": 78,
+      "value": 70,
       "color": "#b3c7ee",
-      "label": "78 to 85"
+      "label": "70 to 82"
+     },
+     {
+      "value": 82,
+      "color": "#6f94dc",
+      "label": "82 to 85"
      },
      {
       "value": 85,
-      "color": "#6f94dc",
-      "label": "85 to 90"
-     },
-     {
-      "value": 90,
       "color": "#1d5bc6",
-      "label": "90 to 92"
+      "label": "85 to 88"
      },
      {
-      "value": 92,
+      "value": 88,
       "color": "#002b82",
-      "label": "92 or more"
+      "label": "88 or more"
      }
     ],
     "vectorStyleExpression": ""
@@ -3117,7 +3117,7 @@
    },
    "descriptiveMetadata": {
     "title": "Access by sector: Transport, score out of 100",
-    "abstract": "Transport access, out of 100: the mean of rural access index (Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²); and bus terminal reach (People with a bus terminal within 30 minutes by road); and seaport reach (People with a port or ferry terminal within 60 minutes by road and ferry); and airport reach (People with an airport or airstrip within 2 hours by road and ferry; OpenStreetMap maps every aerodrome, small airstrips included, so this overstates reach to scheduled flights). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
+    "abstract": "Transport access, out of 100: the mean of rural access index (Rural people within 2 km of an all-season road (SDG 9.1.1); rural cells have fewer than 300 people per km²); and bus terminal reach (People with a bus terminal within 30 minutes by road); and seaport reach (People with a port or ferry terminal within 60 minutes by road and ferry); and airport reach (People with an airport with scheduled passenger flights within 2 hours by road and ferry (45 of the 197 mapped aerodromes; scripts/scheduled-airports.mjs)). Weighted by people; higher is better. Method: docs/access-methods.md (scripts/build-sector-access.mjs).",
     "license": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors (ODbL); Kontur Population 2023 (CC BY 4.0)",
     "keywords": [

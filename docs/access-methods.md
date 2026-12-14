@@ -203,7 +203,7 @@ del Sur take Maguindanao's. Every cell takes its province's shares, so water var
 - **The weights.** Each sector counts the same in the overall score. Over 5,000 random weightings of the
   seven sectors (flat Dirichlet), the tab gives each region's rank from the 5th to the 95th percentile.
   The top and bottom hold: NCR is 1st or 2nd, BARMM 16th to 18th. The middle is loose: the Cordillera
-  ranges from 11th to 17th, Davao from 6th to 10th. Weighting every indicator equally instead of every
+  ranges from 11th to 16th, Davao from 6th to 10th. Weighting every indicator equally instead of every
   sector moves no region more than one place.
 
 ## 6. Five years, 2021 to 2025
@@ -236,6 +236,8 @@ tests showed, not from a change of method.
   connections, so it reads a lit town's unconnected households as served.
 - **People differ from today's figures,** which use Kontur's 2023 grid; WorldPop places people a little
   differently, so the series' last year and the figures above it do not match exactly.
+- **Airport reach in the series counts every aerodrome.** The series was built before today's figure was
+  limited to airports with scheduled flights (section 3), so its transport and overall scores run higher.
 
 ## Sources
 

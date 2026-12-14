@@ -173,7 +173,7 @@ export function SectorsTab({ d, sector, setSector, setRegion }: { d: Dashboard; 
           {SERIES_YEARS.length > 1 && (
             <>
               The {SERIES_YEARS[0]} to {SERIES_YEARS[SERIES_YEARS.length - 1]} series rebuilds every measure from the map as it stood at the end of each year, WorldPop&apos;s people for that year, that year&apos;s fourth-quarter speed tests and{' '}
-              {SERIES_LIGHTS ? 'its night lights (NASA Black Marble)' : 'electrification held at 2020'}, with water held at 2020; its people differ from Kontur&apos;s, so the last year and today&apos;s figures above differ slightly. Some of the change is mapping catching up, not building.{' '}
+              {SERIES_LIGHTS ? 'its night lights (NASA Black Marble)' : 'electrification held at 2020'}, with water held at 2020. Its people differ from Kontur&apos;s, and it still counts every airstrip for airport reach where today&apos;s figures count only airports with scheduled flights, so its transport and overall scores run higher than the figures above. Some of the change is mapping catching up, not building.{' '}
             </>
           )}
           <a href={METHOD_URL} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
