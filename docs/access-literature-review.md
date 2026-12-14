@@ -141,6 +141,32 @@ slope-aware functions refine it ([Goodchild 2020, *Geographical Analysis*](https
 **Ferries, 20 km/h plus an hour's wait.** No source was found. **Verdict: not supported.** Schedules
 (frequency) would be the better input, as the island literature says.
 
+**Philippine standards.** Searched December 2026 for a national travel-time or distance standard for reaching
+a bus terminal, port or airport, as DOH has for health. None was found. What the rules set instead:
+
+| Source | Rule | Bears on |
+|---|---|---|
+| LTFRB MC 029-17 (route plans under DOTr DO 2017-011), definition of stops | Stops at least 400 m apart in residential areas, 200 m at major activity centres | Stop spacing on provincial and regional routes, not access |
+| DOTr DO 2017-011 Sec. 2.5; LTFRB MC 031-17 | Longest route 15–35 km for jeepneys, 35–60 km for UV Express, no limit for buses | Route length |
+| LTFRB MC 030-17 Sec. IV (off-street terminals) | Terminals more than 100 m from schools and hospitals, and "within its service radius" (no value) | Terminal siting |
+| HLURB CLUP Guidebook Vol. 3 (2014), Sec. 13.8 | Transit-oriented overlay zone 1 km around the multi-modal terminal, or as the LGU declares | Zoning, loosely access |
+| HLURB CLUP Guidebook Vol. 1 (2014) | Longest walk to a collector road (a likely public transport route) ideally 250 m | Walking access to a route. **Unverified**: from a search excerpt; the PDF could not be opened |
+
+The 250 m walk would suit the framework's unmeasured "public transport availability" indicator, which
+needs route data the dashboard does not have. Not checked: the LPTRP Manual, the PDP 2023–2028 results
+matrix (Chapter 12; its server refused the connection) and the National Transport Policy, the likeliest
+places for an access target. The LTFRB and DOTr texts were read on a third-party copy
+([legaldex](https://legaldex.com/laws/omnibus-guidelines-on-the-planning-and-identification-of-public-road)),
+not the Official Gazette. **The verdicts above stand**: the terminal, port and airport thresholds have no
+Philippine standard and remain labelled assumptions.
+
+Sources: [DO 2017-011](https://legaldex.com/laws/omnibus-guidelines-on-the-planning-and-identification-of-public-road);
+[MC 029-17](https://legaldex.com/laws/implementing-guidelines-for-intra-regional-inter-regional-and-inter-provincial-public-transport-route);
+[MC 031-17](https://legaldex.com/laws/implementing-rules-on-maximum-distance-policy-under-department-order-no);
+[MC 030-17](https://legaldex.com/laws/guidelines-for-off-street-terminal-operations-under-department-order-no-2017-011);
+[CLUP Guidebook Vol. 1](https://lcp.org.ph/UserFiles/League_of_Cities/file/HLURB_CLUP_Guidebook_Vol_1_11042015.pdf);
+[CLUP Guidebook Vol. 3](https://lcp.org.ph/UserFiles/League_of_Cities/file/HLURB_CLUP_Guidebook_Vol_3_11042015.pdf).
+
 ## Energy
 
 **Grid coverage.** gridfinder reports that 97% of people live within 10 km of a medium-voltage line, with

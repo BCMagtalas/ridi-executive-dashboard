@@ -48,7 +48,7 @@ of 0.4 points per province (README, *Every province*).
 | Education | School facility availability | E2SFCA, 30 min, Gaussian decay | National ratio of mapped schools to people | Relative to the country's own supply |
 | Education (higher) | University or college reach | Travel time | University or college ≤ 60 min | The dashboard's default; 752 universities and 1,881 colleges are mapped |
 | Transport | Rural Access Index | Straight-line distance | Rural people ≤ 2 km from an all-season road | SDG 9.1.1 (World Bank custodian) |
-| Transport (road) | Bus terminal reach | Travel time | Bus terminal ≤ 30 min | No national standard; GTFS timetables are not available for most of the country |
+| Transport (road) | Bus terminal reach | Travel time | Bus terminal ≤ 30 min | No national standard (LTFRB and DOTr rules set stop spacing, route length and terminal siting; see the literature review); GTFS timetables are not available for most of the country |
 | Transport (sea) | Seaport reach | Travel time | Port or ferry terminal ≤ 60 min | The dashboard's default for ports |
 | Transport (air) | Airport reach | Travel time | Airport or airstrip ≤ 2 hours | The dashboard's default; every mapped aerodrome counts, small airstrips included, so it overstates reach to scheduled flights |
 | Energy | Grid and service area coverage | Straight-line distance | ≤ 5 km from the distribution grid as gridfinder predicts it, or ≤ 10 km from a 69 kV+ line or a substation | Distribution lines are rarely mapped; gridfinder predicts them from night lights and roads (section 4) |
