@@ -28,7 +28,7 @@ Each assumption gets one of four verdicts:
 | Rural Access Index | 2 km, rural < 300/km² | Supported | Keep |
 | Bus terminal reach | 30 min | Partly supported | Keep; cite the level-of-service bands |
 | Seaport reach | 60 min | Not supported | Keep as labelled assumption; add sensitivity |
-| Airport reach | 2 h, all aerodromes | Supported (catchment); airstrips overstate | Keep 2 h; restrict to airports with scheduled flights if a list is available |
+| Airport reach | 2 h, airports with scheduled flights | Supported | Done: 45 of 197 mapped aerodromes count (scripts/scheduled-airports.mjs) |
 | Grid coverage | 5 km from predicted grid, 10 km from HV | Partly supported (literature uses 10 km from MV, 2.5 km in scenarios) | Keep, or align with gridfinder's 10 km |
 | Household electrification, current | HREA 2020 | Supported | Keep |
 | Household electrification, series | within 3.07 km of light, calibrated to HREA | Not supported as a rule; calibrated night-light thresholds are criticised | **Checked instead**: the published map (Chakraborty 2025) ends in early 2022, so it validates the rule (regions rank alike, Spearman 0.92) rather than replacing it |
@@ -124,8 +124,9 @@ assumption with a sensitivity.**
 **Airports, 2 hours.** Airport catchments are drawn at one to two hours by car ([Paköz and Sakarya 2021, *TRR*](https://consensus.app/papers/details/w:4ffa131e-8431-497e-913c-d3164359e24c/?utm_source=claude_desktop);
 [Díez Pisonero and Gavira Narváez 2025, *J Maps*](https://consensus.app/papers/details/w:abe7af5a-7d1c-4619-85f5-0ed4be10ae87/?utm_source=claude_desktop)),
 with up to two hours acceptable for longer flights. Those studies count airports with scheduled passengers;
-OpenStreetMap's aerodromes include airstrips. **Verdict: supported for the catchment; the facility list
-overstates.**
+OpenStreetMap's aerodromes include airstrips, so the indicator now counts only the 45 airports with
+scheduled passenger flights on Wikipedia's airline listings (December 2026; scripts/scheduled-airports.mjs).
+**Verdict: supported.**
 
 **Road speeds.** Assigning speeds by road class on OpenStreetMap is the standard approach of the global
 travel-time maps ([Weiss et al. 2018, *Nature*](https://consensus.app/papers/details/w:f91f9850-a369-4fda-bedd-9d921b65a122/?utm_source=claude_desktop);

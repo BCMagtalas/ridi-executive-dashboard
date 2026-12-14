@@ -2,7 +2,7 @@
 // each kind, and the distance from each cell to an all-season road (Rural Access Index).
 //
 // Usage:
-//   node --max-old-space-size=16000 scripts/build-travel.mjs <roads.geojsonl> [--engine=dijkstra] [--out=path]
+//   node --max-old-space-size=16000 scripts/build-travel.mjs <roads.geojsonl> [--engine=dijkstra] [--out=path] [--only=id,...]
 //
 // roads.geojsonl is the drivable network and ferry routes from the same OpenStreetMap extract
 // as build-infra.mjs, one feature per line with the road class in h ('ferry' for ferry routes):
@@ -26,9 +26,10 @@
 // minutes: write it with --out=public/infra/travel-dijkstra.json and run scripts/compare-travel.mjs
 // to check the two still agree.
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { cellToLatLng } from 'h3-js'
 import { CAP, FERRY, FERRY_WAIT, Grid, SPEED, WALK, loadGraph, makeDijkstra } from './road-graph.mjs'
+import { isScheduled } from './scheduled-airports.mjs'
 import { ENGINE, routeWhitebox } from './travel-whitebox.mjs'
 const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
@@ -39,6 +40,8 @@ const TARGETS = [
   { id: 'universities', layers: ['universities'] },
   { id: 'ports', layers: ['ports'] },
   { id: 'airports', layers: ['airports'] },
+  // Only airports with scheduled passenger flights (scheduled-airports.mjs), for airport reach
+  { id: 'airports_scheduled', layers: ['airports'], keep: isScheduled },
   { id: 'fire_stations', layers: ['fire_stations'] },
   { id: 'town_centres', layers: ['town_halls'], kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
 ]
@@ -48,6 +51,8 @@ const path = args.find((a) => !a.startsWith('--'))
 const opt = (k, d) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d
 const engine = opt('engine', 'whitebox')
 const outPath = opt('out', `${INFRA}/travel.json`)
+// --only=a,b computes just those targets and merges them into the existing output, leaving the others as they are
+const only = opt('only', '').split(',').filter(Boolean)
 if (!path || !['whitebox', 'dijkstra'].includes(engine)) throw new Error('usage: node scripts/build-travel.mjs roads.geojsonl [--engine=whitebox|dijkstra] [--out=path]')
 
 // 1. The road graph (road-graph.mjs)
@@ -74,11 +79,12 @@ for (let i = 0; i < M; i++) {
 }
 
 // 3. Minutes over the network from every cell to the nearest facility of each kind
-const targets = TARGETS.map((T) => {
+const targets = TARGETS.filter((T) => !only.length || only.includes(T.id)).map((T) => {
   const pts = []
   for (const id of T.layers)
     for (const f of JSON.parse(readFileSync(`${INFRA}/${id}.geojson`, 'utf8')).features) {
       if (T.kinds && !T.kinds.includes(f.properties.kind)) continue
+      if (T.keep && !T.keep(f.properties)) continue
       pts.push(f.geometry.coordinates)
     }
   return { id: T.id, pts }
@@ -130,5 +136,11 @@ if (engine === 'whitebox') {
   }
 }
 out.road = Buffer.from(road.buffer).toString('base64')
+if (only.length && existsSync(outPath)) {
+  const prev = JSON.parse(readFileSync(outPath, 'utf8'))
+  Object.assign(prev.targets, out.targets)
+  Object.assign(prev.counts, out.counts)
+  Object.assign(out, prev)
+}
 writeFileSync(outPath, JSON.stringify(out))
 console.log(`Wrote ${outPath} (${(JSON.stringify(out).length / 1e6).toFixed(1)} MB)`)

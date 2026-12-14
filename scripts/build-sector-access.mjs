@@ -15,7 +15,7 @@
 //                             all-season road
 //               bus           a bus terminal within 30 min by road
 //               seaport       a port or ferry terminal within 60 min
-//               airport       an airport or airstrip within 2 hours
+//               airport       an airport with scheduled flights within 2 hours (scheduled-airports.mjs)
 //   Energy      grid          within 5 km of the gridfinder grid, or 10 km of a 69 kV+ line or substation
 //               household     the HREA night-light probability of electrification of the cell's settlements
 //   Water       on premises   modelled share with water accessible on premises, by province (Greenwood 2024)
@@ -321,7 +321,7 @@ if (!TRAVEL.targets.schools_walk) throw new Error('travel.json has no schools_wa
 const school = tmin('schools_walk')
 const university = tmin('universities')
 const port = tmin('ports')
-const airport = tmin('airports')
+const airport = tmin('airports_scheduled')
 console.log('E2SFCA, health facilities')
 const healthRatio = e2sfca(L.health, 60)
 console.log('E2SFCA, schools')
@@ -387,7 +387,7 @@ const INDICATORS = [
   },
   {
     sector: 'TRN', id: 'trn_airport', subsector: 'Air', name: 'Airport reach', kind: 'reach',
-    what: 'People with an airport or airstrip within 2 hours by road and ferry; OpenStreetMap maps every aerodrome, small airstrips included, so this overstates reach to scheduled flights',
+    what: 'People with an airport with scheduled passenger flights within 2 hours by road and ferry (45 of the 197 mapped aerodromes; scripts/scheduled-airports.mjs)',
     score: (i) => ok(u16(airport[i]), 120),
   },
   {
