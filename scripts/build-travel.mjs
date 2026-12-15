@@ -39,9 +39,8 @@ const TARGETS = [
   { id: 'schools', layers: ['schools'] },
   { id: 'universities', layers: ['universities'] },
   { id: 'ports', layers: ['ports'] },
-  { id: 'airports', layers: ['airports'] },
-  // Only airports with scheduled passenger flights (scheduled-airports.mjs), for airport reach
-  { id: 'airports_scheduled', layers: ['airports'], keep: isScheduled },
+  // Only airports with scheduled passenger flights (scheduled-airports.mjs), not every airstrip
+  { id: 'airports', layers: ['airports'], keep: isScheduled },
   { id: 'fire_stations', layers: ['fire_stations'] },
   { id: 'town_centres', layers: ['town_halls'], kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
 ]

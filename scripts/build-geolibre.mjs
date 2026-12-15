@@ -724,7 +724,7 @@ const FACILITY = [
   { value: 'school', label: 'School' },
   { value: 'town', label: 'Town or city hall' },
   { value: 'port', label: 'Port' },
-  { value: 'airport', label: 'Airport' },
+  { value: 'airport', label: 'Airport with scheduled flights' },
 ]
 const REGION_OPTS = [{ value: 'All', label: 'All regions' }, ...REGIONS.map((r) => ({ value: r.code, label: `${r.code} · ${r.name}` }))]
 const appParameters = [

@@ -7,6 +7,7 @@
 
 import { readFileSync } from 'node:fs'
 import { cellToLatLng } from 'h3-js'
+import { isScheduled } from './scheduled-airports.mjs'
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const A = json(process.argv[2] ?? 'public/infra/access.json')
@@ -48,12 +49,12 @@ function index(lon, lat) {
     return best <= maxKm ? best : Infinity
   }
 }
-const pts = (layers, kinds) => {
+const pts = (layers, kinds, keep) => {
   const lon = []
   const lat = []
   for (const id of layers)
     for (const f of json(`public/infra/${id}.geojson`).features) {
-      if (f.geometry?.type !== 'Point' || (kinds && !kinds.includes(f.properties.kind))) continue
+      if (f.geometry?.type !== 'Point' || (kinds && !kinds.includes(f.properties.kind)) || (keep && !keep(f.properties))) continue
       lon.push(f.geometry.coordinates[0])
       lat.push(f.geometry.coordinates[1])
     }
@@ -87,7 +88,7 @@ const linePts = (minKv) => {
   return [lon, lat]
 }
 const REF = {
-  hospitals: [['hospitals']], health: [['hospitals', 'health_centres']], schools: [['schools']], universities: [['universities']], ports: [['ports']], airports: [['airports']],
+  hospitals: [['hospitals']], health: [['hospitals', 'health_centres']], schools: [['schools']], universities: [['universities']], ports: [['ports']], airports: [['airports'], null, isScheduled],
   town_centres: [['town_halls'], ['Municipal hall', 'City hall', 'Provincial capitol']], fire_stations: [['fire_stations']], substations: [['substations']], water_works: [['water_works']], telecom: [['telecom']],
 }
 const DEFAULT_KM = { hospitals: 10, health: 5, schools: 3, universities: 20, ports: 20, airports: 50, town_centres: 10, fire_stations: 10, road: 2, substations: 20, grid: 10, grid230: 20, grid500: 50, water_works: 25, telecom: 10 }

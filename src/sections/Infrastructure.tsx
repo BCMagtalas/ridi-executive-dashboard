@@ -29,6 +29,7 @@ import { ACCESS_CLASSES, NO_ROUTE_COLOR, accessGeoJSON, accessPaint, accessTarge
 import { loadLayer, loadPopulation } from '../lib/infraData'
 import { FILTERS, filteredTotals, isActive, mapFilter, type Filters } from '../lib/infraFilters'
 import type { FeatureCollection } from 'geojson'
+import scheduled from '../data/scheduled-airports.json'
 
 const nf = new Intl.NumberFormat('en-US')
 type Tab = 'layers' | 'access' | 'sectors' | 'risk' | 'projects' | 'outlook' | 'compare' | 'ask'
@@ -459,8 +460,11 @@ export function Infrastructure({ d, setRegion }: { d: Dashboard; setRegion: (c: 
       const atLeast = ['>=', ['to-number', ['get', 'kv'], 0], lineTarget.minKv]
       out[lineTarget.layer] = lineTarget.minKv <= 69 ? ['any', ['!', ['has', 'kv']], atLeast] : atLeast
     }
+    // and an airport target only the airports with scheduled flights
+    if (tab === 'access' && targetId === 'airports')
+      out.airports = ['any', ['in', ['get', 'ref'], ['literal', scheduled.iata]], ['in', ['get', 'name'], ['literal', scheduled.names]]]
     return out
-  }, [filters, lineTarget])
+  }, [filters, lineTarget, tab, targetId])
 
   const sel = d.selected
   const codes = d.rows.map((r) => r.code)

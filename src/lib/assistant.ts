@@ -94,7 +94,7 @@ const TOOL_DEFS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'access',
     description:
-      'Access to a kind of facility, by straight-line distance (km) or by travel time over the mapped roads and ferries (minutes; hospitals, clinics, schools, universities, ports, airports, town halls and fire stations): for each region the share and number of people beyond the threshold and the average, the national share, people with no mapped route (travel time only), and for one region the Gini and the largest underserved clusters (with coordinates). The road facility is distance to an all-season road, and adds the Rural Access Index (SDG 9.1.1). Threshold defaults to the planning default for the facility and measure.',
+      'Access to a kind of facility, by straight-line distance (km) or by travel time over the mapped roads and ferries (minutes; hospitals, clinics, schools, universities, ports, airports, town halls and fire stations; airports means only those with scheduled passenger flights): for each region the share and number of people beyond the threshold and the average, the national share, people with no mapped route (travel time only), and for one region the Gini and the largest underserved clusters (with coordinates). The road facility is distance to an all-season road, and adds the Rural Access Index (SDG 9.1.1). Threshold defaults to the planning default for the facility and measure.',
     input_schema: {
       type: 'object',
       properties: {

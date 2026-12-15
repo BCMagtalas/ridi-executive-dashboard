@@ -48,7 +48,7 @@ function ImpactReading({ draft, impact, pending }: { draft: Project; impact: Imp
             <Reading className="text-[13px] leading-5">
               {impact.servedPeople > 0 ? (
                 <>
-                  Brings <b>{fmtPeople(impact.servedPeople)}</b> people inside {impact.threshold} km of {kind.label.toLowerCase().startsWith('a') ? 'an' : 'a'} {kind.label.toLowerCase()} for the first time
+                  Brings <b>{fmtPeople(impact.servedPeople)}</b> people inside {impact.threshold} km of {kind.id === 'airports' ? 'an airport with scheduled flights' : `${kind.label.toLowerCase().startsWith('a') ? 'an' : 'a'} ${kind.label.toLowerCase()}`} for the first time
                 </>
               ) : (
                 <>Everyone within {impact.threshold} km already has one nearer, so it adds capacity rather than reach</>
@@ -382,7 +382,7 @@ const SERVED_LABEL: Record<string, string> = {
   schools: 'to a school',
   universities: 'to a university',
   ports: 'to a port',
-  airports: 'to an airport',
+  airports: 'to an airport with scheduled flights',
   substations: 'to a substation',
   water_works: 'to water treatment',
   telecom: 'to a telecom tower',

@@ -13832,7 +13832,7 @@
     },
     {
      "value": "airport",
-     "label": "Airport"
+     "label": "Airport with scheduled flights"
     }
    ],
    "defaultValue": "hosp",

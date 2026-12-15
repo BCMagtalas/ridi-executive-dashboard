@@ -32,7 +32,7 @@ const TARGETS: { id: string; label: string }[] = [
   { id: 'schools', label: 'Schools' },
   { id: 'universities', label: 'Universities and colleges' },
   { id: 'ports', label: 'Ports' },
-  { id: 'airports', label: 'Airports' },
+  { id: 'airports', label: 'Airports with scheduled flights' },
   { id: 'fire_stations', label: 'Fire stations' },
   { id: 'town_centres', label: 'Town or city halls and provincial capitols' },
 ]

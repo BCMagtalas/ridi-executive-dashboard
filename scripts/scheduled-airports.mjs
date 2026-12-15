@@ -3,19 +3,16 @@
 // to a flight. Taken from each airport's "Airlines and destinations" on English Wikipedia, checked
 // December 2026; charter-only, closed and unclear airports are left out (listed below).
 //
-// By IATA code (the ref of the airports layer) and, for the small airports Sky Pasada and other
-// island carriers fly to that carry no code in OpenStreetMap, by name.
+// The list is src/data/scheduled-airports.json, shared with the dashboard: by IATA code (the ref of
+// the airports layer) and, for the small airports that carry no code in OpenStreetMap, by name
+// (destinations of Sky Pasada, Cyclone Airways, Fliteline and Aerospeed in Cagayan Valley, Batanes
+// and Pangasinan).
 
-export const SCHEDULED_IATA = new Set([
-  // Major and international airports
-  'MNL', 'CEB', 'CRK', 'DVO', 'ILO', 'BCD', 'KLO', 'MPH', 'PPS', 'TAG', 'CGY', 'ZAM', 'GES', 'TAC', 'DGT',
-  // Checked one by one
-  'BPH', 'CGM', 'RZP', 'CYZ', 'VRC', 'CRM', 'CYP', 'OZC', 'PAG', 'JOL', 'TWT', 'ENI', 'BSO', 'MBT', 'RXS',
-  'WNP', 'USU', 'IAO', 'SUG', 'DPL', 'CBO', 'BXU', 'DRP', 'TUG', 'LAO',
-])
+import { readFileSync } from 'node:fs'
 
-// Destinations of Sky Pasada, Cyclone Airways, Fliteline and Aerospeed in Cagayan Valley, Batanes and Pangasinan
-export const SCHEDULED_NAMES = new Set(['Palanan Airport', 'Maconacon Airport', 'Calayan Airport', 'Binalonan Airfield', 'Jorge Abad Airport'])
+const list = JSON.parse(readFileSync(new URL('../src/data/scheduled-airports.json', import.meta.url), 'utf8'))
+export const SCHEDULED_IATA = new Set(list.iata)
+export const SCHEDULED_NAMES = new Set(list.names)
 
 // Left out, with the reason Wikipedia gives:
 //   no scheduled flights  AAV, CDY, DTE (under renovation), IGN (replaced by Laguindingan), IPE, LGP (closed 2021,

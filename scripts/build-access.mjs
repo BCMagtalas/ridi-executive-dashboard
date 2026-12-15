@@ -20,6 +20,7 @@ import { createReadStream, readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { cellToLatLng } from 'h3-js'
 import { ALL_SEASON } from './road-graph.mjs'
+import { isScheduled } from './scheduled-airports.mjs'
 import { initTools, runTool } from '../node_modules/geolibre-wasm/tools.mjs'
 const INFRA = process.env.INFRA_DIR ?? 'public/infra'
 
@@ -37,7 +38,7 @@ const TARGETS = [
   { id: 'schools', layers: ['schools'] },
   { id: 'universities', layers: ['universities'] },
   { id: 'ports', layers: ['ports'] },
-  { id: 'airports', layers: ['airports'] },
+  { id: 'airports', layers: ['airports'], keep: isScheduled },
   { id: 'town_centres', layers: ['town_halls'], kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
   { id: 'fire_stations', layers: ['fire_stations'] },
   { id: 'substations', layers: ['substations'] },
@@ -70,6 +71,7 @@ function features(T) {
       for (const f of json(`${INFRA}/${id}.geojson`).features) {
         if (f.geometry?.type !== 'Point') continue
         if (T.kinds && !T.kinds.includes(f.properties.kind)) continue
+        if (T.keep && !T.keep(f.properties)) continue
         out.push(f.geometry)
       }
     return out

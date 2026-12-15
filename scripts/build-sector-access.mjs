@@ -321,7 +321,7 @@ if (!TRAVEL.targets.schools_walk) throw new Error('travel.json has no schools_wa
 const school = tmin('schools_walk')
 const university = tmin('universities')
 const port = tmin('ports')
-const airport = tmin('airports_scheduled')
+const airport = tmin('airports')
 console.log('E2SFCA, health facilities')
 const healthRatio = e2sfca(L.health, 60)
 console.log('E2SFCA, schools')

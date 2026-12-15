@@ -36,7 +36,7 @@ export const ACCESS_TARGETS: AccessTarget[] = [
   { id: 'schools', label: 'School', short: 'a school', layers: ['schools'], km: 3, min: 15 },
   { id: 'universities', label: 'University or college', short: 'a university or college', layers: ['universities'], km: 20, min: 60 },
   { id: 'ports', label: 'Port or ferry terminal', short: 'a port', layers: ['ports'], km: 20, min: 60 },
-  { id: 'airports', label: 'Airport', short: 'an airport', layers: ['airports'], km: 50, min: 120 },
+  { id: 'airports', label: 'Scheduled airport', short: 'an airport with scheduled flights', layers: ['airports'], km: 50, min: 120 },
   { id: 'town_centres', label: 'Town or city hall', short: 'a town or city hall', layers: ['town_halls'], km: 10, min: 30, kinds: ['Municipal hall', 'City hall', 'Provincial capitol'] },
   { id: 'fire_stations', label: 'Fire station', short: 'a fire station', layers: ['fire_stations'], km: 10, min: 15 },
   { id: 'road', label: 'All-season road', short: 'an all-season road', layers: ['roads', 'secondary_roads', 'local_roads'], km: 2, road: true },
